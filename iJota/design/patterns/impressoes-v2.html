@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="ImpressÃµes tÃ©rmicas v2" data-estado="construido" data-rota="(impressÃ£o)" data-app="manager" data-indice="../index.html" />
+<title>Deliverus Â· ImpressÃµes v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* v2: o papel sai como IMAGEM (raster, GS v 0), nÃ£o como texto da fonte da impressora.
+     80mm = 576 pontos de largura. Aqui o papel tem 320px: a implementaÃ§Ã£o desenha em 576 (1,8x).
+     TÃ©rmica Ã© 1 bit: sÃ³ PRETO e BRANCO. Nada de cinza, nada de cor. Hierarquia por tamanho,
+     peso e faixa preta. */
+  .papel { --p: #000; width: 320px; background: #fff; color: var(--p); font-family: Inter, sans-serif; font-size: 12px; line-height: 1.35;
+           padding: 16px 14px 26px; position: relative; flex: none; font-variant-numeric: tabular-nums;
+           box-shadow: 0 18px 40px -16px oklch(20% 0.02 60 / .35);
+           -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/12px 8px repeat-x; }
+  .papel.p58 { width: 232px; padding: 14px 10px 24px; font-size: 11px; }
+  .papel * { font-family: inherit; }
+  .papel svg { flex: none; }
+  .papel p { margin: 0; }
+
+  /* CabeÃ§alho da loja: nome forte, o resto miÃºdo. Logo da loja (se tiver) vai em cima, em preto. */
+  .lj { text-align: center; }
+  .lj .mk { width: 40px; height: 40px; border-radius: 10px; background: var(--p); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px; margin: 0 auto 6px; }
+  .lj .nm { font-size: 17px; font-weight: 900; letter-spacing: -.02em; }
+  .lj .sb { font-size: 10px; font-weight: 500; }
+
+  /* Bloco do nÃºmero: Ã© o que a cozinha, o caixa e o motoboy procuram primeiro. */
+  .num { margin-top: 12px; background: var(--p); color: #fff; border-radius: 12px; padding: 10px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .num .n { font-size: 40px; font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+  .num .n small { font-size: 22px; font-weight: 800; margin-right: 1px; }
+  .num .lado { margin-left: auto; text-align: right; }
+  .num .tp { display: inline-flex; gap: 5px; align-items: center; font-size: 13px; font-weight: 900; letter-spacing: .04em; }
+  .num .hr { font-size: 11px; font-weight: 600; margin-top: 2px; }
+
+  .info { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .info .l { display: flex; gap: 7px; align-items: flex-start; font-size: 12px; }
+  .info .l svg { margin-top: 1px; }
+  .info .l b { font-weight: 800; }
+  .grande { font-size: 15px !important; font-weight: 800; }
+
+  .sec { margin: 12px 0 6px; display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .sec::after { content: ""; flex: 1; border-top: 2px solid var(--p); }
+  .fio { border-top: 1.5px dashed var(--p); margin: 10px 0; }
+
+  /* Item: quantidade num quadrado (lÃª-se de longe), nome forte, complementos com marcador. */
+  .it { display: grid; grid-template-columns: 26px 1fr auto; gap: 2px 8px; padding: 5px 0; }
+  .it + .it { border-top: 1px solid var(--p); }
+  .it .q { width: 26px; height: 26px; border: 2px solid var(--p); border-radius: 7px; display: grid; place-items: center; font-weight: 900; font-size: 14px; }
+  .it .nm { font-size: 14px; font-weight: 800; letter-spacing: -.01em; align-self: center; }
+  .it .pr { font-size: 13px; font-weight: 700; align-self: center; }
+  .it .op { grid-column: 2 / 4; display: flex; flex-direction: column; gap: 1px; font-size: 12px; font-weight: 500; }
+  .it .op span::before { content: "+ "; font-weight: 800; }
+  .it .op span.m::before { content: "Â½ "; }
+  .it .op .g { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-top: 2px; }
+  .it .op .g::before { content: none; }
+
+  /* ObservaÃ§Ã£o: a parte que mais dÃ¡ problema na cozinha. Caixa grossa com Ã­cone. */
+  .obs { grid-column: 2 / 4; margin-top: 4px; border: 2.5px solid var(--p); border-radius: 8px; padding: 5px 8px; display: flex; gap: 6px; align-items: center; font-weight: 900; font-size: 12.5px; text-transform: uppercase; }
+  .obs.inv { background: var(--p); color: #fff; }
+  .obs-ped { margin-top: 8px; border: 2.5px solid var(--p); border-radius: 10px; padding: 7px 9px; display: flex; gap: 8px; font-size: 12px; font-weight: 700; }
+  .obs-ped b { display: block; font-size: 10px; font-weight: 900; letter-spacing: .1em; }
+
+  .tt { display: flex; justify-content: space-between; font-size: 12px; padding: 1px 0; }
+  .tt b { font-weight: 800; }
+  .total { margin-top: 8px; background: var(--p); color: #fff; border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: baseline; }
+  .total span { font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+  .total b { font-size: 24px; font-weight: 900; letter-spacing: -.03em; }
+
+  /* Pagamento: o motoboy precisa saber se cobra e quanto troco leva. Moldura grossa. */
+  .pag { margin-top: 8px; border: 2.5px solid var(--p); border-radius: 10px; padding: 8px 10px; }
+  .pag .cab { display: flex; gap: 6px; align-items: center; font-weight: 900; font-size: 13px; }
+  .pag .tt { font-size: 12px; }
+  .troco { margin-top: 6px; background: var(--p); color: #fff; border-radius: 7px; padding: 5px 8px; display: flex; justify-content: space-between; font-weight: 900; font-size: 15px; }
+  .pago { margin-top: 8px; border: 2.5px solid var(--p); border-radius: 10px; padding: 9px; text-align: center; font-weight: 900; font-size: 15px; letter-spacing: .02em; }
+  .pago small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0; }
+
+  .qrl { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+  .qr { width: 78px; height: 78px; flex: none; }
+  .rod { margin-top: 12px; text-align: center; font-size: 9.5px; font-weight: 500; }
+  .rod b { font-weight: 800; }
+  .cupom { margin-top: 14px; border: 2px dashed var(--p); border-radius: 10px; padding: 10px; text-align: center; position: relative; }
+  .cupom::before { content: "âœ‚"; position: absolute; top: -10px; left: 10px; background: #fff; padding: 0 3px; font-size: 13px; }
+  .cupom .cd { display: inline-block; margin-top: 4px; background: var(--p); color: #fff; font-weight: 900; font-size: 18px; letter-spacing: .1em; padding: 3px 10px; border-radius: 6px; }
+
+  /* Cozinha: letra grande, sem preÃ§o. Faixa do setor ocupa a largura toda. */
+  .setor { margin: -16px -14px 10px; background: var(--p); color: #fff; padding: 9px 14px; display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 15px; letter-spacing: .1em; }
+  .setor .r { margin-left: auto; font-size: 11px; letter-spacing: 0; font-weight: 700; }
+  .k-num { display: flex; align-items: flex-end; gap: 10px; }
+  .k-num .n { font-size: 56px; font-weight: 900; letter-spacing: -.05em; line-height: .9; }
+  .tp-k { border: 2.5px solid var(--p); border-radius: 8px; padding: 3px 8px; font-weight: 900; font-size: 13px; letter-spacing: .06em; display: inline-flex; gap: 5px; align-items: center; }
+  .k-sub { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 800; font-size: 13px; }
+  .k-num .hr { margin-left: auto; text-align: right; font-weight: 800; font-size: 20px; line-height: 1; }
+  .k-num .hr small { display: block; font-size: 10px; font-weight: 600; }
+  .papel.k .it .q { width: 34px; height: 34px; font-size: 20px; border-radius: 9px; }
+  .papel.k .it { grid-template-columns: 34px 1fr; gap: 3px 10px; padding: 8px 0; }
+  .papel.k .it .nm { font-size: 19px; font-weight: 900; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.15; }
+  .papel.k .it .op { grid-column: 2; font-size: 15px; font-weight: 700; }
+  .papel.k .obs { grid-column: 2; font-size: 15px; }
+  .riscado .nm, .riscado .op { text-decoration: line-through; text-decoration-thickness: 2.5px; }
+  .faixa-x { margin: 0 0 10px; border: 3px solid var(--p); border-radius: 10px; padding: 8px; text-align: center; font-weight: 900; font-size: 22px; letter-spacing: .08em; }
+  .faixa-x small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+  .papel.p58 .setor { margin: -14px -10px 8px; padding: 8px 10px; font-size: 13px; }
+  .papel.p58 .k-num .n { font-size: 44px; }
+  .papel.p58.k .it .nm { font-size: 16px; }
+  .papel.p58.k .it .op, .papel.p58.k .obs { font-size: 13px; }
+
+  .tab { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  .tab th { text-align: left; font-size: 9.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--p); padding: 3px 0; }
+  .tab td { padding: 3px 0; border-bottom: 1px solid var(--p); font-weight: 600; }
+  .tab .n { text-align: right; }
+  .tab tr.forte td { font-weight: 900; font-size: 13px; border-bottom: 0; }
+  .ass { margin-top: 26px; border-top: 1.5px solid var(--p); text-align: center; font-size: 10px; font-weight: 600; padding-top: 3px; }
+  .senha { text-align: center; }
+  .senha .s { font-size: 88px; font-weight: 900; letter-spacing: -.05em; line-height: 1; margin: 6px 0 2px; }
+
+  .vitrine { display: flex; gap: 2.5rem; flex-wrap: wrap; align-items: flex-start; }
+  .doc { display: flex; flex-direction: column; gap: .75rem; }
+  .doc-cab { max-width: 320px; }
+  .doc-cab .t-micro { margin-top: .125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">PadrÃµes Â· impressÃ£o tÃ©rmica Â· v2</p>
+  <h1 class="t-display mt2">ImpressÃµes v2</h1>
+  <p class="t-apoio mt2" style="max-width:58rem">
+    O v1 saÃ­a em <strong>modo texto</strong>: a fonte interna da impressora, 48 colunas, acentos dependendo do modelo. Por isso parecia cupom de
+    2005. O v2 sai como <strong>imagem</strong>: o papel Ã© desenhado com a mesma fonte do painel (Inter) e mandado pronto para a tÃ©rmica.
+    DÃ¡ para ter nÃºmero gigante, faixa preta, quadrinho na quantidade, caixa na observaÃ§Ã£o, Ã­cone, QR de verdade e acento certo em qualquer impressora.
+    Continua <strong>sÃ³ preto e branco</strong> (a tÃ©rmica nÃ£o tem cinza) e com o mesmo conteÃºdo do v1: o que mudou Ã© a leitura.
+  </p>
+</div>
+
+<!-- ===================================================== PEDIDO -->
+<div class="mk-secao">
+  <h2>Pedido do cardÃ¡pio e do balcÃ£o</h2>
+  <div class="vitrine mt3">
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Pedido completo Â· entrega</p><p class="t-micro">Sai ao aceitar. Via da loja / vai na sacola. Tem tudo.</p></div>
+      <div class="papel">
+        <div class="lj"><div class="mk">F</div><p class="nm">Pizzaria Fratelli</p><p class="sb">CNPJ 12.345.678/0001-90 Â· (37) 3322-1100</p><p class="sb">R. BarÃ£o de Piumhi, 210 Â· Formiga/MG</p></div>
+        <div class="num"><span class="n"><small>#</small>1058</span><span class="lado"><span class="tp"><i data-ico="bike" data-tam="15"></i> ENTREGA</span><p class="hr">CardÃ¡pio Â· 20:31</p></span></div>
+        <div class="info">
+          <div class="l"><i data-ico="user" data-tam="14"></i><span class="grande">Mariana Couto</span></div>
+          <div class="l"><i data-ico="phone" data-tam="14"></i><span>(37) 99812-4471</span></div>
+          <div class="l"><i data-ico="map-pin" data-tam="14"></i><span><b>R. BarÃ£o de Piumhi, 455, ap 302</b><br />Centro Â· ref.: portÃ£o azul</span></div>
+          <div class="l"><i data-ico="clock" data-tam="14"></i><span>PrevisÃ£o <b>21:01 a 21:16</b></span></div>
+        </div>
+        <div class="sec">Itens</div>
+        <div class="it"><span class="q">1</span><span class="nm">Pizza Grande (8 fatias)</span><span class="pr">87,00</span>
+          <span class="op"><span class="g">Sabores</span><span class="m">Calabresa</span><span class="m">Portuguesa</span><span class="g">Borda</span><span>Catupiry</span></span>
+          <span class="obs"><i data-ico="triangle-alert" data-tam="14"></i> Metade sem cebola</span></div>
+        <div class="it"><span class="q">2</span><span class="nm">Refrigerante 2L</span><span class="pr">24,00</span><span class="op"><span>Coca-Cola</span></span></div>
+        <div class="obs-ped"><i data-ico="sticky-note" data-tam="16"></i><span><b>OBS DO PEDIDO</b>Interfone nÃ£o funciona, ligar ao chegar</span></div>
+        <div class="sec">Totais</div>
+        <div class="tt"><span>Produtos</span><span>111,00</span></div>
+        <div class="tt"><span>Entrega Â· Centro</span><span>5,00</span></div>
+        <div class="tt"><span>Cupom PIZZA10</span><span>âˆ’11,10</span></div>
+        <div class="total"><span>TOTAL</span><b>R$ 104,90</b></div>
+        <div class="pag">
+          <div class="cab"><i data-ico="banknote" data-tam="16"></i> Dinheiro Â· cobrar na entrega</div>
+          <div class="tt"><span>Cliente paga com</span><b>150,00</b></div>
+          <div class="troco"><span>LEVAR DE TROCO</span><span>R$ 45,10</span></div>
+        </div>
+        <div class="qrl"><svg class="qr" data-qr="1058"></svg><p style="font-size:11px;font-weight:600">Acompanhe o pedido<br /><b style="font-weight:800">fratelli.bandeja.app</b><br />+104 moedas nesta compra</p></div>
+        <div class="cupom"><p style="font-weight:800;font-size:12px">Volte em 7 dias e ganhe 10% OFF</p><span class="cd">VOLTA10</span><p style="font-size:9.5px;margin-top:4px">Acima de R$ 50 Â· atÃ© 09/11</p></div>
+        <p class="rod">Atendente <b>Rafaela</b> Â· impresso 20:32<br />NÃ£o Ã© documento fiscal Â· <b>Deliverus</b></p>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Via do entregador</p><p class="t-micro">Sai ao despachar. EndereÃ§o grande, quanto cobrar, QR do mapa.</p></div>
+      <div class="papel">
+        <div class="num"><span class="n"><small>#</small>1058</span><span class="lado"><span class="tp"><i data-ico="bike" data-tam="15"></i> CARLOS</span><p class="hr">Saiu 20:58 Â· atÃ© 21:16</p></span></div>
+        <div class="info">
+          <div class="l"><i data-ico="map-pin" data-tam="16"></i><span><span class="grande">R. BarÃ£o de Piumhi, 455</span><br /><b>ap 302 Â· Centro</b><br />ref.: portÃ£o azul</span></div>
+          <div class="l"><i data-ico="user" data-tam="14"></i><span><b>Mariana Couto</b> Â· (37) 99812-4471</span></div>
+        </div>
+        <div class="obs-ped"><i data-ico="sticky-note" data-tam="16"></i><span><b>OBS</b>Interfone nÃ£o funciona, ligar ao chegar</span></div>
+        <div class="pag">
+          <div class="cab"><i data-ico="banknote" data-tam="16"></i> COBRAR EM DINHEIRO</div>
+          <div class="tt"><span>Valor do pedido</span><b style="font-size:15px">R$ 104,90</b></div>
+          <div class="tt"><span>Cliente paga com</span><b>150,00</b></div>
+          <div class="troco"><span>LEVAR DE TROCO</span><span>R$ 45,10</span></div>
+        </div>
+        <div class="qrl"><svg class="qr" data-qr="mapa"></svg><p style="font-size:11px;font-weight:600">Aponte a cÃ¢mera<br /><b style="font-weight:800">para abrir no mapa</b><br />3 itens Â· 1 sacola</p></div>
+        <p class="rod">Pizzaria Fratelli Â· (37) 3322-1100</p>
+      </div>
+      <div class="papel">
+        <div class="num"><span class="n"><small>#</small>1061</span><span class="lado"><span class="tp"><i data-ico="bike" data-tam="15"></i> CARLOS</span><p class="hr">Saiu 21:04</p></span></div>
+        <div class="info"><div class="l"><i data-ico="map-pin" data-tam="16"></i><span><span class="grande">Av. Dr. Arnaldo, 1290</span><br /><b>Jardim Europa</b></span></div></div>
+        <!-- Pago online: o motoboy NÃƒO cobra. Precisa ser impossÃ­vel confundir. -->
+        <div class="pago">JÃ PAGO Â· NÃƒO COBRAR<small>Pix pelo cardÃ¡pio Â· R$ 68,00</small></div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Senha Â· venda rÃ¡pida</p><p class="t-micro">Sai ao receber no balcÃ£o. O nÃºmero Ã© o que o cliente escuta.</p></div>
+      <div class="papel senha">
+        <div class="lj"><p class="nm">Pizzaria Fratelli</p></div>
+        <p style="margin-top:12px;font-size:11px;font-weight:900;letter-spacing:.14em">SUA SENHA</p>
+        <p class="s">047</p>
+        <p style="font-size:11px;font-weight:600">Pedido #1063 Â· 21:12</p>
+        <div class="fio"></div>
+        <div style="text-align:left">
+          <div class="it"><span class="q">2</span><span class="nm">Pastel de carne</span><span class="pr">18,00</span></div>
+          <div class="it"><span class="q">1</span><span class="nm">Caldo de cana 500ml</span><span class="pr">9,00</span></div>
+        </div>
+        <div class="total"><span>PAGO Â· PIX</span><b>R$ 27,00</b></div>
+        <p class="rod">Aguarde chamar sua senha Â· NÃ£o Ã© documento fiscal</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== PRODUÃ‡ÃƒO -->
+<div class="mk-secao">
+  <h2>ProduÃ§Ã£o por setor</h2>
+  <p class="t-apoio" style="max-width:52rem">Sem preÃ§o. O nÃºmero ocupa metade da largura, o item Ã© a maior letra do papel, e a observaÃ§Ã£o vem em faixa preta: Ã© o que o pizzaiolo nÃ£o pode deixar passar.</p>
+  <div class="vitrine mt3">
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Cozinha Â· pedido novo</p><p class="t-micro">Sai ao aceitar (o pedido jÃ¡ vai para â€œem preparoâ€).</p></div>
+      <div class="papel k">
+        <div class="setor"><i data-ico="chef-hat" data-tam="17"></i> COZINHA<span class="r">1Âª rodada</span></div>
+        <div class="k-num"><span class="n">1058</span><span class="hr">20:31<small>sai atÃ© 21:16</small></span></div>
+        <div class="k-sub"><span class="tp-k"><i data-ico="bike" data-tam="14"></i> ENTREGA</span>Mariana C.</div>
+        <div class="fio"></div>
+        <div class="it"><span class="q">1</span><span class="nm">Pizza grande</span>
+          <span class="op"><span class="m">Calabresa</span><span class="m">Portuguesa</span><span>Borda catupiry</span></span>
+          <span class="obs inv"><i data-ico="triangle-alert" data-tam="16"></i> Metade sem cebola</span></div>
+        <div class="it"><span class="q">1</span><span class="nm">Pizza broto doce</span><span class="op"><span>Chocolate com morango</span></span></div>
+        <div class="fio"></div>
+        <p style="display:flex;justify-content:space-between;font-size:11px;font-weight:700"><span>2 itens Â· via 1 de 1</span><span>impresso 20:32</span></p>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Mesa Â· acrÃ©scimo</p><p class="t-micro">Rodada nova numa conta aberta: diz que Ã© a 2Âª e de quem.</p></div>
+      <div class="papel k">
+        <div class="setor"><i data-ico="wine" data-tam="17"></i> BAR<span class="r">2Âª rodada</span></div>
+        <div class="k-num"><span class="n" style="font-size:44px">MESA 12</span></div>
+        <p style="margin-top:6px;font-weight:800;font-size:13px">GarÃ§om Diego Â· 4 pessoas Â· 21:40</p>
+        <div class="fio"></div>
+        <div class="it"><span class="q">3</span><span class="nm">Chopp 300ml</span></div>
+        <div class="it"><span class="q">1</span><span class="nm">Caipirinha limÃ£o</span><span class="op"><span>CachaÃ§a</span><span>Pouco aÃ§Ãºcar</span></span></div>
+        <div class="it"><span class="q">2</span><span class="nm">Ãgua sem gÃ¡s</span><span class="obs inv"><i data-ico="triangle-alert" data-tam="16"></i> Gelada, com limÃ£o</span></div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Cancelamento no setor</p><p class="t-micro">NÃ£o pode parecer pedido novo: moldura, â€œCANCELADOâ€ e itens riscados.</p></div>
+      <div class="papel k">
+        <div class="setor"><i data-ico="chef-hat" data-tam="17"></i> COZINHA<span class="r">21:05</span></div>
+        <div class="faixa-x">âœ• CANCELADO<small>Cliente desistiu Â· por Rafaela</small></div>
+        <div class="k-num"><span class="n">1058</span></div>
+        <div class="k-sub"><span class="tp-k"><i data-ico="bike" data-tam="14"></i> ENTREGA</span>Mariana C.</div>
+        <div class="fio"></div>
+        <div class="it riscado"><span class="q">1</span><span class="nm">Pizza grande</span><span class="op"><span class="m">Calabresa</span><span class="m">Portuguesa</span></span></div>
+        <p style="margin-top:8px;font-weight:900;font-size:13px;text-align:center">NÃƒO PREPARAR</p>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Cozinha Â· 58mm</p><p class="t-micro">Mesma estrutura, mais estreita (384 pontos).</p></div>
+      <div class="papel k p58">
+        <div class="setor"><i data-ico="chef-hat" data-tam="15"></i> COZINHA<span class="r">1Âª</span></div>
+        <div class="k-num"><span class="n">1059</span><span class="hr">20:36</span></div>
+        <div class="k-sub"><span class="tp-k"><i data-ico="store" data-tam="13"></i> RETIRADA</span>JoÃ£o P.</div>
+        <div class="fio"></div>
+        <div class="it"><span class="q">2</span><span class="nm">X-Bacon</span><span class="op"><span>Ponto da carne: bem passada</span></span><span class="obs inv">Sem picles</span></div>
+        <div class="it"><span class="q">1</span><span class="nm">Batata mÃ©dia</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== MESA E CAIXA -->
+<div class="mk-secao">
+  <h2>Mesa e caixa</h2>
+  <div class="vitrine mt3">
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">PrÃ©-conta</p><p class="t-micro">Vai na mesa. Total grande, divisÃ£o por pessoa, Pix em QR.</p></div>
+      <div class="papel">
+        <div class="lj"><p class="nm">Pizzaria Fratelli</p></div>
+        <div class="num"><span class="n" style="font-size:30px">Mesa 12</span><span class="lado"><span class="tp">PRÃ‰-CONTA</span><p class="hr">Diego Â· 4 pessoas Â· 22:15</p></span></div>
+        <div class="sec">Consumo</div>
+        <div class="it"><span class="q">5</span><span class="nm">Chopp 300ml</span><span class="pr">60,00</span></div>
+        <div class="it"><span class="q">1</span><span class="nm">Pizza grande</span><span class="pr">87,00</span><span class="op"><span class="m">Marguerita</span><span class="m">Frango c/ catupiry</span></span></div>
+        <div class="it"><span class="q">1</span><span class="nm">Caipirinha limÃ£o</span><span class="pr">22,00</span></div>
+        <div class="sec">Totais</div>
+        <div class="tt"><span>Consumo</span><span>169,00</span></div>
+        <div class="tt"><span>ServiÃ§o 10% (opcional)</span><span>16,90</span></div>
+        <div class="tt"><span>Couvert Â· 4 Ã— 8,00</span><span>32,00</span></div>
+        <div class="total"><span>TOTAL</span><b>R$ 217,90</b></div>
+        <div class="pag" style="text-align:center"><div class="cab" style="justify-content:center"><i data-ico="users" data-tam="16"></i> Por pessoa (4)</div><p style="font-size:22px;font-weight:900;margin-top:2px">R$ 54,48</p></div>
+        <div class="qrl"><svg class="qr" data-qr="pix"></svg><p style="font-size:11px;font-weight:600">Pague com <b style="font-weight:800">Pix</b><br />aponte a cÃ¢mera<br />ou peÃ§a a maquininha</p></div>
+        <p class="rod">Confira antes de pagar Â· NÃ£o Ã© documento fiscal</p>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="forte" style="margin:0">Fechamento do caixa (Z)</p><p class="t-micro">Tabela limpa, diferenÃ§a em destaque, assinatura.</p></div>
+      <div class="papel">
+        <div class="lj"><p class="nm">Pizzaria Fratelli</p></div>
+        <div class="num"><span class="n" style="font-size:30px">Caixa 1</span><span class="lado"><span class="tp">FECHAMENTO</span><p class="hr">SessÃ£o 214 Â· 18:02 â†’ 23:48</p></span></div>
+        <div class="sec">Por forma</div>
+        <table class="tab">
+          <tr><th>Forma</th><th class="n">Pedidos</th><th class="n">Valor</th></tr>
+          <tr><td>Dinheiro</td><td class="n">14</td><td class="n">812,50</td></tr>
+          <tr><td>Pix</td><td class="n">31</td><td class="n">2.140,00</td></tr>
+          <tr><td>CrÃ©dito</td><td class="n">12</td><td class="n">1.188,90</td></tr>
+          <tr><td>DÃ©bito</td><td class="n">9</td><td class="n">604,00</td></tr>
+          <tr class="forte"><td>Total</td><td class="n">66</td><td class="n">4.745,40</td></tr>
+        </table>
+        <div class="sec">Gaveta</div>
+        <div class="tt"><span>Fundo de troco</span><span>150,00</span></div>
+        <div class="tt"><span>Dinheiro em vendas</span><span>812,50</span></div>
+        <div class="tt"><span>Sangrias (2)</span><span>âˆ’600,00</span></div>
+        <div class="tt"><span>Acerto entregadores</span><span>+186,00</span></div>
+        <div class="tt"><b>Esperado</b><b>548,50</b></div>
+        <div class="tt"><b>Contado</b><b>546,00</b></div>
+        <div class="total"><span>DIFERENÃ‡A</span><b>âˆ’R$ 2,50</b></div>
+        <div class="ass">Rafaela Â· operadora</div>
+        <div class="ass" style="margin-top:22px">Conferido por</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto nÃ£o houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1. Como sai:</strong> um sÃ³ desenho em HTML (pacote <span class="mono">@bandeja/print</span>) serve para as trÃªs saÃ­das: a prÃ©via do painel, a impressÃ£o pelo navegador e o Deliverus Print. O Deliverus Print desenha esse HTML numa janela invisÃ­vel, transforma em imagem preto e branco de 576 pontos (80mm) ou 384 (58mm) e manda com o comando de imagem (GS v 0), seguido do corte.<br />
+      <strong>2. Modo texto continua</strong> como opÃ§Ã£o por impressora (â€œModo de impressÃ£o: imagem / textoâ€) para modelo antigo que nÃ£o aceite imagem. PadrÃ£o: imagem.<br />
+      <strong>3. Tempo:</strong> cada papel Ã© uma imagem de ~40â€“80 KB. Pela rede sai na hora; por USB lenta pode levar ~1 s a mais.<br />
+      <strong>4. QR:</strong> de verdade (rastreio do pedido, mapa do endereÃ§o para o motoboy, Pix copia-e-cola na prÃ©-conta quando a loja tiver chave Pix cadastrada). Sem chave Pix, o QR da prÃ©-conta nÃ£o aparece.<br />
+      <strong>5. Logo da loja:</strong> se a loja tiver logo, sai em preto e branco no topo do pedido completo; sem logo, a inicial num quadrado.<br />
+      <strong>6. Impressora falsa:</strong> passa a salvar um PNG de cada papel, igual ao que sairia.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+<script>
+  // QR de mentira (sÃ³ para o mockup): padrÃ£o determinÃ­stico com os trÃªs quadrados de canto.
+  document.querySelectorAll('svg.qr').forEach((s) => {
+    const n = 25; let seed = [...s.dataset.qr].reduce((a, c) => a * 31 + c.charCodeAt(0), 7);
+    const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    let d = '';
+    const canto = (x, y) => (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!canto(x, y) && rnd() > .5) d += `M${x} ${y}h1v1h-1z`;
+    const olho = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="none" stroke="#000"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+    s.setAttribute('viewBox', `-0.5 -0.5 ${n + 1} ${n + 1}`);
+    s.innerHTML = `<path d="${d}"/>${olho(0.5, 0.5).replace(/x="0.5"/, 'x="0.5"')}${olho(n - 7.5, 0.5)}${olho(0.5, n - 7.5)}`;
+  });
+</script>
+</body>
+</html>

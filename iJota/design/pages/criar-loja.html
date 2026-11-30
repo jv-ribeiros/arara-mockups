@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Criar minha loja" data-estado="construido" data-rota="/criar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Criar minha loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .grade2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .tela-cad { min-height: 40rem; display: grid; place-items: center; background: var(--muted); padding: 2rem; }
+  .caixa { width: 27rem; }
+  .caixa .cartao-corpo { padding: 1.75rem; }
+  /* Progresso em 4 pontos com o nome do passo: o dono sabe quanto falta antes de desistir. */
+  .progresso { display: flex; gap: .375rem; }
+  .progresso i { flex: 1; height: .25rem; border-radius: 99px; background: var(--border); }
+  .progresso i.feito { background: var(--primary); }
+  .ou { display: flex; align-items: center; gap: .75rem; color: var(--muted-foreground); font-size: .75rem; }
+  .ou::before, .ou::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; gap: .75rem; }
+  .tipos { display: flex; flex-wrap: wrap; gap: .375rem; }
+  .tipos button { border: 1px solid var(--border); background: var(--card); border-radius: 99px; padding: .3125rem .75rem; font: inherit; font-size: .8125rem; cursor: pointer; color: inherit; }
+  .tipos button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 8%, var(--card)); color: var(--primary); font-weight: 650; }
+  .origem { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); cursor: pointer; }
+  .origem:hover { border-color: var(--primary); }
+  .origem p { margin: 0; }
+  .origem .ic { width: 2.25rem; height: 2.25rem; border-radius: .625rem; display: grid; place-items: center; background: var(--muted); color: var(--primary); }
+  .falta { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .falta p { margin: 0; }
+  .link-cardapio { display: flex; align-items: center; gap: .5rem; padding: .625rem .75rem; border-radius: var(--radius); background: var(--muted); font-family: var(--fonte-mono); font-size: .8125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cadastro · apps/manager</p>
+  <h1 class="t-display mt2">Criar minha loja</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    O anúncio leva o dono da loja para cá. Em 4 passos ele sai com a loja criada, o cardápio importado e o link para
+    divulgar, em 14 dias de teste sem cartão (regras §16). A pergunta é só o que a loja precisa para existir: CNPJ,
+    endereço completo e marca ficam para depois, em Configurações, porque cada campo a mais no cadastro é gente que
+    desiste no meio.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <div class="grade2">
+
+    <!-- ═════════════ 1. Conta ═════════════ -->
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">1. Conta</p>
+      <div class="tela-mk tela-cad"><div class="caixa cartao"><div class="cartao-corpo coluna g4">
+        <div class="marca-bandeja"><b><svg viewBox="80 160 432 368" width="70%" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg></b> Deliverus</div>
+        <div class="progresso"><i class="feito"></i><i></i><i></i><i></i></div>
+        <div>
+          <p class="t-titulo" style="margin:0">Crie sua loja grátis</p>
+          <p class="t-micro" style="margin:.25rem 0 0">14 dias com tudo liberado. Não pedimos cartão.</p>
+        </div>
+        <!-- Google primeiro: dono de restaurante já está logado no Google no celular; é um toque. -->
+        <button class="btn btn-contorno btn-lg"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continuar com o Google</button>
+        <div class="ou">ou com e-mail</div>
+        <label class="campo"><span class="campo-rotulo">Seu nome</span><input class="entrada" value="Rodrigo Albuquerque" /></label>
+        <label class="campo"><span class="campo-rotulo">E-mail</span><input class="entrada" value="rodrigo@casabrasa.com.br" /></label>
+        <label class="campo"><span class="campo-rotulo">Senha</span><input class="entrada" type="password" value="••••••••••" /><span class="campo-ajuda">Pelo menos 8 caracteres.</span></label>
+        <button class="btn btn-primario btn-lg">Continuar</button>
+        <p class="t-micro" style="text-align:center;margin:0">Ao continuar você aceita os <a href="#">Termos de uso</a> e a <a href="#">Política de privacidade</a>.<br />Já tem loja? <a href="painel-login.html">Entrar</a></p>
+      </div></div></div>
+    </div>
+
+    <!-- ═════════════ 2. Loja ═════════════ -->
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">2. Loja</p>
+      <div class="tela-mk tela-cad"><div class="caixa cartao"><div class="cartao-corpo coluna g4">
+        <div class="progresso"><i class="feito"></i><i class="feito"></i><i></i><i></i></div>
+        <div>
+          <p class="t-titulo" style="margin:0">Sobre a sua loja</p>
+          <p class="t-micro" style="margin:.25rem 0 0">Tudo isso dá para mudar depois.</p>
+        </div>
+        <label class="campo"><span class="campo-rotulo">Nome da loja</span><input class="entrada" value="Casa Brasa Pizza &amp; Burger" /></label>
+        <!-- O endereço do cardápio nasce do nome e é conferido enquanto digita: descobrir que está ocupado só no fim irrita. -->
+        <label class="campo"><span class="campo-rotulo">Endereço do cardápio</span>
+          <div class="entrada-prefixo" style="--pre:7.5rem"><span class="mono" style="font-size:.75rem">deliverus.com.br/</span><input class="entrada mono" style="padding-left:8.25rem" value="casa-brasa" /></div>
+          <span class="campo-ajuda" style="color:var(--ok)">● Disponível. É o link que vai na bio do Instagram.</span>
+        </label>
+        <label class="campo"><span class="campo-rotulo">WhatsApp da loja</span><input class="entrada" value="(34) 99821-4410" /><span class="campo-ajuda">Aparece no cardápio para o cliente falar com vocês.</span></label>
+        <div class="duas">
+          <label class="campo"><span class="campo-rotulo">Cidade</span><input class="entrada" value="Uberlândia" /></label>
+          <label class="campo"><span class="campo-rotulo">UF</span><input class="entrada" value="MG" /></label>
+        </div>
+        <!-- Tipo de comida: escolhe o modelo da planilha e os exemplos do importador; não muda regra nenhuma. -->
+        <div class="campo"><span class="campo-rotulo">O que vocês vendem</span>
+          <div class="tipos">
+            <button aria-pressed="true">Pizza</button><button aria-pressed="true">Hambúrguer</button><button>Japonesa</button><button>Marmita</button><button>Açaí</button><button>Lanches</button><button>Doces</button><button>Bebidas</button><button>Outro</button>
+          </div>
+        </div>
+        <div class="linha entre"><button class="btn btn-fantasma">Voltar</button><button class="btn btn-primario">Criar a loja</button></div>
+      </div></div></div>
+    </div>
+
+    <!-- ═════════════ 3. Cardápio ═════════════ -->
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">3. Cardápio</p>
+      <div class="tela-mk tela-cad"><div class="caixa cartao"><div class="cartao-corpo coluna g3">
+        <div class="progresso"><i class="feito"></i><i class="feito"></i><i class="feito"></i><i></i></div>
+        <div>
+          <p class="t-titulo" style="margin:0">Traga o seu cardápio</p>
+          <p class="t-micro" style="margin:.25rem 0 0">Lemos o que você já tem e você confere antes de entrar na loja. Nada é publicado sem a sua revisão.</p>
+        </div>
+        <!-- Ordem = o que o dono já tem na mão com mais frequência. Cada opção abre o importador (importar-cardapio.html). -->
+        <a class="origem" href="importar-cardapio.html"><span class="ic"><i data-ico="camera" data-tam="18"></i></span><span><p class="forte">Foto ou PDF do cardápio</p><p class="t-micro">Tire foto do cardápio impresso ou envie o PDF</p></span><i data-ico="chevron-right" data-tam="16"></i></a>
+        <a class="origem" href="importar-cardapio.html"><span class="ic"><i data-ico="link" data-tam="18"></i></span><span><p class="forte">Link da loja no iFood</p><p class="t-micro">Vem com as fotos e os complementos</p></span><i data-ico="chevron-right" data-tam="16"></i></a>
+        <a class="origem" href="importar-cardapio.html"><span class="ic"><i data-ico="clipboard-paste" data-tam="18"></i></span><span><p class="forte">Colar o texto</p><p class="t-micro">Aquele cardápio que você manda no WhatsApp</p></span><i data-ico="chevron-right" data-tam="16"></i></a>
+        <a class="origem" href="importar-cardapio.html"><span class="ic"><i data-ico="file-spreadsheet" data-tam="18"></i></span><span><p class="forte">Planilha</p><p class="t-micro">Baixe o modelo, preencha e envie</p></span><i data-ico="chevron-right" data-tam="16"></i></a>
+        <div class="linha entre mt2"><button class="btn btn-fantasma">Voltar</button><button class="btn btn-fantasma">Pular, cadastro na mão</button></div>
+      </div></div></div>
+    </div>
+
+    <!-- ═════════════ 4. Pronto ═════════════ -->
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">4. Pronto</p>
+      <div class="tela-mk tela-cad"><div class="caixa cartao"><div class="cartao-corpo coluna g3">
+        <div class="progresso"><i class="feito"></i><i class="feito"></i><i class="feito"></i><i class="feito"></i></div>
+        <div>
+          <p class="t-titulo" style="margin:0"><i data-ico="rocket" data-tam="20"></i> A Casa Brasa está criada</p>
+          <p class="t-micro" style="margin:.25rem 0 0">Seu teste vai até <b>18/11</b>. 36 produtos importados.</p>
+        </div>
+        <div class="link-cardapio"><span class="cresce truncar">deliverus.com.br/casa-brasa</span><button class="btn btn-sm btn-icone btn-fantasma" title="Copiar link"><i data-ico="copy" data-tam="14"></i></button><button class="btn btn-sm btn-icone btn-fantasma" title="Abrir o cardápio"><i data-ico="external-link" data-tam="14"></i></button></div>
+        <!-- A loja nasce fechada para pedido até ter o mínimo (§16.1). O checklist diz o porquê, em vez de o dono descobrir
+             pelo cliente que "não deixa pedir". -->
+        <div class="aviso" data-tom="alerta"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">O cardápio já está no ar, mas só recebe pedido depois destes 3 passos.</span></div></div>
+        <div>
+          <div class="falta"><i data-ico="circle-check" data-tam="18" style="color:var(--ok)"></i><p>Cardápio <span class="t-micro">· 36 produtos em 7 categorias</span></p><a class="btn btn-sm btn-fantasma" href="produtos.html">Ver</a></div>
+          <div class="falta"><i data-ico="clock" data-tam="18" style="color:var(--alerta)"></i><p>Horário de funcionamento</p><a class="btn btn-sm btn-contorno" href="entrega-horarios.html">Definir</a></div>
+          <div class="falta"><i data-ico="map-pin" data-tam="18" style="color:var(--alerta)"></i><p>Entrega ou retirada <span class="t-micro">· bairros e taxas</span></p><a class="btn btn-sm btn-contorno" href="entrega-horarios.html">Definir</a></div>
+          <div class="falta"><i data-ico="wallet" data-tam="18" style="color:var(--alerta)"></i><p>Formas de pagamento</p><a class="btn btn-sm btn-contorno" href="configuracoes.html">Definir</a></div>
+          <div class="falta"><i data-ico="image" data-tam="18" style="color:var(--muted-foreground)"></i><p>Logo e capa <span class="t-micro">· opcional, a IA cria</span></p><a class="btn btn-sm btn-fantasma" href="ia.html">Criar</a></div>
+        </div>
+        <a class="btn btn-primario btn-lg" href="pedidos.html">Ir para o painel</a>
+      </div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ Estados ═════════════ -->
+<div class="mk-secao">
+  <p class="t-sub">Estados</p>
+  <div class="grade2 mt3">
+    <div class="coluna g3">
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Esse endereço já é de outra loja</span><span class="aviso-texto">Que tal <b class="mono">casa-brasa-uberlandia</b> ou <b class="mono">casabrasa</b>? Toque para usar.</span></div></div>
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Esse endereço não pode ser usado</span><span class="aviso-texto"><span class="mono">admin</span> é reservado pela Deliverus. Use letras, números e hífen.</span></div></div>
+      <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Você já tem conta com esse e-mail</span><span class="aviso-texto"><a href="painel-login.html">Entre com a sua senha</a> e crie a loja de lá, em Trocar de loja → Criar outra loja.</span></div></div>
+    </div>
+    <div class="coluna g3">
+      <!-- Um teste por conta (§16.2): a segunda loja não ganha 14 dias de novo. Dizer antes de criar, não depois. -->
+      <div class="aviso" data-tom="alerta"><i data-ico="credit-card" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Esta é a sua segunda loja</span><span class="aviso-texto">O teste grátis vale uma vez por conta. A Esfiharia do Bairro nasce sem teste e começa a funcionar depois de assinar.</span></div></div>
+      <div class="aviso" data-tom="info"><i data-ico="mail" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Confirme o seu e-mail</span><span class="aviso-texto">Mandamos um link para <b>rodrigo@casabrasa.com.br</b>. Pode continuar o cadastro; a confirmação só é pedida para assinar.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Sem conexão. O que você preencheu está guardado neste aparelho; continue quando a internet voltar.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> O domínio do cardápio é <span class="mono">deliverus.com.br/&lt;slug&gt;</span>. Ainda não temos domínio registrado: troco quando você decidir.<br />
+      <strong>2.</strong> <span class="mono">create_store</span> ganha WhatsApp, cidade, UF e tipos de comida, e cria a assinatura em teste (<span class="mono">store_subscriptions</span>). Lojas criadas por SQL ficam com cobrança <span class="mono">manual</span>.<br />
+      <strong>3.</strong> Confirmar o e-mail não trava o cadastro: só é exigido para assinar. Depende do SMTP próprio (o do Supabase manda poucos e-mails por hora).<br />
+      <strong>4.</strong> Termos de uso e Política de privacidade são páginas que ainda não existem; precisam estar no ar antes do anúncio.<br />
+      <strong>5.</strong> "Loja fechada até ter horário, entrega e pagamento" (§16.1): a loja nova não tem horário, então o <span class="mono">is_open</span> já dá falso sozinho; entrega e pagamento entram como checagem extra no <span class="mono">place_order</span>.<br />
+      <strong>6.</strong> Sem captcha na v1. Se aparecer cadastro falso em massa, entra um captcha (você escolhe qual).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

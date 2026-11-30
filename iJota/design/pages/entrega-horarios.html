@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Entrega e horários" data-estado="construido" data-rota="/loja/entrega" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Entrega e horários</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .zona { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .zona-cab { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 7rem 7rem 8rem 2.5rem 2rem; gap: .75rem; align-items: center; padding: .75rem .875rem; }
+  .alca { color: var(--muted-foreground); cursor: grab; }
+  .dia { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .turno { display: inline-flex; align-items: center; gap: .375rem; border: 1px solid var(--border); border-radius: .5rem; padding: .25rem .375rem .25rem .625rem; background: var(--card); }
+  .turno input { width: 3.75rem; border: 0; background: transparent; font-family: var(--fonte-mono); font-size: .8125rem; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Entrega e horários</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Zona = um preço de entrega para um grupo de bairros. O cliente <strong>escolhe o bairro numa lista</strong>, nunca digita, e é isso
+    que garante a taxa certa. A zona padrão pega “outro bairro”. Os horários aceitam vários turnos por dia e turno que vira a meia-noite.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="entrega"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Entrega e horários</h1><span class="cresce"></span><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="abas-linha"><a aria-current="true">Zonas de entrega</a><a>Horários</a><a>Retirada</a></div>
+
+      <div class="linha entre"><p class="t-micro">Arraste para ordenar como aparece para o cliente</p><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Zona</button></div>
+      <div class="zona-cab t-legenda" style="padding-block:0"><span></span><span>ZONA</span><span class="num">TAXA R$</span><span class="num">MÍNIMO R$</span><span>TEMPO</span><span>ATIVA</span><span></span></div>
+
+      <div class="zona">
+        <div class="zona-cab"><i data-ico="grip-vertical" data-tam="15" class="alca"></i><span><b>Centro</b> <span class="t-micro">· 4 bairros</span></span><span class="num">5,00</span><span class="num">25,00</span><span class="t-micro">30–45 min</span><span class="chave" aria-checked="true"></span><i data-ico="chevron-down" data-tam="15"></i></div>
+        <div class="cartao-corpo" style="border-top:1px solid var(--border)">
+          <div style="display:grid;grid-template-columns:1fr 7rem 7rem 5rem 5rem;gap:.75rem;align-items:end">
+            <label class="campo"><span class="campo-rotulo">Nome da zona</span><input class="entrada" value="Centro" /></label>
+            <label class="campo"><span class="campo-rotulo">Taxa</span><input class="entrada num" value="5,00" /></label>
+            <label class="campo"><span class="campo-rotulo">Pedido mínimo</span><input class="entrada num" value="25,00" /></label>
+            <label class="campo"><span class="campo-rotulo">De (min)</span><input class="entrada num" value="30" /></label>
+            <label class="campo"><span class="campo-rotulo">Até (min)</span><input class="entrada num" value="45" /></label>
+          </div>
+          <div class="campo mt3"><span class="campo-rotulo">Bairros</span>
+            <div class="entrada linha g1 quebra" style="height:auto;min-height:2.5rem;padding:.375rem">
+              <span class="chip">Centro <i data-ico="x" data-tam="11"></i></span><span class="chip">Rosário <i data-ico="x" data-tam="11"></i></span><span class="chip">São Luiz <i data-ico="x" data-tam="11"></i></span><span class="chip">Vila Didi <i data-ico="x" data-tam="11"></i></span>
+              <input style="border:0;outline:0;background:transparent;flex:1;min-width:8rem;font-size:.8125rem" placeholder="Digite e Enter para adicionar" value="Quinzi" />
+            </div>
+            <!-- Bairro duplicado entre zonas: avisa já na digitação. O servidor pega a primeira zona da ordem. -->
+            <span class="campo-erro">“Quinzinho” já está em <b>Bairros próximos</b>. Um bairro só pode ficar numa zona.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="zona"><div class="zona-cab"><i data-ico="grip-vertical" data-tam="15" class="alca"></i><span><b>Bairros próximos</b> <span class="t-micro">· Quinzinho, Jardim Europa, Água Vermelha +5</span></span><span class="num">8,00</span><span class="num">30,00</span><span class="t-micro">40–60 min</span><span class="chave" aria-checked="true"></span><i data-ico="chevron-right" data-tam="15"></i></div></div>
+      <div class="zona" style="border-style:dashed"><div class="zona-cab"><i data-ico="grip-vertical" data-tam="15" class="alca"></i><span><b>Demais bairros</b> <span class="selo" data-tom="info">Padrão</span><br /><span class="t-micro">Usada quando o cliente escolhe “Meu bairro não está na lista”</span></span><span class="num">12,00</span><span class="num">40,00</span><span class="t-micro">50–70 min</span><span class="chave" aria-checked="true"></span><i data-ico="chevron-right" data-tam="15"></i></div></div>
+      <p class="t-micro">Sem zona padrão, “outro bairro” não aparece e quem não acha o bairro não consegue pedir entrega.</p>
+
+      <!-- Aba Horários, desenhada na mesma página para revisão. -->
+      <div class="separador"></div>
+      <div class="abas-linha"><a>Zonas de entrega</a><a aria-current="true">Horários</a><a>Retirada</a></div>
+      <div class="cartao"><div class="cartao-corpo">
+        <div class="linha entre"><p class="t-micro">Fuso: America/Sao_Paulo · aberto agora até 23:30</p><button class="btn btn-sm btn-fantasma"><i data-ico="copy" data-tam="13"></i> Copiar terça para os dias úteis</button></div>
+        <div class="dia mt2"><span class="forte">Domingo</span><span class="linha g2 quebra"><span class="turno"><input value="11:00" />–<input value="14:30" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span><span class="turno"><input value="18:00" />–<input value="23:30" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span></span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <div class="dia" style="opacity:.6"><span class="forte">Segunda</span><span class="t-micro">Fechado</span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <div class="dia"><span class="forte">Terça</span><span class="linha g2"><span class="turno"><input value="18:00" />–<input value="23:30" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span></span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <div class="dia"><span class="forte">Quarta</span><span class="linha g2"><span class="turno"><input value="18:00" />–<input value="23:30" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span></span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <div class="dia"><span class="forte">Quinta</span><span class="linha g2"><span class="turno"><input value="18:00" />–<input value="23:30" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span></span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <!-- Turno que vira a meia-noite: o fim menor que o início é válido e vem explicado. -->
+        <div class="dia"><span class="forte">Sexta</span><span class="linha g2"><span class="turno"><input value="18:00" />–<input value="02:00" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span><span class="t-micro">até 02:00 de sábado</span></span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <div class="dia"><span class="forte">Sábado</span><span class="linha g2"><span class="turno"><input value="18:00" />–<input value="02:00" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="12"></i></button></span><span class="t-micro">até 02:00 de domingo</span></span><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Turno</button></div>
+        <div class="aviso mt3" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto"><b>Domingo:</b> 11:00–14:30 e 14:00–18:00 se sobrepõem.</span></div></div>
+      </div></div>
+      <p class="t-micro">Pausar ou abrir fora de hora é no topo do quadro de pedidos (vale só por algumas horas). Aqui fica a semana padrão.</p>
+
+      <div class="separador"></div>
+      <div class="abas-linha"><a>Zonas de entrega</a><a>Horários</a><a aria-current="true">Retirada</a></div>
+      <div class="cartao"><div class="cartao-corpo coluna g3" style="max-width:32rem">
+        <label class="chk"><span class="chave" aria-checked="true"></span> Aceitar pedidos para retirar no local</label>
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Pedido mínimo</span><div class="entrada-prefixo"><span>R$</span><input class="entrada" value="0,00" /></div></label><label class="campo" style="width:6rem"><span class="campo-rotulo">Pronto de (min)</span><input class="entrada num" style="text-align:left" value="20" /></label><label class="campo" style="width:6rem"><span class="campo-rotulo">Até (min)</span><input class="entrada num" style="text-align:left" value="40" /></label></div>
+      </div></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Bairro repetido entre zonas é validado no front. O banco não impede: <span class="mono">neighborhoods</span> é um <span class="mono">text[]</span>, e o servidor usa a primeira zona pela <span class="mono">position</span>.<br />
+      <strong>2.</strong> Turnos sobrepostos também são validados só no front. <span class="mono">store_hours</span> só proíbe início igual ao fim.<br />
+      <strong>3.</strong> Feriados e datas especiais não existem no banco. Para fechar num feriado, usa-se a pausa do quadro. Fica fora da v1.<br />
+      <strong>4.</strong> Retirada usa <span class="mono">stores.accepts_pickup</span>, <span class="mono">pickup_min_order_cents</span> e <span class="mono">pickup_eta_min/max</span>. A chave de aceitar entrega (<span class="mono">accepts_delivery</span>) fica em Configurações → Pedidos.<br />
+      <strong>5.</strong> Salvar horários = apagar e reinserir os turnos da loja numa chamada (<span class="mono">set_store_hours</span>, migration 11), para não deixar a semana pela metade.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

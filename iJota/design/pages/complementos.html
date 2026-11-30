@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Grupos de complemento" data-estado="construido" data-rota="/cardapio/complementos" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Grupos de complemento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .duas-col { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .g-item { display: block; padding: .625rem .75rem; border-radius: calc(var(--radius) * .8); text-decoration: none; color: inherit; border: 1px solid transparent; }
+  .g-item:hover { background: var(--muted); }
+  .g-item[aria-current="true"] { background: var(--card); border-color: var(--primary); box-shadow: var(--sombra-sm); }
+  .alca { color: var(--muted-foreground); cursor: grab; }
+  .tipo { border: 1.5px solid var(--border); border-radius: var(--radius); padding: .75rem; display: flex; flex-direction: column; gap: .25rem; cursor: pointer; background: var(--card); }
+  .tipo[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 6%, var(--card)); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Grupos de complemento</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Sabores, bordas, adicionais, pontos da carne. Um grupo é cadastrado <strong>uma vez</strong> e usado em vários produtos.
+    A tela troca o vocabulário do banco (<span class="mono">single/multi/quantity</span>, <span class="mono">sum/highest/average</span>) por
+    frases com exemplo, porque foi aqui que as fórmulas do sistema antigo saíram erradas.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="complementos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Complementos</h1>
+      <span class="cresce"></span>
+      <button class="btn btn-primario"><i data-ico="plus" data-tam="15"></i> Novo grupo</button>
+    </div>
+    <div class="conteudo duas-col">
+      <aside class="coluna g1">
+        <div class="busca mb4"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Buscar grupo ou opção" /></div>
+        <a class="g-item" aria-current="true"><p class="forte">Sabores G</p><p class="t-micro">Vários · 1 a 2 · vale o mais caro · 3 produtos</p></a>
+        <a class="g-item"><p class="forte">Sabores B</p><p class="t-micro">Um só · obrigatório · 1 produto</p></a>
+        <a class="g-item"><p class="forte">Borda</p><p class="t-micro">Um só · opcional · 2 produtos</p></a>
+        <a class="g-item"><p class="forte">Adicionais</p><p class="t-micro">Com quantidade · até 6 · 1 grátis · 3 produtos</p></a>
+        <a class="g-item"><p class="forte">Molhos extras</p><p class="t-micro">Com quantidade · até 3 · 2 grátis · 0 produtos</p></a>
+        <!-- Grupo sem produto: aparece com aviso, não some. Provavelmente esqueceram de vincular. -->
+        <a class="g-item" style="opacity:.6"><p class="forte">Ponto da carne</p><p class="t-micro" style="color:var(--alerta)">Não usado em nenhum produto</p></a>
+      </aside>
+
+      <section class="cartao">
+        <div class="cartao-cab">
+          <div><p class="t-sub">Sabores G</p><p class="t-micro">Usado em Pizza Grande, Pizza Grande Doce, Combo Família</p></div>
+          <div class="linha g2"><label class="chk t-micro"><span class="chave" aria-checked="true"></span> Ativo</label><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button><button class="btn btn-primario btn-sm">Salvar</button></div>
+        </div>
+        <div class="cartao-corpo coluna g4">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem">
+            <label class="campo"><span class="campo-rotulo">Nome interno</span><input class="entrada" value="Sabores G" /><span class="campo-ajuda">Só a equipe vê. Diferencia grupos parecidos.</span></label>
+            <label class="campo"><span class="campo-rotulo">Título para o cliente<span class="obrigatorio">*</span></span><input class="entrada" value="Escolha até 2 sabores" /></label>
+          </div>
+
+          <div class="campo">
+            <span class="campo-rotulo">Como o cliente escolhe</span>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">
+              <div class="tipo"><span class="forte">Um só</span><span class="t-micro">Bolinha. Ex.: borda, tamanho, ponto da carne.</span></div>
+              <div class="tipo" aria-checked="true"><span class="forte">Vários</span><span class="t-micro">Caixinhas, cada opção 1 vez. Ex.: sabores da pizza.</span></div>
+              <div class="tipo"><span class="forte">Com quantidade</span><span class="t-micro">− 1 +. Ex.: 2× bacon, 3 molhos.</span></div>
+            </div>
+          </div>
+
+          <div class="linha g3" style="align-items:flex-end">
+            <label class="campo" style="width:7rem"><span class="campo-rotulo">Mínimo</span><input class="entrada num" value="1" /></label>
+            <label class="campo" style="width:7rem"><span class="campo-rotulo">Máximo</span><input class="entrada num" value="2" /></label>
+            <p class="campo-ajuda cresce" style="padding-bottom:.5rem">Mínimo 1 = obrigatório. Máximo vazio = sem limite. O cliente lê: <b>“Escolha até 2 sabores · obrigatório”</b>.</p>
+          </div>
+
+          <div class="campo">
+            <span class="campo-rotulo">Como cobrar</span>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">
+              <div class="tipo"><span class="forte">Soma tudo</span><span class="t-micro">Calabresa 48 + Portuguesa 52 = <b class="num">100,00</b></span></div>
+              <div class="tipo" aria-checked="true"><span class="forte">Vale o mais caro</span><span class="t-micro">Calabresa 48 + Portuguesa 52 → <b class="num">52,00</b></span></div>
+              <div class="tipo"><span class="forte">Média</span><span class="t-micro">(48 + 52) ÷ 2 = <b class="num">50,00</b></span></div>
+            </div>
+            <!-- O exemplo usa as DUAS primeiras opções reais do grupo, não números inventados. -->
+            <span class="campo-ajuda">Exemplo com as duas primeiras opções deste grupo.</span>
+          </div>
+
+          <!-- Grátis: esmaecido aqui porque "Vários" + "Vale o mais caro" não comporta. Diz por quê. -->
+          <label class="campo somente-leitura" style="max-width:24rem"><span class="campo-rotulo">Unidades grátis</span><input class="entrada num" value="0" /><span class="campo-ajuda">Só existe em “Com quantidade” + “Soma tudo”.</span></label>
+
+          <div>
+            <div class="linha entre"><span class="campo-rotulo">Opções</span><button class="btn btn-sm btn-fantasma" style="color:var(--primary)"><i data-ico="plus" data-tam="14"></i> Opção</button></div>
+            <table class="tabela mt2">
+              <thead><tr><th style="width:1.5rem"></th><th>Opção</th><th>Descrição</th><th class="num">Preço R$</th><th>Ativa</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td class="forte">Mussarela</td><td class="t-micro">Mussarela, tomate e orégano</td><td class="num">45,00</td><td><span class="chave" aria-checked="true"></span></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="trash-2" data-tam="13"></i></button></td></tr>
+                <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td class="forte">Calabresa</td><td class="t-micro">Calabresa, cebola e azeitona</td><td class="num">48,00</td><td><span class="chave" aria-checked="true"></span></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="trash-2" data-tam="13"></i></button></td></tr>
+                <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td class="forte">Portuguesa</td><td class="t-micro">Presunto, ovo, cebola e ervilha</td><td class="num">52,00</td><td><span class="chave" aria-checked="true"></span></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="trash-2" data-tam="13"></i></button></td></tr>
+                <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td class="forte">Camarão</td><td class="t-micro">Camarão ao alho e catupiry</td><td class="num">69,00</td><td><span class="chave" aria-checked="true"></span></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="trash-2" data-tam="13"></i></button></td></tr>
+                <tr class="inativo"><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td class="forte">Frango com catupiry <span class="selo" data-tom="neutro">em falta</span></td><td class="t-micro">Frango desfiado e catupiry</td><td class="num">49,00</td><td><span class="chave" aria-checked="false"></span></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="trash-2" data-tam="13"></i></button></td></tr>
+              </tbody>
+            </table>
+            <p class="campo-ajuda mt2">Desligar uma opção some só ela do cardápio. Pedidos antigos continuam com o nome e o preço da época.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Grupo obrigatório sem nenhuma opção ativa</span><span class="aviso-texto">Pizza Grande não pode ser pedida enquanto “Sabores G” não tiver opção ligada. O cardápio vai mostrar a pizza como indisponível.</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Mínimo 3 com só 2 opções ativas</span><span class="aviso-texto">Ninguém consegue completar este grupo. Baixe o mínimo ou ligue mais opções.</span></div></div>
+    <div class="dialogo" style="width:auto">
+      <div class="dialogo-cab"><p class="t-titulo">Excluir “Sabores G”?</p></div>
+      <div class="dialogo-corpo"><p class="t-micro">Sai de <b>3 produtos</b>: Pizza Grande, Pizza Grande Doce e Combo Família. Pizza Grande fica <b>sem sabores</b> e vai custar só o preço base (R$ 0,00). Pedidos antigos não mudam.</p>
+        <label class="campo mt3"><span class="campo-rotulo">Digite “Sabores G” para confirmar</span><input class="entrada" /></label></div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo" disabled title="Digite o nome do grupo">Excluir grupo</button></div>
+    </div>
+    <div class="cartao"><div class="vazio"><i data-ico="layers" data-tam="24"></i><p class="t-corpo">Nenhum grupo ainda</p><p class="t-micro">Grupos são as escolhas do produto: sabores, borda, adicionais.</p><button class="btn btn-primario btn-sm mt2">Criar grupo</button></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Os avisos de “grupo obrigatório sem opção” e “mínimo maior que as opções ativas” são calculados no front. O banco não impede essas combinações.<br />
+      <strong>2.</strong> O <span class="mono">get_menu</span> devolve o produto mesmo quando o grupo obrigatório está vazio. A decisão de mostrá-lo como “indisponível” fica no cardápio (front).<br />
+      <strong>3.</strong> O máximo por opção (<span class="mono">option_items.max</span>) só aparece como coluna quando o tipo é “Com quantidade”.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

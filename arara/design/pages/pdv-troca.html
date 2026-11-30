@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Troca e devolução" data-estado="revisao" data-rota="/pdv/troca" data-app="painel" data-indice="../index.html" />
+<title>Arara · PDV · Troca e devolução</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .passos { display: flex; gap: .5rem; align-items: center; font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); }
+  .passos b { width: 1.5rem; height: 1.5rem; border-radius: 99px; display: inline-grid; place-items: center; background: var(--muted); font-size: .75rem; margin-right: .375rem; }
+  .passos .feito b { background: var(--ok); color: white; }
+  .passos .atual { color: var(--foreground); }
+  .passos .atual b { background: var(--primary); color: var(--primary-foreground); }
+  .venda { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); overflow: hidden; }
+  .venda-cab { padding: .75rem 1rem; background: var(--muted); display: flex; gap: .75rem; align-items: center; }
+  .it { display: grid; grid-template-columns: 1.5rem 3rem minmax(0, 1fr) 12rem 7rem; gap: .875rem; align-items: center; padding: .75rem 1rem; border-top: 1px solid var(--border); }
+  .it.marcado { background: color-mix(in oklch, var(--primary) 5%, var(--card)); }
+  .it.fora-prazo { opacity: .5; }
+  .caixa-sel { width: 1.25rem; height: 1.25rem; border-radius: .375rem; border: 1.5px solid var(--border); display: grid; place-items: center; }
+  .caixa-sel.on { background: var(--primary); border-color: var(--primary); color: white; }
+  .saida { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .saida button { text-align: left; padding: .75rem; border-radius: .875rem; border: 1.5px solid var(--border); background: var(--card); cursor: pointer; display: flex; flex-direction: column; gap: .125rem; }
+  .saida button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--card)); }
+  .saida button:disabled { opacity: .45; cursor: not-allowed; }
+  .lc { grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">PDV · apps/painel · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Troca e devolução</h1>
+  <p class="t-apoio mt2">
+    O que mais acontece no balcão de loja de roupa depois de vender: a cliente volta com a peça que não serviu. A troca sempre parte de <strong>uma venda</strong>,
+    nunca de uma peça solta, porque o valor devolvido é o que ela <strong>pagou</strong> (com o desconto que teve) e não o preço de hoje.
+    A venda é achada bipando a etiqueta da peça, pelo número do cupom ou pelo CPF.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="troca" data-operador="BI"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 25rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem;display:flex;flex-direction:column;gap:1rem">
+      <div class="passos">
+        <span class="feito"><b>✓</b>Achar a venda</span><i data-ico="chevron-right" data-tam="14"></i>
+        <span class="atual"><b>2</b>O que volta</span><i data-ico="chevron-right" data-tam="14"></i>
+        <span><b>3</b>O que ela leva</span>
+      </div>
+
+      <section class="venda">
+        <div class="venda-cab">
+          <i data-ico="receipt" data-tam="16"></i>
+          <div class="cresce">
+            <p class="forte">Venda 4.812 · 14/11 · Fernanda Moreira</p>
+            <p class="t-micro">Vendida por Letícia · Crédito 2x · NFC-e 18.204</p>
+          </div>
+          <span class="selo" data-tom="ok">Dentro do prazo · 16 de 30 dias</span>
+        </div>
+        <div class="it marcado">
+          <span class="caixa-sel on"><i data-ico="check" data-tam="12"></i></span>
+          <span class="foto p" style="--amostra:#1F1D1C"></span>
+          <div>
+            <p class="forte">Calça Wide Leg Alfaiataria</p>
+            <span class="variante"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto · 40</span>
+            <p class="t-micro">pago 215,91 <span class="riscado">239,90</span> · −10% na venda</p>
+          </div>
+          <div class="campo">
+            <span class="campo-rotulo">Motivo</span>
+            <select class="entrada"><option>Não serviu (tamanho)</option><option>Não gostou</option><option>Defeito</option><option>Presente</option></select>
+          </div>
+          <div class="campo">
+            <span class="campo-rotulo">A peça</span>
+            <select class="entrada"><option>Volta à venda</option><option>Avaria</option></select>
+          </div>
+        </div>
+        <div class="it">
+          <span class="caixa-sel"></span>
+          <span class="foto p" style="--amostra:#F2EDE3"></span>
+          <div>
+            <p class="forte">Camisa Linho Manga Longa</p>
+            <span class="variante"><span class="amostra" style="--amostra:#F2EDE3"></span> Off-white · M</span>
+            <p class="t-micro">pago 197,91</p>
+          </div>
+          <span class="t-micro">Marque para trocar também</span><span></span>
+        </div>
+        <!-- Peça de liquidação: a política da loja é não trocar. Esmaece e diz por quê, não some da venda. -->
+        <div class="it fora-prazo" title="Peça da Liquidação de Inverno: sem troca, regra da promoção">
+          <span class="caixa-sel"></span>
+          <span class="foto p" style="--amostra:#6E1F2E"></span>
+          <div>
+            <p class="forte">Blusa Tricô Canelado Gola Alta</p>
+            <span class="variante"><span class="amostra" style="--amostra:#6E1F2E"></span> Vinho · G</span>
+            <p class="t-micro">pago 95,94 · Liquidação de Inverno</p>
+          </div>
+          <span class="selo" data-tom="neutro"><i data-ico="lock" data-tam="11"></i> Liquidação não tem troca</span><span></span>
+        </div>
+      </section>
+
+      <div class="coluna g2">
+        <p class="pdv-sec-titulo" style="margin:0">Como ela quer o valor de 215,91</p>
+        <div class="saida">
+          <button aria-pressed="true"><span class="forte"><i data-ico="repeat" data-tam="14"></i> Trocar agora</span><span class="t-micro">Escolhe outra peça nesta mesma tela; paga ou recebe a diferença</span></button>
+          <button><span class="forte"><i data-ico="ticket" data-tam="14"></i> Vale-troca</span><span class="t-micro">Crédito em nome dela, vale 90 dias, usa em qualquer loja da rede</span></button>
+          <!-- Devolver dinheiro é exceção (loja física não é obrigada); exige gerente. Compra online dentro de 7 dias é obrigatório (CDC, art. 49), e aí não pede PIN. -->
+          <button title="Pede PIN da gerente"><span class="forte"><i data-ico="undo-2" data-tam="14"></i> Devolver o dinheiro</span><span class="t-micro">Estorno no mesmo meio de pagamento · pede gerente</span></button>
+        </div>
+      </div>
+
+      <div class="cartao cartao-corpo coluna g2">
+        <p class="pdv-sec-titulo" style="margin:0">Passo 3 · o que ela leva</p>
+        <label class="leitor linha g2" style="height:3rem;border:1.5px solid var(--border);border-radius:.75rem;padding:0 .875rem">
+          <i data-ico="scan-barcode" data-tam="18"></i><span class="t-apoio">Bipe a peça nova ou busque</span>
+        </label>
+        <div class="lc">
+          <span class="foto mini" style="--amostra:#1F1D1C"></span>
+          <div><p class="forte">Calça Wide Leg Alfaiataria</p><span class="variante"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto · 38</span></div>
+          <span class="num">239,90</span>
+        </div>
+      </div>
+    </main>
+
+    <aside class="pdv-painel">
+      <div class="pdv-sec">
+        <p class="pdv-sec-titulo">Cliente</p>
+        <div class="linha g2"><span class="avatar">FM</span><div><p class="forte">Fernanda Moreira</p><p class="t-micro">3ª troca no ano · nenhuma devolução em dinheiro</p></div></div>
+      </div>
+      <div class="pdv-rola" style="flex:1">
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Volta</p>
+          <div class="tl"><span class="n">Calça Wide Leg · Preto 40</span><span class="v">−215,91</span></div>
+          <p class="t-micro">Volta à venda. Entra no estoque como Preto 40 assim que concluir.</p>
+        </div>
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Leva</p>
+          <div class="tl"><span class="n">Calça Wide Leg · Preto 38</span><span class="v">239,90</span></div>
+          <!-- Mesma peça, outro tamanho: a loja pode manter o desconto da venda original. Configurável. -->
+          <div class="tl" style="color:var(--ok)"><span class="n">Mantém −10% da venda original</span><span class="v">−23,99</span></div>
+        </div>
+      </div>
+      <div class="totais">
+        <div class="tl"><span class="n">Crédito da troca</span><span class="v">215,91</span></div>
+        <div class="tl"><span class="n">Peças novas</span><span class="v">215,91</span></div>
+        <div class="tl grande"><span class="n">Diferença</span><span class="v">0,00</span></div>
+        <p class="t-micro mt1">Diferença positiva: ela paga no Receber. Negativa: vira vale-troca, nunca troco em dinheiro.</p>
+      </div>
+      <div style="padding:1rem">
+        <button class="btn btn-xl btn-primario" style="width:100%"><i data-ico="check" data-tam="18"></i> Concluir troca</button>
+        <p class="t-micro mt2" style="text-align:center">Emite a NF-e de devolução e a NFC-e da peça nova.</p>
+      </div>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Prazo de troca: 30 dias, configurável por loja. Fora do prazo, a gerente pode liberar com PIN (fica no histórico da venda).</li>
+      <li>Peça em promoção marcada “sem troca” é regra da promoção, não do produto (<a href="promocoes.html">Promoções</a>).</li>
+      <li>Fiscal: devolução de NFC-e gera NF-e de entrada (devolução) referenciando a nota original. Reusa o emissor do Deliverus (§11); precisa validar com o contador por UF.</li>
+      <li>Vale-troca é nominal (CPF) e vale em qualquer loja da rede, 90 dias.</li>
+      <li>Venda sem cupom (cliente perdeu): achar pela etiqueta bipada + data aproximada. Sem achar a venda, só vale-troca pelo preço atual, com gerente.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · DRE, metas e contador" data-estado="aprovado" data-rota="/financeiro/dre · /financeiro/metas · /financeiro/contador · /financeiro/configurar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Financeiro · DRE e contador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .var-ok { color: var(--ok); font-size: .6875rem; } .var-ruim { color: var(--erro); font-size: .6875rem; }
+  .check { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .check:first-child { border-top: 0; }
+  .check small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .perm { display: grid; grid-template-columns: minmax(0, 1fr) repeat(4, 5.5rem); gap: .5rem; align-items: center; padding: .4375rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .perm .c { text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §20.9–20.10 · 4 de 4</p>
+  <h1 class="t-display mt2">Financeiro · DRE, metas e contador</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    A DRE que o contador entrega 20 dias depois, pronta no dia 1º e com o que ele não mostra: <strong>margem por canal</strong> (o iFood dá lucro?),
+    <strong>orçamento × realizado</strong> e o mesmo mês do ano passado. O mês se <strong>fecha</strong> com uma conferência e trava; o contador recebe um
+    pacote pronto. <a href="financeiro.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= DRE ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1>
+      <select class="entrada" style="width:auto;height:2rem"><option>Outubro 2026 · fechado</option></select>
+      <div class="segmentado"><button aria-pressed="true">Competência</button><button>Caixa</button></div>
+      <select class="entrada" style="width:auto;height:2rem"><option>Todos os centros</option></select>
+      <span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="download" data-tam="14"></i> Excel</button><button class="btn btn-sm btn-contorno"><i data-ico="printer" data-tam="14"></i> PDF</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Fluxo de caixa</a><a>A pagar</a><a>A receber</a><a>Conciliar</a><a>Equipe</a><a>Fornecedores</a><a aria-current="page">DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="cartao" style="overflow:hidden">
+        <!-- Cada linha abre (▸) as subcontas e os lançamentos. Linha automática diz de onde veio. -->
+        <table class="tab-fin">
+          <thead><tr><th>Outubro 2026</th><th class="num">Realizado</th><th class="num">% receita</th><th class="num">Orçamento</th><th class="num">vs orçamento</th><th class="num">Setembro</th><th class="num">Out 2025</th></tr></thead>
+          <tbody>
+            <tr><td><b>▾ Receita bruta</b> <span class="auto">auto</span></td><td class="num"><b>58.420,00</b></td><td class="num">100%</td><td class="num">57.000,00</td><td class="num var-ok">+2,5%</td><td class="num">54.180,00</td><td class="num">49.310,00</td></tr>
+            <tr><td class="ind">Salão</td><td class="num">21.540,00</td><td class="num">36,9%</td><td class="num">21.000,00</td><td class="num var-ok">+2,6%</td><td class="num">20.110,00</td><td class="num">19.880,00</td></tr>
+            <tr><td class="ind">Delivery próprio</td><td class="num">18.110,00</td><td class="num">31,0%</td><td class="num">17.500,00</td><td class="num var-ok">+3,5%</td><td class="num">16.940,00</td><td class="num">12.210,00</td></tr>
+            <tr><td class="ind">iFood</td><td class="num">14.230,00</td><td class="num">24,4%</td><td class="num">14.500,00</td><td class="num var-ruim">−1,9%</td><td class="num">13.010,00</td><td class="num">13.400,00</td></tr>
+            <tr><td class="ind">Balcão</td><td class="num">4.540,00</td><td class="num">7,8%</td><td class="num">4.000,00</td><td class="num var-ok">+13,5%</td><td class="num">4.120,00</td><td class="num">3.820,00</td></tr>
+            <tr><td class="ind">(−) Descontos e cancelamentos <span class="auto">auto</span></td><td class="num neg">−1.910,00</td><td class="num">3,3%</td><td class="num">−1.700,00</td><td class="num var-ruim">+12,4%</td><td class="num">−1.740,00</td><td class="num">−1.480,00</td></tr>
+            <tr><td class="ind">(−) Simples Nacional (DAS)</td><td class="num neg">−3.390,60</td><td class="num">5,8%</td><td class="num">−3.320,00</td><td class="num var-ruim">+2,1%</td><td class="num">−3.146,40</td><td class="num">−2.870,00</td></tr>
+            <tr class="sub"><td>Receita líquida</td><td class="num">53.119,40</td><td class="num">90,9%</td><td class="num">51.980,00</td><td class="num var-ok">+2,2%</td><td class="num">49.293,60</td><td class="num">44.960,00</td></tr>
+            <tr><td><b>▸ CMV</b> <small style="display:inline">compras + estoque inicial − final informado</small></td><td class="num neg">−18.640,00</td><td class="num">31,9%</td><td class="num">−18.240,00</td><td class="num var-ruim">+2,2%</td><td class="num">−17.960,00</td><td class="num">−16.010,00</td></tr>
+            <tr class="sub"><td>Lucro bruto</td><td class="num">34.479,40</td><td class="num">59,0%</td><td class="num">33.740,00</td><td class="num var-ok">+2,2%</td><td class="num">31.333,60</td><td class="num">28.950,00</td></tr>
+            <tr><td><b>▾ Despesas variáveis</b></td><td class="num neg">−9.410,30</td><td class="num">16,1%</td><td class="num">−8.900,00</td><td class="num var-ruim">+5,7%</td><td class="num">−8.778,10</td><td class="num">−7.540,00</td></tr>
+            <tr><td class="ind">Taxas de cartão e Pix <span class="auto">auto</span></td><td class="num">−1.284,30</td><td class="num">2,2%</td><td class="num">−1.250,00</td><td class="num var-ruim">+2,7%</td><td class="num">−1.198,10</td><td class="num">−1.110,00</td></tr>
+            <tr><td class="ind">Comissão e taxas das plataformas <span class="auto">conciliado</span></td><td class="num">−2.816,00</td><td class="num">4,8%</td><td class="num">−2.700,00</td><td class="num var-ruim">+4,3%</td><td class="num">−2.590,00</td><td class="num">−2.550,00</td></tr>
+            <tr><td class="ind">Entregadores <span class="auto">equipe</span></td><td class="num">−3.960,00</td><td class="num">6,8%</td><td class="num">−3.800,00</td><td class="num var-ruim">+4,2%</td><td class="num">−3.720,00</td><td class="num">−2.980,00</td></tr>
+            <tr><td class="ind">Embalagens</td><td class="num">−1.350,00</td><td class="num">2,3%</td><td class="num">−1.150,00</td><td class="num var-ruim">+17,4%</td><td class="num">−1.270,00</td><td class="num">−900,00</td></tr>
+            <tr class="sub"><td>Margem de contribuição</td><td class="num">25.069,10</td><td class="num">42,9%</td><td class="num">24.840,00</td><td class="num var-ok">+0,9%</td><td class="num">22.555,50</td><td class="num">21.410,00</td></tr>
+            <tr><td><b>▾ Despesas fixas</b></td><td class="num neg">−18.640,00</td><td class="num">31,9%</td><td class="num">−18.900,00</td><td class="num var-ok">−1,4%</td><td class="num">−18.680,00</td><td class="num">−16.920,00</td></tr>
+            <tr><td class="ind">Pessoal (salários, encargos, 13º e férias provisionados) <span class="auto">equipe</span></td><td class="num">−12.400,00</td><td class="num">21,2%</td><td class="num">−12.600,00</td><td class="num var-ok">−1,6%</td><td class="num">−12.400,00</td><td class="num">−11.300,00</td></tr>
+            <tr><td class="ind">Ocupação</td><td class="num">−4.500,00</td><td class="num">7,7%</td><td class="num">−4.500,00</td><td class="num">0,0%</td><td class="num">−4.500,00</td><td class="num">−4.100,00</td></tr>
+            <tr><td class="ind">Contas da casa</td><td class="num">−1.380,00</td><td class="num">2,4%</td><td class="num">−1.500,00</td><td class="num var-ok">−8,0%</td><td class="num">−1.440,00</td><td class="num">−1.200,00</td></tr>
+            <tr><td class="ind">Administrativo (contador, sistema, tarifas)</td><td class="num">−360,00</td><td class="num">0,6%</td><td class="num">−300,00</td><td class="num var-ruim">+20,0%</td><td class="num">−340,00</td><td class="num">−320,00</td></tr>
+            <tr class="sub"><td>EBITDA</td><td class="num">6.429,10</td><td class="num">11,0%</td><td class="num">5.940,00</td><td class="num var-ok">+8,2%</td><td class="num">3.875,50</td><td class="num">4.490,00</td></tr>
+            <tr><td class="ind">(−) Marketing e promoções</td><td class="num neg">−800,00</td><td class="num">1,4%</td><td class="num">−800,00</td><td class="num">0,0%</td><td class="num">−800,00</td><td class="num">−600,00</td></tr>
+            <tr><td class="ind">(+/−) Diferença de caixa e despesas financeiras</td><td class="num">+320,00</td><td class="num">0,5%</td><td class="num">0,00</td><td class="num var-ok">—</td><td class="num">+550,00</td><td class="num">−140,00</td></tr>
+            <tr class="total"><td>Resultado</td><td class="num pos">5.949,10</td><td class="num">10,2%</td><td class="num">5.140,00</td><td class="num var-ok">+15,7%</td><td class="num">3.625,50</td><td class="num">3.750,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kpis" style="--n:4">
+        <div class="cartao kpi"><span class="r">Ponto de equilíbrio</span><span class="v">R$ 43.430</span><span class="a">fixas 18.640 ÷ margem 42,9% · passou dia 23</span></div>
+        <div class="cartao kpi"><span class="r">Prime cost</span><span class="v">53,1%</span><span class="a">CMV 31,9% + pessoal 21,2%</span></div>
+        <div class="cartao kpi"><span class="r">Ticket médio</span><span class="v">R$ 64,20</span><span class="a">910 pedidos · set 62,80</span></div>
+        <div class="cartao kpi"><span class="r">Retirada do dono</span><span class="v">R$ 4.000</span><span class="a">fora da DRE · sobrou 1.949,10</span></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Margem por canal ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Margem por canal · o iFood dá lucro?</h2>
+  <p class="t-micro" style="max-width:60rem">Cada canal com o que é dele: desconto, taxa de cartão, comissão, entrega e o CMV estimado pela proporção da venda. Fixas ficam de fora (são da casa, não do canal).</p>
+  <div class="cartao mt3" style="overflow:hidden">
+    <table class="tab-fin">
+      <thead><tr><th>Outubro</th><th class="num">Salão</th><th class="num">Delivery próprio</th><th class="num">iFood</th><th class="num">Balcão</th></tr></thead>
+      <tbody>
+        <tr><td>Pedidos · ticket</td><td class="num">312 · 69,04</td><td class="num">286 · 63,32</td><td class="num">238 · 59,79</td><td class="num">74 · 61,35</td></tr>
+        <tr><td>Receita bruta</td><td class="num">21.540,00</td><td class="num">18.110,00</td><td class="num">14.230,00</td><td class="num">4.540,00</td></tr>
+        <tr><td class="ind">(−) Descontos e cancelamentos</td><td class="num">−420,00</td><td class="num">−760,00</td><td class="num">−560,00</td><td class="num">−170,00</td></tr>
+        <tr><td class="ind">(−) Simples 6%</td><td class="num">−1.267,20</td><td class="num">−1.041,00</td><td class="num">−820,20</td><td class="num">−262,20</td></tr>
+        <tr><td class="ind">(−) CMV (31,9%)</td><td class="num">−6.871,26</td><td class="num">−5.777,09</td><td class="num">−4.539,37</td><td class="num">−1.448,26</td></tr>
+        <tr><td class="ind">(−) Cartão e Pix</td><td class="num">−590,00</td><td class="num">−520,30</td><td class="num">—</td><td class="num">−174,00</td></tr>
+        <tr><td class="ind">(−) Comissão e taxas da plataforma</td><td class="num">—</td><td class="num">—</td><td class="num">−2.816,00</td><td class="num">—</td></tr>
+        <tr><td class="ind">(−) Entregadores</td><td class="num">—</td><td class="num">−3.960,00</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td class="ind">(−) Embalagens</td><td class="num">—</td><td class="num">−700,00</td><td class="num">−560,00</td><td class="num">−90,00</td></tr>
+        <tr class="total"><td>Margem do canal</td><td class="num pos">12.391,54 · 57,5%</td><td class="num pos">5.351,61 · 29,6%</td><td class="num ale">4.934,43 · 34,7%</td><td class="num pos">2.395,54 · 52,8%</td></tr>
+        <tr><td class="t-micro">por pedido</td><td class="num">39,72</td><td class="num">18,71</td><td class="num">20,73</td><td class="num">32,37</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="t-micro mt2">Leitura: no delivery próprio o entregador pesa 21,9% da receita; subir a taxa de entrega em R$ 2 nas zonas longe paga quase todo o custo do motoboy.</p>
+</div>
+
+<!-- ======================= Metas ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Metas e orçamento</h2>
+  <div class="g2 mt3">
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Orçamento de novembro</p><button class="btn btn-sm btn-contorno">Copiar de outubro +3%</button></div>
+      <table class="tab-fin">
+        <thead><tr><th>Linha</th><th class="num">Orçado</th><th class="num">Até hoje</th><th style="width:30%">Uso</th></tr></thead>
+        <tbody>
+          <tr><td>Receita bruta</td><td class="num">58.700,00</td><td class="num">17.630,00</td><td><div class="barra-h" style="--p:30;--c:var(--ok)"><i></i></div><small>30% em 30% do mês</small></td></tr>
+          <tr><td>Compras (CMV)</td><td class="num">18.800,00</td><td class="num">6.210,00</td><td><div class="barra-h" style="--p:33"><i></i></div></td></tr>
+          <tr><td>Embalagens</td><td class="num">1.200,00</td><td class="num">690,00</td><td><div class="barra-h" style="--p:58;--c:var(--alerta)"><i></i></div><small>58% em 30% do mês</small></td></tr>
+          <tr class="erro"><td>Manutenção</td><td class="num">800,00</td><td class="num">1.120,00</td><td><div class="barra-h" style="--p:100;--c:var(--erro)"><i></i></div><small class="neg">estourou: conserto da masseira</small></td></tr>
+          <tr><td>Contas da casa</td><td class="num">2.000,00</td><td class="num">1.590,00</td><td><div class="barra-h" style="--p:80;--c:var(--alerta)"><i></i></div></td></tr>
+        </tbody>
+      </table></div>
+    <div class="cartao"><div class="cartao-corpo coluna g3">
+      <p class="t-sub">Metas dos indicadores</p>
+      <div class="linha entre t-micro"><span>CMV até</span><span class="mono">32%</span></div>
+      <div class="linha entre t-micro"><span>Pessoal até</span><span class="mono">24%</span></div>
+      <div class="linha entre t-micro"><span>Prime cost até</span><span class="mono">60%</span></div>
+      <div class="linha entre t-micro"><span>Taxas e comissões até</span><span class="mono">6%</span></div>
+      <div class="linha entre t-micro"><span>Resultado pelo menos</span><span class="mono">10%</span></div>
+      <div class="linha entre t-micro"><span>Saldo mínimo em caixa</span><span class="mono">R$ 3.000</span></div>
+      <p class="t-micro" style="margin:0">Alerta no WhatsApp do dono quando uma linha passa de 80% e de 100% do orçado.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ======================= Fechamento e contador ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Fechar o mês e mandar para o contador</h2>
+  <div class="g2i mt3">
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Fechar outubro</p><span class="selo" data-tom="alerta">3 pendências</span></div>
+      <div class="cartao-corpo" style="padding-top:0">
+        <div class="check"><i data-ico="circle-check" data-tam="16" style="color:var(--ok)"></i><div>Caixas do PDV fechados<small>31 de 31</small></div><span></span></div>
+        <div class="check"><i data-ico="circle-check" data-tam="16" style="color:var(--ok)"></i><div>Maquininha conciliada<small>412 vendas · 4 diferenças aceitas</small></div><span></span></div>
+        <div class="check"><i data-ico="triangle-alert" data-tam="16" style="color:var(--alerta)"></i><div>Repasse do iFood de 26/10 sem conciliar<small>relatório ainda não importado</small></div><button class="btn btn-sm btn-contorno">Importar</button></div>
+        <div class="check"><i data-ico="triangle-alert" data-tam="16" style="color:var(--alerta)"></i><div>5 lançamentos sem categoria<small>do extrato do banco</small></div><button class="btn btn-sm btn-contorno">Classificar</button></div>
+        <div class="check"><i data-ico="triangle-alert" data-tam="16" style="color:var(--alerta)"></i><div>Estoque final de outubro<small>opcional: deixa o CMV certo (sem ele, CMV = compras)</small></div><button class="btn btn-sm btn-contorno">Informar</button></div>
+        <div class="linha g2 mt3"><span class="t-micro cresce">Depois de fechado, ninguém muda lançamento de outubro; reabrir só o dono, com motivo.</span><button class="btn btn-primario" disabled title="Resolva as pendências ou feche mesmo assim">Fechar outubro</button></div>
+        <button class="btn btn-sm btn-fantasma mt1" style="color:var(--muted-foreground)">Fechar mesmo assim (fica registrado)</button>
+      </div></div>
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Pacote do contador · outubro</p></div>
+      <div class="cartao-corpo coluna g2" style="padding-top:0">
+        <label class="chk"><span class="chave" aria-checked="true"></span> Planilha de lançamentos (débito/crédito, plano de contas do contador)</label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> XMLs das NFC-e emitidas · 912 notas</label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> XMLs das NF-e de compra · 38 notas</label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Extratos conciliados (banco e maquininha)</label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Comprovantes e boletos anexados · 64 arquivos</label>
+        <label class="chk"><span class="chave"></span> Folha e serviço repassado</label>
+        <div class="linha g2 mt2"><button class="btn btn-sm btn-contorno"><i data-ico="download" data-tam="14"></i> Baixar zip</button><button class="btn btn-sm btn-contorno"><i data-ico="link" data-tam="14"></i> Link por 15 dias</button><button class="btn btn-sm btn-primario"><i data-ico="send" data-tam="14"></i> Mandar para contabil@rocha.com.br</button></div>
+        <p class="t-micro" style="margin:0">Ou dê ao contador um acesso de leitura ao Financeiro (Configurar → Pessoas).</p>
+      </div></div>
+  </div>
+</div>
+
+<!-- ======================= Configurar ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Configurar</h2>
+  <div class="g2 mt3">
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Taxas da maquininha · Stone</p><span class="t-micro">conta de destino: Inter · antecipação 2,46% a.m.</span></div>
+      <table class="tab-fin">
+        <thead><tr><th>Bandeira</th><th class="num">Débito</th><th class="num">Crédito</th><th class="num">2–6x</th><th class="num">7–12x</th><th class="num">Prazo</th></tr></thead>
+        <tbody>
+          <tr><td>Visa · Master</td><td class="num">1,50%</td><td class="num">3,10%</td><td class="num">4,59%</td><td class="num">5,49%</td><td class="num">D+1 · D+30</td></tr>
+          <tr><td>Elo</td><td class="num">2,10%</td><td class="num">3,60%</td><td class="num">4,99%</td><td class="num">5,89%</td><td class="num">D+1 · D+30</td></tr>
+          <tr><td>Amex · Hipercard</td><td class="num">—</td><td class="num">3,90%</td><td class="num">5,19%</td><td class="num">6,09%</td><td class="num">D+30</td></tr>
+          <tr><td>Pix</td><td class="num" colspan="4">0,00%</td><td class="num">D+0</td></tr>
+          <tr><td>Alelo · VR · Sodexo · Ticket</td><td class="num" colspan="4">6,00%</td><td class="num">D+30</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:.75rem 1rem"><button class="btn btn-sm btn-fantasma" style="color:var(--primary)"><i data-ico="plus" data-tam="13"></i> Outra maquininha</button></div>
+    </div>
+    <div class="coluna g4">
+      <div class="cartao"><div class="cartao-cab"><p class="t-sub">Plataformas</p></div><div class="cartao-corpo coluna g2" style="padding-top:0">
+        <div class="linha entre t-micro"><span><b>iFood</b> · plano básico</span><span class="mono">comissão 23% · pagamento online 3,2% · repasse semanal, quarta</span></div>
+        <div class="linha entre t-micro"><span><b>99Food</b></span><span class="mono">comissão 18% · repasse semanal</span></div>
+      </div></div>
+      <div class="cartao"><div class="cartao-cab"><p class="t-sub">Quem pode o quê</p></div><div class="cartao-corpo" style="padding-top:0">
+        <div class="perm t-micro" style="font-weight:700;color:var(--muted-foreground);border-top:0"><span></span><span class="c">Dono</span><span class="c">Gerente</span><span class="c">Caixa</span><span class="c">Contador</span></div>
+        <div class="perm"><span>Ver painel e fluxo</span><span class="c">✓</span><span class="c">✓</span><span class="c">—</span><span class="c">✓</span></div>
+        <div class="perm"><span>Lançar e importar</span><span class="c">✓</span><span class="c">✓</span><span class="c">—</span><span class="c">—</span></div>
+        <div class="perm"><span>Aprovar e pagar</span><span class="c">✓</span><span class="c">até 5.000</span><span class="c">—</span><span class="c">—</span></div>
+        <div class="perm"><span>Ver DRE e margem</span><span class="c">✓</span><span class="c">✓</span><span class="c">—</span><span class="c">✓</span></div>
+        <div class="perm"><span>Equipe (salários)</span><span class="c">✓</span><span class="c">—</span><span class="c">—</span><span class="c">✓</span></div>
+        <div class="perm"><span>Fechar e reabrir mês</span><span class="c">✓</span><span class="c">—</span><span class="c">—</span><span class="c">—</span></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="cartao mt4" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Plano de contas · modelo restaurante</p><span class="t-micro">esconda o que não usa · crie subcontas · cada conta tem o tipo que a DRE usa</span></div>
+    <table class="tab-fin"><tbody>
+      <tr class="sub"><td>Receita</td><td class="t-micro">Salão · Delivery próprio · Plataformas · Balcão · Eventos · Outras receitas</td><td class="num t-micro">automático pelas vendas</td></tr>
+      <tr class="sub"><td>Deduções</td><td class="t-micro">Descontos · Cancelamentos · Simples Nacional (DAS) · Serviço repassado</td><td></td></tr>
+      <tr class="sub"><td>CMV</td><td class="t-micro">Mercearia · Hortifruti · Carnes · Laticínios · Bebidas · Descartáveis de produção</td><td></td></tr>
+      <tr class="sub"><td>Despesas variáveis</td><td class="t-micro">Taxas de cartão · Comissões de plataforma · Entregadores · Embalagens</td><td></td></tr>
+      <tr class="sub"><td>Despesas fixas</td><td class="t-micro">Pessoal · Ocupação · Contas da casa · Administrativo · Manutenção · Marketing</td><td></td></tr>
+      <tr class="sub"><td>Fora da DRE</td><td class="t-micro">Investimentos · Empréstimos (parcela) · Retirada do dono · Transferências</td><td></td></tr>
+    </tbody></table></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Competência: venda pela data do pedido concluído; despesa pela competência informada (padrão: mês do vencimento). Caixa: pela data em que o dinheiro entrou/saiu (recebido/pago).<br />
+      <strong>2.</strong> CMV do canal = CMV do mês × participação do canal na receita, até existir ficha técnica; com estoque, vira o custo real dos itens vendidos em cada canal.<br />
+      <strong>3.</strong> Serviço: só a parte retida pela casa entra como receita; o repassado sai em Deduções (aparece para conferência, soma zero).<br />
+      <strong>4.</strong> Pacote do contador: planilha CSV/Excel com data, histórico, conta débito, conta crédito, valor e documento (a loja mapeia o plano de contas dela para o do escritório uma vez). Envio por e-mail é um link com validade, não anexo.<br />
+      <strong>5.</strong> Retirada do dono e parcelas de empréstimo/investimento ficam fora da DRE e dentro do fluxo de caixa.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

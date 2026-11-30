@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Minha conta" data-estado="construido" data-rota="/:slug/conta" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Minha conta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .perfil { background: var(--vt-sup); padding: 1.25rem; display: flex; align-items: center; gap: .875rem; }
+  .perfil .av { width: 3.5rem; height: 3.5rem; border-radius: 99px; background: var(--loja-muted); color: var(--loja); display: grid; place-items: center; font-weight: 800; font-size: 1.125rem; }
+  .carteira2 { margin: .75rem; border-radius: 1.25rem; padding: 1.25rem; color: white; background: radial-gradient(120% 140% at 100% 0%, oklch(62% 0.14 70), oklch(42% 0.1 55)); position: relative; overflow: hidden; }
+  .carteira2::after { content: ""; position: absolute; right: -2.5rem; bottom: -2.5rem; width: 9rem; height: 9rem; border-radius: 99px; border: 1.5rem solid rgb(255 255 255 / .08); }
+  .carteira2 .saldo { font-size: 2.5rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .carteira2 .nivel { display: inline-flex; align-items: center; gap: .375rem; padding: .25rem .625rem; border-radius: 99px; background: rgb(255 255 255 / .18); font-size: .75rem; font-weight: 700; }
+  .trilho2 { height: .5rem; border-radius: 99px; background: rgb(255 255 255 / .22); overflow: hidden; margin-top: 1rem; }
+  .trilho2 i { display: block; height: 100%; background: white; border-radius: 99px; }
+  .recs { display: flex; gap: .625rem; overflow-x: auto; scrollbar-width: none; }
+  .rec2 { flex: none; width: 9.5rem; border: 1px solid var(--vt-linha); border-radius: 1rem; padding: .875rem; background: var(--vt-sup); }
+  .rec2 .ic { width: 2.25rem; height: 2.25rem; border-radius: .75rem; display: grid; place-items: center; background: var(--moeda-muted); color: var(--moeda); }
+  .rec2 b { display: block; font-size: .875rem; margin-top: .625rem; line-height: 1.3; }
+  .rec2 small { font-size: .75rem; color: var(--muted-foreground); }
+  .rec2.bloq { opacity: .55; }
+  .ped2 { display: flex; gap: .75rem; align-items: center; padding: .875rem 0; }
+  .ped2 + .ped2 { border-top: 1px solid var(--vt-linha); }
+  .ped2 .ft { width: 3rem; height: 3rem; border-radius: .75rem; }
+  .st { font-size: .6875rem; font-weight: 700; padding: .125rem .5rem; border-radius: 99px; background: var(--tom-muted); color: var(--tom); }
+  .google2 { display: flex; align-items: center; justify-content: center; gap: .625rem; height: 3.25rem; border-radius: 1rem; border: 1px solid var(--vt-linha); background: var(--vt-sup); font: inherit; font-weight: 700; width: 100%; box-shadow: 0 1px 2px oklch(0% 0 0 / .05); }
+  .ctx { width: 20rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Minha conta</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Tudo do cliente <strong>nesta loja</strong> (<span class="mono">my_profile</span>). A carteira vem primeiro: é o motivo de alguém
+    entrar num cardápio. Login só com Google, nada de senha para pedir pizza.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · logado e fora do login</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt cinza">
+        <div class="cab2"><button class="voltar"><i data-ico="arrow-left" data-tam="20"></i></button><div class="cresce"><h1>Minha conta</h1><p>Pizzaria Demo</p></div><button class="voltar" title="Sair"><i data-ico="log-out" data-tam="18"></i></button></div>
+        <div class="perfil"><span class="av">MC</span><div class="cresce"><p style="font-size:1.0625rem;font-weight:750;margin:0">Mariana Couto</p><p class="t-micro">mariana.couto@gmail.com</p></div></div>
+
+        <div class="carteira2">
+          <div class="linha entre"><span style="font-size:.8125rem;opacity:.9">Suas moedas</span><span class="nivel"><i data-ico="crown" data-tam="12"></i> Bronze</span></div>
+          <p class="saldo mt2">34</p>
+          <!-- Progresso com o número que falta: meta concreta motiva mais que saldo. -->
+          <div class="trilho2"><i style="width:68%"></i></div>
+          <p style="font-size:.8125rem;margin:.5rem 0 0;opacity:.95">Faltam <b>16 moedas</b> para Prata · 1,2× mais moedas por pedido</p>
+          <p style="font-size:.75rem;margin:.25rem 0 0;opacity:.75">1 moeda a cada R$ 10,00 em pedidos</p>
+        </div>
+
+        <div class="cartao2">
+          <h2>Trocar moedas <small>use na sacola</small></h2>
+          <div class="recs">
+            <div class="rec2"><span class="ic"><i data-ico="bike" data-tam="17"></i></span><b>Entrega grátis</b><small>10 moedas</small><p class="mt2" style="margin-bottom:0"><span class="st" data-tom="ok">Disponível</span></p></div>
+            <div class="rec2"><span class="ic"><i data-ico="ticket" data-tam="17"></i></span><b>R$ 15 de desconto</b><small>25 moedas</small><p class="mt2" style="margin-bottom:0"><span class="st" data-tom="ok">Disponível</span></p></div>
+            <!-- Bloqueada por nível: esmaece e diz o que falta, não some. -->
+            <div class="rec2 bloq"><span class="ic"><i data-ico="gift" data-tam="17"></i></span><b>Refri 2L grátis</b><small>20 moedas · nível Prata</small><p class="mt2" style="margin-bottom:0"><span class="st" data-tom="neutro"><i data-ico="lock" data-tam="10"></i> Prata</span></p></div>
+          </div>
+        </div>
+
+        <div class="cartao2">
+          <h2>Pedidos <small>12 pedidos</small></h2>
+          <div class="ped2"><div class="ft"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=120&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div><div class="cresce"><p class="forte" style="margin:0">#1044 · hoje 20:12</p><p class="t-micro truncar">Pizza Grande, Refrigerante 2L</p></div><div style="text-align:right"><span class="st" data-status="dispatched">A caminho</span><p class="v-preco mt1" style="font-size:.8125rem">R$ 86,45</p></div></div>
+          <div class="ped2"><div class="ft"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=120&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div><div class="cresce"><p class="forte" style="margin:0">#988 · 14/09</p><p class="t-micro truncar">Pizza Grande, Petit gâteau</p></div><button class="bt2 sm">Pedir de novo</button></div>
+          <div class="ped2"><div class="ft"><i data-ico="x" data-tam="16"></i></div><div class="cresce"><p class="forte" style="margin:0">#951 · 28/08</p><p class="t-micro">Pizza Broto</p></div><div style="text-align:right"><span class="st" data-status="cancelled">Cancelado</span><p class="t-micro mt1"><s>R$ 64,00</s></p></div></div>
+          <button class="bt2 sm mt2" style="width:100%">Ver mais</button>
+        </div>
+
+        <div class="cartao2">
+          <h2>Endereços <button class="link2"><i data-ico="plus" data-tam="14"></i> Novo</button></h2>
+          <div class="ped2"><span class="esc" style="width:auto;padding:0;border:0;background:none"><span class="ic"><i data-ico="map-pin" data-tam="16"></i></span></span><div class="cresce"><p class="forte" style="margin:0">Casa</p><p class="t-micro">Rua Barão de Piumhi, 455, ap 302 · Centro</p></div><button class="voltar" style="width:2rem;height:2rem"><i data-ico="pencil" data-tam="15"></i></button></div>
+          <div class="ped2"><span class="esc" style="width:auto;padding:0;border:0;background:none"><span class="ic"><i data-ico="map-pin" data-tam="16"></i></span></span><div class="cresce"><p class="forte" style="margin:0">Trabalho</p><p class="t-micro">Av. Dr. Arnaldo de Senna, 1210 · Água Vermelha</p></div><button class="voltar" style="width:2rem;height:2rem"><i data-ico="pencil" data-tam="15"></i></button></div>
+        </div>
+
+        <div class="cartao2">
+          <h2>Seus dados</h2>
+          <div class="coluna g3"><label class="campo2"><span>Nome</span><input value="Mariana Couto" /></label><label class="campo2"><span>Celular</span><input value="(37) 99812-4471" /><small>A loja usa para avisar sobre o pedido.</small></label></div>
+        </div>
+        <p class="t-micro" style="text-align:center;padding:.5rem 1.5rem 1.5rem">A conta é desta loja: moedas da Pizzaria Demo não valem em outra loja.</p>
+      </div></div>
+    </div>
+
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt" style="background:var(--vt-sup)">
+        <div class="cab2" style="border:0"><button class="voltar"><i data-ico="arrow-left" data-tam="20"></i></button><div class="cresce"></div></div>
+        <div class="coluna g4" style="padding:2.5rem 1.5rem;text-align:center;align-items:center">
+          <div style="width:5rem;height:5rem;border-radius:1.5rem;display:grid;place-items:center;background:var(--moeda-muted);color:var(--moeda)"><i data-ico="coins" data-tam="34"></i></div>
+          <p style="font-size:1.5rem;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin:0">Junte moedas e troque por desconto</p>
+          <p class="t-apoio" style="font-size:.9375rem">Na Pizzaria Demo, cada R$ 10,00 vira 1 moeda. Com 10 moedas a entrega sai grátis.</p>
+          <button class="google2 mt4"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.8-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.5-9.9l-7.8 6.1C6.6 42.6 14.6 48 24 48z"/></svg> Continuar com Google</button>
+          <p class="t-micro">Dá para pedir sem conta. Só não junta moedas.</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="coluna g3 ctx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <p class="t-micro forte" style="margin:0">Estados</p>
+      <div class="mini" style="border-radius:1rem;background:var(--vt-sup);border:1px solid var(--border);padding:1.25rem;text-align:center"><p class="forte" style="margin:0">Nenhum pedido ainda</p><p class="t-micro mt1">Seu primeiro pedido com o cupom BEMVINDO tem 10% de desconto.</p><button class="bt2 loja sm mt3">Ver cardápio</button></div>
+      <div class="aviso2" data-tom="neutro"><i data-ico="info" data-tam="18"></i><div><b>Loja sem fidelidade</b><p>Carteira e trocas somem; a conta fica com pedidos, endereços e dados.</p></div></div>
+      <div class="aviso2" data-tom="erro"><i data-ico="triangle-alert" data-tam="18"></i><div><b>Não deu para entrar com Google</b><p>Tente de novo. Se continuar, peça sem conta.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Pedidos: <span class="mono">select</span> em <span class="mono">orders</span> pela RLS do cliente, 10 por vez. A miniatura é a foto do primeiro item que ainda existe no cardápio.<br />
+      <strong>2.</strong> Barra: <span class="mono">lifetime_coins ÷ next_rank.min_lifetime_coins</span> (34 ÷ 50 = 68%).<br />
+      <strong>3.</strong> Excluir endereço é direto: pedidos antigos guardam a cópia do endereço.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

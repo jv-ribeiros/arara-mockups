@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · F6: fechar o mês, pacote do contador e permissões" data-estado="construido" data-rota="/financeiro/fechamento · /financeiro/configurar" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Financeiro · F6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .sel { position: relative; } .sel .entrada { padding-right: 2rem; }
+  .sel::after { content: "▾"; position: absolute; right: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .75rem; }
+  /* Do financeiro-dre.html (aprovado em 09/11): lista de conferência e a grade de permissões. */
+  .check { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .check:first-child { border-top: 0; }
+  .check small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .check .ic { display: flex; }
+  .perm { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 6.5rem); gap: .5rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .perm:first-child { border-top: 0; }
+  .perm .c { text-align: center; display: flex; justify-content: center; }
+  .perm small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  /* Os meses do ano, com o estado de cada um. */
+  .meses { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+  .meses button { text-align: left; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--card); padding: .5rem .625rem; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: .125rem; }
+  .meses button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 6%, var(--card)); }
+  .meses b { font-size: .8125rem; display: flex; align-items: center; gap: .3125rem; }
+  .meses span { font-size: .6875rem; color: var(--muted-foreground); }
+  .item-pac { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .item-pac:first-child { border-top: 0; }
+  .item-pac small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .cartao-corpo.coluna { display: flex; flex-direction: column; align-items: stretch; } .cartao-corpo.coluna > * { min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · apps/gestao · regras §20.10 · plano F6</p>
+  <h1 class="t-display mt2">Financeiro · F6: fechamento</h1>
+  <p class="t-apoio mt2" style="max-width:66rem">
+    Atualiza o fechamento, o contador e as permissões de <a href="financeiro-dre.html">financeiro-dre.html</a> (aprovado em 09/11) aos padrões da Gestão.
+    Fechar o mês <strong>trava a competência</strong>: ninguém muda lançamento, pagamento ou recebimento daquele mês. O pacote do contador sai num
+    <strong>zip</strong> ou num <strong>link com validade</strong>. Lembretes por WhatsApp e e-mail ficam fora: precisam de um fornecedor escolhido.
+  </p>
+</div>
+
+<!-- ======================= Fechar o mês ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · Fechar o mês</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Fechamento</h1><span class="cresce"></span>
+      <div class="sel"><input class="entrada" style="height:2.25rem;width:7rem" value="2026" /></div></div>
+    <div class="conteudo coluna g4">
+      <div class="meses">
+        <button><b><i data-ico="lock" data-tam="13"></i> julho</b><span>fechado 04/08 · João</span></button>
+        <button><b><i data-ico="lock" data-tam="13"></i> agosto</b><span>fechado 03/09 · João</span></button>
+        <button><b><i data-ico="lock-open" data-tam="13"></i> setembro</b><span>reaberto 12/10 · João</span></button>
+        <button aria-pressed="true"><b>outubro</b><span>aberto · 3 pendências</span></button>
+        <button><b>novembro</b><span>em andamento</span></button>
+        <button disabled style="opacity:.5"><b>dezembro</b><span>—</span></button>
+      </div>
+      <div class="g2i">
+        <section class="cartao"><div class="cartao-cab"><p class="t-sub">Fechar outubro</p><span class="selo" data-tom="alerta">3 pendências</span></div>
+          <div class="cartao-corpo" style="padding-top:0">
+            <div class="check"><span class="ic" style="color:var(--ok)"><i data-ico="circle-check" data-tam="16"></i></span><div>Caixas do PDV conferidos<small>31 de 31 lançados no cofre</small></div><span></span></div>
+            <div class="check"><span class="ic" style="color:var(--ok)"><i data-ico="circle-check" data-tam="16"></i></span><div>Nada para aprovar<small>com competência de outubro</small></div><span></span></div>
+            <div class="check"><span class="ic" style="color:var(--ok)"><i data-ico="circle-check" data-tam="16"></i></span><div>Maquininha conciliada<small>Stone · 412 vendas · 4 diferenças aceitas</small></div><span></span></div>
+            <div class="check"><span class="ic" style="color:var(--alerta)"><i data-ico="triangle-alert" data-tam="16"></i></span><div>Banco conciliado até 31/10<small>Inter: extrato importado até 25/10</small></div><button class="btn btn-sm btn-contorno">Conciliar</button></div>
+            <div class="check"><span class="ic" style="color:var(--alerta)"><i data-ico="triangle-alert" data-tam="16"></i></span><div>Repasse do iFood de 29/10 sem conciliar<small>relatório ainda não importado</small></div><button class="btn btn-sm btn-contorno">Importar</button></div>
+            <div class="check"><span class="ic" style="color:var(--alerta)"><i data-ico="triangle-alert" data-tam="16"></i></span><div>2 recebíveis vencidos sem marcar<small>Débito Elo de 05/10 e 06/10 · R$ 611,32</small></div><button class="btn btn-sm btn-contorno">Ver</button></div>
+            <div class="check"><span class="ic" style="color:var(--ok)"><i data-ico="circle-check" data-tam="16"></i></span><div>Folha de outubro gerada<small>4 funcionários</small></div><span></span></div>
+            <div class="check"><span class="ic" style="color:var(--muted-foreground)"><i data-ico="circle-check" data-tam="16"></i></span><div>Contagem do estoque perto do fim do mês<small>opcional: deixa o CMV real · última contagem completa 30/10</small></div><span class="t-micro">ok</span></div>
+            <div class="linha g2 mt3"><span class="t-micro cresce">Fechado, ninguém muda lançamento, pagamento ou recebimento de outubro. Reabrir é só do dono, com motivo.</span><button class="btn btn-primario" disabled title="Resolva as pendências ou feche mesmo assim">Fechar outubro</button></div>
+            <button class="btn btn-sm btn-fantasma mt1" style="color:var(--muted-foreground)">Fechar mesmo assim (as pendências ficam registradas)</button>
+          </div></section>
+        <div class="coluna g4">
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub">Resultado de outubro</p><a class="t-micro" style="color:var(--primary)">ver DRE</a></div>
+            <div class="cartao-corpo" style="padding-top:0">
+              <div class="lin"><span class="dt">receita</span><div><b>Receita bruta</b></div><span class="v">58.420,00</span></div>
+              <div class="lin"><span class="dt">CMV</span><div><b>31,4%</b><small>estoque</small></div><span class="v neg">−18.340,00</span></div>
+              <div class="lin"><span class="dt">fixas</span><div><b>Despesas fixas</b></div><span class="v neg">−18.640,00</span></div>
+              <div class="lin"><span class="dt">resultado</span><div><b>12,2% da receita</b></div><span class="v pos">7.154,20</span></div>
+            </div></section>
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub">Registro</p></div>
+            <div class="cartao-corpo" style="padding-top:0">
+              <div class="lin"><span class="dt">12/10</span><div><b>Setembro reaberto · João (dono)</b><small>“nota da Copasa lançada no mês errado”</small></div><span class="v"></span></div>
+              <div class="lin"><span class="dt">03/10</span><div><b>Setembro fechado · João</b><small>sem pendências</small></div><span class="v"></span></div>
+              <div class="lin"><span class="dt">03/09</span><div><b>Agosto fechado · João</b><small>fechado mesmo assim · 1 recebível vencido</small></div><span class="v"></span></div>
+            </div></section>
+        </div>
+      </div>
+      <div class="aviso" data-tom="info"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Mês fechado em outra tela</span><span class="aviso-texto">Lançar, pagar, receber, conferir caixa, conciliar ou gerar folha com data de um mês fechado é recusado: “Outubro está fechado. Peça ao dono para reabrir.” O resto do sistema (PDV, pedidos, estoque) segue normal.</span></div></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Pacote do contador ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>2 · Pacote do contador</h2>
+<p class="t-micro" style="max-width:60rem">Na mesma tela, à direita do mês escolhido. Fica liberado depois de fechar; antes, sai com o selo “prévia”.</p>
+<div class="g2 mt3">
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Pacote de outubro</p><span class="selo" data-tom="ok">mês fechado</span></div>
+    <div class="cartao-corpo" style="padding-top:0">
+      <div class="item-pac"><span class="chave" aria-checked="true"></span><div><b>Lançamentos do mês</b><small>planilha: data, conta débito, conta crédito, valor, histórico, documento, pessoa · 1.284 linhas</small></div><span class="t-micro">CSV</span></div>
+      <div class="item-pac"><span class="chave" aria-checked="true"></span><div><b>DRE e balancete do mês</b><small>competência, com % da receita</small></div><span class="t-micro">PDF</span></div>
+      <div class="item-pac"><span class="chave" aria-checked="true"></span><div><b>XMLs das NFC-e emitidas</b><small>912 autorizadas · 6 canceladas</small></div><span class="t-micro">XML</span></div>
+      <div class="item-pac"><span class="chave" aria-checked="true"></span><div><b>XMLs das NF-e de compra</b><small>38 notas escrituradas</small></div><span class="t-micro">XML</span></div>
+      <div class="item-pac"><span class="chave" aria-checked="true"></span><div><b>Extratos importados</b><small>Inter (OFX), Stone (CSV), iFood (CSV)</small></div><span class="t-micro">original</span></div>
+      <div class="item-pac"><span class="chave" aria-checked="true"></span><div><b>Comprovantes e boletos anexados</b><small>64 arquivos</small></div><span class="t-micro">PDF/imagem</span></div>
+      <div class="item-pac"><span class="chave"></span><div><b>Folha, serviço e entregadores</b><small>o que foi gerado e pago no mês</small></div><span class="t-micro">CSV</span></div>
+      <div class="linha g2 mt3 quebra"><button class="btn btn-sm btn-contorno"><i data-ico="download" data-tam="14"></i> Baixar zip</button><button class="btn btn-sm btn-primario"><i data-ico="link" data-tam="14"></i> Gerar link por 15 dias</button><span class="cresce"></span><span class="t-micro">48 MB</span></div>
+    </div></div>
+  <div class="coluna g4">
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Link gerado</p></div>
+      <div class="cartao-corpo coluna g3" style="padding-top:0">
+        <div class="linha g2"><input class="entrada mono" style="height:2rem;font-size:.75rem;flex:1;min-width:0" value="https://gestao.deliverus.com.br/contador/k7Qp…" readonly /><button class="btn btn-sm btn-contorno">Copiar</button></div>
+        <p class="t-micro" style="margin:0">Vale até 25/11. Quem abre só baixa o pacote; não vê o resto do sistema.</p>
+        <div class="linha g2"><button class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="14"></i> Mandar no WhatsApp</button><button class="btn btn-sm btn-fantasma" style="color:var(--erro)">Revogar</button></div>
+      </div></div>
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Plano do contador</p><span class="t-micro">uma vez</span></div>
+      <div class="cartao-corpo" style="padding-top:0">
+        <table class="tab-fin"><thead><tr><th>Nosso plano</th><th>Conta do contador</th></tr></thead><tbody>
+          <tr><td>Receitas › Vendas no salão</td><td><input class="entrada mono mini" style="width:7rem" value="3.1.1.01" /></td></tr>
+          <tr><td>Contas da casa › Energia</td><td><input class="entrada mono mini" style="width:7rem" value="4.2.3.02" /></td></tr>
+          <tr><td>Administrativo › Tarifas bancárias</td><td><input class="entrada mono mini" style="width:7rem" placeholder="—" /></td></tr>
+        </tbody></table>
+        <p class="t-micro" style="margin:.5rem 0 0">Sem código, a planilha leva o nome da categoria. As contas (Inter, Cofre) também ganham código.</p>
+      </div></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================= Permissões ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · Quem pode o quê (Configurar financeiro)</h2>
+<p class="t-micro" style="max-width:60rem">Novo bloco em Configurar. Só o dono mexe. O caixa e o garçom continuam sem ver o Financeiro, e o dono sempre pode tudo. O que se escolhe é o gerente.</p>
+<div class="g2 mt3">
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Permissões por ação</p></div>
+    <div class="cartao-corpo" style="padding-top:0">
+      <div class="perm t-micro" style="font-weight:700;color:var(--muted-foreground)"><span></span><span class="c">Dono</span><span class="c">Gerente</span><span class="c">Caixa</span></div>
+      <div class="perm"><span>Ver painel, fluxo e listas</span><span class="c">✓</span><span class="c"><span class="chave" aria-checked="true"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Lançar e importar<small>contas, recebíveis avulsos, extratos</small></span><span class="c">✓</span><span class="c"><span class="chave" aria-checked="true"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Pagar e receber<small>até o limite de aprovação (R$ 5.000)</small></span><span class="c">✓</span><span class="c"><span class="chave" aria-checked="true"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Aprovar contas</span><span class="c">✓</span><span class="c"><span class="chave"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Conciliar</span><span class="c">✓</span><span class="c"><span class="chave" aria-checked="true"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Ver DRE, margem e metas</span><span class="c">✓</span><span class="c"><span class="chave" aria-checked="true"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Ver salários<small>folha e ficha do funcionário</small></span><span class="c">✓</span><span class="c"><span class="chave" aria-checked="true"></span></span><span class="c">—</span></div>
+      <div class="perm"><span>Fechar e reabrir o mês</span><span class="c">✓</span><span class="c">—</span><span class="c">—</span></div>
+      <div class="linha g2 mt3"><span class="cresce"></span><button class="btn btn-sm btn-primario">Salvar permissões</button></div>
+    </div></div>
+  <div class="coluna g4">
+    <div class="aviso" data-tom="neutro"><div class="aviso-corpo"><span class="aviso-titulo">O gerente sem a permissão</span><span class="aviso-texto">O item some da lateral, e o botão fica apagado com o motivo (“Só o dono aprova”). O banco também recusa, então não dá para contornar pela tela.</span></div></div>
+    <div class="aviso" data-tom="info"><div class="aviso-corpo"><span class="aviso-titulo">Quem fez e quando</span><span class="aviso-texto">Lançamento, pagamento, aprovação, conciliação, fechamento e reabertura guardam quem fez e quando. O documento da conta mostra o histórico.</span></div></div>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Para revisar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Lateral: <b>Fechamento</b> entra numa seção nova, “Mês”, com o pacote do contador na mesma tela. Permissões entram em Configurar.<br />
+      <strong>2.</strong> A trava vale para o que tem <b>competência</b> no mês e para pagamento ou recebimento com <b>data</b> no mês: criar, editar, cancelar, pagar, desfazer, conferir caixa, conciliar, gerar folha, serviço e entregadores. Recebíveis de venda de um mês fechado continuam podendo ser marcados recebidos depois (a data do recebimento é que conta).<br />
+      <strong>3.</strong> Fechar confere as pendências da tela. “Fechar mesmo assim” grava a lista de pendências no registro. Reabrir é só do dono, pede motivo e fica no registro.<br />
+      <strong>4.</strong> Pacote: zip montado no servidor e guardado no armazenamento privado; o link vale 15 dias (ou até revogar) e só baixa o pacote. <b>Sem envio por e-mail</b> (precisa de fornecedor); o link vai pelo WhatsApp com wa.me.<br />
+      <strong>5.</strong> Sem login de contador por enquanto: o link substitui o acesso de leitura. Um papel “contador” mexe no cadastro da equipe e fica para depois.<br />
+      <strong>6.</strong> Permissões do gerente gravadas em Configurar e conferidas no banco, em cada função. Padrão: igual a hoje, com tudo ligado menos aprovar.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

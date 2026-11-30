@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Pedido na mesa (QR)" data-estado="construido" data-rota="/:slug/m/:codigo" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Pedido na mesa (QR)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .fones { display: grid; grid-template-columns: repeat(3, auto); gap: 2rem 2.5rem; justify-content: center; }
+  .estado-cx { width: 390px; }
+
+  /* Cabeçalho da mesa: substitui capa e cartão da loja. Na mesa ninguém precisa de taxa, prazo ou mínimo;
+     precisa saber que está pedindo para a MESA CERTA e ter os dois botões de serviço sempre à mão. */
+  .cab-mesa { position: sticky; top: 0; z-index: 3; background: var(--vt-sup); border-bottom: 1px solid var(--vt-linha); padding: .75rem 1rem; display: flex; align-items: center; gap: .75rem; }
+  .cab-mesa .logo { width: 2.5rem; height: 2.5rem; border-radius: .75rem; background: var(--loja); color: var(--loja-foreground); display: grid; place-items: center; font-weight: 800; font-size: .8125rem; }
+  .cab-mesa b { display: block; font-size: 1rem; letter-spacing: -.02em; }
+  .cab-mesa small { font-size: .75rem; color: var(--muted-foreground); }
+  .num-mesa { margin-left: auto; text-align: center; background: var(--loja); color: var(--loja-foreground); border-radius: .875rem; padding: .25rem .75rem; line-height: 1.1; }
+  .num-mesa span { display: block; font-size: .5625rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+  .num-mesa b { font-size: 1.375rem; font-weight: 800; }
+
+  .servico { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; padding: .75rem 1rem 0; }
+  .servico button { height: 3rem; border-radius: .875rem; border: 1px solid var(--vt-linha); background: var(--vt-sup); font: inherit; font-weight: 700; font-size: .875rem; display: flex; align-items: center; justify-content: center; gap: .5rem; color: var(--foreground); }
+  .servico button[data-tom] { background: var(--tom-muted); border-color: var(--tom-border); color: var(--tom); }
+  .servico button small { font-weight: 600; font-size: .6875rem; }
+
+  /* Folha (bottom sheet) dentro do celular */
+  .veu { position: absolute; inset: 0; background: rgba(15, 10, 20, .45); z-index: 5; }
+  .folha2 { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; background: var(--vt-sup); border-radius: 1.5rem 1.5rem 0 0; padding: .5rem 1.25rem 1.25rem; }
+  .folha2 .alca { width: 2.25rem; height: .3125rem; border-radius: 99px; background: var(--vt-linha); margin: 0 auto 1rem; }
+  .folha2 h2 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+  .folha2 p { font-size: .875rem; color: var(--muted-foreground); margin: .375rem 0 0; }
+  .campo-nome { width: 100%; height: 3.25rem; border-radius: .875rem; border: 2px solid var(--loja); padding: 0 1rem; font: inherit; font-size: 1.0625rem; font-weight: 600; margin-top: 1rem; }
+  .ja-na-mesa { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .75rem; }
+  .ja-na-mesa span { font-size: .75rem; font-weight: 700; padding: .25rem .625rem; border-radius: 99px; background: var(--muted); color: var(--muted-foreground); }
+  .pular { display: block; text-align: center; margin-top: .75rem; font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); }
+
+  /* Sacola da mesa */
+  .tit-tela { display: flex; align-items: center; gap: .75rem; padding: .875rem 1rem; border-bottom: 1px solid var(--vt-linha); background: var(--vt-sup); }
+  .tit-tela h1 { font-size: 1.125rem; font-weight: 800; margin: 0; letter-spacing: -.02em; }
+  .para-quem { display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; font-weight: 700; color: var(--muted-foreground); background: var(--muted); border-radius: 99px; padding: .125rem .5rem; }
+  .bloco { background: var(--vt-sup); border: 1px solid var(--vt-linha); border-radius: 1rem; margin: .75rem 1rem 0; padding: .25rem 1rem; }
+  .qtd { display: inline-flex; align-items: center; gap: .625rem; border: 1px solid var(--vt-linha); border-radius: 99px; padding: .125rem .375rem; font-weight: 700; font-size: .875rem; }
+  .qtd i { color: var(--loja); }
+
+  /* Conta ao vivo */
+  .resumo-conta { margin: .75rem 1rem 0; background: var(--vt-sup); border: 1px solid var(--vt-linha); border-radius: 1rem; padding: 1rem; }
+  .resumo-conta .grande { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .abas-conta { display: flex; gap: .375rem; margin: .75rem 1rem 0; }
+  .abas-conta button { border: 1px solid var(--vt-linha); background: var(--vt-sup); border-radius: 99px; padding: .375rem .875rem; font: inherit; font-size: .8125rem; font-weight: 700; color: var(--muted-foreground); }
+  .abas-conta button[aria-pressed="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+  .it-conta { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .75rem; padding: .75rem 0; border-top: 1px solid var(--vt-linha); font-size: .875rem; }
+  .it-conta:first-child { border-top: 0; }
+  .it-conta .quem { font-size: .75rem; color: var(--muted-foreground); }
+  .it-conta .v { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .andamento { display: inline-flex; align-items: center; gap: .3125rem; font-size: .6875rem; font-weight: 700; color: var(--tom); }
+  .andamento::before { content: ""; width: .4375rem; height: .4375rem; border-radius: 99px; background: currentColor; }
+  .it-conta.cancelado { color: var(--muted-foreground); }
+  .it-conta.cancelado .nome-it, .it-conta.cancelado .v { text-decoration: line-through; }
+
+  /* Esperando o garçom */
+  .espera { text-align: center; padding: 2rem 1.5rem 1rem; }
+  .espera .roda { width: 4.5rem; height: 4.5rem; border-radius: 99px; margin: 0 auto; display: grid; place-items: center; background: color-mix(in oklch, var(--loja) 12%, white); color: var(--loja); }
+  .espera h1 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.02em; margin: 1rem 0 0; }
+  .espera p { font-size: .875rem; color: var(--muted-foreground); margin: .5rem 0 0; }
+  .passos { margin: 1.25rem 1rem 0; display: flex; flex-direction: column; gap: .125rem; }
+  .passo { display: flex; gap: .75rem; align-items: center; font-size: .875rem; padding: .5rem 0; }
+  .passo .b { width: 1.5rem; height: 1.5rem; border-radius: 99px; display: grid; place-items: center; border: 2px solid var(--vt-linha); color: var(--muted-foreground); flex: none; }
+  .passo[data-feito] .b { background: var(--loja); border-color: var(--loja); color: var(--loja-foreground); }
+  .passo[data-agora] { font-weight: 700; }
+  .passo[data-agora] .b { border-color: var(--loja); color: var(--loja); }
+
+  .opcoes-div { display: flex; flex-direction: column; gap: .5rem; margin-top: 1rem; }
+  .opcoes-div label { display: flex; align-items: center; gap: .75rem; border: 1.5px solid var(--vt-linha); border-radius: .875rem; padding: .75rem 1rem; font-size: .9375rem; font-weight: 600; }
+  .opcoes-div label[aria-checked="true"] { border-color: var(--loja); background: color-mix(in oklch, var(--loja) 6%, white); }
+  .opcoes-div small { display: block; font-weight: 500; font-size: .75rem; color: var(--muted-foreground); }
+  .opcoes-div .marca { width: 1.125rem; height: 1.125rem; border-radius: 99px; border: 2px solid var(--vt-linha); flex: none; }
+  .opcoes-div label[aria-checked="true"] .marca { border: 5px solid var(--loja); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · na mesa</p>
+  <h1 class="t-display mt2">Pedido na mesa (QR)</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    O mesmo cardápio do delivery, com outra moldura. Na mesa o cliente não quer saber de taxa, prazo ou mínimo: quer
+    <strong>ter certeza de que está pedindo para a mesa 7</strong>, pedir sem esperar o garçom passar e ver o que já
+    saiu da cozinha. Chamar o garçom e pedir a conta ficam sempre a um toque. Regras em <span class="mono">docs/regras.md §18</span>.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none">
+  <div class="fones">
+
+    <!-- 1. Primeira vez no aparelho -->
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt" style="position:relative">
+        <div class="cab-mesa">
+          <div class="logo">PD</div>
+          <div><b>Pizzaria Demo</b><small>Pedido na mesa</small></div>
+          <div class="num-mesa"><span>Mesa</span><b>7</b></div>
+        </div>
+        <div class="servico"><button><i data-ico="hand" data-tam="18"></i> Chamar garçom</button><button><i data-ico="receipt" data-tam="18"></i> Conta</button></div>
+        <div class="secao-cat"><h2>Pizzas</h2><span>4 opções</span></div>
+        <div class="item2"><div class="cresce"><p class="nome">Pizza Grande (8 fatias)</p><p class="desc duas-linhas">Monte com até 2 sabores.</p><div class="rodape"><span class="v-apartir">a partir de</span><span class="v-preco">R$ 45,00</span></div></div></div>
+
+        <!-- Só o nome: sem login, sem telefone. Pedir dado na mesa é o que faz o cliente desistir e chamar o garçom. -->
+        <div class="veu"></div>
+        <div class="folha2">
+          <div class="alca"></div>
+          <h2>Como te chamamos?</h2>
+          <p>Seu nome aparece nos itens que você pedir. Ajuda a dividir a conta no fim.</p>
+          <input class="campo-nome" value="Ana" />
+          <div class="ja-na-mesa"><span class="t-micro" style="background:none;padding:0">Já na mesa:</span><span>Rafael</span><span>Bia</span></div>
+          <a class="cta mt4" style="width:100%"><span>Ver o cardápio</span></a>
+          <a class="pular">Pular, pedir para a mesa toda</a>
+        </div>
+      </div></div>
+      <p class="mk-legenda" style="max-width:22rem"><b>1. Primeira vez.</b> Abre direto no cardápio, com a folha do nome por cima. O nome fica no aparelho; quem já está na conta aparece para ninguém se cadastrar duas vezes.</p>
+    </div>
+
+    <!-- 2. Cardápio na mesa -->
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt">
+        <div class="cab-mesa">
+          <div class="logo">PD</div>
+          <div><b>Pizzaria Demo</b><small>Ana · 3 na mesa</small></div>
+          <div class="num-mesa"><span>Mesa</span><b>7</b></div>
+        </div>
+        <!-- "Garçom chamado" vira estado no próprio botão, com o tempo: evita o cliente tocar 5 vezes. -->
+        <div class="servico">
+          <button data-tom="info"><i data-ico="hand" data-tam="18"></i><span>Garçom chamado<br /><small>há 2 min</small></span></button>
+          <button><i data-ico="receipt" data-tam="18"></i><span>Conta<br /><small>R$ 87,90</small></span></button>
+        </div>
+        <div class="barra-cat" style="margin-top:.5rem">
+          <div class="busca2"><i data-ico="search" data-tam="17"></i><input placeholder="Buscar no cardápio" /></div>
+          <nav class="abas2"><a class="aba2">Pizzas</a><a class="aba2" aria-current="true">Chopp e cerveja</a><a class="aba2">Porções</a><a class="aba2">Bebidas</a></nav>
+        </div>
+        <div class="secao-cat"><h2>Chopp e cerveja</h2><span>5 opções</span></div>
+        <button class="item2">
+          <div class="cresce"><p class="nome">Chopp Brahma 300 ml</p><p class="desc">Tirado na hora.</p><div class="rodape"><span class="v-preco">R$ 11,90</span></div></div>
+          <div class="ft"><img src="https://images.unsplash.com/photo-1608270586620-248524c67de9?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="beer" data-tam="22"></i></div>
+          <span class="qtd-na-sacola">2</span>
+        </button>
+        <button class="item2">
+          <div class="cresce"><p class="nome">Heineken long neck</p><div class="rodape"><span class="v-preco">R$ 13,90</span></div></div>
+          <span class="add"><i data-ico="plus" data-tam="16"></i></span>
+        </button>
+        <!-- Pausado no PDV: aparece esmaecido, não some (o cliente procura e acha que o app está errado). -->
+        <button class="item2" style="opacity:.5">
+          <div class="cresce"><p class="nome">Chopp de vinho 300 ml</p><div class="rodape"><span class="v-selo" data-tom="neutro">Acabou por hoje</span></div></div>
+        </button>
+        <div class="secao-cat"><h2>Porções</h2><span>6 opções</span></div>
+        <button class="item2">
+          <div class="cresce"><p class="nome">Batata frita com cheddar e bacon</p><p class="desc duas-linhas">Serve 3 pessoas.</p><div class="rodape"><span class="v-preco">R$ 38,90</span></div></div>
+          <div class="ft"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div>
+          <span class="qtd-na-sacola">1</span>
+        </button>
+        <div class="sacola2"><a><span class="n">3</span> Ver pedido <span class="t">R$ 62,70</span></a></div>
+      </div></div>
+      <p class="mk-legenda" style="max-width:22rem"><b>2. Cardápio.</b> Sem capa, taxa, prazo, mínimo, cupom ou moedas. O número da mesa fica grudado no topo durante a rolagem toda.</p>
+    </div>
+
+    <!-- 3. Conferir e enviar -->
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt">
+        <div class="tit-tela"><i data-ico="arrow-left" data-tam="20"></i><h1>Seu pedido</h1><span class="cresce"></span><div class="num-mesa" style="padding:.125rem .625rem"><span>Mesa</span><b style="font-size:1.125rem">7</b></div></div>
+        <div class="bloco">
+          <div class="linha-sacola"><div class="cresce"><p class="nome">2× Chopp Brahma 300 ml</p><span class="para-quem"><i data-ico="user" data-tam="12"></i> Ana</span></div><div class="coluna g2" style="align-items:flex-end"><span class="v-preco">R$ 23,80</span><span class="qtd"><i data-ico="minus" data-tam="14"></i>2<i data-ico="plus" data-tam="14"></i></span></div></div>
+          <!-- Item para a mesa toda: o cliente troca o "para quem" tocando no selo. Padrão = quem pediu. -->
+          <div class="linha-sacola"><div class="cresce"><p class="nome">1× Batata frita com cheddar e bacon</p><p class="opts">Sem cebolinha</p><span class="para-quem"><i data-ico="users" data-tam="12"></i> Mesa toda</span></div><div class="coluna g2" style="align-items:flex-end"><span class="v-preco">R$ 38,90</span><span class="qtd"><i data-ico="minus" data-tam="14"></i>1<i data-ico="plus" data-tam="14"></i></span></div></div>
+        </div>
+        <a class="link2" style="display:block;padding:.75rem 1rem 0"><i data-ico="plus" data-tam="14"></i> Adicionar mais itens</a>
+        <div class="bloco" style="padding:.75rem 1rem">
+          <div class="resumo2"><div class="l"><span>Este pedido</span><span>R$ 62,70</span></div><div class="l"><span>Já na conta</span><span>R$ 87,90</span></div></div>
+          <p class="t-micro mt2">Serviço (10%) entra na conta no fim. Pode pagar com o garçom ou no caixa.</p>
+        </div>
+        <!-- Aviso só no modo "confirma": diz o que vai acontecer para o cliente não achar que travou. -->
+        <div class="aviso2" data-tom="info" style="margin:.75rem 1rem 0"><i data-ico="info" data-tam="18"></i><div><b>Vai direto para a cozinha</b><p>Depois de enviado, para mudar ou cancelar fale com o garçom.</p></div></div>
+        <div style="padding:1rem"><a class="cta" style="width:100%"><span>Enviar pedido</span><span class="t">R$ 62,70</span></a></div>
+      </div></div>
+      <p class="mk-legenda" style="max-width:22rem"><b>3. Conferir e enviar.</b> Antes de enviar, muda tudo à vontade. O total é a prévia; quem calcula é o servidor (<span class="mono">place_qr_order</span>).</p>
+    </div>
+
+    <!-- 4. Esperando o garçom confirmar -->
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt">
+        <div class="cab-mesa">
+          <div class="logo">PD</div>
+          <div><b>Pizzaria Demo</b><small>Ana</small></div>
+          <div class="num-mesa"><span>Mesa</span><b>7</b></div>
+        </div>
+        <div class="espera">
+          <div class="roda"><i data-ico="bell-ring" data-tam="30"></i></div>
+          <h1>O garçom já vai confirmar</h1>
+          <p>É o primeiro pedido da mesa. Assim que alguém da equipe confirmar, ele vai para a cozinha.</p>
+        </div>
+        <div class="passos">
+          <div class="passo" data-feito><span class="b"><i data-ico="check" data-tam="13"></i></span>Pedido enviado · 20:41</div>
+          <div class="passo" data-agora><span class="b">2</span>Garçom confirma</div>
+          <div class="passo"><span class="b">3</span>Cozinha prepara</div>
+        </div>
+        <div class="bloco mt4">
+          <div class="linha-sacola"><div class="cresce"><p class="nome">2× Chopp Brahma 300 ml</p></div><span class="v-preco">R$ 23,80</span></div>
+          <div class="linha-sacola"><div class="cresce"><p class="nome">1× Batata frita com cheddar e bacon</p></div><span class="v-preco">R$ 38,90</span></div>
+        </div>
+        <div style="padding:1rem" class="coluna g2">
+          <button class="bt2" style="width:100%">Desistir deste pedido</button>
+          <p class="t-micro" style="text-align:center">Se ninguém confirmar em 15 min, o pedido é cancelado e avisamos aqui.</p>
+        </div>
+      </div></div>
+      <p class="mk-legenda" style="max-width:22rem"><b>4. Esperando confirmação.</b> Só no modo “1º pedido confirma” com mesa livre, ou em “garçom confirma tudo”. Atualiza sozinho (realtime).</p>
+    </div>
+
+    <!-- 5. Conta ao vivo -->
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt">
+        <div class="tit-tela"><i data-ico="arrow-left" data-tam="20"></i><h1>Conta da mesa 7</h1><span class="cresce"></span><span class="estado" data-tom="ok">Aberta</span></div>
+        <div class="resumo-conta">
+          <div class="linha entre" style="align-items:flex-end"><div><p class="t-micro">Total até agora</p><p class="grande" style="margin:0">R$ 165,64</p></div><p class="t-micro" style="text-align:right">3 pessoas<br />desde 20:12</p></div>
+          <div class="resumo2 mt3">
+            <div class="l"><span>Consumo</span><span>R$ 150,58</span></div>
+            <div class="l"><span>Serviço 10%</span><span>R$ 15,06</span></div>
+            <div class="l"><span>Pago</span><span>R$ 0,00</span></div>
+          </div>
+        </div>
+        <!-- "Por pessoa" usa a mesma divisão do PDV (8.6): consumo da pessoa + parte igual do que é da mesa. -->
+        <div class="abas-conta"><button aria-pressed="true">Tudo</button><button>Só o meu</button><button>Por pessoa</button></div>
+        <div class="bloco">
+          <div class="it-conta"><div><p class="nome-it" style="margin:0">2× Chopp Brahma 300 ml</p><span class="quem">Ana · 20:44 </span><span class="andamento" data-tom="ok">Servido</span></div><span class="v">23,80</span></div>
+          <div class="it-conta"><div><p class="nome-it" style="margin:0">1× Batata frita com cheddar e bacon</p><span class="quem">Mesa toda · 20:44 </span><span class="andamento" data-tom="info">Preparando</span></div><span class="v">38,90</span></div>
+          <div class="it-conta"><div><p class="nome-it" style="margin:0">1× Pizza Grande · Calabresa / Portuguesa</p><span class="quem">Rafael · pelo garçom · 20:15 </span><span class="andamento" data-tom="ok">Servido</span></div><span class="v">67,00</span></div>
+          <div class="it-conta"><div><p class="nome-it" style="margin:0">1× Guaraná lata</p><span class="quem">Bia · 20:15 </span><span class="andamento" data-tom="alerta">Pronto, a caminho</span></div><span class="v">7,00</span></div>
+          <div class="it-conta"><div><p class="nome-it" style="margin:0">1× Água sem gás</p><span class="quem">Bia · 20:16 </span><span class="andamento" data-tom="neutro">Na fila</span></div><span class="v">5,00</span></div>
+          <!-- Cancelado aparece riscado com o motivo: o cliente entende por que o total mudou. -->
+          <div class="it-conta cancelado"><div><p class="nome-it" style="margin:0">1× Chopp de vinho 300 ml</p><span class="quem">Ana · cancelado: acabou</span></div><span class="v">12,90</span></div>
+        </div>
+        <div class="servico" style="padding-bottom:1rem"><button><i data-ico="hand" data-tam="18"></i> Chamar garçom</button><button style="background:var(--loja);color:var(--loja-foreground);border-color:var(--loja)"><i data-ico="receipt" data-tam="18"></i> Pedir a conta</button></div>
+      </div></div>
+      <p class="mk-legenda" style="max-width:22rem"><b>5. Conta ao vivo.</b> Itens de todos na mesa, quem pediu (inclusive o que o garçom lançou) e o andamento da cozinha. Mesmo cálculo do PDV (8.5).</p>
+    </div>
+
+    <!-- 6. Pedir a conta -->
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt" style="position:relative">
+        <div class="tit-tela"><i data-ico="arrow-left" data-tam="20"></i><h1>Conta da mesa 7</h1></div>
+        <div class="resumo-conta"><p class="t-micro">Total até agora</p><p class="grande" style="margin:0">R$ 165,64</p></div>
+        <div class="veu"></div>
+        <div class="folha2">
+          <div class="alca"></div>
+          <h2>Pedir a conta</h2>
+          <p>O garçom traz a conta. Como vocês querem pagar?</p>
+          <div class="opcoes-div">
+            <label aria-checked="true"><span class="marca"></span><span>Tudo junto<small>R$ 165,64</small></span></label>
+            <label><span class="marca"></span><span>Igual entre 3<small>R$ 55,22 cada (um paga R$ 55,20)</small></span></label>
+            <label><span class="marca"></span><span>Cada um o seu<small>Ana R$ 50,72 · Rafael R$ 73,70 · Bia R$ 41,22</small></span></label>
+          </div>
+          <a class="cta mt4" style="width:100%"><span>Pedir a conta</span></a>
+          <p class="t-micro mt2" style="text-align:center">Ainda dá para pedir mais depois. O pagamento é com o garçom ou no caixa.</p>
+        </div>
+      </div></div>
+      <p class="mk-legenda" style="max-width:22rem"><b>6. Pedir a conta.</b> Vira <span class="mono">closing</span> e a divisão escolhida vai junto no aviso do garçom. Só ajuda de cálculo, como no PDV.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== Estados ===== -->
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div class="mk-grade" style="--loja:#D9381E;--loja-foreground:#fff">
+    <div class="coluna g4 estado-cx">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Casa sem caixa aberto · só ver</p>
+        <div class="faixa" data-tom="neutro" style="margin:0"><span class="ic"><i data-ico="clock" data-tam="18"></i></span><div class="cresce"><b>Pedidos pelo celular só com a casa aberta</b><small>Você pode ver o cardápio. Chame o garçom para pedir.</small></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">QR desligado pela loja</p>
+        <div class="faixa" data-tom="neutro" style="margin:0"><span class="ic"><i data-ico="book-open" data-tam="18"></i></span><div class="cresce"><b>Cardápio da Mesa 7</b><small>Nesta casa os pedidos são feitos com o garçom.</small></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">QR antigo (gerado de novo)</p>
+        <div class="vt" style="border-radius:1rem;padding:1.75rem 1rem;border:1px solid var(--border);text-align:center">
+          <i data-ico="qr-code" data-tam="28"></i>
+          <p class="forte mt2" style="margin:0">Este QR não vale mais</p>
+          <p class="t-micro mt1">Peça um novo ao garçom. O cardápio da Pizzaria Demo continua aqui.</p>
+          <button class="bt2 sm mt3">Ver cardápio</button>
+        </div>
+      </div>
+    </div>
+    <div class="coluna g4 estado-cx">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Garçom recusou</p>
+        <div class="aviso2" data-tom="erro"><i data-ico="circle-x" data-tam="18"></i><div><b>Pedido não confirmado</b><p>“Essa mesa já está ocupada, confira o número.” — Diego</p><button class="bt2 sm mt2">Chamar garçom</button></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Expirou sem confirmação (15 min)</p>
+        <div class="aviso2" data-tom="alerta"><i data-ico="timer-off" data-tam="18"></i><div><b>Ninguém confirmou a tempo</b><p>O pedido não foi para a cozinha. Seus itens voltaram para a sacola.</p><button class="bt2 sm mt2">Enviar de novo</button></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Item acabou entre montar e enviar</p>
+        <div class="aviso2" data-tom="alerta"><i data-ico="package-x" data-tam="18"></i><div><b>Chopp de vinho acabou</b><p>Tiramos da sacola. O resto não foi enviado ainda: confira e envie.</p></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Envio rápido demais</p>
+        <div class="aviso2" data-tom="neutro"><i data-ico="hourglass" data-tam="18"></i><div><b>Um pedido acabou de sair desta mesa</b><p>Aguarde alguns segundos para enviar outro.</p></div></div>
+      </div>
+    </div>
+    <div class="coluna g4 estado-cx">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Conta fechada</p>
+        <div class="vt" style="border-radius:1rem;padding:1.75rem 1rem;border:1px solid var(--border);text-align:center">
+          <i data-ico="heart" data-tam="28"></i>
+          <p class="forte mt2" style="margin:0">Conta fechada. Obrigado!</p>
+          <p class="t-micro mt1">Volte sempre. Quer pedir em casa? O delivery é pelo mesmo link.</p>
+          <button class="bt2 sm mt3">Ver cardápio do delivery</button>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Conta vazia (mesa livre)</p>
+        <div class="vt" style="border-radius:1rem;padding:1.5rem 1rem;border:1px solid var(--border);text-align:center">
+          <i data-ico="receipt" data-tam="24"></i>
+          <p class="forte mt2" style="margin:0">Nada na conta ainda</p>
+          <p class="t-micro mt1">O que vocês pedirem aparece aqui, com o andamento da cozinha.</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Sem conexão ao enviar</p>
+        <div class="aviso2" data-tom="erro"><i data-ico="wifi-off" data-tam="18"></i><div><b>Não conseguimos enviar</b><p>Seu pedido continua aqui e <b>não</b> foi para a cozinha. Tente de novo ou chame o garçom.</p><button class="bt2 sm mt2">Tentar de novo</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Link fixo por mesa (<span class="mono">/:slug/m/:codigo</span>). Quem tirou foto do QR consegue pedir de casa numa conta já aberta (no modo “1º pedido confirma”). Aceito o risco: o item aparece “pelo QR · nome” para o garçom, cancelar é com PIN, e “Gerar QR novo” corta o link. Sem código rotativo nem localização.<br />
+      <strong>2.</strong> “Casa aberta” = há pelo menos um caixa aberto (<span class="mono">cash_sessions</span>), não o horário do delivery. Salão costuma ter horário diferente.<br />
+      <strong>3.</strong> Produto pausado aparece esmaecido (“Acabou por hoje”); produto oculto do cardápio não aparece. Não há produto “só delivery” ou “só salão” na v1.<br />
+      <strong>4.</strong> Sem moedas de fidelidade nem cupom na mesa: a conta pertence à mesa, não a um cliente logado.<br />
+      <strong>5.</strong> O cliente vê os itens de todos na mesa (é a mesma conta). Não há conta privada por pessoa.<br />
+      <strong>6.</strong> Nome guardado no aparelho por loja (<span class="mono">localStorage bandeja.mesa.nome</span>); na próxima conta, a folha vem preenchida.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

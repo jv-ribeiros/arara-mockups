@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Canais de venda" data-estado="revisao" data-rota="/integracoes" data-app="painel" data-indice="../index.html" />
+<title>Arara · Canais de venda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .canais { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .canal { display: flex; flex-direction: column; gap: .75rem; padding: 1rem; }
+  .canal .plat-ic { width: 2.75rem; height: 2.75rem; font-size: .875rem; }
+  .depara { display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr) auto; gap: .5rem .75rem; align-items: center; font-size: .8125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel · suplemento</p>
+  <h1 class="t-display mt2">Canais de venda</h1>
+  <p class="t-apoio mt2">
+    As integrações do Deliverus (iFood, 99Food, Rappi) trocadas pelos canais da moda: <strong>Mercado Livre, Shopee, Shein, Instagram e TikTok Shop</strong>.
+    O mecanismo é o mesmo: contratar, conectar a conta e sincronizar. A diferença é que aqui o que sincroniza é o <strong>estoque por variante</strong>.
+    Uma peça só pode ser vendida uma vez, então o saldo do balcão, da loja online e de todos os canais precisa ser um número só.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="integracoes" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Canais de venda</h1><span class="cresce"></span><span class="t-micro">Estoque sincronizado há 40 s</span></div>
+    <div class="conteudo coluna g4">
+      <div class="canais">
+        <section class="cartao canal">
+          <div class="linha g3"><span class="plat-ic" data-plat="ml">ML</span><div class="cresce"><p class="t-sub">Mercado Livre</p><p class="t-micro">lojaateliêlume · Mercado Líder</p></div><span class="selo" data-tom="ok"><span class="ponto"></span> Conectado</span></div>
+          <dl class="par"><dt>Anúncios</dt><dd>84 peças · 512 variantes</dd><dt>Novembro</dt><dd class="mono">41 vendas · 9.832,10</dd><dt>Tarifa média</dt><dd>16,5% + frete</dd></dl>
+          <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">3 anúncios pausados pelo ML: falta a tabela de medidas.</span></div></div>
+          <button class="btn btn-sm btn-contorno">Configurar</button>
+        </section>
+        <section class="cartao canal">
+          <div class="linha g3"><span class="plat-ic" data-plat="shopee">S</span><div class="cresce"><p class="t-sub">Shopee</p><p class="t-micro">ateliê.lume</p></div><span class="selo" data-tom="ok"><span class="ponto"></span> Conectado</span></div>
+          <dl class="par"><dt>Anúncios</dt><dd>52 peças · 290 variantes</dd><dt>Novembro</dt><dd class="mono">27 vendas · 3.904,60</dd><dt>Tarifa média</dt><dd>20%</dd></dl>
+          <button class="btn btn-sm btn-contorno">Configurar</button>
+        </section>
+        <section class="cartao canal">
+          <div class="linha g3"><span class="plat-ic" data-plat="instagram">IG</span><div class="cresce"><p class="t-sub">Instagram e Facebook</p><p class="t-micro">@ateliê.lume · 18,4 mil</p></div><span class="selo" data-tom="ok"><span class="ponto"></span> Conectado</span></div>
+          <dl class="par"><dt>Catálogo</dt><dd>186 peças marcáveis nos posts</dd><dt>Venda</dt><dd>leva para a loja online ou o WhatsApp</dd></dl>
+          <button class="btn btn-sm btn-contorno">Configurar</button>
+        </section>
+        <section class="cartao canal">
+          <div class="linha g3"><span class="plat-ic" data-plat="tiktok">TT</span><div class="cresce"><p class="t-sub">TikTok Shop</p><p class="t-micro">Venda dentro dos vídeos e lives</p></div><span class="selo" data-tom="neutro">Não contratado</span></div>
+          <p class="t-micro">R$ 49/mês · mesmo catálogo e estoque.</p>
+          <button class="btn btn-sm btn-primario">Contratar</button>
+        </section>
+        <section class="cartao canal">
+          <div class="linha g3"><span class="plat-ic" data-plat="shein">SH</span><div class="cresce"><p class="t-sub">Shein Marketplace</p><p class="t-micro">Precisa de aprovação da Shein</p></div><span class="selo" data-tom="neutro">Não contratado</span></div>
+          <p class="t-micro">R$ 49/mês · a Shein aprova a loja antes.</p>
+          <button class="btn btn-sm btn-contorno">Saber mais</button>
+        </section>
+        <section class="cartao canal" style="opacity:.6" title="Disponível no plano Max">
+          <div class="linha g3"><span class="plat-ic" data-plat="nuvemshop">N</span><div class="cresce"><p class="t-sub">Nuvemshop</p><p class="t-micro">Para quem já tem loja lá e quer manter</p></div><span class="selo" data-tom="neutro"><i data-ico="lock" data-tam="11"></i> Plano Max</span></div>
+          <p class="t-micro">Sincroniza estoque e pedidos com uma loja Nuvemshop existente.</p>
+        </section>
+      </div>
+
+      <section class="cartao">
+        <div class="cartao-cab"><div><p class="t-sub">Mercado Livre · de-para de tamanho e cor</p><p class="t-micro">O ML tem tabela própria de cores e de tamanhos por categoria. Uma vez feito, vale para todas as peças.</p></div></div>
+        <div class="cartao-corpo">
+          <div class="depara">
+            <span class="t-legenda">NA LOJA</span><span></span><span class="t-legenda">NO MERCADO LIVRE</span><span></span>
+            <span class="linha g2"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia</span><i data-ico="arrow-right" data-tam="14" class="sutil"></i><span>Bege</span><span class="selo" data-tom="ok">ok</span>
+            <span class="linha g2"><span class="amostra" style="--amostra:#6B6B3A"></span> Verde oliva</span><i data-ico="arrow-right" data-tam="14" class="sutil"></i><span>Verde-militar</span><span class="selo" data-tom="ok">ok</span>
+            <span class="linha g2"><span class="amostra" style="--amostra:#B5573A"></span> Terracota</span><i data-ico="arrow-right" data-tam="14" class="sutil"></i><select class="entrada" style="height:1.875rem"><option>Escolha…</option><option>Laranja</option><option>Marrom</option></select><span class="selo" data-tom="alerta">falta</span>
+            <span>Numeração 34–46</span><i data-ico="arrow-right" data-tam="14" class="sutil"></i><span>Tabela BR feminina · 34 a 46</span><span class="selo" data-tom="ok">ok</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Saldo único: venda em qualquer canal baixa o mesmo estoque e empurra o novo saldo para os outros canais em segundos (fila <span class="mono">jobs</span> do Deliverus).</li>
+      <li>Reserva de segurança por variante (padrão 1 peça) fica fora dos marketplaces, para evitar vender a última duas vezes.</li>
+      <li>Preço por canal opcional (ex.: +12% no ML para cobrir a tarifa).</li>
+      <li>Ordem de construção sugerida: Mercado Livre → Instagram (catálogo) → Shopee → TikTok/Shein.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

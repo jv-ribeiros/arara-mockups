@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · configuração da empresa" data-estado="construido" data-rota="/estoque/configurar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Estoque · configuração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .bloco { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .bloco:first-of-type { border-top: 0; }
+  .opcao { display: flex; gap: .75rem; align-items: flex-start; border: 1.5px solid var(--border); border-radius: var(--radius); padding: .75rem .875rem; }
+  .opcao[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 5%, transparent); }
+  .opcao .marca { width: 1rem; height: 1rem; border-radius: 99px; border: 2px solid var(--border); flex: none; margin-top: .125rem; }
+  .opcao[aria-checked="true"] .marca { border: 5px solid var(--primary); }
+  .opcao b { display: block; font-size: .875rem; } .opcao small { font-size: .75rem; color: var(--muted-foreground); }
+  .canais { display: grid; grid-template-columns: 10rem repeat(3, minmax(0, 1fr)); gap: .375rem .5rem; align-items: center; font-size: .8125rem; }
+  .canais .h { font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .04em; }
+  .canais button { height: 2.25rem; border: 1.5px solid var(--border); border-radius: .625rem; background: var(--card); font: inherit; font-weight: 600; font-size: .75rem; }
+  .canais button[aria-pressed="true"] { border-color: var(--primary); color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--card)); }
+  .etq { width: 14rem; border: 1px dashed #999; background: white; color: #111; font-family: var(--fonte-mono); font-size: .6875rem; line-height: 1.45; padding: .625rem .75rem; }
+  .etq .bar { height: 1.75rem; margin-top: .375rem; background: repeating-linear-gradient(90deg, #111 0 2px, white 2px 3px, #111 3px 4px, white 4px 7px, #111 7px 10px, white 10px 11px); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §21.0–21.2</p>
+  <h1 class="t-display mt2">Estoque · configuração da empresa</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    O comportamento do estoque é decisão de cada empresa, não do sistema: <strong>quando a venda baixa</strong> (por canal), se o estoque pode ficar
+    negativo, se o produto se desliga quando o insumo acaba, como se custeia e quem pode o quê. Fica em Estoque → Configurar e vale para a loja toda.
+    <a href="estoque.html">← painel</a>
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Estoque</h1><span class="cresce"></span><button class="btn btn-sm btn-primario">Salvar</button></div>
+    <div class="conteudo">
+      <nav class="fin-abas mb4"><a>Painel</a><a>Insumos</a><a>Fichas técnicas</a><a>Operação</a><a>Compras</a><a>Fiscal</a><a>Inventário</a><a>Relatórios</a><a aria-current="page">Configurar</a></nav>
+
+      <section class="bloco">
+        <div><p class="t-sub">Quando a venda baixa o estoque</p><p class="t-micro mt1">Por canal. Muda o que o estoque mostra durante o dia; no fim do mês, com tudo fechado, dá o mesmo.</p></div>
+        <div class="coluna g3">
+          <!-- Três momentos possíveis. Emissão só faz sentido com NFC-e ligada; venda sem nota cai no fechamento. -->
+          <div class="canais">
+            <span></span><span class="h">Produção</span><span class="h">Fechamento</span><span class="h">Emissão da nota</span>
+            <span>Salão</span><button aria-pressed="true">Rodada enviada</button><button>Conta fechada</button><button>NFC-e autorizada</button>
+            <span>Delivery próprio</span><button aria-pressed="true">Pedido aceito</button><button>Pedido concluído</button><button>NFC-e autorizada</button>
+            <span>Plataformas</span><button aria-pressed="true">Pedido aceito</button><button>Pedido concluído</button><button disabled title="Pedido de plataforma não emite NFC-e pela loja">—</button>
+            <span>Balcão</span><button>Pedido aceito</button><button aria-pressed="true">Pagou</button><button>NFC-e autorizada</button>
+          </div>
+          <div class="g3">
+            <div class="aviso" data-tom="neutro"><i data-ico="chef-hat" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Produção</span><span class="aviso-texto">O estoque acompanha a cozinha em tempo real. Cancelar depois de enviado pergunta: foi feito (perda) ou não (estorna)?</span></div></div>
+            <div class="aviso" data-tom="neutro"><i data-ico="receipt" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Fechamento</span><span class="aviso-texto">Só o que foi vendido de fato. Conta aberta não baixa até fechar.</span></div></div>
+            <div class="aviso" data-tom="neutro"><i data-ico="file-text" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Emissão</span><span class="aviso-texto">Bate com o fiscal. Venda sem NFC-e baixa no fechamento, marcada “sem nota”.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div><p class="t-sub">Estoque negativo</p><p class="t-micro mt1">A venda nunca é bloqueada por estoque. Isto vale para as operações do estoque.</p></div>
+        <div class="coluna g2">
+          <label class="opcao" aria-checked="true"><span class="marca"></span><span><b>Permitir e avisar</b><small>Saldo negativo vira alerta no painel (entrada não lançada ou contagem errada). Recomendado para começar.</small></span></label>
+          <label class="opcao"><span class="marca"></span><span><b>Bloquear operações que deixariam negativo</b><small>Transferência, perda e produção sem saldo são recusadas com o motivo. Recebimento e contagem continuam livres.</small></span></label>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div><p class="t-sub">Quando um insumo acaba</p></div>
+        <div class="coluna g2">
+          <label class="chk"><span class="chave"></span><span>Desligar sozinho os produtos que dependem dele<br /><span class="t-micro">Some do cardápio e aparece “acabou” no PDV; religa na próxima entrada. Dá para ligar só em alguns insumos (na ficha do insumo).</span></span></label>
+          <label class="chk"><span class="chave" aria-checked="true"></span><span>Avisar o gerente no WhatsApp quando passar do ponto de pedido</span></label>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div><p class="t-sub">Custo e CMV</p><p class="t-micro mt1">O CMV da DRE vem sempre daqui.</p></div>
+        <div class="coluna g3">
+          <div class="linha g3">
+            <label class="campo"><span class="campo-rotulo">Método de custo</span><div class="segmentado"><button aria-pressed="true">Custo médio</button><button>Último custo</button></div></label>
+            <label class="campo"><span class="campo-rotulo">Meta de CMV</span><div class="entrada-prefixo"><input class="entrada num" style="text-align:left;width:6rem" value="32" /><span>%</span></div></label>
+            <label class="campo"><span class="campo-rotulo">Tolerância de contagem</span><div class="entrada-prefixo"><input class="entrada num" style="text-align:left;width:6rem" value="5" /><span>%</span></div></label>
+          </div>
+          <label class="chk"><span class="chave" aria-checked="true"></span><span>Custo de entrada pela nota: valor + IPI + ST + frete − desconto − créditos recuperáveis<br /><span class="t-micro">Empresa do Simples não recupera crédito: o custo é o valor cheio.</span></span></label>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div><p class="t-sub">Locais</p></div>
+        <div class="linha g2 quebra">
+          <span class="st" data-tom="neutro">Depósito · principal</span><span class="st" data-tom="neutro">Câmara fria</span><span class="st" data-tom="neutro">Cozinha · setor Cozinha</span><span class="st" data-tom="neutro">Bar · setor Bar</span>
+          <button class="btn btn-sm btn-fantasma" style="color:var(--primary)"><i data-ico="plus" data-tam="13"></i> Local</button>
+          <p class="t-micro" style="width:100%;margin:.25rem 0 0">Cada setor de produção baixa do seu local; o que não tem local baixa do principal.</p>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div><p class="t-sub">Códigos e etiquetas</p><p class="t-micro mt1">Para bipar em todo lugar.</p></div>
+        <div class="linha g4" style="align-items:flex-start;flex-wrap:wrap">
+          <div class="coluna g2" style="max-width:24rem">
+            <label class="chk"><span class="chave" aria-checked="true"></span> Leitor de código de barras nas telas de operação</label>
+            <label class="chk"><span class="chave" aria-checked="true"></span> Código interno para insumos sem GTIN (prefixo 2 + código)</label>
+            <label class="chk"><span class="chave" aria-checked="true"></span> Imprimir etiqueta ao produzir preparo e ao abrir lote</label>
+            <label class="campo"><span class="campo-rotulo">Impressora das etiquetas</span><select class="entrada"><option>Cozinha · térmica 58 mm</option></select></label>
+          </div>
+          <!-- Etiqueta de manipulação: o que a vigilância sanitária pede + o código que se bipa depois. -->
+          <div class="etq"><b>MASSA DE PIZZA G</b><br />Produzido: 09/11 15:20<br />Validade: <b>12/11 15:20</b><br />Lote L-1109-03 · Câmara fria<br />Resp.: Paulo<div class="bar"></div><div style="text-align:center">2 0004521 109035</div></div>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <div><p class="t-sub">Quem pode o quê</p></div>
+        <div class="cartao" style="overflow:hidden">
+          <table class="tab-fin">
+            <thead><tr><th></th><th>Dono</th><th>Gerente</th><th>Cozinha</th><th>Caixa</th><th>Garçom</th></tr></thead>
+            <tbody>
+              <tr><td>Receber mercadoria</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+              <tr><td>Produzir e transferir</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+              <tr><td>Registrar perda</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+              <tr><td>Contar</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+              <tr><td>Fechar contagem e ajustar</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Ver custos e CMV</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><td>Notas de entrada (fiscal)</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> <span class="mono">stock_settings</span> por loja: momento da baixa por canal (<span class="mono">production|close|fiscal</span>), negativo (<span class="mono">allow|block_ops</span>), método de custo, metas e tolerâncias, impressora de etiquetas. Novo papel “Cozinha” na equipe.<br />
+      <strong>2.</strong> Trocar o momento da baixa vale daqui para a frente; o que já baixou fica.<br />
+      <strong>3.</strong> Etiqueta sai na térmica pelo Deliverus Print (mesmo caminho das comandas); código do lote em EAN-13 interno (prefixo 2), legível pelo mesmo leitor.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

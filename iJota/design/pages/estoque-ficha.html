@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · ficha técnica, preparos e engenharia de cardápio" data-estado="aprovado" data-rota="/estoque/fichas · /cardapio/produtos/:id › Ficha técnica" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Estoque · ficha técnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .ft td input.entrada { height: 2rem; }
+  .total-ft { display: flex; gap: 1.5rem; align-items: baseline; padding: .75rem 1rem; border-top: 1px solid var(--border); background: var(--muted); font-size: .8125rem; }
+  .total-ft b { font-family: var(--fonte-mono); font-size: 1.125rem; }
+  /* Engenharia de cardápio: popularidade no eixo X, margem em R$ no Y, as médias cortam em quatro. */
+  .quad { position: relative; height: 22rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card);
+          background-image: linear-gradient(var(--border), var(--border)), linear-gradient(var(--border), var(--border));
+          background-size: 1px 100%, 100% 1px; background-position: 50% 0, 0 50%; background-repeat: no-repeat; }
+  .quad .q { position: absolute; font-size: .6875rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: .5rem .625rem; }
+  .quad .ponto { position: absolute; transform: translate(-50%, 50%); display: flex; align-items: center; gap: .3125rem; font-size: .6875rem; font-weight: 600; white-space: nowrap; }
+  .quad .ponto i { width: .75rem; height: .75rem; border-radius: 99px; background: var(--c); box-shadow: 0 0 0 2px var(--card); }
+  .eixo { font-size: .625rem; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §21.2 · 2 de 4</p>
+  <h1 class="t-display mt2">Estoque · ficha técnica, preparos e engenharia de cardápio</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    A ficha mora <strong>no próprio produto</strong> (aba “Ficha técnica” do editor) e em cada <strong>item de complemento</strong>: pizza é base + sabor, e
+    meia a meia baixa metade de cada sabor. O custo do prato acompanha o preço dos insumos todo dia; o prato que passa da meta de CMV aparece em alerta.
+    <a href="estoque.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= Ficha do produto ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="produtos"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Pizza Grande (8 fatias)</h1><span class="cresce"></span><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Dados e preço</a><a>Complementos</a><a aria-current="page">Ficha técnica</a><a>Fiscal</a></nav>
+      <div class="g2">
+        <div class="coluna g4">
+          <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Base · vai em toda Pizza Grande</p><span class="t-micro">os sabores somam a ficha deles</span></div>
+            <table class="tab-fin ft">
+              <thead><tr><th>Insumo ou preparo</th><th class="num">Quantidade</th><th class="num">Fator</th><th class="num">Custo</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><b>Massa de pizza G</b> <span class="selo" data-tom="roxo" style="font-size:.5625rem">preparo</span></td><td class="num"><input class="entrada num" style="width:5rem" value="1" /> un</td><td class="num">—</td><td class="num">1,62</td><td><i data-ico="x" data-tam="14"></i></td></tr>
+                <tr><td><b>Molho de tomate da casa</b> <span class="selo" data-tom="roxo" style="font-size:.5625rem">preparo</span></td><td class="num"><input class="entrada num" style="width:5rem" value="120" /> g</td><td class="num">—</td><td class="num">1,68</td><td><i data-ico="x" data-tam="14"></i></td></tr>
+                <tr><td><b>Caixa de pizza G</b><small>só no delivery e retirada</small></td><td class="num"><input class="entrada num" style="width:5rem" value="1" /> un</td><td class="num">—</td><td class="num">1,85</td><td><i data-ico="x" data-tam="14"></i></td></tr>
+                <tr><td><b>Orégano</b></td><td class="num"><input class="entrada num" style="width:5rem" value="2" /> g</td><td class="num">—</td><td class="num">0,08</td><td><i data-ico="x" data-tam="14"></i></td></tr>
+              </tbody>
+            </table>
+            <div style="padding:.5rem 1rem"><div class="busca"><i data-ico="search" data-tam="14"></i><input class="entrada" style="padding-left:2rem;height:2.25rem" placeholder="Adicionar insumo ou preparo…" /></div></div>
+            <div class="total-ft"><span>Custo da base <b>5,23</b></span><span class="t-micro">sem a caixa no salão: 3,38</span></div>
+          </div>
+
+          <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Sabores (grupo “Sabores pizza G”)</p><span class="t-micro">ficha da pizza inteira de cada sabor · meia = metade</span></div>
+            <table class="tab-fin">
+              <thead><tr><th>Sabor</th><th>Ficha</th><th class="num">Custo sabor</th><th class="num">Preço</th><th class="num">Custo pizza</th><th class="num">CMV</th></tr></thead>
+              <tbody>
+                <tr style="background:color-mix(in oklch, var(--primary) 5%, transparent)"><td><b>Calabresa</b></td><td class="t-micro">calabresa 120 g · mussarela 180 g · cebola roxa 40 g (×1,10) · azeitona 15 g</td><td class="num">9,28</td><td class="num">48,00</td><td class="num">14,51</td><td class="num">30,2%</td></tr>
+                <tr><td><b>Portuguesa</b></td><td class="t-micro">presunto 100 g · mussarela 180 g · ovo 1 · cebola 30 g · ervilha 30 g · azeitona 10 g</td><td class="num">10,34</td><td class="num">52,00</td><td class="num">15,57</td><td class="num">29,9%</td></tr>
+                <tr class="alerta"><td><b>Margherita</b></td><td class="t-micro">mussarela 260 g · tomate 100 g · manjericão 4 g · parmesão 20 g</td><td class="num">11,02</td><td class="num">45,00</td><td class="num">16,25</td><td class="num ale">36,1%</td></tr>
+                <tr><td><b>Camarão</b></td><td class="t-micro">camarão 150 g · catupiry 80 g · mussarela 120 g</td><td class="num">18,64</td><td class="num">69,00</td><td class="num">23,87</td><td class="num">34,6%</td></tr>
+                <tr class="erro"><td><b>Frango com catupiry</b></td><td class="t-micro neg">sem ficha · não baixa estoque</td><td class="num">—</td><td class="num">49,00</td><td class="num">—</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="coluna g4">
+          <!-- Simulador: o dono vê o custo real de uma escolha comum (meia a meia, com borda) e a margem que sobra. -->
+          <div class="cartao"><div class="cartao-cab"><p class="t-sub">Simular um pedido</p></div>
+            <div class="cartao-corpo coluna g2" style="padding-top:0">
+              <div class="linha g2 quebra t-micro"><span class="st" data-tom="info">½ Calabresa</span><span class="st" data-tom="info">½ Portuguesa</span><span class="st" data-tom="info">Borda catupiry</span><span class="st" data-tom="neutro">Delivery</span></div>
+              <table class="tab-fin"><tbody>
+                <tr><td>Base</td><td class="num">5,23</td></tr>
+                <tr><td>½ Calabresa</td><td class="num">4,64</td></tr>
+                <tr><td>½ Portuguesa</td><td class="num">5,17</td></tr>
+                <tr><td>Borda catupiry · 90 g</td><td class="num">2,61</td></tr>
+                <tr class="total"><td>Custo</td><td class="num">17,65</td></tr>
+                <tr><td>Preço (vale o mais caro 52,00 + borda 9,00)</td><td class="num">61,00</td></tr>
+                <tr><td><b>CMV</b></td><td class="num"><b>28,9%</b></td></tr>
+                <tr><td>Margem antes de taxas</td><td class="num pos">43,35</td></tr>
+              </tbody></table>
+            </div></div>
+          <div class="cartao"><div class="cartao-cab"><p class="t-sub">Preço sugerido</p></div>
+            <div class="cartao-corpo coluna g2" style="padding-top:0">
+              <p class="t-micro" style="margin:0">Meta de CMV da loja: <b>32%</b>. Para a Margherita voltar à meta: <b>R$ 50,80</b> (hoje 45,00) — ou mussarela 200 g.</p>
+              <div class="linha g2"><button class="btn btn-sm btn-contorno">Aplicar 50,90</button><button class="btn btn-sm btn-fantasma">Ajustar a ficha</button></div>
+            </div></div>
+          <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Como a venda baixa</span><span class="aviso-texto">Pizza G ½ Calabresa ½ Portuguesa no delivery baixa: 1 massa G, 120 g de molho, 1 caixa G, 2 g de orégano, 60 g de calabresa, 180 g de mussarela, 50 g de presunto, ½ ovo… e a borda. Brinde também baixa.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Preparo ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Preparo · Massa de pizza G</h2>
+  <div class="g2 mt3">
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Receita</p><span class="t-micro">rende <b>12 bolas</b> de 360 g · validade 3 dias na câmara fria</span></div>
+      <table class="tab-fin">
+        <thead><tr><th>Insumo</th><th class="num">Quantidade</th><th class="num">Custo</th></tr></thead>
+        <tbody>
+          <tr><td>Farinha de trigo</td><td class="num">3.500 g</td><td class="num">12,46</td></tr>
+          <tr><td>Fermento biológico seco</td><td class="num">35 g</td><td class="num">2,10</td></tr>
+          <tr><td>Sal</td><td class="num">70 g</td><td class="num">0,14</td></tr>
+          <tr><td>Azeite</td><td class="num">120 ml</td><td class="num">4,56</td></tr>
+          <tr><td>Açúcar</td><td class="num">40 g</td><td class="num">0,18</td></tr>
+          <tr><td>Água</td><td class="num">2.100 ml</td><td class="num">—</td></tr>
+          <tr class="total"><td>Receita · 12 bolas</td><td class="num"></td><td class="num">19,44 · 1,62/bola</td></tr>
+        </tbody>
+      </table></div>
+    <div class="coluna g3">
+      <div class="aviso" data-tom="neutro"><i data-ico="chef-hat" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Preparo entra pela produção</span><span class="aviso-texto">“Produzir 2 receitas” baixa 7 kg de farinha, 70 g de fermento… e entra 24 bolas G na câmara fria com custo 1,62. A venda baixa a bola, não a farinha.</span></div></div>
+      <div class="aviso" data-tom="info"><i data-ico="layers" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Usado em</span><span class="aviso-texto">Pizza Grande, Calzone, Pão de alho G. Mudou a receita: as três fichas recalculam.</span></div></div>
+      <label class="chk"><span class="chave"></span> Sem controle de produção: baixar os insumos direto na venda</label>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Engenharia de cardápio ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Engenharia de cardápio · outubro</h2>
+  <p class="t-micro" style="max-width:60rem">Cada prato pela popularidade (quantos vendeu) e pela margem em R$ (preço − custo da ficha). As linhas cortam na média. Diz o que destacar, o que reprecificar e o que tirar.</p>
+  <div class="g2 mt3">
+    <div>
+      <div class="quad">
+        <span class="q" style="top:0;right:0;color:var(--ok)">★ Estrela · manter e destacar</span>
+        <span class="q" style="top:0;left:0;color:var(--info)">Quebra-cabeça · divulgar</span>
+        <span class="q" style="bottom:0;right:0;color:var(--alerta)">Burro de carga · reprecificar</span>
+        <span class="q" style="bottom:0;left:0;color:var(--erro)">Abacaxi · tirar ou refazer</span>
+        <span class="ponto" style="left:78%;bottom:74%;--c:var(--ok)"><i></i> Calabresa</span>
+        <span class="ponto" style="left:66%;bottom:63%;--c:var(--ok)"><i></i> Portuguesa</span>
+        <span class="ponto" style="left:58%;bottom:56%;--c:var(--ok)"><i></i> Frango c/ catupiry</span>
+        <span class="ponto" style="left:84%;bottom:30%;--c:var(--alerta)"><i></i> Margherita</span>
+        <span class="ponto" style="left:70%;bottom:22%;--c:var(--alerta)"><i></i> Mussarela</span>
+        <span class="ponto" style="left:22%;bottom:86%;--c:var(--info)"><i></i> Camarão</span>
+        <span class="ponto" style="left:30%;bottom:68%;--c:var(--info)"><i></i> Brigadeiro (doce)</span>
+        <span class="ponto" style="left:18%;bottom:24%;--c:var(--erro)"><i></i> Isca de frango</span>
+        <span class="ponto" style="left:34%;bottom:14%;--c:var(--erro)"><i></i> Pão de alho</span>
+      </div>
+      <div class="linha entre eixo mt1"><span>← vende pouco</span><span>popularidade</span><span>vende muito →</span></div>
+    </div>
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">O que fazer</p></div>
+      <table class="tab-fin">
+        <thead><tr><th>Prato</th><th class="num">Vendeu</th><th class="num">Margem</th><th>Sugestão</th></tr></thead>
+        <tbody>
+          <tr><td><b>Margherita</b></td><td class="num">214</td><td class="num">28,75</td><td class="t-micro">vende muito com margem baixa: subir para 50,90 ou ficha com 200 g de mussarela</td></tr>
+          <tr><td><b>Camarão</b></td><td class="num">38</td><td class="num">45,13</td><td class="t-micro">margem alta e pouca venda: foto melhor, destaque no cardápio, cupom de 1ª compra</td></tr>
+          <tr><td><b>Isca de frango</b></td><td class="num">29</td><td class="num">14,20</td><td class="t-micro">vende pouco e dá pouco: tirar ou virar combo</td></tr>
+          <tr><td><b>Calabresa</b></td><td class="num">268</td><td class="num">33,49</td><td class="t-micro">estrela: manter preço e ficha, foto no topo</td></tr>
+        </tbody>
+      </table></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tabelas: <span class="mono">recipes</span> (de produto, de item de complemento ou de preparo; rendimento) e <span class="mono">recipe_lines</span> (insumo ou preparo, quantidade em unidade de uso, fator de correção, “só no delivery/retirada”).<br />
+      <strong>2.</strong> Ficha do sabor é da pizza inteira; a venda multiplica pela fração que o grupo dá a cada sabor (½, ⅓). Grupo de quantidade multiplica pela quantidade escolhida. “Vale o mais caro” mexe só no preço, nunca na ficha.<br />
+      <strong>3.</strong> Linha “só no delivery/retirada” (caixa, sachê, talher) não baixa no salão.<br />
+      <strong>4.</strong> Custo do prato usa o custo médio atual; o histórico guarda o custo da venda no dia (para o CMV teórico do período não mudar depois).<br />
+      <strong>5.</strong> Engenharia de cardápio: popularidade = quantidade vendida; margem = preço médio praticado − custo da ficha; corte na média do grupo (pizzas comparam com pizzas).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

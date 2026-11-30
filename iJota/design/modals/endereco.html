@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Novo endereço" data-estado="construido" data-rota="/:slug/sacola?endereco=novo" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Novo endereço</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .bairros2 { border: 1px solid var(--vt-linha); border-radius: .875rem; overflow: hidden; margin-top: .5rem; }
+  .bairro2 { display: flex; align-items: center; gap: .75rem; padding: .75rem .875rem; width: 100%; background: var(--vt-sup); border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .bairro2 + .bairro2 { border-top: 1px solid var(--vt-linha); }
+  .bairro2 .tx { font-size: .75rem; color: var(--muted-foreground); text-align: right; font-variant-numeric: tabular-nums; }
+  .bairro2 .tx b { display: block; color: var(--foreground); font-size: .8125rem; }
+  .bairro2[aria-selected="true"] { background: var(--loja-muted); }
+  .rot { display: flex; gap: .5rem; }
+  .rot button { flex: 1; height: 2.5rem; border-radius: .75rem; border: 1.5px solid var(--vt-linha); background: var(--vt-sup); font: inherit; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: .375rem; cursor: pointer; color: inherit; }
+  .rot button[aria-pressed="true"] { border-color: var(--loja); background: var(--loja-muted); color: var(--foreground); }
+  .ctx { width: 22rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Novo endereço</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    O ponto que mais gerava taxa errada: o cliente digitava “A. Vermelha” e a taxa não batia. Aqui o
+    <strong>bairro vem primeiro e é escolhido de uma lista</strong> montada das zonas, com taxa e prazo ao lado.
+    O CEP é opcional e só preenche a rua.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · escolhendo o bairro</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt fundo-folha" style="background:oklch(15% 0.01 270 / .5)">
+        <div class="folha2">
+          <div class="alca"></div>
+          <div class="folha-cab"><h2>Novo endereço</h2><button class="fecha"><i data-ico="x" data-tam="16"></i></button></div>
+          <div class="coluna g4" style="padding:.25rem 1.25rem 1.25rem">
+            <!-- Bairro primeiro: decide se entrega e quanto custa. Não faz sentido preencher a rua e descobrir no fim. -->
+            <div class="campo2"><span>Bairro *</span>
+              <div class="busca2" style="margin:0"><i data-ico="search" data-tam="16"></i><input value="ver" placeholder="Procure seu bairro" style="height:3rem" /></div>
+              <div class="bairros2">
+                <button class="bairro2" aria-selected="true"><span class="ctl radio" style="border-color:var(--loja);background:var(--loja);box-shadow:inset 0 0 0 4px var(--vt-sup)"></span><span class="cresce forte">Água Vermelha</span><span class="tx"><b>R$ 8,00</b>40–60 min</span></button>
+                <button class="bairro2"><span class="ctl radio"></span><span class="cresce">Vila Verde</span><span class="tx"><b>R$ 8,00</b>40–60 min</span></button>
+                <button class="bairro2" style="color:var(--muted-foreground)"><span class="ctl radio"></span><span class="cresce">Meu bairro não está na lista</span><span class="tx"><b>R$ 12,00</b>50–70 min</span></button>
+              </div>
+            </div>
+            <div class="linha g2" style="align-items:flex-end">
+              <label class="campo2" style="width:9.5rem"><span>CEP</span><input value="35570-150" inputmode="numeric" /></label>
+              <span class="t-micro" style="padding-bottom:.875rem">opcional · preenche a rua</span>
+            </div>
+            <label class="campo2"><span>Rua *</span><input value="Av. Dr. Arnaldo de Senna" /></label>
+            <div class="linha g2">
+              <label class="campo2" style="width:7rem"><span>Número *</span><input value="1210" inputmode="numeric" /></label>
+              <label class="campo2 cresce"><span>Complemento</span><input placeholder="Apto, bloco, casa" /></label>
+            </div>
+            <label class="campo2"><span>Ponto de referência</span><input value="Portão azul, ao lado da padaria" /></label>
+            <p class="t-micro" style="margin:-.25rem 0 0">Formiga/MG</p>
+            <div class="campo2"><span>Salvar como</span>
+              <div class="rot"><button><i data-ico="store" data-tam="15"></i> Casa</button><button aria-pressed="true"><i data-ico="layers" data-tam="15"></i> Trabalho</button><button><i data-ico="map-pin" data-tam="15"></i> Outro</button></div>
+            </div>
+          </div>
+          <div class="acao-fixa"><button class="cta"><span>Usar este endereço</span><span class="t">entrega R$ 8,00</span></button></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="coluna g3 ctx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <p class="t-micro forte" style="margin:0">Estados</p>
+      <!-- O bairro escolhido manda. Avisa, não troca sozinho. -->
+      <div class="aviso2" data-tom="alerta"><i data-ico="info" data-tam="18"></i><div><b>Confira o bairro</b><p>O CEP 35570-000 é do Centro, mas você escolheu Água Vermelha. É o bairro que define a taxa.</p></div></div>
+      <div class="aviso2" data-tom="neutro"><i data-ico="store" data-tam="18"></i><div><b>Loja sem zona padrão</b><p>“Meu bairro não está na lista” vira: “Não entregamos em outros bairros” com o botão Retirar na loja.</p></div></div>
+      <div class="aviso2" data-tom="neutro"><i data-ico="search" data-tam="18"></i><div><b>CEP não encontrado</b><p>Sem bloqueio: “Não achamos esse CEP. Preencha a rua.”</p></div></div>
+      <div class="vt" style="border-radius:1rem;padding:1rem;border:1px solid var(--border);background:var(--vt-sup)">
+        <p class="t-micro forte" style="margin:0 0 .5rem">Botão diz o que falta, em ordem</p>
+        <button class="cta centro" style="width:100%" aria-disabled="true">Escolha o bairro</button>
+        <p class="t-micro mt2">bairro → rua → número</p>
+      </div>
+      <div class="aviso2" data-tom="info"><i data-ico="user" data-tam="18"></i><div><b>Sem login</b><p>O endereço vale para este pedido e fica lembrado neste aparelho. “Salvar como” some.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> A lista é a união de <span class="mono">zones[].neighborhoods</span>. “Não está na lista” grava o nome digitado e cai na zona padrão no servidor.<br />
+      <strong>2.</strong> CEP pelo ViaCEP, direto do navegador. Cidade e UF vêm do CEP ou, sem CEP, do endereço da loja.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

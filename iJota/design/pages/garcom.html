@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · App do garçom" data-estado="construido" data-rota="/garcom" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · App do garçom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .g-cab { position: sticky; top: 0; z-index: 2; background: var(--card); border-bottom: 1px solid var(--border); padding: .75rem 1rem; display: flex; align-items: center; gap: .625rem; }
+  .g-corpo { padding: .875rem 1rem 6rem; }
+  .g-pe { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--border); padding: .75rem 1rem; display: flex; gap: .5rem; }
+  .g-mapa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .g-mapa .mesa { min-height: 5.5rem; padding: .5rem .625rem; }
+  .g-mapa .mesa-num { font-size: 1.375rem; }
+  .g-mapa .mesa-total { font-size: .8125rem; }
+  .g-toque { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .g-toque .toque { min-height: 5rem; }
+  .notif { margin: .75rem; border-radius: 1rem; background: oklch(22% 0.02 270); color: white; padding: .75rem .875rem; display: flex; gap: .625rem; align-items: center; box-shadow: var(--sombra-lg); }
+  .notif .ic { width: 2.25rem; height: 2.25rem; border-radius: .625rem; display: grid; place-items: center; background: var(--ok); flex: none; }
+  .g-tab { display: flex; border-top: 1px solid var(--border); position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); }
+  .g-tab a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .125rem; padding: .5rem 0 .625rem; font-size: .6875rem; font-weight: 600; color: var(--muted-foreground); position: relative; }
+  .g-tab a[aria-current] { color: var(--primary); }
+  .g-tab .cont { position: absolute; top: .25rem; left: 55%; background: var(--erro); color: white; border-radius: 99px; font-size: .625rem; padding: 0 .3rem; font-family: var(--fonte-mono); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">PDV · apps/manager · celular do garçom</p>
+  <h1 class="t-display mt2">App do garçom</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    A mesma conta do PDV numa tela de bolso. O garçom anota na mesa, <strong>envia direto para a cozinha</strong> e é avisado quando o prato fica pronto.
+    Ele não recebe pagamento: pede a pré-conta e o caixa recebe. É uma rota do painel (<span class="mono">/garcom</span>) instalável como PWA, e o login é pelo
+    PIN de 4 dígitos depois que o aparelho foi ligado à loja uma vez por um gerente.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <div class="mk-grade">
+
+    <!-- 1. Entrar com PIN -->
+    <div>
+      <div class="mk-celular"><div class="mk-tela" style="background:var(--card)">
+        <div class="coluna g4" style="padding:3rem 1.5rem;align-items:center;text-align:center">
+          <div class="mini-logo" style="background:#E4572E;color:white">PD</div>
+          <div><p class="t-titulo">Pizzaria Demo</p><p class="t-micro">Aparelho “Celular salão 2”</p></div>
+          <div class="linha g2 quebra" style="justify-content:center">
+            <button class="btn btn-primario"><span class="avatar" style="width:1.5rem;height:1.5rem;font-size:.5625rem">DI</span> Diego</button>
+            <button class="btn btn-contorno">Bianca</button><button class="btn btn-contorno">Tiago</button>
+          </div>
+          <div class="pin"><span class="cheio"></span><span class="cheio"></span><span class="atual"></span><span></span></div>
+          <div class="teclado" style="width:100%"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button></button><button>0</button><button><i data-ico="arrow-left" data-tam="18"></i></button></div>
+        </div>
+      </div></div>
+      <p class="mk-legenda">Entrar: escolher o nome e digitar o PIN. A sessão cai após 12 h ou ao trocar de garçom.</p>
+    </div>
+
+    <!-- 2. Minhas mesas -->
+    <div>
+      <div class="mk-celular"><div class="mk-tela" style="background:var(--muted)">
+        <!-- Aviso de pronto no topo: a razão número 1 de o garçom olhar o celular. -->
+        <div class="notif"><span class="ic"><i data-ico="chef-hat" data-tam="18"></i></span><span class="cresce"><b>Mesa 7 · Pizza Grande pronta</b><br /><span style="opacity:.7;font-size:.75rem">no passe há 1 min</span></span><button class="btn btn-sm" style="background:white;color:#111">Servi</button></div>
+        <div class="g-corpo" style="padding-top:.25rem">
+          <div class="linha entre"><p class="t-titulo">Minhas mesas</p><div class="segmentado"><button aria-pressed="true">Minhas</button><button>Todas</button></div></div>
+          <div class="g-mapa mt3">
+            <a class="mesa" data-tom="info"><span class="selo mesa-flag" data-tom="ok" style="font-size:.625rem"><i data-ico="chef-hat" data-tam="10"></i> 1</span><span class="mesa-num">5</span><span class="mesa-meta">6 · 35 min</span><span class="mesa-total">246,10</span></a>
+            <a class="mesa" data-tom="info" href="#conta"><span class="selo mesa-flag" data-tom="ok" style="font-size:.625rem"><i data-ico="chef-hat" data-tam="10"></i> 1</span><span class="mesa-num">7</span><span class="mesa-meta">4 · 49 min</span><span class="mesa-total">187,66</span></a>
+            <a class="mesa" data-tom="info"><span class="mesa-num">12</span><span class="mesa-meta">2 · 4 min</span><span class="mesa-total" style="font-family:inherit;font-weight:500;color:var(--muted-foreground)">vazia</span></a>
+          </div>
+          <p class="area-titulo mt4" style="font-size:.75rem">Livres no salão</p>
+          <div class="g-mapa">
+            <a class="mesa livre"><span class="mesa-num">1</span><span class="mesa-meta">4 lug.</span></a>
+            <a class="mesa livre"><span class="mesa-num">3</span><span class="mesa-meta">4 lug.</span></a>
+            <a class="mesa livre"><span class="mesa-num">6</span><span class="mesa-meta">2 lug.</span></a>
+          </div>
+          <button class="btn btn-contorno btn-lg mt4" style="width:100%"><i data-ico="ticket" data-tam="16"></i> Abrir comanda pelo número</button>
+        </div>
+        <nav class="g-tab">
+          <a aria-current="page"><i data-ico="layout-grid" data-tam="20"></i>Mesas</a>
+          <a><i data-ico="bell" data-tam="20"></i>Avisos<span class="cont">2</span></a>
+          <a><i data-ico="user" data-tam="20"></i>Diego</a>
+        </nav>
+      </div></div>
+      <p class="mk-legenda">Começa nas mesas dele. “Todas” mostra o salão inteiro, e lançar na mesa de outro garçom pede confirmação.</p>
+    </div>
+
+    <!-- 3. Lançar -->
+    <div>
+      <div class="mk-celular"><div class="mk-tela" style="background:var(--card)">
+        <div class="g-cab"><button class="btn btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="18"></i></button><div class="cresce"><p class="t-sub">Mesa 7 · lançar</p><p class="t-micro">Lugar: <b>P2</b> ▾</p></div><button class="btn btn-icone btn-fantasma"><i data-ico="search" data-tam="18"></i></button></div>
+        <div class="g-corpo">
+          <div class="cat-abas" style="overflow-x:auto;flex-wrap:nowrap"><button aria-pressed="true">Mais pedidos</button><button>Pizzas</button><button>Bebidas</button><button>Sobremesas</button></div>
+          <div class="g-toque mt3">
+            <button class="toque"><span class="n">Pizza Grande</span><span class="p">a partir de 45,00</span></button>
+            <button class="toque"><span class="n">Pizza Broto</span><span class="p">a partir de 29,00</span></button>
+            <button class="toque"><span class="qtd">2</span><span class="n">Chopp 300ml</span><span class="p">9,90</span></button>
+            <button class="toque"><span class="n">Cerveja long neck</span><span class="p">11,00</span></button>
+            <button class="toque"><span class="qtd">2</span><span class="n">Petit gâteau</span><span class="p">19,90</span></button>
+            <button class="toque off"><span class="n">Isca de frango</span><span class="p">acabou</span></button>
+          </div>
+        </div>
+        <!-- O botão de enviar sempre visível, com contagem. Enviar é o fim de toda ida à mesa. -->
+        <div class="g-pe"><button class="btn btn-contorno btn-lg">Rascunho · 4</button><button class="btn btn-primario btn-lg cresce"><i data-ico="chef-hat" data-tam="16"></i> Enviar 4 itens</button></div>
+      </div></div>
+      <p class="mk-legenda">Toque soma 1. Segurar abre quantidade e observação. O lugar escolhido no topo vale para os próximos toques.</p>
+    </div>
+
+    <!-- 4. Conta da mesa -->
+    <div id="conta">
+      <div class="mk-celular"><div class="mk-tela" style="background:var(--card)">
+        <div class="g-cab"><button class="btn btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="18"></i></button><div class="cresce"><p class="t-sub">Mesa 7</p><p class="t-micro">4 pessoas · 49 min</p></div><button class="btn btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="18"></i></button></div>
+        <div style="padding-bottom:6rem">
+          <div class="rodada">
+            <div class="rodada-cab">Rodada 2 · 20:21</div>
+            <div class="lc"><span class="q">1×</span><span><span class="n">Pizza Grande</span><br /><span class="prod-status" data-tom="ok"><span class="ponto"></span> Pronto · servir</span></span><button class="btn btn-sm btn-contorno">Servi</button></div>
+            <div class="lc"><span class="q">1×</span><span><span class="n">Pizza Broto</span><br /><span class="prod-status" data-tom="roxo"><span class="ponto"></span> Em preparo · 12 min</span></span><span class="v">29,00</span></div>
+            <div class="lc"><span class="q">2×</span><span><span class="n">Chopp 300ml</span><br /><span class="prod-status" data-tom="neutro"><span class="ponto"></span> Servido</span></span><span class="v">19,80</span></div>
+            <div class="lc cancelado"><span class="q">1×</span><span><span class="n">Calzone de calabresa</span></span><span class="v">52,90</span></div>
+          </div>
+          <div class="rodada"><div class="rodada-cab">Rodada 1 · 20:02 · 4 itens servidos</div></div>
+          <div class="totais">
+            <div class="tl"><span>Consumo + 10%</span><span class="v">187,66</span></div>
+            <div class="tl"><span>Pago</span><span class="v" style="color:var(--ok)">−40,00</span></div>
+            <div class="tl grande"><span>Falta</span><span class="v">147,66</span></div>
+          </div>
+        </div>
+        <div class="g-pe">
+          <button class="btn btn-contorno btn-lg"><i data-ico="printer" data-tam="16"></i> Pré-conta</button>
+          <button class="btn btn-primario btn-lg cresce"><i data-ico="plus" data-tam="16"></i> Lançar</button>
+        </div>
+      </div></div>
+      <p class="mk-legenda">“Pré-conta” imprime no caixa e põe a mesa em “pediu conta” no mapa. Cancelar item enviado abre o pedido de PIN do gerente.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem sinal no fundo do salão</span><span class="aviso-texto">“Enviar” guarda a rodada no aparelho e mostra “2 rodadas aguardando sinal” até mandar. Nunca some pedido.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="banknote" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem “Receber”</span><span class="aviso-texto">O garçom não tem a ação. Se o caixa der o papel de staff a ele, o botão aparece igual ao do PDV.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="bell" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Avisos</span><span class="aviso-texto">Prato pronto, mesa pediu conta (quando alguém pede no caixa) e mesa transferida para ele. Vibração e notificação do PWA.</span></div></div>
+  </div>
+  <div class="aviso mt6" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> O garçom é membro com papel <span class="mono">waiter</span>, sem e-mail. O aparelho é ligado à loja por um gerente (token de dispositivo), e a pessoa entra pelo PIN. A tabela nova <span class="mono">store_devices</span> guarda o token, o nome do aparelho e quem ligou.<br />
+      <strong>2.</strong> RLS: <span class="mono">waiter</span> lê só contas <span class="mono">dine_in</span> e cardápio, e não vê relatórios, clientes nem delivery.<br />
+      <strong>3.</strong> Notificação por Web Push (PWA). No iPhone exige “Adicionar à tela de início”. Sem push, o aviso aparece só com o app aberto.<br />
+      <strong>4.</strong> O garçom não vê o serviço que acumulou (decisão da loja, desligada por padrão).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

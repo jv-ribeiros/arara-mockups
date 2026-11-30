@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 160 432 368" fill="#FB4300">
+  <!-- Marca Deliverus: o "D" com a seta e as duas linhas de velocidade, vetorizado da logo oficial
+       (design/assets/marca/deliverus-logo.png). Laranja da marca: #FB4300. -->
+  <path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/>
+  <rect x="90" y="290" width="232" height="42" rx="21"/>
+  <rect x="172" y="367" width="150" height="43" rx="21.5"/>
+</svg>

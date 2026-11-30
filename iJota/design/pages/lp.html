@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Página principal (LP)" data-estado="construido" data-rota="/" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Delivery sem comissão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<style>
+  /* LP: a única tela com a marca "cheia" (ameixa + laranja). O resto do produto usa os tokens neutros. */
+  :root { --ameixa: var(--marca-ameixa); --laranja: var(--marca-laranja); --lp-max: 72rem; --ruim: oklch(62% 0.19 25); --bom: oklch(58% 0.15 150); }
+  body { font-size: 1rem; background: var(--card); }
+  .lp-w { max-width: var(--lp-max); margin-inline: auto; padding-inline: 1.5rem; }
+  section { padding-block: 5rem; }
+  h1, h2, h3 { margin: 0; letter-spacing: -.03em; }
+  .lp-h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; line-height: 1.1; }
+  .lp-h2 em { font-style: normal; color: var(--laranja); }
+  .lp-lead { font-size: 1.125rem; color: var(--muted-foreground); line-height: 1.55; margin: 1rem 0 0; max-width: 40rem; }
+  .lp-olho { font-size: .8125rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--laranja); margin: 0 0 .75rem; }
+  .lp-centro { text-align: center; }
+  .lp-centro .lp-lead { margin-inline: auto; }
+  .lp-btn { height: 3.25rem; padding: 0 1.5rem; font-size: 1rem; border-radius: .875rem; font-weight: 700; }
+  .lp-btn-laranja { background: var(--laranja); color: white; box-shadow: 0 10px 24px -10px color-mix(in oklch, var(--laranja) 70%, transparent); }
+  .lp-btn-laranja:hover { background: color-mix(in oklch, var(--laranja) 88%, black); }
+  .lp-btn-claro { background: oklch(100% 0 0 / .1); color: white; border: 1px solid oklch(100% 0 0 / .25); }
+  .lp-btn-zap { background: #25d366; color: #fff; }
+  .lp-risco { display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; margin-top: 1rem; font-size: .875rem; color: var(--muted-foreground); }
+  .lp-risco span { display: inline-flex; gap: .375rem; align-items: center; }
+  .lp-risco svg { color: var(--ok); }
+
+  /* topo */
+  .lp-topo { position: sticky; top: 0; z-index: 10; background: var(--ameixa); color: white; border-bottom: 1px solid oklch(100% 0 0 / .08); }
+  .lp-topo .lp-w { display: flex; align-items: center; gap: 1.5rem; height: 4rem; }
+  .lp-marca { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.125rem; letter-spacing: -.02em; color: white; text-decoration: none; }
+  .lp-marca svg { width: 1.75rem; height: 1.75rem; }
+  .lp-nav { display: flex; gap: 1.5rem; font-size: .875rem; }
+  .lp-nav a { color: oklch(100% 0 0 / .75); text-decoration: none; }
+  .lp-nav a:hover { color: white; }
+  .lp-topo .btn-fantasma { color: white; }
+  .lp-topo .btn-fantasma:hover { background: oklch(100% 0 0 / .1); }
+
+  /* herói */
+  .lp-heroi { background: radial-gradient(ellipse 60% 70% at 85% 30%, color-mix(in oklch, var(--laranja) 35%, transparent), transparent 70%), var(--ameixa); color: white; padding-block: 4rem 5rem; overflow: hidden; }
+  .lp-heroi .lp-w { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 3rem; align-items: center; }
+  .lp-prova { display: inline-flex; align-items: center; gap: .625rem; padding: .375rem .875rem .375rem .375rem; border-radius: 999px; background: oklch(100% 0 0 / .08); border: 1px solid oklch(100% 0 0 / .14); font-size: .8125rem; color: oklch(100% 0 0 / .85); margin-bottom: 1.25rem; }
+  .lp-prova .avs { display: flex; }
+  .lp-prova .avs span { width: 1.625rem; height: 1.625rem; border-radius: 99px; border: 2px solid var(--ameixa); margin-left: -.5rem; display: grid; place-items: center; font-size: .5625rem; font-weight: 800; color: #fff; }
+  .lp-prova .avs span:first-child { margin-left: 0; }
+  .lp-heroi h1 { font-size: clamp(2.25rem, 5vw, 3.6rem); font-weight: 900; line-height: 1.03; }
+  .lp-heroi h1 em { font-style: normal; color: var(--laranja); }
+  .lp-heroi .lp-lead { color: oklch(100% 0 0 / .78); }
+  .lp-ctas { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 2rem; }
+  .lp-heroi .lp-risco { color: oklch(100% 0 0 / .72); }
+  .lp-heroi .lp-risco svg { color: var(--laranja); }
+  .lp-segs { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: 1.75rem; align-items: center; font-size: .8125rem; }
+  .lp-segs b { color: oklch(100% 0 0 / .6); font-weight: 600; margin-right: .25rem; }
+  .lp-segs a { padding: .3125rem .75rem; border-radius: 999px; border: 1px solid oklch(100% 0 0 / .18); color: oklch(100% 0 0 / .85); text-decoration: none; }
+  .lp-segs a:hover { background: oklch(100% 0 0 / .1); }
+
+  /* ilustração: celular com o cardápio + cartão do PDV, feitos em CSS (sem print que envelhece) */
+  .lp-cena { position: relative; height: 32rem; }
+  .lp-cel { position: absolute; right: 2rem; top: 0; width: 15.5rem; height: 31rem; border-radius: 2.25rem; border: 9px solid #0e0010; background: #fff; color: var(--foreground); overflow: hidden; box-shadow: 0 30px 60px -20px #000a; }
+  .lp-cel .capa { height: 6rem; background: linear-gradient(135deg, #b23a1e, #f08a3c); }
+  .lp-cel .loja { display: flex; gap: .5rem; align-items: center; padding: 0 .75rem; margin-top: -1.25rem; }
+  .lp-cel .logo { width: 2.75rem; height: 2.75rem; border-radius: 99px; background: #b23a1e; border: 3px solid #fff; color: #fff; font-weight: 800; display: grid; place-items: center; font-size: .8125rem; }
+  .lp-cel .nome { margin-top: 1rem; font-weight: 750; font-size: .8125rem; }
+  .lp-cel .aberta { font-size: .625rem; color: var(--ok); font-weight: 650; }
+  .lp-cel .item { display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem; gap: .5rem; padding: .625rem .75rem; border-bottom: 1px solid var(--border); font-size: .6875rem; }
+  .lp-cel .item p { margin: 0; }
+  .lp-cel .item .ft { width: 3.5rem; height: 3.5rem; border-radius: .5rem; }
+  .lp-cel .sacola { position: absolute; left: .75rem; right: .75rem; bottom: .75rem; background: #b23a1e; color: #fff; border-radius: .75rem; padding: .625rem .75rem; display: flex; justify-content: space-between; font-size: .75rem; font-weight: 700; }
+  .lp-pdv { position: absolute; left: 0; bottom: 2rem; width: 17rem; background: #fff; color: var(--foreground); border-radius: 1rem; padding: .875rem; box-shadow: 0 30px 60px -20px #000a; font-size: .75rem; }
+  .lp-pdv p { margin: 0; }
+  .lp-pdv .cab { display: flex; justify-content: space-between; align-items: center; margin-bottom: .5rem; }
+  .lp-pdv .ped { border: 1px solid var(--tom-border); background: var(--tom-muted); border-radius: .625rem; padding: .5rem .625rem; margin-top: .375rem; display: flex; justify-content: space-between; gap: .5rem; }
+  .lp-toast { position: absolute; right: 0; top: 13rem; background: #fff; color: var(--foreground); border-radius: .875rem; padding: .625rem .75rem; box-shadow: 0 20px 40px -16px #000a; font-size: .75rem; display: flex; gap: .5rem; align-items: center; }
+  .lp-toast .ic { width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: #25d366; color: #fff; display: grid; place-items: center; }
+  /* o "ding": pedido entrando com comissão zerada, em loop. É a promessa do título acontecendo na tela. */
+  .lp-ding { position: absolute; left: 1.5rem; top: 4.5rem; background: #fff; color: var(--foreground); border-radius: .875rem; padding: .625rem .875rem; box-shadow: 0 20px 40px -16px #000a; font-size: .75rem; display: flex; gap: .625rem; align-items: center; animation: ding 4.5s ease-in-out infinite; }
+  .lp-ding .ic { width: 2rem; height: 2rem; border-radius: .625rem; background: var(--laranja); color: #fff; display: grid; place-items: center; }
+  .lp-ding .zero { color: var(--bom); font-weight: 750; }
+  @keyframes ding { 0%, 8% { opacity: 0; transform: translateY(10px) scale(.96); } 14%, 80% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .lp-ding { animation: none; } }
+
+  /* números */
+  .lp-numeros { background: var(--muted); padding-block: 2rem; }
+  .lp-numeros .lp-w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .lp-numeros div { text-align: center; }
+  .lp-numeros b { display: block; font-size: clamp(1.75rem, 3.2vw, 2.25rem); font-weight: 850; letter-spacing: -.04em; line-height: 1; }
+  .lp-numeros b small { font-size: .5em; font-weight: 700; color: var(--muted-foreground); letter-spacing: 0; }
+  .lp-numeros span { font-size: .875rem; color: var(--muted-foreground); }
+
+  /* sem × com */
+  .lp-vs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .lp-vs > div { border-radius: 1.5rem; padding: 1.75rem; }
+  .lp-vs h3 { font-size: 1.125rem; font-weight: 800; display: flex; gap: .5rem; align-items: center; }
+  .lp-vs ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .875rem; }
+  .lp-vs li { display: flex; gap: .625rem; align-items: flex-start; font-size: .9375rem; line-height: 1.45; }
+  .lp-vs li svg { flex: none; margin-top: .125rem; }
+  .lp-vs .sem { background: var(--muted); }
+  .lp-vs .sem li { color: var(--muted-foreground); }
+  .lp-vs .sem svg { color: var(--ruim); }
+  .lp-vs .com { background: var(--ameixa); color: white; }
+  .lp-vs .com svg { color: var(--laranja); }
+
+  /* calculadora */
+  .lp-calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .lp-calc-caixa { border-radius: 1.5rem; padding: 2rem; background: var(--ameixa); color: white; }
+  .lp-calc-caixa label { display: block; font-size: .875rem; color: oklch(100% 0 0 / .75); margin-bottom: .5rem; }
+  .lp-calc-caixa input[type=range] { width: 100%; accent-color: var(--laranja); }
+  .lp-calc-caixa .valor-grande { font-family: var(--fonte-mono); font-size: 1.5rem; font-weight: 700; }
+  .lp-res { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.5rem; }
+  .lp-res > div { border-radius: 1rem; padding: 1rem; background: oklch(100% 0 0 / .07); }
+  .lp-res p { margin: 0; }
+  .lp-res .n { font-family: var(--fonte-mono); font-size: 1.625rem; font-weight: 750; letter-spacing: -.02em; margin-top: .25rem; }
+  .lp-res .ruim .n { color: oklch(78% 0.15 25); }
+  .lp-res .bom .n { color: oklch(82% 0.15 150); }
+  .lp-res .sub { font-size: .75rem; opacity: .7; margin-top: .125rem; }
+  .lp-economia { margin-top: 1rem; padding: 1rem; border-radius: 1rem; background: var(--laranja); text-align: center; }
+  .lp-economia b { display: block; font-family: var(--fonte-mono); font-size: 1.75rem; letter-spacing: -.02em; }
+  .lp-economia span { font-size: .875rem; }
+  .lp-calc-caixa .lp-btn { width: 100%; margin-top: 1rem; background: white; color: var(--ameixa); }
+  .lp-calc-caixa .nota { font-size: .75rem; opacity: .6; margin: .75rem 0 0; text-align: center; }
+  .lp-dor { margin-top: 1.5rem; display: flex; gap: .75rem; align-items: center; padding: 1rem 1.25rem; border-radius: 1rem; border: 1px solid var(--border); }
+  .lp-dor b { font-family: var(--fonte-mono); font-size: 1.375rem; color: var(--ruim); white-space: nowrap; }
+
+  /* passos */
+  .lp-passos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; counter-reset: p; }
+  .lp-passo { border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.5rem; position: relative; background: var(--card); }
+  .lp-passo::before { counter-increment: p; content: counter(p); position: absolute; top: 1.25rem; right: 1.25rem; font-family: var(--fonte-mono); font-size: 2.5rem; font-weight: 700; color: color-mix(in oklch, var(--laranja) 25%, transparent); line-height: 1; }
+  .lp-passo h3 { font-size: 1.125rem; font-weight: 750; margin-top: 1rem; }
+  .lp-passo p { color: var(--muted-foreground); margin: .5rem 0 0; font-size: .9375rem; }
+  .lp-passo .tempo { display: inline-flex; gap: .375rem; align-items: center; margin-top: 1rem; font-size: .75rem; font-weight: 700; color: var(--laranja); }
+  .lp-ic { width: 2.75rem; height: 2.75rem; border-radius: .875rem; background: color-mix(in oklch, var(--laranja) 12%, white); color: var(--laranja); display: grid; place-items: center; flex: none; }
+  .lp-montamos { margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center; padding: 1.25rem 1.5rem; border-radius: 1.25rem; background: color-mix(in oklch, var(--laranja) 10%, var(--card)); border: 1px solid color-mix(in oklch, var(--laranja) 30%, transparent); }
+  .lp-montamos > div { flex: 1; }
+  .lp-montamos p { margin: .25rem 0 0; color: var(--muted-foreground); font-size: .9375rem; }
+
+  /* vídeo */
+  .lp-video { margin: 3rem auto 0; max-width: 56rem; aspect-ratio: 16 / 9; border-radius: 1.5rem; overflow: hidden; position: relative; background: radial-gradient(ellipse at 70% 30%, color-mix(in oklch, var(--laranja) 40%, transparent), transparent 60%), var(--ameixa); display: grid; place-items: center; color: white; box-shadow: 0 40px 80px -40px #0008; cursor: pointer; }
+  .lp-video .play { width: 5rem; height: 5rem; border-radius: 99px; background: var(--laranja); display: grid; place-items: center; box-shadow: 0 0 0 12px color-mix(in oklch, var(--laranja) 25%, transparent); }
+  .lp-video .leg { position: absolute; left: 1.5rem; bottom: 1.25rem; font-weight: 700; }
+  .lp-video .dur { position: absolute; right: 1.5rem; bottom: 1.25rem; font-family: var(--fonte-mono); font-size: .8125rem; background: #0006; padding: .25rem .5rem; border-radius: .375rem; }
+
+  /* recursos */
+  .lp-cinza { background: var(--background); }
+  .lp-recursos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
+  .lp-rec { background: var(--card); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+  .lp-rec h3 { font-size: 1rem; font-weight: 750; }
+  .lp-rec p { margin: 0; color: var(--muted-foreground); font-size: .875rem; }
+  .lp-rec .selo { align-self: flex-start; }
+
+  /* depoimentos: o resultado vem antes da frase */
+  .lp-depos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+  .lp-depo { border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; background: var(--card); }
+  .lp-depo .res { align-self: flex-start; font-weight: 800; font-size: .875rem; padding: .375rem .75rem; border-radius: .625rem; background: var(--ok-muted); color: var(--ok); border: 1px solid var(--ok-border); }
+  .lp-depo blockquote { margin: 0; font-size: 1rem; line-height: 1.5; flex: 1; }
+  .lp-depo .quem { display: flex; gap: .75rem; align-items: center; }
+  .lp-depo .av { width: 2.75rem; height: 2.75rem; border-radius: 99px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: .875rem; }
+  .lp-depo .quem p { margin: 0; }
+  .lp-estrelas { color: #f5a524; display: flex; gap: .125rem; }
+
+  /* IA */
+  .lp-ia { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .lp-antes-depois { border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; background: var(--card); }
+  .lp-ad { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .625rem; align-items: center; font-size: .875rem; }
+  .lp-ad > div { padding: .625rem .75rem; border-radius: .625rem; }
+  .lp-ad .antes { background: var(--muted); color: var(--muted-foreground); text-decoration: line-through; font-family: var(--fonte-mono); font-size: .75rem; }
+  .lp-ad .depois { background: var(--ok-muted); border: 1px solid var(--ok-border); }
+  .lp-nota { display: flex; gap: 1rem; align-items: center; padding: .875rem; border-radius: 1rem; background: var(--muted); }
+  .lp-nota b { font-family: var(--fonte-mono); font-size: 1.75rem; }
+
+  /* comparativo: sem nome de marca, por modelo de cobrança */
+  .lp-tabela { margin-top: 3rem; border: 1px solid var(--border); border-radius: 1.5rem; overflow: hidden; }
+  .lp-tabela table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .lp-tabela th, .lp-tabela td { padding: 1rem 1.25rem; text-align: center; border-bottom: 1px solid var(--border); }
+  .lp-tabela th:first-child, .lp-tabela td:first-child { text-align: left; }
+  .lp-tabela thead th { font-size: .8125rem; font-weight: 700; color: var(--muted-foreground); background: var(--muted); }
+  .lp-tabela thead th.nos { background: var(--ameixa); color: white; font-size: .9375rem; }
+  .lp-tabela td.nos { background: color-mix(in oklch, var(--laranja) 7%, var(--card)); font-weight: 700; }
+  .lp-tabela tr:last-child td { border-bottom: 0; }
+  .lp-tabela .nao { color: var(--ruim); }
+  .lp-tabela .sim { color: var(--bom); }
+  .lp-tabela .t-micro { display: block; font-weight: 500; }
+
+  /* preços */
+  .lp-planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2rem; align-items: stretch; }
+  .lp-plano { border: 1px solid var(--border); border-radius: 1.5rem; padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; position: relative; background: var(--card); }
+  .lp-plano.destaque { border: 2px solid var(--laranja); box-shadow: 0 24px 48px -24px color-mix(in oklch, var(--laranja) 50%, transparent); transform: translateY(-.5rem); }
+  .lp-plano .selo { position: absolute; top: -.75rem; left: 1.75rem; background: var(--laranja); color: white; border: 0; font-size: .75rem; padding: .25rem .625rem; }
+  .lp-plano h3 { font-size: 1.125rem; font-weight: 750; }
+  .lp-preco { display: flex; align-items: baseline; gap: .375rem; }
+  .lp-preco b { font-size: 2.5rem; font-weight: 850; letter-spacing: -.04em; }
+  .lp-dia { display: inline-flex; align-self: flex-start; gap: .375rem; align-items: center; font-size: .8125rem; font-weight: 650; padding: .25rem .625rem; border-radius: .5rem; background: var(--muted); }
+  .lp-plano ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .5rem; font-size: .875rem; flex: 1; }
+  .lp-plano li { display: flex; gap: .5rem; align-items: flex-start; }
+  .lp-plano li svg { color: var(--ok); margin-top: .1875rem; flex: none; }
+  .lp-periodo { display: flex; width: max-content; margin: 2rem auto 0; padding: .25rem; gap: .25rem; border-radius: 999px; background: var(--muted); border: 1px solid var(--border); }
+  .lp-periodo button { border: 0; background: transparent; padding: .5rem 1.125rem; border-radius: 999px; font: inherit; font-size: .875rem; font-weight: 650; color: var(--muted-foreground); cursor: pointer; }
+  .lp-periodo button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 3px oklch(0% 0 0 / .12); }
+  .lp-periodo button span { margin-left: .375rem; font-size: .75rem; color: var(--ok); }
+  .lp-preco-nota { margin-top: -.5rem; min-height: 1.25rem; }
+  .lp-paga { margin: 2.5rem auto 0; max-width: 46rem; display: flex; gap: .875rem; align-items: center; justify-content: center; text-align: left; padding: .875rem 1.25rem; border-radius: 1rem; background: var(--ok-muted); border: 1px solid var(--ok-border); font-size: .9375rem; }
+  .lp-paga svg { color: var(--ok); flex: none; }
+  .lp-garantia { margin-top: 2rem; display: flex; align-items: center; gap: 1.25rem; border-radius: 1.25rem; padding: 1.25rem 1.5rem; background: var(--ameixa); color: white; }
+  .lp-garantia .selo-g { width: 4.5rem; height: 4.5rem; border-radius: 99px; border: 2px dashed var(--laranja); display: grid; place-items: center; text-align: center; font-size: .625rem; font-weight: 800; line-height: 1.1; text-transform: uppercase; flex: none; }
+  .lp-garantia .selo-g b { display: block; font-size: 1.375rem; color: var(--laranja); }
+  .lp-garantia > div { flex: 1; }
+  .lp-garantia p { margin: .25rem 0 0; color: oklch(100% 0 0 / .75); font-size: .9375rem; }
+  .lp-creditos { margin-top: 1rem; display: flex; align-items: center; gap: 1rem; border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.25rem 1.5rem; }
+  .lp-creditos > div { flex: 1; }
+  .lp-creditos p { margin: .25rem 0 0; }
+  .lp-creditos .valor { font-size: 1.5rem; font-weight: 800; white-space: nowrap; }
+
+  /* suporte */
+  .lp-suporte { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .lp-chat { border-radius: 1.5rem; padding: 1.25rem; background: #efeae2; display: flex; flex-direction: column; gap: .5rem; font-size: .875rem; color: #111; }
+  .lp-chat .bal { max-width: 80%; padding: .5rem .75rem; border-radius: .75rem; background: #fff; box-shadow: 0 1px 1px #0001; }
+  .lp-chat .bal.eu { align-self: flex-end; background: #d9fdd3; }
+  .lp-chat .bal small { display: block; text-align: right; font-size: .625rem; color: #667; margin-top: .125rem; }
+  .lp-chat .cab { display: flex; gap: .625rem; align-items: center; padding-bottom: .625rem; border-bottom: 1px solid #0001; margin-bottom: .25rem; }
+  .lp-chat .cab span { width: 2.25rem; height: 2.25rem; border-radius: 99px; background: var(--ameixa); display: grid; place-items: center; }
+  .lp-chat .cab svg { width: 1.25rem; height: 1.25rem; }
+  .lp-lista { list-style: none; margin: 1.5rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .75rem; }
+  .lp-lista li { display: flex; gap: .625rem; align-items: flex-start; }
+  .lp-lista li svg { color: var(--laranja); flex: none; margin-top: .125rem; }
+
+  /* dúvidas */
+  .lp-faq { max-width: 48rem; margin: 3rem auto 0; display: flex; flex-direction: column; gap: .75rem; }
+  .lp-faq details { border: 1px solid var(--border); border-radius: 1rem; padding: 1rem 1.25rem; background: var(--card); }
+  .lp-faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .lp-faq summary::after { content: "+"; color: var(--laranja); font-weight: 800; font-size: 1.25rem; line-height: 1; }
+  .lp-faq details[open] summary::after { content: "−"; }
+  .lp-faq p { margin: .75rem 0 0; color: var(--muted-foreground); }
+
+  .lp-final { background: radial-gradient(ellipse 50% 80% at 50% 0%, color-mix(in oklch, var(--laranja) 30%, transparent), transparent 70%), var(--ameixa); color: white; text-align: center; }
+  .lp-final .lp-lead { color: oklch(100% 0 0 / .75); margin-inline: auto; }
+  .lp-final .lp-risco { justify-content: center; color: oklch(100% 0 0 / .72); }
+  .lp-final .lp-risco svg { color: var(--laranja); }
+  .lp-final .perda { font-family: var(--fonte-mono); color: var(--laranja); }
+  .lp-rodape { background: #12001a; color: oklch(100% 0 0 / .6); font-size: .8125rem; padding-block: 2.5rem; }
+  .lp-rodape .lp-w { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .lp-rodape a { color: oklch(100% 0 0 / .8); text-decoration: none; }
+  .lp-rodape nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+
+  .lp-zap { position: fixed; right: 1.25rem; bottom: 1.25rem; width: 3.5rem; height: 3.5rem; border-radius: 99px; background: #25d366; color: white; display: grid; place-items: center; box-shadow: 0 12px 24px -8px #0008; z-index: 20; }
+  /* barra fixa do celular: o botão nunca sai da vista (aparece depois do herói) */
+  .lp-barra { display: none; }
+
+  @media (max-width: 900px) {
+    section { padding-block: 3.5rem; }
+    .lp-nav { display: none; }
+    .lp-heroi .lp-w, .lp-calc, .lp-ia, .lp-vs, .lp-suporte { grid-template-columns: 1fr; }
+    .lp-cena { height: 26rem; transform: scale(.85); transform-origin: top center; margin-bottom: -3rem; }
+    .lp-cel { right: 50%; transform: translateX(60%); }
+    .lp-pdv { left: 0; bottom: 0; }
+    .lp-toast { display: none; }
+    .lp-ding { left: 0; top: 2rem; }
+    .lp-numeros .lp-w { grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
+    .lp-passos, .lp-recursos, .lp-planos, .lp-depos { grid-template-columns: 1fr; }
+    .lp-plano.destaque { transform: none; order: -1; }
+    .lp-tabela { overflow-x: auto; }
+    .lp-tabela table { min-width: 36rem; }
+    .lp-garantia, .lp-montamos { flex-direction: column; text-align: center; }
+    .lp-zap { bottom: 5.5rem; }
+    .lp-barra { display: flex; gap: .5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--border); box-shadow: 0 -8px 24px -12px #0004; }
+    .lp-barra .lp-btn { flex: 1; height: 3rem; }
+    .lp-barra small { display: block; font-size: .6875rem; font-weight: 500; opacity: .85; }
+  }
+  @media (max-width: 560px) { .lp-topo .entrar { display: none; } }
+
+  /* notas do mockup */
+  .mk-tab { width: 100%; border-collapse: collapse; font-size: .8125rem; margin-top: .75rem; }
+  .mk-tab th, .mk-tab td { border: 1px solid var(--border); padding: .5rem .625rem; text-align: left; vertical-align: top; }
+  .mk-tab th { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ═════════════ Topo ═════════════ -->
+<header class="lp-topo">
+  <div class="lp-w">
+    <a class="lp-marca" href="#"><svg viewBox="80 160 432 368" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg>Deliverus</a>
+    <nav class="lp-nav"><a href="#conta">Faça a conta</a><a href="#como">Como funciona</a><a href="#recursos">Recursos</a><a href="#precos">Preços</a><a href="#duvidas">Dúvidas</a></nav>
+    <span class="cresce"></span>
+    <a class="btn btn-fantasma entrar" href="painel-login.html">Entrar</a>
+    <a class="btn lp-btn-laranja" href="criar-loja.html">Testar 14 dias grátis</a>
+  </div>
+</header>
+
+<!-- ═════════════ Herói ═════════════
+     Título em aversão à perda com número (o que a pessoa perde hoje), não em "sistema completo" (Saipos e Goomer
+     erram aí). Prova acima do título (OlaClick), risco colado no botão (OlaClick/Anota), segundo caminho para
+     quem quer conversar antes (Anota) e chips de segmento para a pessoa se reconhecer (OlaClick/Saipos). -->
+<section class="lp-heroi">
+  <div class="lp-w">
+    <div>
+      <div class="lp-prova">
+        <span class="avs"><span style="background:#b23a1e">CB</span><span style="background:#2f6b3a">PZ</span><span style="background:#7a3bd1">AÇ</span></span>
+        <span>Nasceu dentro de uma pizzaria, testado na correria de sexta à noite</span>
+      </div>
+      <h1>Pare de entregar <em>até 27%</em> de cada pedido para o aplicativo.</h1>
+      <p class="lp-lead">Seu cardápio com o seu link, PDV, cozinha e entregador numa tela só, por um <b style="color:white">preço fixo a partir de R$ 89/mês</b>. Você continua no iFood para ser encontrado; quem já é seu cliente pede direto com você.</p>
+      <div class="lp-ctas">
+        <a class="btn lp-btn lp-btn-laranja" href="criar-loja.html">Criar minha loja grátis <i data-ico="arrow-right" data-tam="18"></i></a>
+        <a class="btn lp-btn lp-btn-claro" href="https://wa.me/5537998620872?text=Quero%20conhecer%20o%20Deliverus"><i data-ico="message-circle" data-tam="18"></i> Tirar dúvidas no WhatsApp</a>
+      </div>
+      <div class="lp-risco">
+        <span><i data-ico="check" data-tam="16"></i> 14 dias grátis</span>
+        <span><i data-ico="check" data-tam="16"></i> Sem cartão de crédito</span>
+        <span><i data-ico="check" data-tam="16"></i> Sem fidelidade</span>
+        <span><i data-ico="check" data-tam="16"></i> Loja no ar hoje</span>
+      </div>
+      <div class="lp-segs"><b>Feito para</b><a href="#">Pizzaria</a><a href="#">Hamburgueria</a><a href="#">Açaí</a><a href="#">Japonês</a><a href="#">Marmitaria</a><a href="#">Lanchonete</a><a href="#">Bar e restaurante</a></div>
+    </div>
+
+    <div class="lp-cena" aria-hidden="true">
+      <div class="lp-cel">
+        <div class="capa"></div>
+        <div class="loja"><span class="logo">CB</span><div><p class="nome">Casa Brasa</p><p class="aberta">● Aberta até 23:30</p></div></div>
+        <div style="padding:.75rem .75rem .25rem;font-weight:750;font-size:.75rem">Pizzas</div>
+        <div class="item"><div><p style="font-weight:650">Pizza Calabresa Acebolada</p><p class="t-legenda">Calabresa, cebola roxa e azeitona</p><p style="font-weight:700;margin-top:.25rem">R$ 42,00</p></div><span class="ft" style="background:radial-gradient(circle at 50% 50%,#f4c27a 0 35%,#c9562e 36% 46%,#f0d9b0 47% 100%)"></span></div>
+        <div class="item"><div><p style="font-weight:650">Smash Duplo com Cheddar</p><p class="t-legenda">Dois smash de 90 g e molho da casa</p><p style="font-weight:700;margin-top:.25rem">R$ 36,90</p></div><span class="ft" style="background:radial-gradient(circle at 50% 50%,#7a3b1d 0 30%,#f2b33d 31% 40%,#e9c38a 41% 100%)"></span></div>
+        <div class="item"><div><p style="font-weight:650">Combo Família</p><p class="t-legenda">Pizza grande + refrigerante 2 L</p><p style="font-weight:700;margin-top:.25rem">R$ 79,90</p></div><span class="ft" style="background:linear-gradient(135deg,#f4c27a,#c9562e)"></span></div>
+        <div class="sacola"><span>Ver sacola · 2 itens</span><span>R$ 78,90</span></div>
+      </div>
+      <div class="lp-ding"><span class="ic"><i data-ico="bell-ring" data-tam="16"></i></span><div><b>Novo pedido · R$ 78,90</b><br /><span class="t-legenda">Comissão: <span class="zero">R$ 0,00</span></span></div></div>
+      <div class="lp-toast"><span class="ic"><i data-ico="message-circle" data-tam="15"></i></span><div><b>Pedido #1042 saiu para entrega</b><br /><span class="t-legenda">Aviso automático no WhatsApp</span></div></div>
+      <div class="lp-pdv">
+        <div class="cab"><b>Pedidos</b><span class="selo" data-tom="alerta">2 novos</span></div>
+        <div class="ped" data-status="pending"><span><b>#1043</b> · Mariana · Entrega</span><b>R$ 78,90</b></div>
+        <div class="ped" data-status="preparing"><span><b>#1041</b> · iFood · 4821</span><b>R$ 64,50</b></div>
+        <div class="ped" data-status="ready"><span><b>#1040</b> · Balcão · Senha 12</span><b>R$ 31,00</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Números ═════════════
+     Todo concorrente abre a prova com número grande. Enquanto não temos "+X lojas", os números são do produto
+     e são verdadeiros; quando houver base, o primeiro vira "+N lojas" (ver nota). -->
+<div class="lp-numeros"><div class="lp-w">
+  <div><b>0%</b><span>de comissão por pedido</span></div>
+  <div><b>R$ 89<small>/mês</small></b><span>preço fixo, publicado aqui</span></div>
+  <div><b>∞</b><span>pedidos, em todos os planos</span></div>
+  <div><b>14<small> dias</small></b><span>grátis, sem cartão</span></div>
+</div></div>
+
+<!-- ═════════════ Sem × Com ═════════════
+     O "Sem Anota AI vs Com Anota AI": a dor de hoje do lado esquerdo, o alívio do direito, linha a linha. -->
+<section>
+  <div class="lp-w">
+    <div class="lp-centro">
+      <p class="lp-olho">A sexta à noite muda</p>
+      <h2 class="lp-h2">Menos caderno e WhatsApp lotado.<br /><em>Mais pedido no seu caixa.</em></h2>
+    </div>
+    <div class="lp-vs">
+      <div class="sem">
+        <h3><i data-ico="circle-x" data-tam="20" style="color:var(--ruim)"></i> Sem Deliverus</h3>
+        <ul>
+          <li><i data-ico="x" data-tam="18"></i> O aplicativo fica com até 27% de cada pedido, até do cliente que já era seu.</li>
+          <li><i data-ico="x" data-tam="18"></i> Pedido pelo WhatsApp anotado à mão, com sabor errado e endereço faltando.</li>
+          <li><i data-ico="x" data-tam="18"></i> iFood num tablet, balcão no caderno, mesa na comanda de papel.</li>
+          <li><i data-ico="x" data-tam="18"></i> O cliente liga perguntando “já saiu?” no pico da noite.</li>
+          <li><i data-ico="x" data-tam="18"></i> Fim do dia: acerto do motoboy e caixa na calculadora.</li>
+        </ul>
+      </div>
+      <div class="com">
+        <h3><i data-ico="circle-check" data-tam="20" style="color:var(--laranja)"></i> Com Deliverus</h3>
+        <ul>
+          <li><i data-ico="check" data-tam="18"></i> Quem já te conhece pede pelo seu link. Comissão zero, o valor inteiro é seu.</li>
+          <li><i data-ico="check" data-tam="18"></i> O cliente monta o pedido sozinho: tamanho, meio a meio, borda, troco.</li>
+          <li><i data-ico="check" data-tam="18"></i> Link, iFood, balcão e mesas no mesmo quadro e na mesma impressora.</li>
+          <li><i data-ico="check" data-tam="18"></i> Aviso automático a cada etapa: confirmado, saiu, chegou.</li>
+          <li><i data-ico="check" data-tam="18"></i> Caixa e acerto do entregador fechados com um toque.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Calculadora ═════════════
+     O ponto mais forte da OlaClick, aqui já existente, agora com o custo no ano e por dia (o número no ano assusta
+     mais) e um botão no fim: quem fez a conta está no auge da vontade. Comissão de 12% a 27%: faixa pública dos apps.
+     Não cita marca: comparação nominal em anúncio é risco à toa. -->
+<section id="conta" class="lp-cinza">
+  <div class="lp-w lp-calc">
+    <div>
+      <p class="lp-olho">Faça a conta</p>
+      <h2 class="lp-h2">Quanto do seu faturamento fica no aplicativo?</h2>
+      <p class="lp-lead">Aplicativos de delivery cobram de 12% a 27% de cada pedido. Com cardápio próprio, o cliente que já conhece a sua loja pede direto, e a comissão fica com você.</p>
+      <div class="lp-dor"><span class="lp-ic" style="background:color-mix(in oklch,var(--ruim) 12%,white);color:var(--ruim)"><i data-ico="flame" data-tam="20"></i></span><div><b id="dia">R$ 133</b><p class="t-legenda" style="margin:0">saem do seu caixa <b>todo dia</b> em comissão, com esses números</p></div></div>
+    </div>
+    <div class="lp-calc-caixa">
+      <label for="v">Quanto você vende por mês em aplicativo</label>
+      <div class="valor-grande" id="vTxt">R$ 20.000</div>
+      <input id="v" type="range" min="2000" max="100000" step="1000" value="20000" />
+      <label for="c" style="margin-top:1.25rem">Comissão que você paga: <b id="cTxt" style="color:white">20%</b></label>
+      <input id="c" type="range" min="12" max="27" step="1" value="20" />
+      <div class="lp-res">
+        <div class="ruim"><p class="t-legenda" style="color:inherit;opacity:.75">Comissão por mês</p><p class="n" id="com">R$ 4.000</p><p class="sub" id="comAno">R$ 48.000 por ano</p></div>
+        <div class="bom"><p class="t-legenda" style="color:inherit;opacity:.75">Deliverus por mês</p><p class="n">R$ 89</p><p class="sub">preço fixo, sem comissão</p></div>
+      </div>
+      <div class="lp-economia"><span>Se metade desses pedidos vier pelo seu link, ficam com você</span><b id="eco">R$ 22.932 por ano</b></div>
+      <a class="btn lp-btn" href="criar-loja.html">Quero ficar com essa diferença <i data-ico="arrow-right" data-tam="18"></i></a>
+      <p class="nota">Conta com o plano Basic. 14 dias grátis, sem cartão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Como funciona ═════════════
+     Com o tempo de cada passo (facilidade concreta, "Ativação em 15 minutos" da OlaClick) e o "a gente monta"
+     em destaque: reciprocidade e a objeção nº 1 ("vou ter que digitar tudo?") resolvida antes de aparecer. -->
+<section id="como">
+  <div class="lp-w">
+    <div class="lp-centro">
+      <p class="lp-olho">Como funciona</p>
+      <h2 class="lp-h2">Sua loja no ar hoje, sem digitar o cardápio</h2>
+    </div>
+    <div class="lp-passos">
+      <div class="lp-passo"><span class="lp-ic"><i data-ico="store" data-tam="20"></i></span><h3>Crie a loja</h3><p>Nome, WhatsApp e o endereço do seu cardápio. Não pede cartão.</p><span class="tempo"><i data-ico="clock" data-tam="14"></i> 2 minutos</span></div>
+      <div class="lp-passo"><span class="lp-ic"><i data-ico="camera" data-tam="20"></i></span><h3>Traga o cardápio</h3><p>Foto do cardápio impresso, link do iFood ou o texto do WhatsApp. A gente organiza e você confere.</p><span class="tempo"><i data-ico="clock" data-tam="14"></i> uns 10 minutos</span></div>
+      <div class="lp-passo"><span class="lp-ic"><i data-ico="send" data-tam="20"></i></span><h3>Divulgue o link</h3><p>Bio do Instagram e status do WhatsApp. O pedido chega no painel e sai na impressora.</p><span class="tempo"><i data-ico="zap" data-tam="14"></i> primeiro pedido hoje</span></div>
+    </div>
+    <div class="lp-montamos">
+      <span class="lp-ic"><i data-ico="hand" data-tam="20"></i></span>
+      <div><b>Não tem tempo? A gente monta com você.</b><p>Manda a foto do cardápio no WhatsApp e alguém do nosso time ajuda a deixar a loja pronta para vender, sem custo.</p></div>
+      <a class="btn lp-btn lp-btn-zap" href="https://wa.me/5537998620872?text=Quero%20ajuda%20para%20montar%20meu%20card%C3%A1pio"><i data-ico="message-circle" data-tam="18"></i> Mandar meu cardápio</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Vídeo ═════════════
+     Ver antes de cadastrar. O demo de 47 s já existe (comercial/Deliverus - Demo do sistema.mp4). -->
+<section class="lp-cinza">
+  <div class="lp-w lp-centro">
+    <p class="lp-olho">Veja funcionando</p>
+    <h2 class="lp-h2">Do pedido no celular à comanda na cozinha, em 1 minuto</h2>
+    <div class="lp-video" role="button" aria-label="Assistir o vídeo">
+      <span class="play"><i data-ico="play" data-tam="32"></i></span>
+      <span class="leg">Um pedido de ponta a ponta no Deliverus</span>
+      <span class="dur">0:47</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Recursos ═════════════
+     Tudo que a loja usa no dia. Suplemento aparece com selo: a pessoa sabe o que é à parte antes de assinar. -->
+<section id="recursos">
+  <div class="lp-w">
+    <p class="lp-olho">Recursos</p>
+    <h2 class="lp-h2">Do pedido à entrega, num sistema só</h2>
+    <p class="lp-lead">Feito para a correria de sexta à noite: tudo no toque, com a cozinha e o entregador sabendo o que fazer.</p>
+    <div class="lp-recursos">
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="smartphone" data-tam="20"></i></span><h3>Cardápio digital próprio</h3><p>Seu link, sua marca e sua cor. Tamanhos, meio a meio, bordas e adicionais. O cliente pede sem baixar aplicativo.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="layout-grid" data-tam="20"></i></span><h3>PDV: delivery, balcão e mesas</h3><p>Todos os pedidos num quadro: aceitar, preparar, despachar. Contas de mesa e comanda, divisão por pessoa.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="chef-hat" data-tam="20"></i></span><h3>Cozinha e impressão</h3><p>Comanda por setor na impressora térmica ou na tela da cozinha. Sem papel perdido, sem pedido esquecido.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="coins" data-tam="20"></i></span><h3>Fidelidade e cupons</h3><p>Moedas a cada pedido, níveis de cliente e cupons. Quem pediu uma vez volta a pedir.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="bar-chart" data-tam="20"></i></span><h3>Caixa e relatórios</h3><p>Fechamento do dia, vendas por hora, produtos que mais saem e clientes que sumiram.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="receipt" data-tam="20"></i></span><h3>Nota fiscal (NFC-e)</h3><p>A nota sai sozinha quando o pedido fecha, pela sua conta na BrasilNFe, com contingência se a SEFAZ cair.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="bike" data-tam="20"></i></span><span class="selo" data-tom="neutro">Pro e Max</span><h3>App do entregador</h3><p>Uma entrega por vez, com rota, valor a cobrar e troco. Acerto do dia sem caderno.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="users" data-tam="20"></i></span><span class="selo" data-tom="neutro">Pro e Max</span><h3>App do garçom</h3><p>Lança no celular por pessoa, segura o prato principal e vê o que já ficou pronto.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="search" data-tam="20"></i></span><span class="selo" data-tom="neutro">Pro e Max</span><h3>Marketing e tráfego</h3><p>Pixel da Meta, Google Ads e GA4 no seu cardápio, e quanto cada campanha vendeu de verdade.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="sparkles" data-tam="20"></i></span><span class="selo" data-tom="neutro">Pro e Max</span><h3>IA · Consultor</h3><p>Analisa a loja, escreve nomes e descrições e cria fotos dos produtos.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="message-circle" data-tam="20"></i></span><span class="selo" data-tom="alerta">Max</span><h3>WhatsApp com robô</h3><p>Avisa o cliente a cada etapa do pedido e responde as perguntas de sempre sozinho.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="shopping-bag" data-tam="20"></i></span><span class="selo" data-tom="alerta">Max</span><h3>Integração com o iFood</h3><p>O pedido do iFood e das outras plataformas entra no mesmo quadro e sai na mesma impressora.</p></div>
+      <div class="lp-rec"><span class="lp-ic"><i data-ico="package" data-tam="20"></i></span><span class="selo" data-tom="alerta">Max</span><h3>Gestão: estoque e financeiro</h3><p>Ficha técnica, compras, contas a pagar e a receber, e NF-e de compra e venda.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Depoimentos ═════════════
+     Formato que mais convence nos concorrentes: o resultado em número no topo (Anota), nome + loja + cidade
+     (Goomer/Saipos). Só entra depoimento real e autorizado; os [colchetes] são o lugar de cada dado. -->
+<section class="lp-cinza">
+  <div class="lp-w">
+    <div class="lp-centro">
+      <p class="lp-olho">Quem usa</p>
+      <h2 class="lp-h2">Lojas que pararam de pagar comissão no cliente que já era delas</h2>
+    </div>
+    <div class="lp-depos">
+      <div class="lp-depo">
+        <span class="res">[+X% de pedidos pelo link no 1º mês]</span>
+        <span class="lp-estrelas"><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i></span>
+        <blockquote>“[Frase real do dono, de preferência com um número: quanto deixou de pagar, quanto tempo economizou.]”</blockquote>
+        <div class="quem"><span class="av" style="background:#b23a1e">[A]</span><div><p class="forte">[Nome do dono]</p><p class="t-legenda">[Loja] · [Cidade/UF]</p></div></div>
+      </div>
+      <div class="lp-depo">
+        <span class="res">[Zero pedido anotado errado]</span>
+        <span class="lp-estrelas"><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i></span>
+        <blockquote>“[Frase real sobre a operação: impressora, cozinha, motoboy, sexta à noite.]”</blockquote>
+        <div class="quem"><span class="av" style="background:#2f6b3a">[B]</span><div><p class="forte">[Nome do dono]</p><p class="t-legenda">[Loja] · [Cidade/UF]</p></div></div>
+      </div>
+      <div class="lp-depo">
+        <span class="res">[No ar em 1 dia]</span>
+        <span class="lp-estrelas"><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i><i data-ico="star" data-tam="16"></i></span>
+        <blockquote>“[Frase real sobre a troca de sistema e o suporte.]”</blockquote>
+        <div class="quem"><span class="av" style="background:#7a3bd1">[C]</span><div><p class="forte">[Nome do dono]</p><p class="t-legenda">[Loja] · [Cidade/UF]</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ IA ═════════════ -->
+<section>
+  <div class="lp-w lp-ia">
+    <div>
+      <p class="lp-olho">Consultor com IA</p>
+      <h2 class="lp-h2">Um consultor que olha a sua loja todo dia</h2>
+      <p class="lp-lead">Ele dá uma nota para o cardápio, aponta o que está atrapalhando a venda e já traz a correção. Você só toca em “Aplicar”. Preço nunca muda sozinho.</p>
+      <p class="lp-lead" style="font-size:.9375rem">Produto sem foto? Ele cria uma foto ilustrativa no padrão da sua loja.</p>
+    </div>
+    <div class="lp-antes-depois">
+      <div class="lp-nota"><b>62</b><div><p class="forte" style="margin:0">Nota do cardápio</p><p class="t-micro">9 produtos sem foto · 14 sem descrição · 3 nomes abreviados</p></div></div>
+      <div class="lp-ad"><div class="antes">PIZZA CALAB. ACEB. G</div><i data-ico="arrow-right" data-tam="16"></i><div class="depois">Pizza Calabresa Acebolada · Grande</div></div>
+      <div class="lp-ad"><div class="antes">Cheddar ext.</div><i data-ico="arrow-right" data-tam="16"></i><div class="depois">Cheddar extra</div></div>
+      <div class="lp-ad"><div class="antes">(sem descrição)</div><i data-ico="arrow-right" data-tam="16"></i><div class="depois">Presunto, ovos, cebola, ervilha e azeitona sobre muçarela derretida.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Comparativo ═════════════
+     A nossa vantagem que ninguém tem: 4 de 5 concorrentes escondem o preço atrás de consultor, formulário ou
+     "depende". Comparação por modelo de cobrança, sem nome de marca. -->
+<section class="lp-cinza">
+  <div class="lp-w">
+    <div class="lp-centro">
+      <p class="lp-olho">Compare</p>
+      <h2 class="lp-h2">Preço na página. <em>Sem consultor, sem “depende”.</em></h2>
+      <p class="lp-lead">A maioria dos sistemas só mostra o preço depois de uma ligação. Aqui você vê tudo antes, testa sozinho e decide.</p>
+    </div>
+    <div class="lp-tabela">
+      <table>
+        <thead><tr><th></th><th>Aplicativo de delivery</th><th>Sistema tradicional</th><th class="nos">Deliverus</th></tr></thead>
+        <tbody>
+          <tr><td>Comissão por pedido</td><td class="nao">12% a 27%</td><td>Às vezes, por pedido excedente</td><td class="nos sim">0%</td></tr>
+          <tr><td>Preço publicado no site</td><td>—</td><td class="nao">Só com consultor</td><td class="nos sim">Sim, a partir de R$ 89</td></tr>
+          <tr><td>Testar sem falar com vendedor</td><td>—</td><td class="nao">Demonstração agendada</td><td class="nos sim">14 dias, sem cartão</td></tr>
+          <tr><td>Fidelidade</td><td>—</td><td class="nao">Contrato trimestral ou anual</td><td class="nos sim">Sem fidelidade no mensal</td></tr>
+          <tr><td>O cliente é seu (nome e WhatsApp)</td><td class="nao">Fica com o aplicativo</td><td class="sim">Sim</td><td class="nos sim">Sim</td></tr>
+          <tr><td>Pedidos do iFood no mesmo painel</td><td>—</td><td>Em alguns planos</td><td class="nos sim">Sim, no Max</td></tr>
+          <tr><td>Limite de pedidos</td><td>—</td><td class="nao">Por faixa</td><td class="nos sim">Ilimitado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Preços ═════════════
+     Mesmos números de billing_plans. Pedidos ilimitados em todos: é o argumento contra quem cobra por faixa.
+     Novos: preço por dia (enquadramento pequeno), "se paga com N pedidos" (ancoragem contra a comissão) e o selo
+     de risco zero ao lado do botão. -->
+<section id="precos">
+  <div class="lp-w">
+    <div class="lp-centro">
+      <p class="lp-olho">Preços</p>
+      <h2 class="lp-h2">Preço fixo. Sem comissão, sem limite de pedidos.</h2>
+      <p class="lp-lead">Comece com 14 dias grátis, sem cartão. Escolha o plano só no fim, se fizer sentido para a sua loja.</p>
+    </div>
+    <div class="lp-paga"><i data-ico="trending-up" data-tam="20"></i><span>O <b>Pro se paga com uns 10 pedidos por mês</b> fora do aplicativo (pedido de R$ 79, comissão de 20%). O resto é lucro.</span></div>
+    <!-- Mensal | Anual troca os preços; o anual mostra o valor por mês, o total do ano e o desconto. -->
+    <div class="lp-periodo"><button aria-pressed="true">Mensal</button><button aria-pressed="false">Anual<span> até 12,5% off</span></button></div>
+    <div class="lp-planos">
+      <div class="lp-plano">
+        <h3>Basic</h3>
+        <p class="t-legenda" style="margin-top:-.5rem">O essencial para vender delivery pelo seu link.</p>
+        <div class="lp-preco"><b>R$ 89</b><span class="t-micro">/mês</span></div>
+        <p class="t-micro lp-preco-nota">ou R$ 84,55/mês no anual</p>
+        <span class="lp-dia"><i data-ico="coins" data-tam="14"></i> R$ 2,97 por dia</span>
+        <ul>
+          <li><i data-ico="check" data-tam="16"></i> Cardápio digital com o seu link</li>
+          <li><i data-ico="check" data-tam="16"></i> PDV: delivery, balcão e mesas</li>
+          <li><i data-ico="check" data-tam="16"></i> Cozinha e impressão automática</li>
+          <li><i data-ico="check" data-tam="16"></i> Fidelidade, cupons e relatórios</li>
+          <li><i data-ico="check" data-tam="16"></i> Nota fiscal (NFC-e)</li>
+          <li><i data-ico="check" data-tam="16"></i> Pedidos ilimitados</li>
+        </ul>
+        <a class="btn lp-btn btn-contorno" href="criar-loja.html">Começar 14 dias grátis</a>
+      </div>
+      <div class="lp-plano destaque">
+        <span class="selo">Mais escolhido</span>
+        <h3>Pro</h3>
+        <p class="t-legenda" style="margin-top:-.5rem">Para quem tem salão, entregador próprio e quer crescer.</p>
+        <div class="lp-preco"><b>R$ 149</b><span class="t-micro">/mês</span></div>
+        <p class="t-micro lp-preco-nota">ou R$ 137,08/mês no anual</p>
+        <span class="lp-dia"><i data-ico="coins" data-tam="14"></i> R$ 4,97 por dia</span>
+        <ul>
+          <li><i data-ico="check" data-tam="16"></i> Tudo do Basic</li>
+          <li><i data-ico="check" data-tam="16"></i> App do garçom</li>
+          <li><i data-ico="check" data-tam="16"></i> App do entregador</li>
+          <li><i data-ico="check" data-tam="16"></i> IA · Consultor</li>
+          <li><i data-ico="check" data-tam="16"></i> Marketing e tráfego</li>
+        </ul>
+        <a class="btn lp-btn lp-btn-laranja" href="criar-loja.html">Começar 14 dias grátis</a>
+      </div>
+      <div class="lp-plano">
+        <h3>Max</h3>
+        <p class="t-legenda" style="margin-top:-.5rem">A operação inteira: WhatsApp, iFood, estoque e financeiro.</p>
+        <div class="lp-preco"><b>R$ 249</b><span class="t-micro">/mês</span></div>
+        <p class="t-micro lp-preco-nota">ou R$ 217,88/mês no anual</p>
+        <span class="lp-dia"><i data-ico="coins" data-tam="14"></i> R$ 8,30 por dia</span>
+        <ul>
+          <li><i data-ico="check" data-tam="16"></i> Tudo do Pro</li>
+          <li><i data-ico="check" data-tam="16"></i> WhatsApp com robô</li>
+          <li><i data-ico="check" data-tam="16"></i> Integração com o iFood e outras plataformas</li>
+          <li><i data-ico="check" data-tam="16"></i> Gestão: estoque e financeiro</li>
+          <li><i data-ico="check" data-tam="16"></i> Nota fiscal de compra e venda (NF-e)</li>
+        </ul>
+        <a class="btn lp-btn btn-contorno" href="criar-loja.html">Começar 14 dias grátis</a>
+      </div>
+    </div>
+    <div class="lp-garantia">
+      <span class="selo-g"><span><b>0</b>risco</span></span>
+      <div><b>Você só paga se ficar</b><p>14 dias grátis sem cartão. Se não fizer sentido, a loja simplesmente para no fim do teste: nenhuma cobrança, nenhuma ligação insistindo. No mensal, cancele quando quiser.</p></div>
+    </div>
+    <div class="lp-creditos">
+      <span class="lp-ic"><i data-ico="sparkles" data-tam="20"></i></span>
+      <div><b>Créditos de IA</b><p class="t-legenda">Foto de produto, logo, capa ou banner criados pela IA no padrão da sua loja. 1 crédito por imagem, em qualquer plano.</p></div>
+      <b class="valor">R$ 1 <span class="t-micro">por crédito</span></b>
+    </div>
+    <p class="t-micro" style="text-align:center;margin-top:1rem">Pagamento por cartão ou boleto.</p>
+  </div>
+</section>
+
+<!-- ═════════════ Suporte ═════════════
+     Medo nº 2 de quem troca de sistema: ficar sozinho no pico. OlaClick ("Nunca deixamos seu restaurante na mão")
+     e Cardápio Web (RA1000) gastam uma seção inteira nisso. -->
+<section class="lp-cinza">
+  <div class="lp-w lp-suporte">
+    <div>
+      <p class="lp-olho">Suporte de verdade</p>
+      <h2 class="lp-h2">Gente respondendo no WhatsApp. <em>Não robô, não ticket.</em></h2>
+      <ul class="lp-lista">
+        <li><i data-ico="message-circle" data-tam="20"></i><span><b>Direto no WhatsApp</b>, com quem conhece o sistema por dentro.</span></li>
+        <li><i data-ico="printer" data-tam="20"></i><span><b>Ajuda na instalação:</b> impressora, cardápio, taxas de entrega e horários.</span></li>
+        <li><i data-ico="hand" data-tam="20"></i><span><b>Implantação com você</b>, sem parar de vender: dá para começar com o link e trazer o resto aos poucos.</span></li>
+      </ul>
+    </div>
+    <div class="lp-chat" aria-hidden="true">
+      <div class="cab"><span><svg viewBox="80 160 432 368" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg></span><div><b>Deliverus</b><br /><span style="font-size:.6875rem;color:#25a35a">online</span></div></div>
+      <div class="bal eu">Oi! A impressora não está puxando o pedido 😬<small>19:42</small></div>
+      <div class="bal">Oi, Marcos! Vamos resolver agora. Abre o Deliverus Print no computador do caixa e me manda um print da tela?<small>19:43</small></div>
+      <div class="bal eu">Mandei<small>19:44</small></div>
+      <div class="bal">Achei: ela estava como 58 mm. Troquei para 80 mm daqui. Pode testar 🙌<small>19:45</small></div>
+      <div class="bal eu">Saiu! Valeu demais<small>19:45</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Dúvidas ═════════════
+     As objeções da reunião (guia do comercial §8), respondidas antes de alguém perguntar. -->
+<section id="duvidas">
+  <div class="lp-w">
+    <p class="lp-olho" style="text-align:center">Dúvidas</p>
+    <h2 class="lp-h2" style="text-align:center">Perguntas de quem está trocando de sistema</h2>
+    <div class="lp-faq">
+      <details open><summary>Preciso de cartão para começar?</summary><p>Não. Você usa o plano Basic por 14 dias de graça e só escolhe o plano no fim, se quiser continuar.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Não faz nada: no fim do teste a loja para e nada é cobrado. Se já assinou o mensal, cancela pelo painel e usa até o fim do mês pago, sem multa.</p></details>
+      <details><summary>Quanto tempo leva para começar a vender?</summary><p>A loja é criada em dois minutos. Com o cardápio importado pela foto ou pelo link do iFood, dá para receber o primeiro pedido no mesmo dia.</p></details>
+      <details><summary>Tem fidelidade ou multa para cancelar?</summary><p>Não. No mensal você cancela quando quiser e usa até o fim do mês pago. O anual é pago pelo ano, com desconto: 5% no Basic, 8% no Pro e 12,5% no Max.</p></details>
+      <details><summary>Vou ter que digitar o cardápio inteiro?</summary><p>Não. Mande a foto do cardápio impresso, o link da sua loja no iFood, o texto do WhatsApp ou uma planilha. A gente organiza categorias, tamanhos e adicionais, e você confere antes de publicar.</p></details>
+      <details><summary>Continuo no iFood?</summary><p>Sim. O iFood ajuda a ser descoberto; o cardápio próprio é para quem já é seu cliente pedir sem comissão. Com a integração, os pedidos do iFood entram no mesmo painel.</p></details>
+      <details><summary>Posso trocar de plano depois?</summary><p>Pode, a qualquer momento. Subiu de plano, os recursos novos ligam na hora e você paga só a diferença proporcional.</p></details>
+      <details><summary>Como o cliente paga?</summary><p>Como você já recebe hoje: dinheiro, Pix ou cartão na entrega ou na retirada. Você escolhe as formas e pode dar desconto no Pix.</p></details>
+      <details><summary>Funciona com a minha impressora?</summary><p>Funciona com impressoras térmicas comuns de 80 mm e 58 mm (USB ou rede), pelo programa Deliverus Print no computador da loja.</p></details>
+      <details><summary>Emite nota fiscal?</summary><p>Sim, em todos os planos. A nota sai pela BrasilNFe: você contrata a BrasilNFe direto com ela, cadastra lá o certificado digital A1 e o CSC da SEFAZ e cola o token no painel. A Deliverus emite sozinha a cada venda. No Max, também a NF-e de compra e venda.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════ Fechamento ═════════════
+     Retoma o número da calculadora (o que a pessoa perde por mês) e repete o risco zero e o caminho do WhatsApp. -->
+<section class="lp-final">
+  <div class="lp-w">
+    <h2 class="lp-h2">Cada mês no aplicativo custa <span class="perda" id="perdaFinal">R$ 4.000</span> para você.</h2>
+    <p class="lp-lead">Comece hoje a trazer seus clientes para o seu link. Sua loja no ar em poucos minutos.</p>
+    <div class="lp-ctas" style="justify-content:center">
+      <a class="btn lp-btn lp-btn-laranja" href="criar-loja.html">Criar minha loja grátis <i data-ico="arrow-right" data-tam="18"></i></a>
+      <a class="btn lp-btn lp-btn-claro" href="https://wa.me/5537998620872?text=Quero%20conhecer%20o%20Deliverus"><i data-ico="message-circle" data-tam="18"></i> Falar com a gente</a>
+    </div>
+    <div class="lp-risco">
+      <span><i data-ico="check" data-tam="16"></i> 14 dias grátis</span>
+      <span><i data-ico="check" data-tam="16"></i> Sem cartão de crédito</span>
+      <span><i data-ico="check" data-tam="16"></i> Sem fidelidade</span>
+    </div>
+  </div>
+</section>
+
+<footer class="lp-rodape">
+  <div class="lp-w">
+    <div>
+      <a class="lp-marca" href="#" style="font-size:1rem"><svg viewBox="80 160 432 368" fill="#FB4300" style="width:1.5rem;height:1.5rem"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg>Deliverus</a>
+      <p style="margin:.5rem 0 0">Um produto NORTE Digital · Formiga-MG</p>
+    </div>
+    <nav><a href="#precos">Preços</a><a href="legal.html">Termos de uso</a><a href="legal.html#privacidade">Política de privacidade</a><a href="https://www.instagram.com/deliverus.ofc/">Instagram</a><a href="https://wa.me/5537998620872">Falar no WhatsApp</a><a href="painel-login.html">Entrar</a></nav>
+  </div>
+</footer>
+
+<a class="lp-zap" href="https://wa.me/5537998620872?text=Quero%20conhecer%20o%20Deliverus" title="Falar no WhatsApp"><i data-ico="message-circle" data-tam="24"></i></a>
+<div class="lp-barra"><a class="btn lp-btn lp-btn-laranja" href="criar-loja.html"><span>Criar minha loja grátis<small>14 dias, sem cartão</small></span></a></div>
+
+<div class="mk-secao" style="padding:3rem 1.5rem 5rem;max-width:72rem;margin-inline:auto">
+  <div class="aviso" data-tom="info"><div class="aviso-corpo">
+    <span class="aviso-titulo">Análise dos concorrentes (18/11/2026)</span>
+    <span class="aviso-texto">
+      Li as LPs de Anota AI, Cardápio Web, Saipos, Goomer e OlaClick (a InstaDelivery só carrega por JS e não deu para ler).
+      <table class="mk-tab">
+        <thead><tr><th>Concorrente</th><th>Funil</th><th>O que faz bem</th><th>Onde erra</th><th>Trouxemos</th></tr></thead>
+        <tbody>
+          <tr><td><b>Anota AI</b></td><td>Teste 7 dias + consultor</td><td>Risco zero repetido 3 vezes; “Sem × Com”; depoimento com o resultado no topo; “iFood recomenda”</td><td>Preço escondido; 2 de 3 depoimentos da mesma pessoa</td><td>Sem × Com, depoimento com resultado, 2º caminho no herói</td></tr>
+          <tr><td><b>OlaClick</b></td><td>Cadastro direto</td><td>“+40.000” acima do título; risco colado no botão; simulador da comissão de 27% com valor no ano; chips por segmento; selos (YC, RA1000)</td><td>Página dispersa; nenhum depoimento escrito</td><td>Prova acima do título, chips, calculadora com ano/dia e botão, seção de suporte</td></tr>
+          <tr><td><b>Cardápio Web</b></td><td>Formulário com faturamento</td><td>Seção inteira do Reclame Aqui (RA1000, 95% resolvidas); prova em camadas; “o cliente passa a ser seu”</td><td>“Teste agora” abre formulário de consultor; preço só no FAQ</td><td>Linha “o cliente é seu” no comparativo; espaço para RA quando houver</td></tr>
+          <tr><td><b>Saipos</b></td><td>Só demonstração</td><td>Formulário de 4 campos no herói; “25.000+” logo abaixo; “O que só a Saipos faz”; CTA com benefício depois de cada seção</td><td>Título genérico; preço enterrado; números que se contradizem</td><td>CTAs com benefício (“Quero ficar com essa diferença”)</td></tr>
+          <tr><td><b>Goomer</b></td><td>Grátis + consultor</td><td>Tabela de planos com preço riscado; números no herói; depoimentos com cidade/UF</td><td>Título genérico; popup “Vou perder a chance” (manipulação)</td><td>Formato do depoimento; preço por dia</td></tr>
+        </tbody>
+      </table>
+      <br /><b>A brecha:</b> 4 dos 5 escondem o preço atrás de consultor, formulário ou “depende”. Nós publicamos e deixamos testar sem falar com ninguém. Isso virou a seção “Compare” e o lead do preço.
+      <br /><b>O que não copiamos, de propósito:</b> números inventados ou “até 50%” sem fonte, popup de saída com culpa, contador falso e formulário obrigatório antes do teste.
+    </span>
+  </div></div>
+
+  <div class="aviso" data-tom="alerta" style="margin-top:1rem"><div class="aviso-corpo">
+    <span class="aviso-titulo">Como foi construído (apps/web, 19/11/2026)</span>
+    <span class="aviso-texto">
+      <strong>1. Depoimentos:</strong> a seção só aparece quando houver depoimento real e autorizado na lista <span class="mono">DEPOIMENTOS</span> de <span class="mono">app/(site)/page.tsx</span> (nome, loja, cidade, frase, resultado).<br />
+      <strong>2. Prova acima do título:</strong> hoje é a origem (“nasceu dentro de uma pizzaria”). Quando houver base, troca por “+N lojas vendendo sem comissão”, e o primeiro número da faixa também.<br />
+      <strong>3. “A gente monta com você”, sem custo:</strong> vale para todo cadastro, como o comercial já faz.<br />
+      <strong>4. Vídeo:</strong> a seção só aparece com <span class="mono">NEXT_PUBLIC_LP_VIDEO_URL</span> (o MP4 de 47 s no R2). WhatsApp: <span class="mono">NEXT_PUBLIC_WHATSAPP_VENDAS</span>, padrão (37) 99862-0872.<br />
+      <strong>5. Selos:</strong> vale cadastrar a Deliverus no Reclame Aqui já; o RA1000 é o argumento de confiança de Cardápio Web, Saipos e OlaClick.<br />
+      <strong>6. Garantia em dinheiro:</strong> não prometi reembolso; o selo “0 risco” usa só o que já é verdade (teste sem cartão e sem fidelidade). Se quiser um “30 dias ou seu dinheiro de volta” no 1º pagamento, entra na <span class="mono">docs/regras.md</span> antes.<br />
+      <strong>7. Páginas por segmento</strong> (/pizzaria, /hamburgueria…): por enquanto os chips do herói levam à calculadora. OlaClick e Saipos usam páginas assim para anúncio e SEO.<br />
+      <strong>8. Mantido da versão anterior:</strong> botões levam para <span class="mono">/criar</span> com os <span class="mono">utm_*</span>; preços lidos de <span class="mono">billing_plans</span>; Pixel da Meta só com o ID e aviso de cookies; razão social e CNPJ no rodapé quando você tiver.
+    </span>
+  </div></div>
+</div>
+
+<script>
+  // Calculadora: comissão = vendas × %; "fica com você" supõe metade dos pedidos migrando para o link próprio, menos o Basic.
+  const v = document.getElementById('v'), c = document.getElementById('c');
+  const brl = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+  const $ = (id) => document.getElementById(id);
+  function conta() {
+    const vendas = +v.value, pct = +c.value / 100, com = vendas * pct, sobraAno = (com / 2 - 89) * 12;
+    $('vTxt').textContent = brl(vendas);
+    $('cTxt').textContent = c.value + '%';
+    $('com').textContent = brl(com);
+    $('comAno').textContent = brl(com * 12) + ' por ano';
+    $('dia').textContent = brl(com / 30);
+    $('perdaFinal').textContent = brl(com);
+    $('eco').textContent = sobraAno > 0 ? brl(sobraAno) + ' por ano' : 'cada pedido sem comissão';
+  }
+  v.oninput = c.oninput = conta; conta();
+</script>
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

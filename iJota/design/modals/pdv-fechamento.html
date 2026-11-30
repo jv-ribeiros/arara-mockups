@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Receber e fechar conta" data-estado="construido" data-rota="/pdv/mesa/:numero/receber" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Receber</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .pessoa { border: 1.5px solid var(--border); border-radius: .875rem; padding: .75rem .875rem; background: var(--card); display: flex; flex-direction: column; gap: .25rem; cursor: pointer; }
+  .pessoa[aria-checked="true"] { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent); }
+  .pessoa.paga { opacity: .6; border-style: dashed; }
+  .pessoa .val { font-family: var(--fonte-mono); font-weight: 700; font-size: 1.25rem; }
+  .pg { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto auto; gap: .625rem; align-items: center; padding: .5rem 0; font-size: .875rem; }
+  .pg + .pg { border-top: 1px solid var(--border); }
+  .pg .ic { width: 2rem; height: 2rem; border-radius: .5rem; display: grid; place-items: center; background: var(--muted); }
+  .troco { border-radius: .875rem; padding: .875rem 1rem; background: var(--ok-muted); color: var(--ok); display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  .troco .v { font-family: var(--fonte-mono); font-size: 1.75rem; }
+  .notas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .375rem; }
+  .notas button { height: 2.75rem; border-radius: .625rem; border: 1px solid var(--border); background: var(--muted); font-family: var(--fonte-mono); font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela cheia</p>
+  <h1 class="t-display mt2">Receber e fechar conta</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    A mesa de 4 que paga separado, metade no Pix e metade no dinheiro, com alguém que já pagou e foi embora. A tela trata isso como o normal,
+    não como exceção: <strong>a divisão só ajuda a calcular</strong>, e cada pagamento abate do que falta. A conta só fecha quando o que falta chega a zero.
+    Troco aparece grande, em verde, antes de confirmar.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="salao" data-operador="RA"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 26rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="linha g3">
+        <a class="btn btn-contorno btn-lg" href="../pages/pdv-conta.html"><i data-ico="arrow-left" data-tam="16"></i> Mesa 7</a>
+        <div class="cresce"><p class="t-titulo">Receber · Mesa 7</p><p class="t-micro">Diego · 4 pessoas · 1h02</p></div>
+        <div class="segmentado"><button>Conta inteira</button><button>Igual por 4</button><button aria-pressed="true">Por pessoa</button><button>Valor livre</button></div>
+      </div>
+
+      <!-- Por pessoa: itens com lugar vão para a pessoa, o resto divide por igual. A pessoa ainda aberta é o atalho de valor. -->
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.625rem" class="mt4">
+        <div class="pessoa"><div class="linha entre"><span class="forte">P1</span><span class="t-micro">aberto</span></div><span class="val">48,84</span><span class="t-micro">Água 4,00 + parte 40,40 + serviço 4,44</span></div>
+        <div class="pessoa" aria-checked="true"><div class="linha entre"><span class="forte">P2</span><span class="selo" data-tom="info">recebendo</span></div><span class="val">66,33</span><span class="t-micro">Petit gâteau 19,90 + parte 40,40 + serviço 6,03</span></div>
+        <div class="pessoa"><div class="linha entre"><span class="forte">P3</span><span class="t-micro">aberto</span></div><span class="val">66,33</span><span class="t-micro">Petit gâteau 19,90 + parte 40,40 + serviço 6,03</span></div>
+        <div class="pessoa"><div class="linha entre"><span class="forte">P4</span><span class="t-micro" style="color:var(--ok)">pagou 40,00</span></div><span class="val">14,34</span><span class="t-micro">de 54,34 · Suco 9,00 + parte 40,40 + serviço 4,94</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem" class="mt4">
+        <div class="cartao"><div class="cartao-corpo">
+          <p class="pdv-sec-titulo">Conta</p>
+          <div class="tl"><span>Consumo · 10 itens</span><span class="v">214,40</span></div>
+          <div class="tl"><span>Serviço 10% <button class="btn btn-sm btn-fantasma" style="height:1.25rem;padding:0 .25rem;font-size:.6875rem">tirar</button></span><span class="v">21,44</span></div>
+          <div class="tl"><span>Desconto <button class="btn btn-sm btn-fantasma" style="height:1.25rem;padding:0 .25rem;font-size:.6875rem">adicionar</button></span><span class="v">0,00</span></div>
+          <div class="tl grande"><span>Total</span><span class="v">235,84</span></div>
+          <p class="t-micro mt2">Sem couvert nesta loja. <a href="../pages/pdv-conta.html">Ver itens</a></p>
+        </div></div>
+        <div class="cartao"><div class="cartao-corpo">
+          <p class="pdv-sec-titulo">Pagamentos</p>
+          <div class="pg"><span class="ic"><i data-ico="qr-code" data-tam="15"></i></span><span>Pix <span class="lugar">P4</span><br /><span class="t-micro">20:30 · Rafaela · cobrou 38,00 (−5%)</span></span><span class="num">40,00</span><button class="btn btn-sm btn-icone btn-fantasma" title="Estornar (PIN de gerente)"><i data-ico="x" data-tam="13"></i></button></div>
+          <div class="pg" style="opacity:.55"><span class="ic"><i data-ico="banknote" data-tam="15"></i></span><span>Dinheiro <span class="lugar">P2</span><br /><span class="t-micro">em lançamento</span></span><span class="num">66,33</span><span></span></div>
+          <div class="tl grande"><span>Falta</span><span class="v">195,84</span></div>
+          <p class="t-micro" style="text-align:right">depois deste: 129,51</p>
+        </div></div>
+      </div>
+    </main>
+
+    <aside class="pdv-painel" style="padding:1rem;gap:.625rem;overflow-y:auto">
+      <p class="pdv-sec-titulo" style="margin:0">Valor a abater · P2</p>
+      <div class="visor"><small>R$</small>66,33</div>
+      <div class="formas">
+        <button class="forma"><i data-ico="qr-code" data-tam="18"></i> Pix <span class="aj" style="color:var(--ok)">−5%</span></button>
+        <button class="forma" aria-pressed="true"><i data-ico="banknote" data-tam="18"></i> Dinheiro</button>
+        <button class="forma"><i data-ico="credit-card" data-tam="18"></i> Débito</button>
+        <button class="forma"><i data-ico="credit-card" data-tam="18"></i> Crédito <span class="aj" style="color:var(--alerta)">+3%</span></button>
+        <button class="forma"><i data-ico="ticket" data-tam="18"></i> Vale-refeição</button>
+        <button class="forma"><i data-ico="ellipsis" data-tam="18"></i> Outro</button>
+      </div>
+      <!-- Dinheiro: recebido com notas rápidas. Troco calculado na hora. -->
+      <div class="linha entre"><span class="t-micro forte">Recebido em dinheiro</span><span class="num forte" style="font-size:1.125rem">100,00</span></div>
+      <div class="notas"><button>Exato</button><button>70</button><button style="background:color-mix(in oklch,var(--primary) 10%,var(--card));border-color:var(--primary)">100</button><button>200</button></div>
+      <div class="troco"><span>Troco</span><span class="v">33,67</span></div>
+      <div class="teclado"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>,</button><button>0</button><button><i data-ico="arrow-left" data-tam="18"></i></button></div>
+      <button class="btn btn-primario btn-xl">Lançar 66,33 em dinheiro</button>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Momentos do fechamento</h2>
+  <div class="mk-grade" style="align-items:flex-start">
+    <div class="dialogo" style="width:26rem">
+      <div class="dialogo-cab"><p class="t-titulo">Pix · P1 · 48,84</p></div>
+      <div class="dialogo-corpo coluna g3" style="text-align:center">
+        <!-- A Deliverus não processa Pix: mostra a chave/QR estático da loja com o valor e o caixa confirma ao ver o comprovante. -->
+        <div style="width:10rem;height:10rem;margin:0 auto;border-radius:.75rem;background:repeating-conic-gradient(var(--foreground) 0 25%, var(--card) 0 50%) 0 0/1.25rem 1.25rem;opacity:.85"></div>
+        <p><span class="t-micro">Cobrar</span><br /><span class="num forte" style="font-size:1.75rem">46,40</span></p>
+        <p class="t-micro">48,84 − 5% do Pix (2,44) · chave CNPJ 12.345.678/0001-90</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Voltar</button><button class="btn btn-primario btn-lg">Recebi o Pix</button></div>
+    </div>
+
+    <div class="dialogo" style="width:24rem">
+      <div class="dialogo-cab"><p class="t-titulo">Tirar o serviço?</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <p class="t-micro">Sai 21,44 da conta. Fica registrado no relatório do Diego.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem">
+          <button class="btn btn-contorno btn-lg">Cliente não quis</button><button class="btn btn-contorno btn-lg">Atendimento ruim</button><button class="btn btn-contorno btn-lg">Cortesia da casa</button><button class="btn btn-contorno btn-lg">Outro…</button>
+        </div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Manter</button><button class="btn btn-primario btn-lg" disabled title="Escolha um motivo">Tirar serviço</button></div>
+    </div>
+
+    <div class="dialogo" style="width:26rem">
+      <div class="dialogo-corpo coluna g3" style="text-align:center;padding-top:1.5rem">
+        <div style="width:3.5rem;height:3.5rem;border-radius:99px;margin:0 auto;display:grid;place-items:center;background:var(--ok-muted);color:var(--ok)"><i data-ico="circle-check" data-tam="28"></i></div>
+        <p class="t-titulo">Mesa 7 fechada</p>
+        <p class="t-micro">4 pagamentos (2 Pix, dinheiro, débito) · cobrado 217,06 · recebido 250,73 · troco 33,67</p>
+        <div class="linha g2 quebra" style="justify-content:center">
+          <button class="btn btn-contorno"><i data-ico="printer" data-tam="14"></i> Recibo</button>
+          <button class="btn btn-contorno"><i data-ico="message-circle" data-tam="14"></i> Recibo no WhatsApp</button>
+        </div>
+        <label class="chk" style="justify-content:center"><span class="chave" aria-checked="true"></span> Liberar a mesa 7</label>
+      </div>
+      <div class="dialogo-pe"><a class="btn btn-primario btn-lg cresce" href="../pages/pdv.html">Voltar ao mapa</a></div>
+    </div>
+
+    <div class="coluna g3" style="width:24rem">
+      <p class="t-micro forte" style="margin:0">Estados</p>
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Há 3 itens não enviados</span><span class="aviso-texto">Envie ou descarte antes de receber: item no rascunho não está na conta.</span><div class="linha g2 mt2"><button class="btn btn-sm btn-primario">Enviar</button><button class="btn btn-sm btn-contorno">Descartar</button></div></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Valor maior que o que falta</span><span class="aviso-texto">Débito de 200,00 com 195,84 faltando. Cartão não dá troco: o valor foi ajustado para 195,84.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="banknote" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa fechado</span><span class="aviso-texto">“Lançar” fica desabilitado: “Abra o caixa para receber”. A conta continua aberta.</span></div></div>
+      <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Igual por 4</span><span class="aviso-texto">195,84 ÷ 4 = 48,96 cada. Quando não divide exato, os centavos que sobram vão para as primeiras partes (48,97 · 48,97 · 48,96…).</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Contas do exemplo (rascunho já enviado): consumo 214,40, serviço 21,44, total 235,84. Itens sem lugar = 161,60 ÷ 4 = 40,40 por pessoa, e o serviço de cada pessoa é 10% do consumo dela. P4 já pagou 40,00, e falta 195,84.<br />
+      <strong>2.</strong> Ajuste da forma de pagamento sobre a parcela (<span class="mono">regras §8.6</span>): o Pix de 48,84 cobra 46,40. Por isso o “cobrado” do fechamento (38,00 + 66,33 + 46,40 + 66,33 no débito = 217,06) é diferente do total (235,84). O relatório mostra os dois.<br />
+      <strong>3.</strong> Pix e cartão são confirmados pelo caixa, sem integração com banco ou maquininha na v1. TEF e Pix dinâmico ficam para depois.<br />
+      <strong>4.</strong> Estornar pagamento já lançado exige PIN de gerente e só funciona com o mesmo caixa aberto.<br />
+      <strong>5.</strong> Recibo não fiscal (NFC-e fora da v1). O recibo no WhatsApp é um link para a página de acompanhar com o resumo da conta.<br />
+      <strong>6.</strong> Funções novas: <span class="mono">add_tab_payment</span>, <span class="mono">void_tab_payment</span>, <span class="mono">set_tab_service</span>, <span class="mono">close_tab</span>, e o <span class="mono">quote_order</span> estendido para <span class="mono">dine_in</span> com serviço, couvert e pagamentos.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Conta da mesa" data-estado="construido" data-rota="/pdv/mesa/:numero" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Conta da mesa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .conta-cab { padding: .75rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: .625rem; }
+  .comanda-80 { width: 19rem; background: white; color: #111; font-family: var(--fonte-mono); font-size: .75rem; line-height: 1.45; padding: 1rem .875rem; box-shadow: var(--sombra-lg); border-radius: .25rem; }
+  .comanda-80 .c { text-align: center; }
+  .comanda-80 hr { border: 0; border-top: 1px dashed #999; margin: .5rem 0; }
+  .comanda-80 .r { display: flex; justify-content: space-between; gap: .5rem; }
+  .op-pdv { display: flex; align-items: center; gap: .75rem; min-height: 3.25rem; padding: 0 .875rem; border: 1.5px solid var(--border); border-radius: .75rem; background: var(--card); font-size: .875rem; }
+  .op-pdv[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 6%, var(--card)); font-weight: 650; }
+  .op-pdv .op-preco { margin-left: auto; font-family: var(--fonte-mono); font-size: .8125rem; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Conta da mesa</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    Catálogo de toque à esquerda e a conta à direita, em <strong>rodadas</strong>. O que ainda não foi enviado aparece
+    destacado no topo, e cada item enviado mostra se está na fila, em preparo, pronto ou servido. Lançar é tocar, ou digitar o código e dar Enter
+    (<span class="mono">2*21↵</span> = 2 chopes). O total é sempre o do servidor (<span class="mono">quote_order</span> com <span class="mono">dine_in</span>).
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="salao" data-operador="RA"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 27rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="linha g2">
+        <a class="btn btn-contorno btn-lg" href="pdv.html"><i data-ico="arrow-left" data-tam="16"></i> Mapa</a>
+        <!-- Código + quantidade: o caixa experiente nem olha para o catálogo. -->
+        <div class="busca cresce"><i data-ico="search" data-tam="16"></i><input class="entrada" style="padding-left:2.25rem;height:3rem;font-size:1rem" placeholder="Código ou nome  ·  2*21 ↵ lança 2× Chopp" /></div>
+      </div>
+      <div class="cat-abas mt3">
+        <button aria-pressed="true">Mais pedidos</button><button>Pizzas</button><button>Porções</button><button>Bebidas</button><button>Chopp e cerveja</button><button>Sobremesas</button>
+      </div>
+      <div class="grade-toque mt3">
+        <button class="toque"><span class="cod">11</span><span class="setor">Cozinha</span><span class="n">Pizza Grande (8 fatias)</span><span class="p">a partir de 45,00</span></button>
+        <button class="toque"><span class="cod">12</span><span class="setor">Cozinha</span><span class="n">Pizza Broto (4 fatias)</span><span class="p">a partir de 29,00</span></button>
+        <button class="toque"><span class="cod">31</span><span class="setor">Cozinha</span><span class="n">Batata frita com cheddar e bacon</span><span class="p">32,00</span></button>
+        <button class="toque"><span class="cod">13</span><span class="setor">Cozinha</span><span class="n">Calzone de calabresa com catupiry e cebola caramelizada</span><span class="p">52,90</span></button>
+        <button class="toque"><span class="cod">21</span><span class="setor">Bar</span><span class="n">Chopp 300ml</span><span class="p">9,90</span></button>
+        <button class="toque"><span class="cod">22</span><span class="setor">Bar</span><span class="n">Cerveja long neck</span><span class="p">11,00</span></button>
+        <button class="toque"><span class="cod">23</span><span class="setor">Sem preparo</span><span class="n">Refrigerante 2L</span><span class="p">12,00</span></button>
+        <button class="toque"><span class="qtd">1</span><span class="cod">25</span><span class="setor">Sem preparo</span><span class="n">Água sem gás 500ml</span><span class="p">4,00</span></button>
+        <button class="toque"><span class="cod">24</span><span class="setor">Bar</span><span class="n">Suco natural 500ml</span><span class="p">9,00</span></button>
+        <button class="toque"><span class="qtd">2</span><span class="cod">41</span><span class="setor">Cozinha</span><span class="n">Petit gâteau</span><span class="p">19,90</span></button>
+        <button class="toque"><span class="cod">42</span><span class="setor">Cozinha</span><span class="n">Pizza doce de brigadeiro</span><span class="p">38,00</span></button>
+        <!-- Desligado esmaece e diz o motivo, não some: o garçom já sabe responder ao cliente. -->
+        <button class="toque off" title="Desligado em Produtos às 19:40"><span class="cod">32</span><span class="setor">Cozinha</span><span class="n">Isca de frango</span><span class="p">acabou · 19:40</span></button>
+      </div>
+    </main>
+
+    <aside class="pdv-painel">
+      <div class="conta-cab">
+        <div class="cresce">
+          <div class="linha g2"><p class="t-titulo">Mesa 7</p><span class="selo" data-tom="info">Aberta · 49 min</span></div>
+          <p class="t-micro"><button class="btn btn-sm btn-fantasma" style="padding:0;height:auto"><span class="avatar" style="width:1.25rem;height:1.25rem;font-size:.5rem">DI</span> Diego</button> · <button class="btn btn-sm btn-fantasma" style="padding:0;height:auto"><i data-ico="users" data-tam="12"></i> 4 pessoas</button> · <button class="btn btn-sm btn-fantasma" style="padding:0;height:auto;color:var(--primary)"><i data-ico="coins" data-tam="12"></i> identificar cliente</button></p>
+        </div>
+        <button class="btn btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="18"></i></button>
+      </div>
+
+      <div class="pdv-rola" style="flex:1">
+        <!-- RASCUNHO no topo, destacado: é o que o garçom está montando agora. -->
+        <div class="rodada rascunho">
+          <div class="rodada-cab"><i data-ico="pencil" data-tam="12"></i> A enviar · 3 itens <span class="cresce"></span><button class="btn btn-sm btn-fantasma" style="height:1.5rem">Limpar</button></div>
+          <div class="lc"><span class="q">2×</span><span><span class="n">Petit gâteau</span> <span class="lugar">P2</span> <span class="lugar">P3</span><br /><span class="d">“um sem sorvete”</span></span><span class="v">39,80</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Água sem gás 500ml</span> <span class="lugar">P1</span></span><span class="v">4,00</span></div>
+        </div>
+
+        <div class="rodada">
+          <div class="rodada-cab"><i data-ico="check" data-tam="12"></i> Rodada 2 · 20:21 · Diego</div>
+          <!-- Pronto = verde e com tempo: comida esfriando no passe. -->
+          <div class="lc"><span class="q">1×</span><span><span class="n">Pizza Grande (8 fatias)</span><br /><span class="d">Calabresa, Portuguesa · Borda Catupiry</span><br /><span class="prod-status" data-tom="ok"><span class="ponto"></span> Pronto há 4 min · servir</span></span><span class="v">61,00</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Pizza Broto (4 fatias)</span><br /><span class="d">Mussarela</span><br /><span class="prod-status" data-tom="roxo"><span class="ponto"></span> Em preparo · 12 min</span></span><span class="v">29,00</span></div>
+          <div class="lc"><span class="q">2×</span><span><span class="n">Chopp 300ml</span><br /><span class="prod-status" data-tom="neutro"><span class="ponto"></span> Servido</span></span><span class="v">19,80</span></div>
+          <!-- Cancelado fica visível, riscado, com motivo e quem autorizou. -->
+          <div class="lc cancelado"><span class="q">1×</span><span><span class="n">Calzone de calabresa</span><br /><span class="d" style="text-decoration:none">Cancelado 20:24 · “pediu errado” · autorizado por João Vitor</span></span><span class="v">52,90</span></div>
+        </div>
+
+        <div class="rodada">
+          <div class="rodada-cab"><i data-ico="check" data-tam="12"></i> Rodada 1 · 20:02 · Diego</div>
+          <div class="lc"><span class="q">2×</span><span><span class="n">Chopp 300ml</span><br /><span class="prod-status" data-tom="neutro"><span class="ponto"></span> Servido</span></span><span class="v">19,80</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Suco natural 500ml</span> <span class="lugar">P4</span><br /><span class="d">laranja, sem açúcar</span><br /><span class="prod-status" data-tom="neutro"><span class="ponto"></span> Servido</span></span><span class="v">9,00</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Batata frita com cheddar e bacon</span><br /><span class="prod-status" data-tom="neutro"><span class="ponto"></span> Servido</span></span><span class="v">32,00</span></div>
+        </div>
+        <div class="rodada">
+          <div class="rodada-cab"><i data-ico="banknote" data-tam="12"></i> Pagamentos</div>
+          <div class="lc"><span class="q"></span><span><span class="n">Pix</span> <span class="lugar">P4</span><br /><span class="d">20:30 · Rafaela · abateu 40,00, cobrou 38,00 (−5%)</span></span><span class="v" style="color:var(--ok)">40,00</span></div>
+        </div>
+      </div>
+
+      <div class="totais">
+        <div class="tl"><span>Consumo</span><span class="v">170,60</span></div>
+        <!-- Serviço com um toque para tirar: pede motivo, não autorização. -->
+        <div class="tl"><span>Serviço 10% <button class="btn btn-sm btn-fantasma" style="height:1.25rem;padding:0 .25rem;font-size:.6875rem">tirar</button></span><span class="v">17,06</span></div>
+        <div class="tl"><span>Pago</span><span class="v" style="color:var(--ok)">−40,00</span></div>
+        <div class="tl grande"><span>Falta</span><span class="v">147,66</span></div>
+        <p class="t-micro" style="text-align:right">+ 43,80 a enviar</p>
+      </div>
+      <div class="acoes">
+        <button class="acao"><i data-ico="arrow-right" data-tam="16"></i> Transferir</button>
+        <button class="acao"><i data-ico="layout-grid" data-tam="16"></i> Trocar mesa</button>
+        <button class="acao"><i data-ico="percent" data-tam="16"></i> Desconto</button>
+        <button class="acao"><i data-ico="printer" data-tam="16"></i> Pré-conta</button>
+        <button class="acao"><i data-ico="users" data-tam="16"></i> Lugares</button>
+        <button class="acao"><i data-ico="copy" data-tam="16"></i> Repetir rodada</button>
+        <button class="acao"><i data-ico="history" data-tam="16"></i> Histórico</button>
+        <button class="acao perigo"><i data-ico="x" data-tam="16"></i> Cancelar item</button>
+      </div>
+      <div class="linha g2" style="padding:0 1rem 1rem">
+        <!-- Enviar é a ação mais frequente, então fica à esquerda, grande e com contagem. Receber vem ao lado, com o valor. -->
+        <button class="btn btn-primario btn-xl cresce"><i data-ico="chef-hat" data-tam="18"></i> Enviar 3 itens</button>
+        <a class="btn btn-contorno btn-xl" href="../modals/pdv-fechamento.html" style="width:9.5rem">Receber</a>
+      </div>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Diálogos da conta</h2>
+  <div class="mk-grade" style="align-items:flex-start">
+
+    <div class="dialogo" style="width:30rem">
+      <div class="dialogo-cab"><p class="t-titulo">Pizza Grande (8 fatias)</p><p class="t-micro">Mesmo seletor do cardápio, em versão de toque</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="linha entre"><p class="forte">Escolha até 2 sabores</p><span class="selo" data-tom="ok">2/2 · vale o mais caro</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem">
+          <div class="op-pdv">Mussarela<span class="op-preco">45,00</span></div>
+          <div class="op-pdv" aria-checked="true"><i data-ico="check" data-tam="14"></i> Calabresa<span class="op-preco">48,00</span></div>
+          <div class="op-pdv" aria-checked="true"><i data-ico="check" data-tam="14"></i> Portuguesa<span class="op-preco">52,00</span></div>
+          <div class="op-pdv" style="opacity:.45">Camarão<span class="op-preco">69,00</span></div>
+        </div>
+        <div class="linha entre"><p class="forte">Borda</p><span class="t-micro">opcional</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.375rem">
+          <div class="op-pdv">Sem borda</div><div class="op-pdv" aria-checked="true">Catupiry<span class="op-preco">+9</span></div><div class="op-pdv">Cheddar<span class="op-preco">+9</span></div>
+        </div>
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Observação</span><input class="entrada" value="metade sem cebola" /></label>
+          <div class="campo"><span class="campo-rotulo">Lugar</span><div class="segmentado"><button>—</button><button>P1</button><button aria-pressed="true">P2</button><button>P3</button><button>P4</button></div></div></div>
+      </div>
+      <div class="dialogo-pe"><span class="passo passo-lg"><button>−</button><output>1</output><button>+</button></span><span class="cresce"></span><button class="btn btn-primario btn-lg">Adicionar · 61,00</button></div>
+    </div>
+
+    <div class="dialogo" style="width:26rem">
+      <div class="dialogo-cab"><p class="t-titulo">Cancelar Calzone de calabresa</p><p class="t-micro">Já enviado para a Cozinha às 20:21</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="campo"><span class="campo-rotulo">Motivo</span>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem">
+            <div class="op-pdv" aria-checked="true">Pediu errado</div><div class="op-pdv">Cliente desistiu</div><div class="op-pdv">Demorou demais</div><div class="op-pdv">Saiu errado</div>
+          </div>
+        </div>
+        <div class="aviso" data-tom="alerta"><i data-ico="chef-hat" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">A Cozinha recebe <b>CANCELAR 1× Calzone · Mesa 7</b> na tela e na impressora.</span></div></div>
+        <!-- Autorização no próprio diálogo: o gerente digita o PIN no terminal, ninguém troca de usuário. -->
+        <div class="campo"><span class="campo-rotulo" style="text-align:center">PIN de gerente ou dono</span>
+          <div class="pin"><span class="cheio"></span><span class="cheio"></span><span class="atual"></span><span></span></div>
+        </div>
+        <div class="teclado"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button style="font-size:.875rem">Limpar</button><button>0</button><button><i data-ico="arrow-left" data-tam="18"></i></button></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Voltar</button><button class="btn btn-destrutivo btn-lg" disabled title="Digite o PIN">Cancelar item</button></div>
+    </div>
+
+    <div class="dialogo" style="width:28rem">
+      <div class="dialogo-cab"><p class="t-titulo">Transferir itens da mesa 7</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <p class="t-micro">Toque nos itens e depois no destino</p>
+        <div class="op-pdv" aria-checked="true"><i data-ico="check" data-tam="14"></i> 2× Chopp 300ml <span class="t-micro">rodada 2</span><span class="op-preco">19,80</span></div>
+        <div class="op-pdv">1× Suco natural 500ml<span class="op-preco">9,00</span></div>
+        <div class="op-pdv">1× Batata frita com cheddar e bacon<span class="op-preco">32,00</span></div>
+        <p class="campo-rotulo">Para</p>
+        <div class="linha g1 quebra"><button class="btn btn-contorno btn-lg">Mesa 2</button><button class="btn btn-contorno btn-lg">Mesa 5</button><button class="btn btn-primario btn-lg">Comanda 115</button><button class="btn btn-contorno btn-lg">Nova comanda…</button></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Cancelar</button><button class="btn btn-primario btn-lg">Transferir 2 itens · 19,80</button></div>
+    </div>
+
+    <div class="dialogo" style="width:24rem">
+      <div class="dialogo-cab"><p class="t-titulo">Desconto na mesa 7</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="segmentado"><button aria-pressed="true">%</button><button>R$</button></div>
+        <div class="visor"><small>%</small>15</div>
+        <div class="linha g1"><button class="btn btn-contorno">5%</button><button class="btn btn-contorno">10%</button><button class="btn btn-contorno">15%</button><button class="btn btn-contorno">Cortesia</button></div>
+        <label class="campo"><span class="campo-rotulo">Motivo<span class="obrigatorio">*</span></span><input class="entrada" value="Demora na pizza" /></label>
+        <!-- Acima do limite da loja pede PIN. Abaixo, só motivo. -->
+        <div class="aviso" data-tom="alerta"><i data-ico="crown" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Acima de 10% precisa do PIN de gerente. Desconto: <b class="num">−25,59</b> no consumo.</span></div></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Cancelar</button><button class="btn btn-primario btn-lg">Pedir autorização</button></div>
+    </div>
+
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Pré-conta (80mm, não fiscal)</p>
+      <div class="comanda-80">
+        <div class="c"><b>PIZZARIA DEMO</b><br />Rua Barão de Piumhi, 210 · Formiga/MG</div>
+        <hr />
+        <div class="c"><b>PRÉ-CONTA · MESA 7</b><br />26/10/2026 20:41 · Garçom Diego · 4 pessoas</div>
+        <hr />
+        <div class="r"><span>2 Chopp 300ml</span><span>19,80</span></div>
+        <div class="r"><span>1 Suco natural 500ml</span><span>9,00</span></div>
+        <div class="r"><span>1 Batata frita cheddar</span><span>32,00</span></div>
+        <div class="r"><span>1 Pizza Grande</span><span>61,00</span></div>
+        <div style="padding-left:1rem">Calabresa/Portuguesa<br />Borda Catupiry</div>
+        <div class="r"><span>1 Pizza Broto</span><span>29,00</span></div>
+        <div class="r"><span>2 Chopp 300ml</span><span>19,80</span></div>
+        <hr />
+        <div class="r"><span>Consumo</span><span>170,60</span></div>
+        <div class="r"><span>Serviço 10% (opcional)</span><span>17,06</span></div>
+        <div class="r"><span>Pago (Pix)</span><span>-40,00</span></div>
+        <div class="r"><b>FALTA PAGAR</b><b>147,66</b></div>
+        <hr />
+        <div class="r"><span>Dividido por 4</span><span>36,92</span></div>
+        <div class="c" style="margin-top:.5rem">Não é documento fiscal</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sair com 3 itens não enviados?</span><span class="aviso-texto">O rascunho fica guardado nesta mesa, e o próximo a abrir a mesa o vê. Ninguém mais perde pedido anotado.</span><div class="linha g2 mt2"><button class="btn btn-sm btn-primario">Enviar e sair</button><button class="btn btn-sm btn-contorno">Sair mesmo assim</button></div></div></div>
+    <div class="aviso" data-tom="ok"><i data-ico="circle-check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Enviado: 2 para Cozinha, 1 sem preparo</span><span class="aviso-texto">Volta ao mapa em 2 s (configurável) ou continua na mesa.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Petit gâteau acabou</span><span class="aviso-texto">Foi desligado enquanto a rodada era montada. Os outros 2 itens foram enviados, e este ficou no rascunho para trocar.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="user" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Bianca está na mesa 7 agora</span><span class="aviso-texto">Dois terminais na mesma conta: cada um vê os lançamentos do outro em tempo real. Rascunhos são separados por operador.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="crown" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Operador garçom</span><span class="aviso-texto">Receber, Desconto e Cancelar item enviado esmaecem com “Só caixa ou gerente”. Cancelar abre o PIN direto.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="coins" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Cliente identificado: Mariana Couto</span><span class="aviso-texto">Pelo telefone. Ganha moedas quando a conta fechar, se tiver login no cardápio. Recompensa não se usa na mesa (v1).</span></div></div>
+  </div>
+
+  <div class="aviso mt6" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Contas: consumo = 19,80 + 9,00 + 32,00 + 61,00 + 29,00 + 19,80 = <b>170,60</b>. O calzone cancelado sai. Serviço 10% = 17,06. Total 187,66, pago 40,00, falta <b>147,66</b>. O rascunho não entra no total até ser enviado.<br />
+      <strong>2.</strong> Código do produto: coluna nova <span class="mono">products.code</span> (curta, única por loja). Sem código, o produto só aparece no toque e na busca.<br />
+      <strong>3.</strong> O setor vem da categoria (<span class="mono">categories.production_sector_id</span>). “Sem preparo” já nasce pronto e não vai para a tela de produção.<br />
+      <strong>4.</strong> O rascunho da rodada fica no servidor (itens com <span class="mono">sent_at = null</span>), por mesa e operador, para sobreviver à troca de terminal. Ele não conta em relatórios.<br />
+      <strong>5.</strong> “Repetir rodada” relança os mesmos itens no rascunho, com o preço de agora. Bom para “mais uma rodada de chopp”.<br />
+      <strong>6.</strong> Funções novas: <span class="mono">open_tab</span>, <span class="mono">add_tab_items</span>, <span class="mono">send_round</span>, <span class="mono">cancel_tab_item</span> (com PIN), <span class="mono">transfer_tab_items</span>, <span class="mono">move_tab</span>, <span class="mono">merge_tabs</span>, <span class="mono">set_item_status</span>, <span class="mono">verify_pin</span>.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · F2: recebíveis das vendas, plataformas, caixas e serviço" data-estado="aprovado" data-rota="/financeiro/receber · /financeiro/caixas · /financeiro/servico · /cadastros/recebimento" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Financeiro · F2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .sel { position: relative; } .sel .entrada { padding-right: 2rem; }
+  .sel::after { content: "▾"; position: absolute; right: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .75rem; }
+  .pag { display: flex; align-items: center; gap: .5rem; padding: .5rem .875rem; border-top: 1px solid var(--border); font-size: .75rem; color: var(--muted-foreground); }
+  .pag .cresce { flex: 1; }
+  .lote { display: flex; align-items: center; gap: .75rem; padding: .625rem .875rem; border-radius: var(--radius); background: var(--foreground); color: var(--background); font-size: .8125rem; }
+  .lote .btn { background: var(--background); color: var(--foreground); }
+  .z { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .z div { border: 1px solid var(--border); border-radius: var(--radius); padding: .625rem .75rem; background: var(--card); font-size: .75rem; }
+  .z b { display: block; font-family: var(--fonte-mono); font-size: 1rem; margin-top: .125rem; }
+  .mini { width: 6rem; height: 1.875rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · apps/gestao · regras §20.4, §20.5, §20.7 · plano F2</p>
+  <h1 class="t-display mt2">Financeiro · F2: o que o Deliverus já sabe</h1>
+  <p class="t-apoio mt2" style="max-width:66rem">
+    Atualiza <a href="financeiro-receber.html">financeiro-receber.html</a> e a parte de serviço de <a href="financeiro-pagar.html">financeiro-pagar.html</a> (aprovados em 09/11)
+    aos padrões da Gestão. Nada é digitado: <strong>cada pagamento do PDV vira recebível</strong> com a taxa e o prazo da forma, o <strong>pedido de plataforma vira repasse
+    previsto</strong> no ciclo dela, o <strong>caixa fechado</strong> manda o dinheiro para o cofre e a diferença para a categoria, e o <strong>serviço dos garçons</strong> vira conta a pagar.
+    Conciliação (o que de fato caiu) é a F4.
+  </p>
+</div>
+
+<!-- ======================= A receber ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · A receber</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">A receber</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Outra receita</button></div>
+    <div class="conteudo coluna g4">
+      <div class="kpis" style="--n:4">
+        <div class="cartao kpi"><span class="r">Próximos 30 dias</span><span class="v pos">R$ 31.640,20</span><span class="a">líquido, já sem taxas</span></div>
+        <div class="cartao kpi"><span class="r">Taxas do mês</span><span class="v neg">R$ 2.184,90</span><span class="a">cartões 1.284,30 · plataformas 900,60</span></div>
+        <div class="cartao kpi"><span class="r">Plataformas a repassar</span><span class="v">R$ 5.139,20</span><span class="a">iFood 12/11 · 99Food 14/11</span></div>
+        <div class="cartao kpi"><span class="r">Atrasados</span><span class="v neg">R$ 311,32</span><span class="a">1 previsto que não foi marcado</span></div>
+      </div>
+      <div class="linha g2 quebra">
+        <div class="segmentado"><button aria-pressed="true">Previstos</button><button>Atrasados 1</button><button>Recebidos</button></div>
+        <div class="segmentado"><button aria-pressed="true">Por dia</button><button>Por origem</button></div>
+        <span class="cresce"></span>
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:14rem" placeholder="Origem: forma ou plataforma" /></div>
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:11rem" placeholder="Conta" /></div>
+      </div>
+      <div class="lote"><b>2 selecionados · líquido R$ 2.202,91</b><span class="cresce"></span><button class="btn btn-sm">Marcar recebido</button><button class="btn btn-sm">Planilha</button></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th style="width:2rem"><input type="checkbox" /></th><th>Cai em</th><th>Origem</th><th class="num">Vendido</th><th class="num">Taxa</th><th class="num">Líquido</th><th>Conta</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr class="erro"><td><input type="checkbox" /></td><td class="neg"><b>06/11</b><small class="neg">há 3 dias</small></td><td><b>Débito · Elo</b><small>6 vendas de 05/11 · 2,10% · D+1 útil</small></td><td class="num">318,00</td><td class="num neg">−6,68</td><td class="num">311,32</td><td>Inter</td><td><span class="st" data-tom="erro">atrasado</span></td></tr>
+            <tr><td><input type="checkbox" checked /></td><td>10/11</td><td><b>Débito</b><small>42 vendas de 09/11 · 1,50% · D+1 útil</small></td><td class="num">1.920,40</td><td class="num neg">−28,81</td><td class="num">1.891,59</td><td>Inter</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" checked /></td><td>10/11</td><td><b>Pix</b><small>18 vendas de 09/11 · sem taxa · D+0</small></td><td class="num">311,32</td><td class="num">—</td><td class="num">311,32</td><td>Inter</td><td><span class="st" data-tom="ok">recebido</span><small>na hora (Pix cai no dia)</small></td></tr>
+            <tr><td><input type="checkbox" /></td><td>12/11</td><td><b>iFood · ciclo 27/10–02/11</b><small>118 pedidos · comissão 23% · pagamento online 3,2%</small></td><td class="num">7.040,00</td><td class="num neg">−1.900,80</td><td class="num">5.139,20</td><td>iFood</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>09/12</td><td><b>Crédito à vista</b><small>27 vendas de 09/11 · 3,10% · D+30</small></td><td class="num">2.780,00</td><td class="num neg">−86,18</td><td class="num">2.693,82</td><td>Stone</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>09/12</td><td><b>Crédito 3x · parcela 1/3</b><small>4 vendas de 09/11 · 4,59% · D+30 por parcela</small></td><td class="num">113,33</td><td class="num neg">−5,20</td><td class="num">108,13</td><td>Stone</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+          </tbody>
+        </table>
+        <div class="pag"><span>1–10 de 64</span><span class="cresce"></span><button class="btn btn-sm btn-fantasma">‹</button><b>1</b> / 7<button class="btn btn-sm btn-fantasma">›</button></div>
+      </div>
+      <p class="t-micro" style="margin:0">Uma linha por forma × dia da venda × parcela (o que a maquininha deposita junto). Abrir a linha mostra as vendas. Venda estornada no PDV sai do recebível. Dinheiro não aparece aqui: vai para o caixa e, no fechamento, para o cofre.</p>
+    </div>
+  </main>
+</div></div>
+<div class="g2i mt4">
+  <div class="dialogo" style="width:100%">
+    <div class="dialogo-cab"><p class="t-titulo">Marcar recebido · 2</p><p class="t-micro">Débito 09/11 e Pix 09/11 · líquido previsto R$ 2.202,91</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="linha g3"><label class="campo cresce"><span class="campo-rotulo">Caiu em</span><input class="entrada" type="date" value="2026-11-10" /></label>
+        <label class="campo cresce"><span class="campo-rotulo">Na conta</span><div class="sel"><input class="entrada" value="1 · Inter" /></div></label></div>
+      <table class="tab-fin"><thead><tr><th>Recebível</th><th class="num">Previsto</th><th class="num">Caiu</th><th class="num">Diferença</th></tr></thead><tbody>
+        <tr><td>Débito 09/11</td><td class="num">1.891,59</td><td class="num"><input class="entrada num mini" value="1.889,40" /></td><td class="num neg">−2,19</td></tr>
+        <tr><td>Pix 09/11</td><td class="num">311,32</td><td class="num"><input class="entrada num mini" value="311,32" /></td><td class="num">—</td></tr>
+      </tbody></table>
+      <p class="t-micro" style="margin:0">Caiu menos: a diferença vai para “Taxas de cartão e Pix” (a conciliação da F4 explica venda a venda). Caiu mais: fica como ajuste para conferir.</p>
+    </div>
+    <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Marcar recebido</button></div>
+  </div>
+  <div class="coluna g3">
+    <div class="aviso" data-tom="info"><i data-ico="zap" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Antecipação automática</span><span class="aviso-texto">Forma com antecipação (ex.: Stone 1,99% a.m.): o crédito cai em D+1 e a taxa da antecipação entra junto, proporcional aos dias antecipados.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="calendar" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Prazo em dia útil</span><span class="aviso-texto">D+N contado em dias úteis ou corridos (por forma); cair em fim de semana ou feriado nacional passa para o próximo útil, como no a pagar.</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================= Formas de recebimento ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>2 · Cadastros › Recebimento: formas e plataformas</h2>
+<p class="t-apoio">As formas são as do PDV (painel → Formas de pagamento). Aqui só o lado do dinheiro: modalidade, taxa, prazo, conta e antecipação.</p>
+<div class="cartao mt3" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Formas de pagamento do PDV</p><span class="t-micro">sem taxa cadastrada, a venda entra pelo valor cheio e avisa</span></div>
+  <table class="tab-fin">
+    <thead><tr><th>Forma no PDV</th><th>Modalidade</th><th class="num">Taxa</th><th>Prazo</th><th>Cai na conta</th><th>Antecipação</th></tr></thead>
+    <tbody>
+      <tr><td><b>Dinheiro</b></td><td>Dinheiro · vai para o caixa</td><td class="num">—</td><td class="t-micro">no fechamento do caixa</td><td>2 · Cofre</td><td class="t-micro">—</td></tr>
+      <tr><td><b>Pix</b></td><td>Pix</td><td class="num"><input class="entrada num mini" value="0,00" /> %</td><td><input class="entrada num" style="width:3.5rem;height:1.875rem" value="0" /> dias</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="1 · Inter" /></div></td><td class="t-micro">—</td></tr>
+      <tr><td><b>Débito</b></td><td>Débito</td><td class="num"><input class="entrada num mini" value="1,50" /> %</td><td><input class="entrada num" style="width:3.5rem;height:1.875rem" value="1" /> dia útil</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="1 · Inter" /></div></td><td class="t-micro">—</td></tr>
+      <tr><td><b>Crédito</b></td><td>Crédito à vista</td><td class="num"><input class="entrada num mini" value="3,10" /> %</td><td><input class="entrada num" style="width:3.5rem;height:1.875rem" value="30" /> dias</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="3 · Stone" /></div></td><td><label class="chk t-micro"><span class="chave"></span> 1,99% a.m.</label></td></tr>
+      <tr><td><b>Crédito 3x</b></td><td>Crédito parcelado · 3x</td><td class="num"><input class="entrada num mini" value="4,59" /> %</td><td><input class="entrada num" style="width:3.5rem;height:1.875rem" value="30" /> dias por parcela</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="3 · Stone" /></div></td><td class="t-micro">—</td></tr>
+      <tr><td><b>Vale-refeição</b></td><td>Voucher</td><td class="num"><input class="entrada num mini" value="6,00" /> %</td><td><input class="entrada num" style="width:3.5rem;height:1.875rem" value="30" /> dias</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="1 · Inter" /></div></td><td class="t-micro">—</td></tr>
+    </tbody>
+  </table></div>
+<div class="cartao mt4" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Plataformas</p><span class="t-micro">as conectadas em Integrações · o pedido entra pelo valor da plataforma</span></div>
+  <table class="tab-fin">
+    <thead><tr><th>Plataforma</th><th class="num">Comissão</th><th class="num">Pagamento online</th><th>Ciclo do repasse</th><th>Cai na conta</th></tr></thead>
+    <tbody>
+      <tr><td><b>iFood</b></td><td class="num"><input class="entrada num mini" value="23,00" /> %</td><td class="num"><input class="entrada num mini" value="3,20" /> %</td><td>semanal · seg a dom · paga na <b>quarta</b> seguinte</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="4 · iFood" /></div></td></tr>
+      <tr><td><b>99Food</b></td><td class="num"><input class="entrada num mini" value="12,00" /> %</td><td class="num"><input class="entrada num mini" value="0,00" /> %</td><td>semanal · paga na <b>sexta</b> seguinte</td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="1 · Inter" /></div></td></tr>
+    </tbody>
+  </table>
+  <div class="pag"><span class="t-micro">Pedido pago na entrega (dinheiro ou maquininha da loja) não entra no repasse: segue a forma de pagamento.</span></div>
+</div>
+</div>
+
+<!-- ======================= Caixas ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · Caixas do PDV: conferir o fechamento</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Caixas</h1><span class="cresce"></span><input class="entrada" type="month" style="width:auto;height:2.25rem" value="2026-11" /></div>
+    <div class="conteudo coluna g4">
+      <div class="linha g2"><div class="segmentado"><button aria-pressed="true">Para conferir 2</button><button>Conferidos</button><button>Abertos 1</button></div></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Caixa</th><th>Operador</th><th>Fechado</th><th class="num">Vendas</th><th class="num">Dinheiro esperado</th><th class="num">Contado</th><th class="num">Diferença</th><th></th></tr></thead>
+          <tbody>
+            <tr class="alerta"><td><b>Z 214</b><small>Caixa do balcão</small></td><td>Rafaela</td><td>09/11 23:42</td><td class="num">6.412,80</td><td class="num">1.284,50</td><td class="num">1.274,50</td><td class="num neg">−10,00</td><td><button class="btn btn-sm btn-primario">Conferir</button></td></tr>
+            <tr><td><b>Z 213</b><small>Caixa do salão</small></td><td>Diego</td><td>09/11 23:58</td><td class="num">4.980,10</td><td class="num">640,00</td><td class="num">640,00</td><td class="num">—</td><td><button class="btn btn-sm btn-contorno">Conferir</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div></div>
+<div class="g2i mt4">
+  <div class="dialogo" style="width:100%">
+    <div class="dialogo-cab"><p class="t-titulo">Conferir · Z 214 · Rafaela</p><p class="t-micro">aberto 09/11 17:02 com fundo R$ 200,00 · fechado 23:42</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="z"><div>Vendas<b>6.412,80</b></div><div>Dinheiro esperado<b>1.284,50</b></div><div>Contado<b>1.274,50</b></div><div>Diferença<b class="neg">−10,00</b></div></div>
+      <table class="tab-fin">
+        <thead><tr><th>Movimento</th><th class="num">Valor</th><th>Destino</th></tr></thead>
+        <tbody>
+          <tr><td>Sangria 20:15 · “troco para o salão”</td><td class="num">300,00</td><td><div class="segmentado"><button aria-pressed="true">Cofre</button><button>Depósito</button><button>Despesa</button></div></td></tr>
+          <tr><td>Sangria 21:40 · “gelo”</td><td class="num">38,00</td><td><div class="segmentado"><button>Cofre</button><button>Depósito</button><button aria-pressed="true">Despesa</button></div><div class="sel mt1"><input class="entrada" style="height:1.875rem" value="Material de limpeza e uso" /></div></td></tr>
+          <tr><td>Dinheiro contado − fundo de troco</td><td class="num">1.074,50</td><td>2 · Cofre</td></tr>
+          <tr><td>Diferença de caixa</td><td class="num neg">−10,00</td><td>Diferença de caixa · Rafaela</td></tr>
+        </tbody>
+      </table>
+      <p class="t-micro" style="margin:0">Cartões e Pix não passam aqui: já viraram recebíveis na venda. O fundo de troco fica no caixa para o próximo turno.</p>
+    </div>
+    <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Conferir e lançar</button></div>
+  </div>
+  <div class="coluna g3">
+    <div class="aviso" data-tom="info"><i data-ico="check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">O que “Conferir e lançar” faz</span><span class="aviso-texto">Dinheiro do caixa entra no Cofre (recebimento das vendas em dinheiro); sangria para o cofre é transferência; depósito vai para o banco; despesa vira conta paga com a categoria. Diferença vai para “Diferença de caixa”, com o operador.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="user" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Diferença por operador</span><span class="aviso-texto">O mês mostra quanto cada operador acumulou de diferença (para mais e para menos).</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================= Serviço ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>4 · Serviço dos garçons</h2>
+<div class="cartao mt3" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Serviço (10%) de 01 a 15/11</p>
+  <div class="segmentado"><button>Semana</button><button aria-pressed="true">Quinzena</button><button>Mês</button></div></div>
+  <div class="cartao-corpo"><p class="t-micro" style="margin:0">Cobrado nas contas R$ 2.725,50 · a casa retém 20% (R$ 545,10, vira receita) · a repassar <b>R$ 2.180,40</b>, pelas contas que cada garçom atendeu.</p></div>
+  <table class="tab-fin">
+    <thead><tr><th>Garçom</th><th>Pessoa (para pagar)</th><th class="num">Contas</th><th class="num">Serviço cobrado</th><th class="num">Retido</th><th class="num">A repassar</th></tr></thead>
+    <tbody>
+      <tr><td><b>Diego Alves</b></td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="12 · Diego Alves" /></div></td><td class="num">142</td><td class="num">1.140,75</td><td class="num">228,15</td><td class="num">912,60</td></tr>
+      <tr><td><b>Lucas Pereira</b></td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="13 · Lucas Pereira" /></div></td><td class="num">118</td><td class="num">926,63</td><td class="num">185,33</td><td class="num">741,30</td></tr>
+      <tr><td><b>Bia Rocha</b></td><td><div class="sel"><input class="entrada" style="height:1.875rem" placeholder="Ligar a uma pessoa" /></div></td><td class="num">84</td><td class="num">658,12</td><td class="num">131,62</td><td class="num">526,50</td></tr>
+      <tr class="total"><td colspan="3">3 garçons</td><td class="num">2.725,50</td><td class="num">545,10</td><td class="num">2.180,40</td></tr>
+    </tbody>
+  </table>
+  <div class="linha g2" style="padding:.75rem 1rem"><span class="t-micro cresce">Gerar repasse cria uma conta a pagar por garçom (categoria “Serviço repassado aos garçons”), vencendo no dia combinado. Período já repassado fica marcado e não gera de novo.</span><button class="btn btn-sm btn-primario">Gerar repasse (3 contas)</button></div>
+</div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Para revisar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Lateral do Financeiro: A pagar, <b>A receber</b>, <b>Caixas</b>, <b>Serviço</b>; em Cadastros, <b>Recebimento</b> (formas e plataformas). Configurar ganha: retenção do serviço (0–40%), dia do repasse e categoria de diferença de caixa.<br />
+      <strong>2.</strong> Bandeira e parcelas: o PDV continua sem perguntar a bandeira. A taxa é a da <b>forma</b> cadastrada no PDV; para taxa diferente por bandeira ou parcelado, a loja cria formas separadas (“Crédito 3x”, “Débito Elo”). Perguntar a bandeira no PDV fica para quando a conciliação da maquininha (F4) pedir.<br />
+      <strong>3.</strong> Recebíveis nascem da venda pela fila (como a baixa de estoque): pagamento ativo entra, estornado sai. Vendas anteriores à F2 entram a partir de uma data escolhida em Configurar (padrão: o 1º dia do mês corrente).<br />
+      <strong>4.</strong> A receita da venda (categoria por canal e centro de custo automático) também nasce aqui, para a DRE da F5. Taxa vai para “Taxas de cartão e Pix” ou “Comissões de plataformas”.<br />
+      <strong>5.</strong> Plataforma: só pedido pago online pela plataforma entra no repasse; previsto = vendido − comissão − pagamento online. Cancelamento e promoção custeada aparecem na conciliação (F4).<br />
+      <strong>6.</strong> Garçom é membro da equipe; para virar conta a pagar ele é ligado uma vez a uma Pessoa (especialização Funcionário).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

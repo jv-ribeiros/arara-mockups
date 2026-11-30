@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · painel e fluxo de caixa" data-estado="aprovado" data-rota="/financeiro · /financeiro/fluxo" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Financeiro · painel e fluxo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .pend { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .pend:first-child { border-top: 0; }
+  .pend .ic { width: 2rem; height: 2rem; border-radius: .5rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); }
+  .pend small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .canal { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr) 4.5rem 4rem; gap: .75rem; align-items: center; padding: .5rem 0; font-size: .8125rem; border-top: 1px solid var(--border); }
+  .canal:first-of-type { border-top: 0; }
+  /* Fluxo: realizado cheio, previsto listrado. A faixa do cenário mostra o pessimista e o otimista. */
+  .fluxo { position: relative; height: 13rem; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: .5rem; align-items: end; padding: 0 0 1.25rem; border-bottom: 1px solid var(--border); }
+  .sem { position: relative; display: flex; gap: 3px; align-items: flex-end; height: 100%; }
+  .sem .e, .sem .s { flex: 1; border-radius: 3px 3px 0 0; }
+  .sem .e { background: var(--ok); } .sem .s { background: color-mix(in oklch, var(--erro) 70%, white); }
+  .sem.prev .e { background: repeating-linear-gradient(135deg, var(--ok) 0 4px, color-mix(in oklch, var(--ok) 45%, white) 4px 8px); }
+  .sem.prev .s { background: repeating-linear-gradient(135deg, color-mix(in oklch, var(--erro) 70%, white) 0 4px, color-mix(in oklch, var(--erro) 30%, white) 4px 8px); }
+  .sem .rot { position: absolute; bottom: -1.25rem; left: 0; right: 0; text-align: center; font-size: .5625rem; font-family: var(--fonte-mono); color: var(--muted-foreground); }
+  .sem.hoje::after { content: "hoje"; position: absolute; top: -1.125rem; left: 0; right: 0; text-align: center; font-size: .5625rem; font-weight: 800; color: var(--primary); }
+  .sem.neg { background: color-mix(in oklch, var(--erro) 8%, transparent); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §20 · 1 de 4</p>
+  <h1 class="t-display mt2">Financeiro · painel e fluxo de caixa</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    A primeira tela responde três perguntas do dono: <strong>o mês vai dar lucro?</strong>, <strong>vou ter dinheiro para pagar tudo?</strong> e
+    <strong>o que precisa de mim hoje?</strong>. Os indicadores são os de restaurante (CMV, pessoal, prime cost, ponto de equilíbrio), com a meta
+    da loja ao lado. As outras telas: <a href="financeiro-pagar.html">a pagar, fornecedores e equipe</a> ·
+    <a href="financeiro-receber.html">a receber e conciliações</a> · <a href="financeiro-dre.html">DRE, metas e contador</a>.
+  </p>
+</div>
+
+<!-- ======================= Painel ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1>
+      <select class="entrada" style="width:auto;height:2rem"><option>Novembro 2026 · até hoje (9 de 30 dias)</option></select>
+      <select class="entrada" style="width:auto;height:2rem"><option>Todos os centros</option><option>Salão</option><option>Delivery próprio</option><option>Plataformas</option><option>Balcão</option></select>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="14"></i> Importar</button>
+      <button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="14"></i> Lançar</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a aria-current="page">Painel</a><a>Fluxo de caixa</a><a>A pagar <span class="selo" data-tom="erro" style="font-size:.5625rem">2</span></a><a>A receber</a><a>Conciliar <span class="selo" data-tom="alerta" style="font-size:.5625rem">17</span></a><a>Equipe</a><a>Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+
+      <!-- Linha 1: o mês (projetado pelo ritmo de vendas), o caixa e o ponto de equilíbrio. -->
+      <div class="kpis">
+        <div class="cartao kpi"><span class="r">Faturamento do mês</span><span class="v">R$ 17.630</span><span class="a">ritmo: <b>R$ 58.900</b> no fim do mês · out 58.420</span></div>
+        <div class="cartao kpi"><span class="r">Resultado projetado</span><span class="v pos">+ R$ 5.410</span><span class="a">9,2% · meta 10% · out 5.949 (10,2%)</span></div>
+        <div class="cartao kpi"><span class="r">Saldo hoje</span><span class="v">R$ 14.155</span><span class="a">Inter 12.315 · Cofre 1.840 · Stone 0</span></div>
+        <div class="cartao kpi"><span class="r">Ponto de equilíbrio</span><span class="v">R$ 50.230</span><span class="a">no ritmo atual, atinge em <b>26/11</b> · R$ 1.674/dia</span></div>
+      </div>
+      <!-- Linha 2: indicadores com a meta; a barra fica laranja perto da meta e vermelha acima. -->
+      <div class="kpis" style="--n:5">
+        <div class="cartao kpi"><span class="r">CMV</span><span class="v">31,9%</span><span class="a">meta até 32%</span><div class="meta" style="--p:99;--c:var(--alerta)"><i></i></div></div>
+        <div class="cartao kpi"><span class="r">Pessoal</span><span class="v">21,2%</span><span class="a">meta até 24% · com encargos e 13º</span><div class="meta" style="--p:88"><i></i></div></div>
+        <div class="cartao kpi"><span class="r">Prime cost</span><span class="v">53,1%</span><span class="a">CMV + pessoal · meta até 60%</span><div class="meta" style="--p:88"><i></i></div></div>
+        <div class="cartao kpi"><span class="r">Taxas e comissões</span><span class="v ale">7,0%</span><span class="a">meta até 6% · iFood pesa 4,8%</span><div class="meta" style="--p:100;--c:var(--erro)"><i></i></div></div>
+        <div class="cartao kpi"><span class="r">Ocupação</span><span class="v">7,7%</span><span class="a">aluguel e condomínio · meta até 10%</span><div class="meta" style="--p:77"><i></i></div></div>
+      </div>
+
+      <div class="g2">
+        <!-- Central de pendências: cada linha leva direto para resolver. É o "o que precisa de mim hoje". -->
+        <section class="cartao"><div class="cartao-cab"><p class="t-sub">Precisa de você</p><span class="t-micro">8 itens</span></div>
+          <div class="cartao-corpo" style="padding-top:0">
+            <div class="pend" data-tom="erro"><span class="ic"><i data-ico="triangle-alert" data-tam="16"></i></span><div><b>2 contas vencidas · R$ 964,80</b><small>Gás Liquigás (05/11) e Copasa (07/11)</small></div><button class="btn btn-sm btn-primario">Pagar</button></div>
+            <div class="pend" data-tom="alerta"><span class="ic"><i data-ico="landmark" data-tam="16"></i></span><div><b>O banco fica negativo em 20/11</b><small>folha 6.200 antes do crédito cair · antecipar 3.023,28 custa 74,37</small></div><button class="btn btn-sm btn-contorno">Ver fluxo</button></div>
+            <div class="pend" data-tom="info"><span class="ic"><i data-ico="check" data-tam="16"></i></span><div><b>3 contas para aprovar · R$ 3.418,20</b><small>lançadas pelo Marcos (gerente)</small></div><button class="btn btn-sm btn-contorno">Aprovar</button></div>
+            <div class="pend" data-tom="alerta"><span class="ic"><i data-ico="credit-card" data-tam="16"></i></span><div><b>Stone cobrou taxa acima em 4 vendas</b><small>crédito 3,49% em vez de 3,10% · R$ 12,64 a mais em outubro</small></div><button class="btn btn-sm btn-contorno">Conferir</button></div>
+            <div class="pend" data-tom="alerta"><span class="ic"><i data-ico="shopping-bag" data-tam="16"></i></span><div><b>Repasse iFood veio R$ 186,40 a menos</b><small>2 cancelamentos cobrados e 1 promoção custeada pela loja</small></div><button class="btn btn-sm btn-contorno">Conferir</button></div>
+            <div class="pend" data-tom="neutro"><span class="ic"><i data-ico="arrow-right-left" data-tam="16"></i></span><div><b>12 movimentos do banco sem categoria</b><small>extrato Inter importado hoje · 31 casados sozinhos</small></div><button class="btn btn-sm btn-contorno">Classificar</button></div>
+            <div class="pend" data-tom="roxo"><span class="ic"><i data-ico="users" data-tam="16"></i></span><div><b>Serviço de outubro a repassar · R$ 2.180,40</b><small>4 garçons · combinado: dia 10</small></div><button class="btn btn-sm btn-contorno">Repassar</button></div>
+            <div class="pend" data-tom="neutro"><span class="ic"><i data-ico="bike" data-tam="16"></i></span><div><b>Fechamento dos entregadores · semana 03–09/11</b><small>3 entregadores · R$ 1.212,00 depois dos acertos</small></div><button class="btn btn-sm btn-contorno">Fechar</button></div>
+          </div>
+        </section>
+        <div class="coluna g4">
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub">Margem por canal · outubro</p><a class="t-micro" style="color:var(--primary)">ver na DRE</a></div>
+            <div class="cartao-corpo" style="padding-top:0">
+              <!-- O que sobra de cada R$ 100 vendidos, depois de desconto, taxa, comissão, entrega e CMV do canal. -->
+              <div class="canal"><b>Salão</b><div class="barra-h" style="--p:58;--c:var(--ok)"><i></i></div><span class="mono">R$ 21.540</span><span class="mono pos">58%</span></div>
+              <div class="canal"><b>Delivery próprio</b><div class="barra-h" style="--p:30;--c:var(--alerta)"><i></i></div><span class="mono">R$ 18.110</span><span class="mono ale">30%</span></div>
+              <div class="canal"><b>iFood</b><div class="barra-h" style="--p:35;--c:var(--alerta)"><i></i></div><span class="mono">R$ 14.230</span><span class="mono ale">35%</span></div>
+              <div class="canal"><b>Balcão</b><div class="barra-h" style="--p:53;--c:var(--ok)"><i></i></div><span class="mono">R$ 4.540</span><span class="mono pos">53%</span></div>
+              <p class="t-micro mt2" style="margin-bottom:0">No seu delivery o motoboy leva 21,9% da receita: por pedido sobra R$ 18,71, menos que no iFood (R$ 20,73). Subir R$ 2 na taxa das zonas longe resolve.</p>
+            </div>
+          </section>
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub">Despesas do mês × meta</p></div>
+            <div class="cartao-corpo coluna g2" style="padding-top:0">
+              <div class="linha entre t-micro"><span>Compras (CMV)</span><span class="mono">6.210 / 18.800</span></div><div class="barra-h" style="--p:33"><i></i></div>
+              <div class="linha entre t-micro"><span>Pessoal</span><span class="mono">6.200 / 13.900</span></div><div class="barra-h" style="--p:45"><i></i></div>
+              <div class="linha entre t-micro"><span>Contas da casa</span><span class="mono ale">1.590 / 2.000</span></div><div class="barra-h" style="--p:80;--c:var(--alerta)"><i></i></div>
+              <div class="linha entre t-micro"><span>Manutenção</span><span class="mono neg">1.120 / 800</span></div><div class="barra-h" style="--p:100;--c:var(--erro)"><i></i></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Fluxo de caixa ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Fluxo de caixa · realizado e previsto</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1><span class="cresce"></span>
+      <div class="segmentado"><button>Diário</button><button aria-pressed="true">Semanal</button><button>Mensal</button></div>
+      <select class="entrada" style="width:auto;height:2rem"><option>Todas as contas</option><option>Inter</option><option>Cofre</option></select></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a aria-current="page">Fluxo de caixa</a><a>A pagar</a><a>A receber</a><a>Conciliar</a><a>Equipe</a><a>Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="linha g3 quebra">
+        <!-- Vendas previstas = média das últimas 8 semanas por dia da semana. Sem elas, o fluxo só mostra o que já é certo. -->
+        <label class="chk"><span class="chave" aria-checked="true"></span> Incluir vendas previstas</label>
+        <div class="segmentado"><button>Pessimista −15%</button><button aria-pressed="true">Base</button><button>Otimista +10%</button></div>
+        <span class="t-micro">Saldo mínimo da loja: <b>R$ 3.000</b> · <a style="color:var(--primary)">mudar</a></span>
+      </div>
+      <section class="cartao"><div class="cartao-corpo">
+        <div class="fluxo">
+          <div class="sem"><div class="e" style="height:62%"></div><div class="s" style="height:55%"></div><span class="rot">13/10</span></div>
+          <div class="sem"><div class="e" style="height:60%"></div><div class="s" style="height:48%"></div><span class="rot">20/10</span></div>
+          <div class="sem"><div class="e" style="height:66%"></div><div class="s" style="height:70%"></div><span class="rot">27/10</span></div>
+          <div class="sem"><div class="e" style="height:64%"></div><div class="s" style="height:52%"></div><span class="rot">03/11</span></div>
+          <div class="sem hoje prev"><div class="e" style="height:70%"></div><div class="s" style="height:66%"></div><span class="rot">10/11</span></div>
+          <div class="sem prev neg"><div class="e" style="height:38%"></div><div class="s" style="height:82%"></div><span class="rot">17/11</span></div>
+          <div class="sem prev"><div class="e" style="height:58%"></div><div class="s" style="height:30%"></div><span class="rot">24/11</span></div>
+          <div class="sem prev"><div class="e" style="height:61%"></div><div class="s" style="height:72%"></div><span class="rot">01/12</span></div>
+          <div class="sem prev"><div class="e" style="height:76%"></div><div class="s" style="height:44%"></div><span class="rot">08/12</span></div>
+          <div class="sem prev"><div class="e" style="height:63%"></div><div class="s" style="height:50%"></div><span class="rot">15/12</span></div>
+          <div class="sem prev"><div class="e" style="height:80%"></div><div class="s" style="height:68%"></div><span class="rot">22/12</span></div>
+          <div class="sem prev"><div class="e" style="height:72%"></div><div class="s" style="height:46%"></div><span class="rot">29/12</span></div>
+          <div class="sem prev"><div class="e" style="height:56%"></div><div class="s" style="height:62%"></div><span class="rot">05/01</span></div>
+        </div>
+        <div class="legenda mt3"><span><i style="--c:var(--ok)"></i>entrou</span><span><i style="--c:color-mix(in oklch, var(--erro) 70%, white)"></i>saiu</span><span><i style="--c:repeating-linear-gradient(135deg, var(--ok) 0 3px, #cfe9d6 3px 6px)"></i>previsto</span><span><i style="--c:color-mix(in oklch, var(--erro) 10%, transparent)"></i>semana com saldo abaixo do mínimo</span></div>
+      </div></section>
+
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Semana</th><th class="num">Saldo inicial</th><th class="num">Vendas previstas</th><th class="num">Recebíveis</th><th class="num">Fornecedores</th><th class="num">Pessoal</th><th class="num">Fixas e outras</th><th class="num">Saldo final</th></tr></thead>
+          <tbody>
+            <tr class="apagado"><td>03–09/11 <small>realizado</small></td><td class="num">11.840,20</td><td class="num">4.210,00</td><td class="num">9.380,60</td><td class="num neg">−5.140,30</td><td class="num neg">−3.100,00</td><td class="num neg">−3.035,10</td><td class="num">14.155,40</td></tr>
+            <tr><td><b>10–16/11</b> <small>hoje</small></td><td class="num">14.155,40</td><td class="num">4.380,00</td><td class="num">8.120,30</td><td class="num neg">−3.924,90</td><td class="num neg">—</td><td class="num neg">−6.444,80</td><td class="num">16.286,00</td></tr>
+            <tr class="erro"><td><b>17–23/11</b> <small class="neg">abaixo do mínimo</small></td><td class="num">16.286,00</td><td class="num">4.020,00</td><td class="num">3.210,40</td><td class="num neg">−5.280,00</td><td class="num neg">−6.200,00</td><td class="num neg">−9.910,00</td><td class="num neg"><b>2.126,40</b></td></tr>
+            <tr><td>24–30/11</td><td class="num">2.126,40</td><td class="num">4.410,00</td><td class="num">6.840,20</td><td class="num neg">−2.640,00</td><td class="num neg">—</td><td class="num neg">−1.290,00</td><td class="num">9.446,60</td></tr>
+            <tr><td>01–07/12</td><td class="num">9.446,60</td><td class="num">4.280,00</td><td class="num">7.510,10</td><td class="num neg">−5.920,90</td><td class="num neg">−6.200,00</td><td class="num neg">−4.500,00</td><td class="num">4.615,80</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="g2i">
+        <!-- Simulador: o dono vê o custo de tapar o buraco com antecipação antes de pedir na maquininha. -->
+        <section class="cartao"><div class="cartao-cab"><p class="t-sub">Simular antecipação</p></div>
+          <div class="cartao-corpo coluna g3" style="padding-top:0">
+            <p class="t-micro" style="margin:0">Para não ficar abaixo de R$ 3.000 em 17–23/11, antecipe pelo menos <b>R$ 873,60</b>.</p>
+            <table class="tab-fin">
+              <tbody>
+                <tr><td><input type="checkbox" checked /> Crédito de 09/11 <small>cai 09/12 · 30 dias</small></td><td class="num">3.023,28</td><td class="num neg">−74,37</td></tr>
+                <tr><td><input type="checkbox" /> Vale de 09/11 <small>cai 09/12 · 30 dias</small></td><td class="num">601,60</td><td class="num neg">−14,80</td></tr>
+                <tr class="total"><td>Recebe hoje</td><td class="num">2.948,91</td><td class="num neg">−74,37</td></tr>
+              </tbody>
+            </table>
+            <p class="t-micro" style="margin:0">Taxa de antecipação da Stone: 2,46% ao mês (Configurar). O Deliverus não antecipa: o pedido é feito na maquininha.</p>
+          </div>
+        </section>
+        <section class="cartao"><div class="cartao-cab"><p class="t-sub">O que cai em 17–23/11</p></div>
+          <div class="cartao-corpo" style="padding-top:0">
+            <div class="lin"><span class="dt">18/11</span><div><b>Atacadão · compra semanal</b><small>Compras · boleto <span class="auto" data-o="boleto">boleto</span></small></div><span class="v neg">−2.640,00</span></div>
+            <div class="lin"><span class="dt">19/11</span><div><b>Hortifruti Bom Preço</b><small>Compras · NF 4.112 <span class="auto" data-o="xml">xml</span></small></div><span class="v neg">−2.640,00</span></div>
+            <div class="lin"><span class="dt">19/11</span><div><b>Repasse iFood · 03–09/11</b><small>previsto pela venda <span class="auto">auto</span></small></div><span class="v pos">+3.210,40</span></div>
+            <div class="lin"><span class="dt">20/11</span><div><b>Folha · 1ª quinzena</b><small>4 funcionários · descontados 2 adiantamentos</small></div><span class="v neg">−6.200,00</span></div>
+            <div class="lin"><span class="dt">20/11</span><div><b>Simples Nacional · DAS</b><small>Impostos · competência outubro</small></div><span class="v neg">−3.390,60</span></div>
+            <div class="lin"><span class="dt">21/11</span><div><b>Parcela da forno · Banco do Brasil</b><small>Investimento · 7 de 24</small></div><span class="v neg">−1.420,00</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> “Ritmo do mês” = vendas até hoje + média das últimas 8 semanas para os dias que faltam, por dia da semana. Resultado projetado usa as despesas já lançadas do mês + as recorrentes que faltam.<br />
+      <strong>2.</strong> Ponto de equilíbrio = despesas fixas do mês ÷ margem de contribuição % (receita − CMV − variáveis). Mostrado em R$/mês, R$/dia e a data em que o ritmo atual chega lá.<br />
+      <strong>3.</strong> Metas dos indicadores vêm da aba Metas (padrão de restaurante: CMV 32%, pessoal 24%, prime cost 60%, ocupação 10%, taxas 6%).<br />
+      <strong>4.</strong> Abas com número mostram pendência: vencidas (A pagar) e itens a conciliar.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Configurações" data-estado="construido" data-rota="/configuracoes" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Configurações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .cfg { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .cfg-nav { position: sticky; top: 4.5rem; display: flex; flex-direction: column; gap: .125rem; }
+  .cfg-nav a { padding: .4375rem .625rem; border-radius: .5rem; font-size: .8125rem; color: var(--muted-foreground); text-decoration: none; }
+  .cfg-nav a[aria-current="true"] { background: var(--muted); color: var(--foreground); font-weight: 600; }
+  .bloco-cfg { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .cor { width: 2.5rem; height: 2.5rem; border-radius: .5rem; border: 1px solid var(--border); }
+  .pag { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) 7rem 6.5rem 6.5rem 2.5rem; gap: .75rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .alca { color: var(--muted-foreground); cursor: grab; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Configurações</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Uma página longa com índice à esquerda em vez de dez abas: o dono procura “onde muda o WhatsApp” por scroll e Ctrl+F.
+    Cada bloco tem à esquerda <strong>o que muda para o cliente</strong> e à direita os campos.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="config"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Configurações</h1><span class="t-micro" style="color:var(--alerta)">● Alterações não salvas</span><span class="cresce"></span><button class="btn btn-sm btn-fantasma">Desfazer</button><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo cfg">
+      <nav class="cfg-nav">
+        <a aria-current="true">Loja</a><a>Marca</a><a>Contato e redes</a><a>Pedidos</a><a>Pagamentos</a><a>Equipe</a><a>Impressão</a><a style="color:var(--erro)">Zona de perigo</a>
+      </nav>
+      <div>
+        <section class="bloco-cfg" style="border-top:0;padding-top:0">
+          <div><p class="t-sub">Loja</p><p class="t-micro mt1">Nome e endereço aparecem no topo do cardápio e na comanda.</p></div>
+          <div class="coluna g3">
+            <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Pizzaria Demo" /></label>
+            <!-- O endereço do cardápio muda com o slug: aviso forte, porque quebra link de Instagram e QR impresso. -->
+            <label class="campo"><span class="campo-rotulo">Endereço do cardápio</span><div class="entrada-prefixo"><span>bandeja.app/</span><input class="entrada mono" value="pizzaria-demo" /></div>
+              <span class="campo-ajuda">Mudar quebra links antigos e QR codes impressos.</span></label>
+            <label class="campo"><span class="campo-rotulo">Descrição curta</span><input class="entrada" value="Pizza de forno a lenha desde 2009" /></label>
+            <div style="display:grid;grid-template-columns:8rem 1fr 6rem;gap:.75rem"><label class="campo"><span class="campo-rotulo">CEP</span><input class="entrada" value="35570-000" /></label><label class="campo"><span class="campo-rotulo">Rua</span><input class="entrada" value="Rua Barão de Piumhi" /></label><label class="campo"><span class="campo-rotulo">Número</span><input class="entrada" value="210" /></label></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 5rem;gap:.75rem"><label class="campo"><span class="campo-rotulo">Bairro</span><input class="entrada" value="Centro" /></label><label class="campo"><span class="campo-rotulo">Cidade</span><input class="entrada" value="Formiga" /></label><label class="campo"><span class="campo-rotulo">UF</span><input class="entrada" value="MG" /></label></div>
+            <label class="campo" style="max-width:16rem"><span class="campo-rotulo">CPF/CNPJ</span><input class="entrada mono" value="12.345.678/0001-90" /><span class="campo-ajuda">Só sai na comanda. Opcional.</span></label>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Marca</p><p class="t-micro mt1">A cor pinta botões e destaques do cardápio. O painel continua com a cor da Deliverus.</p></div>
+          <div class="coluna g3">
+            <div class="linha g4">
+              <div class="campo"><span class="campo-rotulo">Logo</span><div class="linha g2"><span class="logo" style="width:3.5rem;height:3.5rem;border-radius:.75rem;background:#E4572E;color:white;display:grid;place-items:center;font-weight:800">PD</span><button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="13"></i> Trocar</button></div><span class="campo-ajuda">Quadrada, mín. 256×256</span></div>
+              <div class="campo cresce"><span class="campo-rotulo">Capa</span><div class="linha g2"><span style="width:10rem;height:3.5rem;border-radius:.5rem;background:linear-gradient(120deg,#E4572E,oklch(70% 0.15 60))"></span><button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="13"></i> Trocar</button></div><span class="campo-ajuda">1600×600</span></div>
+            </div>
+            <div class="campo"><span class="campo-rotulo">Cor da loja</span>
+              <div class="linha g2"><span class="cor" style="background:#E4572E"></span><input class="entrada mono" style="width:8rem" value="#E4572E" /><span class="t-micro">Prévia:</span><button class="btn btn-sm" style="background:#E4572E;color:white">Adicionar · R$ 45,00</button></div>
+              <!-- Cor clara demais deixa o texto branco ilegível: o painel avisa com contraste calculado. -->
+              <span class="campo-ajuda">Contraste com texto branco: 3,6:1. Bom para botão grande.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Contato e redes</p><p class="t-micro mt1">Botões “Ligar” e “WhatsApp” nas informações da loja.</p></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem">
+            <label class="campo"><span class="campo-rotulo">WhatsApp</span><input class="entrada" value="(37) 99900-1122" /></label>
+            <label class="campo"><span class="campo-rotulo">Telefone</span><input class="entrada" value="(37) 3321-4455" /></label>
+            <label class="campo"><span class="campo-rotulo">Instagram</span><div class="entrada-prefixo"><span>@</span><input class="entrada" value="pizzariademo" /></div></label>
+            <label class="campo"><span class="campo-rotulo">E-mail</span><input class="entrada" placeholder="contato@sualoja.com.br" /></label>
+            <label class="campo"><span class="campo-rotulo">Meta Pixel</span><input class="entrada mono" placeholder="Opcional" /><span class="campo-ajuda">Para anúncio no Instagram medir pedidos.</span></label>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Pedidos</p></div>
+          <div class="coluna g3">
+            <label class="chk"><span class="chave" aria-checked="true"></span><span>Aceitar entrega<br /><span class="t-micro">Taxas e bairros em <a href="entrega-horarios.html">Entrega e horários</a></span></span></label>
+            <label class="chk"><span class="chave" aria-checked="true"></span> Aceitar retirada no local</label>
+            <label class="chk"><span class="chave" aria-checked="false"></span><span>Aceitar pedidos automaticamente<br /><span class="t-micro">O pedido já entra como “Aceito”, sem tocar o alarme de novo pedido. Bom para loja com pouco movimento.</span></span></label>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Pagamentos</p><p class="t-micro mt1">Pagamento na entrega ou no balcão. A Deliverus não processa cartão.</p></div>
+          <div>
+            <div class="pag t-legenda" style="border-top:0"><span></span><span>FORMA</span><span class="num">AJUSTE</span><span>NO CARDÁPIO</span><span>NO BALCÃO</span><span></span></div>
+            <div class="pag"><i data-ico="grip-vertical" data-tam="14" class="alca"></i><span class="linha g2"><i data-ico="qr-code" data-tam="15"></i> <b>Pix</b></span><span class="num" style="color:var(--ok)">−5,00%</span><span class="chave" aria-checked="true"></span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+            <div class="pag"><i data-ico="grip-vertical" data-tam="14" class="alca"></i><span class="linha g2"><i data-ico="banknote" data-tam="15"></i> <b>Dinheiro</b> <span class="t-micro">pede troco</span></span><span class="num sutil">—</span><span class="chave" aria-checked="true"></span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+            <div class="pag"><i data-ico="grip-vertical" data-tam="14" class="alca"></i><span class="linha g2"><i data-ico="credit-card" data-tam="15"></i> <b>Débito</b></span><span class="num sutil">—</span><span class="chave" aria-checked="true"></span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+            <div class="pag"><i data-ico="grip-vertical" data-tam="14" class="alca"></i><span class="linha g2"><i data-ico="credit-card" data-tam="15"></i> <b>Crédito</b></span><span class="num" style="color:var(--alerta)">+3,00%</span><span class="chave" aria-checked="true"></span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+            <div class="pag" style="opacity:.55"><i data-ico="grip-vertical" data-tam="14" class="alca"></i><span class="linha g2"><i data-ico="ticket" data-tam="15"></i> <b>Vale-refeição</b> <span class="t-micro">desativado</span></span><span class="num sutil">—</span><span class="chave" aria-checked="false"></span><span class="chave" aria-checked="false"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+            <button class="btn btn-sm btn-fantasma mt2" style="color:var(--primary)"><i data-ico="plus" data-tam="14"></i> Forma de pagamento</button>
+            <p class="campo-ajuda mt1">Ajuste negativo é desconto e positivo é acréscimo, aplicado sobre o total depois dos descontos.</p>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Equipe</p><p class="t-micro mt1"><b>Dono</b>: tudo. <b>Gerente</b>: tudo menos equipe e zona de perigo. <b>Atendente</b>: pedidos, balcão e ligar/desligar produto.</p></div>
+          <div>
+            <table class="tabela">
+              <thead><tr><th>Pessoa</th><th>Papel</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><span class="linha g2"><span class="avatar">JV</span><span><b>João Vitor</b> <span class="t-micro">(você)</span><br /><span class="t-micro">dono@pizzariademo.com.br</span></span></span></td><td><span class="selo" data-tom="info">Dono</span></td><td></td></tr>
+                <tr><td><span class="linha g2"><span class="avatar">RA</span><span><b>Rafaela Alves</b><br /><span class="t-micro">rafa.caixa@exemplo.com</span></span></span></td><td><button class="btn btn-sm btn-contorno">Atendente <i data-ico="chevron-down" data-tam="12"></i></button></td><td><button class="btn btn-sm btn-icone btn-fantasma" title="Remover da equipe"><i data-ico="trash-2" data-tam="13"></i></button></td></tr>
+              </tbody>
+            </table>
+            <div class="linha g2 mt3" style="align-items:flex-end">
+              <label class="campo cresce"><span class="campo-rotulo">Adicionar por e-mail</span><input class="entrada" value="marcos.gerente@exemplo.com" /></label>
+              <button class="btn btn-contorno">Gerente <i data-ico="chevron-down" data-tam="12"></i></button>
+              <button class="btn btn-primario">Adicionar</button>
+            </div>
+            <!-- add_store_member exige conta existente (user_not_found). A tela diz o que fazer, em vez de "erro". -->
+            <div class="aviso mt2" data-tom="alerta"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto"><b>marcos.gerente@exemplo.com</b> ainda não tem conta na Deliverus. Peça para ele entrar uma vez em <span class="mono">painel.bandeja.app</span> e tente de novo.</span></div></div>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Impressão</p><p class="t-micro mt1">Fica salvo neste computador.</p></div>
+          <div class="coluna g3">
+            <div class="segmentado"><button aria-pressed="true">80 mm</button><button>58 mm</button></div>
+            <label class="chk"><span class="chave" aria-checked="true"></span> Imprimir sozinho ao aceitar o pedido</label>
+            <label class="campo" style="max-width:10rem"><span class="campo-rotulo">Vias</span><input class="entrada num" style="text-align:left" value="2" /></label>
+            <button class="btn btn-sm btn-contorno" style="align-self:flex-start"><i data-ico="printer" data-tam="14"></i> Imprimir teste</button>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub" style="color:var(--erro)">Zona de perigo</p><p class="t-micro mt1">Só o dono.</p></div>
+          <div class="cartao" style="border-color:var(--erro-border)"><div class="cartao-corpo linha entre g3">
+            <div><p class="forte">Desativar loja</p><p class="t-micro">O cardápio sai do ar e mostra “loja não encontrada”. Pedidos, clientes e relatórios ficam guardados. Dá para reativar.</p></div>
+            <button class="btn btn-destrutivo">Desativar…</button>
+          </div></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Gerente</span><span class="aviso-texto">Vê tudo, mas Equipe e Zona de perigo ficam esmaecidos (somente leitura) com “Só o dono”.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">“pizzaria-demo” já está em uso</span><span class="aviso-texto">Escolha outro endereço. Só letras minúsculas, números e hífen.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Não dá para tirar o último dono</span><span class="aviso-texto">Promova outra pessoa a dono antes.</span></div></div>
+    <div class="dialogo" style="width:auto">
+      <div class="dialogo-cab"><p class="t-titulo">Desativar Pizzaria Demo?</p></div>
+      <div class="dialogo-corpo"><label class="campo"><span class="campo-rotulo">Digite “Pizzaria Demo” para confirmar</span><input class="entrada" /></label></div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo" disabled title="Digite o nome da loja">Desativar loja</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> “Pede troco” vem de <span class="mono">payment_methods.kind = 'cash'</span>. Não há chave separada.<br />
+      <strong>2.</strong> As configurações de impressão ficam no <span class="mono">localStorage</span> de cada computador, sem coluna no banco.<br />
+      <strong>3.</strong> Os papéis seguem a RLS: gerente edita a loja, mas equipe é só do dono (<span class="mono">add_store_member</span> etc. exigem owner). Confirmar se o gerente pode adicionar atendente.<br />
+      <strong>4.</strong> Ajuste de pagamento aplicado sobre o total depois dos descontos, como manda <span class="mono">docs/regras.md</span>.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

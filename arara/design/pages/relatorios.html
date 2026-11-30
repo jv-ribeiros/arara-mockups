@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Relatórios" data-estado="revisao" data-rota="/relatorios" data-app="painel" data-indice="../index.html" />
+<title>Arara · Relatórios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  /* Mapa de calor: intensidade única (primária com alfa), não arco-íris. O número fica escrito na célula. */
+  .calor { border-collapse: separate; border-spacing: 3px; font-size: .75rem; width: 100%; }
+  .calor th { font-size: .6875rem; color: var(--muted-foreground); font-weight: 700; padding: .25rem; }
+  .calor th:first-child { text-align: left; }
+  .calor td { text-align: center; height: 2.25rem; border-radius: .375rem; font-family: var(--fonte-mono); font-weight: 600; background: color-mix(in oklch, var(--primary) calc(var(--v) * 1%), var(--card)); color: var(--foreground); }
+  .calor td.forte-c { color: white; }
+  .canal-linha { display: grid; grid-template-columns: 8rem minmax(0, 1fr) 5.5rem; gap: .75rem; align-items: center; font-size: .8125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Relatórios</h1>
+  <p class="t-apoio mt2">
+    Os relatórios do Deliverus (vendas, formas de pagamento, horários) mais os três números que o lojista de moda usa para decidir a próxima compra:
+    <strong>vendido versus comprado</strong> por coleção, <strong>que tamanho vende</strong> em cada categoria e <strong>peças por atendimento</strong>.
+    Ao lado de cada número, a comparação com o mesmo período do ano anterior, porque moda tem estação e comparar com o mês passado engana.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="relatorios" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Relatórios</h1>
+      <div class="segmentado"><button>Hoje</button><button>7 dias</button><button aria-pressed="true">Novembro</button><button>Coleção</button></div>
+      <span class="cresce"></span>
+      <select class="entrada" style="width:12rem"><option>Todos os canais</option></select>
+      <button class="btn btn-sm btn-contorno"><i data-ico="file-spreadsheet" data-tam="14"></i> Exportar</button>
+    </div>
+    <div class="conteudo coluna g4">
+      <div class="kpis" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+        <div class="cartao kpi"><span class="kpi-rotulo">Vendas</span><span class="kpi-valor">68.412,30</span><span class="kpi-apoio" style="color:var(--ok)">+14% vs nov/25</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Peças</span><span class="kpi-valor">412</span><span class="kpi-apoio" style="color:var(--ok)">+9%</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Ticket médio</span><span class="kpi-valor">368,00</span><span class="kpi-apoio" style="color:var(--ok)">+5%</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Peças/atendimento</span><span class="kpi-valor">2,2</span><span class="kpi-apoio">igual</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Trocas</span><span class="kpi-valor">8,4%</span><span class="kpi-apoio" style="color:var(--alerta)">+1,9 p.p.</span></div>
+      </div>
+
+      <div class="duas">
+        <section class="cartao">
+          <div class="cartao-cab"><div><p class="t-sub">Que tamanho vende · % das peças de cada categoria</p><p class="t-micro">Use na próxima compra: a grade que você pede deveria ter esse formato.</p></div></div>
+          <div class="cartao-corpo">
+            <table class="calor">
+              <thead><tr><th></th><th>PP/34</th><th>P/36</th><th>M/38</th><th>G/40</th><th>GG/42</th><th>XGG/44+</th></tr></thead>
+              <tbody>
+                <tr><th>Vestidos</th><td style="--v:12">6%</td><td style="--v:42">21%</td><td class="forte-c" style="--v:70">35%</td><td style="--v:48">24%</td><td style="--v:20">10%</td><td style="--v:8">4%</td></tr>
+                <tr><th>Calças</th><td style="--v:6">3%</td><td style="--v:30">15%</td><td style="--v:52">26%</td><td class="forte-c" style="--v:60">30%</td><td style="--v:36">18%</td><td style="--v:16">8%</td></tr>
+                <tr><th>Blusas</th><td style="--v:10">5%</td><td style="--v:44">22%</td><td class="forte-c" style="--v:76">38%</td><td style="--v:40">20%</td><td style="--v:20">10%</td><td style="--v:10">5%</td></tr>
+                <tr><th>Calçados</th><td colspan="6" style="--v:0;font-family:var(--fonte);font-weight:500;color:var(--muted-foreground)">36 e 37 = 54% · ver numeração completa</td></tr>
+              </tbody>
+            </table>
+            <div class="aviso mt3" data-tom="info"><i data-ico="sparkles" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Calças: G/40 vende 30%, mas foi 18% do que você comprou na coleção. Faltou 40 em 6 modelos.</span></div></div>
+          </div>
+        </section>
+
+        <div class="coluna g4">
+          <section class="cartao cartao-corpo coluna g3">
+            <p class="t-sub">Vendido × comprado · Verão 26</p>
+            <div class="linha entre"><span class="t-micro">Comprado</span><span class="num">640 peças · 71.900,00 em custo</span></div>
+            <div class="barra-h" style="height:.875rem"><i style="--v:46"></i></div>
+            <div class="linha entre"><span class="t-micro">Vendido até agora · 8 de 16 semanas</span><span class="num forte">46% · 294 peças</span></div>
+            <p class="t-micro" style="color:var(--ok)">No ritmo para vender 82% até o fim da estação. Acima de 75% é coleção saudável.</p>
+          </section>
+          <section class="cartao cartao-corpo coluna g3">
+            <p class="t-sub">Por canal</p>
+            <div class="canal-linha"><span class="linha g2"><span class="plat-ic p" data-plat="balcao">L</span> Loja física</span><div class="barra-h"><i style="--v:62"></i></div><span class="num">42.180,00</span></div>
+            <div class="canal-linha"><span class="linha g2"><span class="plat-ic p" data-plat="ml">ML</span> Mercado Livre</span><div class="barra-h"><i style="--v:14"></i></div><span class="num">9.832,10</span></div>
+            <div class="canal-linha"><span class="linha g2"><span class="plat-ic p" data-plat="whatsapp">W</span> WhatsApp</span><div class="barra-h"><i style="--v:10"></i></div><span class="num">6.915,40</span></div>
+            <div class="canal-linha"><span class="linha g2"><span class="plat-ic p" data-plat="loja">A</span> Loja online</span><div class="barra-h"><i style="--v:8"></i></div><span class="num">5.580,20</span></div>
+            <div class="canal-linha"><span class="linha g2"><span class="plat-ic p" data-plat="shopee">S</span> Shopee</span><div class="barra-h"><i style="--v:6"></i></div><span class="num">3.904,60</span></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Mais vendidas · por peça</p><div class="segmentado"><button aria-pressed="true">Peça</button><button>Variante</button><button>Cor</button></div></div>
+        <table class="tabela">
+          <thead><tr><th></th><th>Peça</th><th class="num">Vendidas</th><th class="num">Faturado</th><th class="num">Margem</th><th class="num">Vendido da compra</th><th class="num">Estoque</th></tr></thead>
+          <tbody>
+            <tr><td style="width:3rem"><span class="foto mini" style="--amostra:#1F1D1C"></span></td><td><b>Calça Wide Leg Alfaiataria</b></td><td class="num">48</td><td class="num">10.843,20</td><td class="num">51%</td><td class="num">67%</td><td class="num" style="color:var(--alerta)">24 · acaba em 15 dias</td></tr>
+            <tr><td><span class="foto mini" style="--amostra:#D9C7A7"></span></td><td><b>Vestido Midi Linho Alça Fina</b></td><td class="num">31</td><td class="num">8.986,90</td><td class="num">48%</td><td class="num">56%</td><td class="num">24</td></tr>
+            <tr><td><span class="foto mini" style="--amostra:#1F1D1C"></span></td><td><b>Body Canelado Decote V</b></td><td class="num">62</td><td class="num">4.474,80</td><td class="num">44%</td><td class="num">78%</td><td class="num">17</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>“Vendido da compra” (sell-through) = vendidas ÷ (vendidas + estoque) da peça, na coleção. Precisa do custo e da quantidade da NF de entrada.</li>
+      <li>Body com 62 vendidas e 4.474,80: inclui o “leve 3 pague 2”, por isso o preço médio fica abaixo de 89,90.</li>
+      <li>Tamanhos de grades diferentes são alinhados por posição (P ≈ 36) só para o mapa de calor. Na tabela de variantes, cada grade aparece separada.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

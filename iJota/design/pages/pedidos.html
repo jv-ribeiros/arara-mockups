@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Pedidos (quadro)" data-estado="construido" data-rota="/pdv/pedidos" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Pedidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .quadro { display: grid; grid-template-columns: repeat(5, minmax(13.5rem, 1fr)); gap: .75rem; align-items: start; }
+  .col { background: var(--muted); border-radius: var(--radius); padding: .5rem; display: flex; flex-direction: column; gap: .5rem; min-height: 30rem; }
+  .col-cab { display: flex; align-items: center; gap: .5rem; padding: .25rem .375rem .375rem; font-weight: 700; font-size: .875rem; }
+  .col-cab .n { margin-left: auto; font-family: var(--fonte-mono); font-size: .75rem; color: var(--muted-foreground); }
+  .ped { background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) * .85); padding: .75rem; display: flex; flex-direction: column; gap: .4375rem; box-shadow: var(--sombra-sm); cursor: pointer; text-decoration: none; color: inherit; }
+  .ped:hover { border-color: color-mix(in oklch, var(--foreground) 25%, var(--border)); }
+  /* Pedido novo pisca a borda até alguém abrir/aceitar: com som desligado ou cozinha
+     barulhenta, é o único jeito de não perder pedido. */
+  .ped.novo { border-color: var(--alerta); box-shadow: 0 0 0 3px var(--alerta-muted); }
+  .ped.atrasado { border-color: var(--erro-border); }
+  .ped-num { font-family: var(--fonte-mono); font-weight: 600; font-size: .9375rem; }
+  .ped-tempo { margin-left: auto; font-size: .75rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+  .ped-itens { font-size: .75rem; color: var(--muted-foreground); }
+  .ped-pe { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: .4375rem; }
+  .ped .btn { width: 100%; height: 2.5rem; }
+  .ped-setores { display: flex; gap: .375rem; flex-wrap: wrap; }
+  .ped-imp { color: var(--muted-foreground); display: inline-flex; }
+  .ped-imp[data-tom] { color: var(--tom); }
+  .faixa { display: flex; align-items: center; gap: .625rem; padding: .625rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--card); }
+  .mini-kpi { display: flex; flex-direction: column; padding: 0 .875rem; border-left: 1px solid var(--border); }
+  .mini-kpi b { font-family: var(--fonte-mono); font-size: .9375rem; }
+  .mini-kpi span { font-size: .6875rem; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Pedidos</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    O quadro de pedidos (cardápio, retirada e balcão) mora no PDV, ao lado do Salão. O mesmo terminal e o mesmo operador atendem o salão e o delivery,
+    sem sair para o painel de gestão. Cada cartão continua com <strong>um botão só</strong>: a próxima transição válida (<span class="mono">set_order_status</span>).
+    Quando a loja usa a tela de produção, “Em preparo → Pronto” vem sozinho da cozinha, e o cartão mostra o andamento por setor.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="pedidos" data-operador="RA"></header>
+
+  <div style="display:flex;flex-direction:column;min-height:0">
+    <!-- Abrir/pausar fica AQUI: é decisão de operação no meio do movimento ("forno lotado, pausa 20 min"). -->
+    <div class="faixa">
+      <span class="selo" data-tom="ok" style="font-size:.75rem;padding:.25rem .625rem"><span class="ponto"></span> Cardápio aberto · fecha 01:00</span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="pause" data-tam="13"></i> Pausar</button>
+      <div class="busca" style="width:16rem;margin-left:.5rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Nº, cliente ou telefone" /></div>
+      <div class="segmentado"><button aria-pressed="true">Todos</button><button>Entrega</button><button>Retirada</button><button>Balcão</button></div>
+      <span class="cresce"></span>
+      <!-- KPIs do dia encolhidos numa linha: no PDV o espaço é do quadro. O resto está em Relatórios. -->
+      <div class="mini-kpi"><b>23</b><span>pedidos hoje</span></div>
+      <div class="mini-kpi"><b>1.847,30</b><span>faturado</span></div>
+      <div class="mini-kpi"><b>80,32</b><span>ticket médio</span></div>
+      <span class="linha g1 t-micro" style="margin-left:.5rem" title="Conectado ao tempo real"><span class="ponto" style="--tom:var(--ok)"></span> Ao vivo</span>
+      <button class="btn btn-sm btn-fantasma btn-icone" title="Som do pedido novo ligado"><i data-ico="volume-2" data-tam="15"></i></button>
+      <!-- Impressão: o chip mostra o agente de impressão. Vermelho = comanda não sai, e isso precisa ser visto. -->
+      <a class="btn btn-sm btn-fantasma" href="../patterns/impressoes.html" title="Agente de impressão conectado · 3 impressoras"><i data-ico="printer" data-tam="15"></i> <span class="ponto" style="--tom:var(--ok)"></span> Auto</a>
+    </div>
+
+    <div class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="quadro">
+
+        <!-- NOVOS -->
+        <section class="col">
+          <div class="col-cab" data-status="pending"><span class="ponto"></span> Novos <span class="n">2</span></div>
+          <a class="ped novo" href="../modals/pedido.html">
+            <div class="linha g2"><span class="ped-num">#1063</span><span class="selo" data-tom="neutro">Cardápio</span><span class="ped-tempo" style="color:var(--alerta)">há 1 min</span></div>
+            <p class="t-corpo forte truncar">Ana Paula Ribeiro</p>
+            <p class="t-micro linha g1"><i data-ico="bike" data-tam="13"></i> Vila Nova · Centro</p>
+            <p class="ped-itens duas-linhas">1× Pizza Grande · 2× Suco natural 500ml</p>
+            <div class="ped-pe"><span class="t-micro">Pix</span><span class="num forte">R$ 81,70</span></div>
+            <!-- Aceitar já dispara as impressões configuradas (pedido completo + uma por setor). -->
+            <button class="btn btn-sm" data-status="pending" style="background:var(--tom);color:white">Aceitar e imprimir</button>
+          </a>
+          <a class="ped novo">
+            <div class="linha g2"><span class="ped-num">#1062</span><span class="selo" data-tom="neutro">Cardápio</span><span class="ped-tempo" style="color:var(--alerta)">há 4 min</span></div>
+            <p class="t-corpo forte truncar">Rodrigo Santos</p>
+            <p class="t-micro linha g1"><i data-ico="store" data-tam="13"></i> Retirada</p>
+            <p class="ped-itens duas-linhas">2× Pizza Grande · 1× Refrigerante 2L</p>
+            <div class="ped-pe"><span class="t-micro">Dinheiro · troco p/ R$ 150</span><span class="num forte">R$ 141,00</span></div>
+            <button class="btn btn-sm" data-status="pending" style="background:var(--tom);color:white">Aceitar e imprimir</button>
+          </a>
+        </section>
+
+        <!-- ACEITOS -->
+        <section class="col">
+          <div class="col-cab" data-status="accepted"><span class="ponto"></span> Aceitos <span class="n">1</span></div>
+          <a class="ped">
+            <div class="linha g2"><span class="ped-num">#1061</span><span class="selo" data-tom="info">Balcão</span><span class="ped-tempo">há 7 min</span></div>
+            <p class="t-corpo forte truncar">Paulo</p>
+            <p class="t-micro linha g1"><i data-ico="store" data-tam="13"></i> Retirada · pago no débito</p>
+            <p class="ped-itens">1× Calzone de calabresa</p>
+            <!-- Falha de impressão aparece no cartão, com reimprimir à mão. -->
+            <div class="ped-pe"><span class="t-micro linha g1" style="color:var(--erro)"><i data-ico="printer" data-tam="13"></i> Cozinha não imprimiu</span><span class="num forte">R$ 52,90</span></div>
+            <div class="linha g1"><button class="btn btn-sm btn-contorno" style="width:auto"><i data-ico="refresh-cw" data-tam="14"></i></button><button class="btn btn-sm btn-contorno cresce"><i data-ico="chef-hat" data-tam="14"></i> Iniciar preparo</button></div>
+          </a>
+        </section>
+
+        <!-- EM PREPARO -->
+        <section class="col">
+          <div class="col-cab" data-status="preparing"><span class="ponto"></span> Em preparo <span class="n">2</span></div>
+          <a class="ped">
+            <div class="linha g2"><span class="ped-num">#1058</span><span class="selo" data-tom="neutro">Cardápio</span><span class="ped-tempo">há 16 min</span></div>
+            <p class="t-corpo forte truncar">Mariana Couto</p>
+            <p class="t-micro linha g1"><i data-ico="bike" data-tam="13"></i> Centro · 30–45 min</p>
+            <p class="ped-itens duas-linhas">1× Pizza Grande · 1× Pizza doce de brigadeiro · 1× Refrigerante 2L</p>
+            <!-- Com KDS: andamento por setor. Fica pronto sozinho quando o último setor marcar. -->
+            <div class="ped-setores"><span class="prod-status" data-tom="roxo"><span class="ponto"></span> Cozinha 0/2</span><span class="prod-status" data-tom="ok"><span class="ponto"></span> Sem preparo ✓</span></div>
+            <div class="ped-pe"><span class="t-micro">Pix</span><span class="num forte">R$ 110,20</span></div>
+            <button class="btn btn-sm btn-contorno"><i data-ico="check" data-tam="14"></i> Marcar pronto</button>
+          </a>
+          <a class="ped">
+            <div class="linha g2"><span class="ped-num">#1055</span><span class="selo" data-tom="neutro">Cardápio</span><span class="ped-tempo">há 22 min</span></div>
+            <p class="t-corpo forte truncar">Lúcia Helena de Oliveira Fagundes</p>
+            <p class="t-micro linha g1"><i data-ico="bike" data-tam="13"></i> Jardim Europa · Demais bairros</p>
+            <p class="ped-itens duas-linhas">2× Pizza Grande · 1× Calzone de calabresa com catupiry e cebola caramelizada · 2× Refrigerante 2L</p>
+            <div class="ped-setores"><span class="prod-status" data-tom="ok"><span class="ponto"></span> Cozinha 2/3</span></div>
+            <div class="ped-pe"><span class="t-micro">Cartão de crédito</span><span class="num forte">R$ 216,30</span></div>
+            <button class="btn btn-sm btn-contorno"><i data-ico="check" data-tam="14"></i> Marcar pronto</button>
+          </a>
+        </section>
+
+        <!-- PRONTOS -->
+        <section class="col">
+          <div class="col-cab" data-status="ready"><span class="ponto"></span> Prontos <span class="n">2</span></div>
+          <!-- Despachar sem entregador é bloqueado pelo servidor (driver_required): o botão já abre a escolha. -->
+          <a class="ped">
+            <div class="linha g2"><span class="ped-num">#1054</span><span class="selo" data-tom="neutro">Cardápio</span><span class="ped-tempo">há 31 min</span></div>
+            <p class="t-corpo forte truncar">Felipe Andrade</p>
+            <p class="t-micro linha g1"><i data-ico="bike" data-tam="13"></i> Água Vermelha · Bairros próximos</p>
+            <p class="ped-itens">1× Pizza Grande · 1× Suco natural 500ml</p>
+            <div class="ped-pe"><span class="t-micro">Dinheiro · troco p/ R$ 100</span><span class="num forte">R$ 74,00</span></div>
+            <button class="btn btn-sm btn-contorno" style="justify-content:space-between">Despachar com… <i data-ico="chevron-down" data-tam="14"></i></button>
+          </a>
+          <a class="ped">
+            <div class="linha g2"><span class="ped-num">#1059</span><span class="selo" data-tom="info">Balcão</span><span class="ped-tempo">há 12 min</span></div>
+            <p class="t-corpo forte truncar">Ana</p>
+            <p class="t-micro linha g1"><i data-ico="store" data-tam="13"></i> Retirada · aguardando cliente</p>
+            <p class="ped-itens">1× Pizza Grande · 1× Refrigerante 2L</p>
+            <div class="ped-pe"><span class="t-micro" style="color:var(--alerta)">a receber</span><span class="num forte">R$ 63,65</span></div>
+            <!-- Retirada não paga: entregar passa pelo receber do caixa. -->
+            <button class="btn btn-sm btn-contorno"><i data-ico="banknote" data-tam="14"></i> Receber e entregar</button>
+          </a>
+        </section>
+
+        <!-- EM ROTA -->
+        <section class="col">
+          <div class="col-cab" data-status="dispatched"><span class="ponto"></span> Em rota <span class="n">2</span></div>
+          <!-- Atraso = passou do eta_max gravado no pedido, e diz quanto. -->
+          <a class="ped atrasado">
+            <div class="linha g2"><span class="ped-num">#1056</span><span class="selo" data-tom="neutro">Cardápio</span><span class="ped-tempo" style="color:var(--erro)">atrasado 7 min</span></div>
+            <p class="t-corpo forte truncar">Bruno Ferreira</p>
+            <p class="t-micro linha g1"><i data-ico="bike" data-tam="13"></i> Carlos · Quinzinho</p>
+            <p class="ped-itens">2× Pizza Grande</p>
+            <div class="ped-pe"><span class="t-micro">Dinheiro · leva troco 38,00</span><span class="num forte">R$ 112,00</span></div>
+            <button class="btn btn-sm btn-contorno"><i data-ico="circle-check" data-tam="14"></i> Concluir</button>
+          </a>
+          <a class="ped">
+            <div class="linha g2"><span class="ped-num">#1057</span><span class="selo" data-tom="info">Balcão</span><span class="ped-tempo">há 24 min</span></div>
+            <p class="t-corpo forte truncar">Joaquim</p>
+            <p class="t-micro linha g1"><i data-ico="bike" data-tam="13"></i> Marina · São Luiz</p>
+            <p class="ped-itens">1× Pizza Grande · 1× Refrigerante 2L</p>
+            <div class="ped-pe"><span class="t-micro">Pix</span><span class="num forte">R$ 79,80</span></div>
+            <button class="btn btn-sm btn-contorno"><i data-ico="circle-check" data-tam="14"></i> Concluir</button>
+          </a>
+        </section>
+      </div>
+      <div class="linha g2 mt3"><a class="btn btn-sm btn-fantasma" href="historico-pedidos.html">18 concluídos hoje <i data-ico="chevron-right" data-tam="14"></i></a><a class="btn btn-sm btn-fantasma" href="historico-pedidos.html">1 cancelado <i data-ico="chevron-right" data-tam="14"></i></a><span class="cresce"></span><a class="btn btn-primario" href="balcao.html"><i data-ico="plus" data-tam="15"></i> Novo no balcão <kbd style="font-family:var(--fonte-mono);font-size:.625rem;opacity:.8">F3</kbd></a></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Tempo real caiu</p>
+      <!-- Sem conexão, pedido novo NÃO chega. Isso precisa gritar. -->
+      <div class="aviso" data-tom="erro"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem conexão em tempo real há 2 min</span><span class="aviso-texto">Pedidos novos podem não aparecer. Reconectando… A lista é recarregada assim que voltar.</span></div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Agente de impressão desconectado</p>
+      <div class="aviso" data-tom="erro"><i data-ico="printer" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Nenhuma impressora responde desde 20:31</span><span class="aviso-texto">As comandas ficam na fila e saem quando o agente voltar. Para imprimir agora por este navegador, use “Imprimir aqui” no pedido.</span></div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Som bloqueado pelo navegador</p>
+      <div class="aviso" data-tom="alerta"><i data-ico="volume-2" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Clique para ativar o som dos pedidos</span><span class="aviso-texto">O navegador só toca som depois de um clique na página.</span><button class="btn btn-sm btn-contorno mt2" style="align-self:flex-start">Ativar som</button></div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Loja pausada</p>
+      <div class="cartao"><div class="cartao-corpo linha g3">
+        <span class="selo" data-tom="alerta" style="font-size:.75rem;padding:.25rem .625rem"><span class="ponto"></span> Pausada até 21:10</span>
+        <span class="t-micro cresce">O cardápio mostra “volta às 21:10”. Balcão e salão continuam.</span>
+        <button class="btn btn-sm btn-contorno">Reabrir agora</button>
+      </div></div>
+      <div class="cartao mt2"><div class="cartao-corpo">
+        <p class="t-corpo forte">Pausar recebimento</p>
+        <div class="linha g2 mt2 quebra"><button class="btn btn-sm btn-contorno">15 min</button><button class="btn btn-sm btn-contorno">30 min</button><button class="btn btn-sm btn-contorno">1 hora</button><button class="btn btn-sm btn-contorno">Até amanhã</button></div>
+      </div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Fora do horário</p>
+      <div class="cartao"><div class="cartao-corpo linha g3">
+        <span class="selo" data-tom="neutro" style="font-size:.75rem;padding:.25rem .625rem"><span class="ponto"></span> Fechada · abre amanhã 18:00</span>
+        <span class="cresce"></span><button class="btn btn-sm btn-contorno">Abrir fora do horário…</button>
+      </div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Coluna vazia / carregando</p>
+      <div class="col" style="min-height:auto;padding:1.25rem;text-align:center"><p class="t-corpo forte">Nenhum pedido novo</p><p class="t-micro">Quando chegar, toca o som e o cartão aparece aqui.</p></div>
+      <div class="linha g2 mt2"><div class="esqueleto" style="height:6rem;flex:1"></div><div class="esqueleto" style="height:6rem;flex:1"></div><div class="esqueleto" style="height:6rem;flex:1"></div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Transição recusada pelo servidor</p>
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">#1054 já foi despachado por Marina</span><span class="aviso-texto">Outra pessoa mudou este pedido. O quadro foi atualizado.</span></div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Operador garçom</p>
+      <p class="t-micro">O modo Pedidos esmaece com “Só caixa ou gerente”. O caixa (staff) vê e opera tudo aqui, mas não vê o faturamento.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Mudou só o lugar: o quadro aprovado entra no PDV como modo “Pedidos”, e a rota <span class="mono">/pedidos</span> redireciona para <span class="mono">/pdv/pedidos</span>. No menu de gestão, “Pedidos” abre o PDV.<br />
+      <strong>2.</strong> Concluídos e cancelados saem do quadro e ficam no histórico. Atraso = <span class="mono">created_at + eta_max</span> &lt; agora.<br />
+      <strong>3.</strong> Impressão automática pelo agente (<span class="mono">print_jobs</span>, ver <a href="../patterns/impressoes.html">Impressões</a>): aceitar gera o pedido completo e uma comanda por setor. Sem agente, o navegador imprime uma via só.<br />
+      <strong>4.</strong> Retirada “a receber” só conclui pelo receber do caixa (gera <span class="mono">order_payments</span>). Retirada paga no cardápio conclui direto.<br />
+      <strong>5.</strong> Arrastar cartão entre colunas: sim, só para frente (2026-10-28). As colunas válidas acendem e as outras esmaecem. Pular coluna executa as etapas em sequência (cada uma gera evento). Soltar em “Em rota” para no pronto e abre a escolha do entregador. No toque, segura o cartão ~0,35 s para arrastar, e assim rolar continua normal. O botão do cartão continua.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

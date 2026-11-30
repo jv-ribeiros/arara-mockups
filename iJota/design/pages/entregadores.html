@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Entregadores" data-estado="revisao" data-rota="/entregadores" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Entregadores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .kpi2 { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.125rem; display: flex; gap: .875rem; align-items: center; }
+  .kpi2 .ic { width: 2.5rem; height: 2.5rem; border-radius: .75rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); flex: none; }
+  .kpi2 .v { font-size: 1.5rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpi2 .r { font-size: .75rem; color: var(--muted-foreground); font-weight: 600; }
+  .kpi2 p { margin: 0; }
+  .grade-ent { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; }
+  .ent-card { background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.25); padding: 1rem; display: flex; flex-direction: column; gap: .875rem; cursor: pointer; transition: box-shadow .15s, border-color .15s; }
+  .ent-card:hover { border-color: color-mix(in oklch, var(--primary) 35%, var(--border)); box-shadow: var(--sombra-lg); }
+  .ent-card.ativo { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent); }
+  .ent-card.inativo { opacity: .6; }
+  .av2 { width: 2.75rem; height: 2.75rem; border-radius: 99px; background: var(--muted); display: grid; place-items: center; font-weight: 750; font-size: .875rem; position: relative; flex: none; }
+  .av2::after { content: ""; position: absolute; right: 0; bottom: 0; width: .75rem; height: .75rem; border-radius: 99px; background: var(--tom, var(--border)); border: 2px solid var(--card); }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--muted); border-radius: var(--radius); padding: .625rem .25rem; }
+  .nums div { text-align: center; }
+  .nums div + div { border-left: 1px solid var(--border); }
+  .nums b { display: block; font-family: var(--fonte-mono); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+  .nums span { font-size: .6875rem; color: var(--muted-foreground); font-weight: 600; }
+  .rota-chip { display: flex; align-items: center; gap: .5rem; font-size: .75rem; padding: .375rem .5rem; border-radius: .5rem; background: var(--info-muted); color: var(--info); }
+  .rota-chip b { font-family: var(--fonte-mono); }
+  .rota-chip .cresce { color: var(--foreground); }
+  .pagina-gav { display: grid; grid-template-columns: 1fr 28rem; min-height: 46rem; }
+  .gaveta .tabela td, .gaveta .tabela th { padding: .5rem .5rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · v2</p>
+  <h1 class="t-display mt2">Entregadores</h1>
+  <p class="t-apoio mt2" style="max-width:58rem">
+    Refeito. Em vez de uma tabela cinza, <strong>um cartão por entregador</strong> com o que o dono olha na hora:
+    quem está na rua agora (e com quais pedidos), quanto cada um entregou e <strong>quanto dinheiro tem para devolver</strong>.
+    Tocar no cartão abre a gaveta com as entregas do período, o link do app e o histórico de acertos.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="entregadores"></nav>
+  <main class="principal">
+    <div class="topo">
+      <div class="cresce"><h1 class="t-titulo">Entregadores</h1><p class="t-micro" style="margin:0">4 cadastrados · 3 ativos</p></div>
+      <div class="segmentado"><button aria-pressed="true">Hoje</button><button>Ontem</button><button>7 dias</button><button>Período…</button></div>
+      <button class="btn btn-primario"><i data-ico="plus" data-tam="15"></i> Entregador</button>
+    </div>
+    <div class="pagina-gav">
+      <div class="conteudo coluna g4">
+        <!-- Os quatro números do fim da noite. "A receber" é o que mais importa: dinheiro na rua. -->
+        <div class="kpis" style="gap:.875rem">
+          <div class="kpi2" data-tom="neutro"><span class="ic"><i data-ico="package" data-tam="18"></i></span><div><p class="v">25</p><p class="r">entregas</p></div></div>
+          <div class="kpi2" data-tom="info"><span class="ic"><i data-ico="bike" data-tam="18"></i></span><div><p class="v">3</p><p class="r">em rota agora</p></div></div>
+          <div class="kpi2" data-tom="ok"><span class="ic"><i data-ico="receipt" data-tam="18"></i></span><div><p class="v">178,00</p><p class="r">R$ em taxas</p></div></div>
+          <div class="kpi2" data-tom="alerta"><span class="ic"><i data-ico="banknote" data-tam="18"></i></span><div><p class="v">260,00</p><p class="r">R$ a receber</p></div></div>
+        </div>
+
+        <div class="grade-ent">
+          <!-- Em rota: o selo azul e os pedidos que estão com ele, com há quanto tempo saiu. -->
+          <div class="ent-card ativo">
+            <div class="linha g3">
+              <span class="av2" data-tom="info">CA</span>
+              <div class="cresce"><p class="forte" style="margin:0">Carlos Augusto</p><p class="t-micro mono">(37) 99901-2231</p></div>
+              <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+            </div>
+            <div class="nums"><div><b>14</b><span>entregas</span></div><div><b>96,00</b><span>taxas</span></div><div><b style="color:var(--alerta)">186,00</b><span>a receber</span></div></div>
+            <div class="coluna g1">
+              <div class="rota-chip"><i data-ico="bike" data-tam="13"></i><b>#1040</b><span class="cresce">Centro</span><span>18 min</span></div>
+              <div class="rota-chip"><i data-ico="bike" data-tam="13"></i><b>#1043</b><span class="cresce">Jardim Europa</span><span>4 min</span></div>
+            </div>
+          </div>
+
+          <div class="ent-card">
+            <div class="linha g3">
+              <span class="av2" data-tom="info">MS</span>
+              <div class="cresce"><p class="forte" style="margin:0">Marina Santos</p><p class="t-micro mono">(37) 99877-6610</p></div>
+              <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+            </div>
+            <div class="nums"><div><b>11</b><span>entregas</span></div><div><b>82,00</b><span>taxas</span></div><div><b style="color:var(--alerta)">74,00</b><span>a receber</span></div></div>
+            <div class="rota-chip"><i data-ico="bike" data-tam="13"></i><b>#1041</b><span class="cresce">Água Vermelha</span><span>9 min</span></div>
+          </div>
+
+          <!-- Disponível: ponto verde, sem pedidos. "Link do app" fica à mão para quem ainda não instalou. -->
+          <div class="ent-card">
+            <div class="linha g3">
+              <span class="av2" data-tom="ok">LO</span>
+              <div class="cresce"><p class="forte" style="margin:0">Lucas Oliveira</p><p class="t-micro mono">(37) 98810-4402</p></div>
+              <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+            </div>
+            <div class="nums"><div><b>0</b><span>entregas</span></div><div><b>0,00</b><span>taxas</span></div><div><b>0,00</b><span>a receber</span></div></div>
+            <div class="linha entre"><span class="selo" data-tom="ok"><span class="ponto"></span> Disponível</span><button class="btn btn-sm btn-contorno"><i data-ico="smartphone" data-tam="13"></i> Enviar link do app</button></div>
+          </div>
+
+          <div class="ent-card inativo">
+            <div class="linha g3">
+              <span class="av2">PH</span>
+              <div class="cresce"><p class="forte" style="margin:0">Paulo Henrique</p><p class="t-micro">saiu em set/26</p></div>
+              <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+            </div>
+            <div class="linha entre"><span class="selo" data-tom="neutro">Inativo</span><button class="btn btn-sm btn-fantasma">Reativar</button></div>
+          </div>
+        </div>
+        <p class="t-micro">“A receber” soma os pedidos em dinheiro que o entregador já entregou e ainda não acertou no caixa. O acerto é feito no PDV, em Caixa → Acerto do entregador.</p>
+      </div>
+
+      <!-- Gaveta do entregador selecionado -->
+      <aside class="gaveta" style="width:auto">
+        <div class="gaveta-cab">
+          <div class="linha g3">
+            <span class="av2" data-tom="info" style="width:3.25rem;height:3.25rem;font-size:1rem">CA</span>
+            <div class="cresce"><p class="t-titulo">Carlos Augusto</p><p class="t-micro" style="margin:0"><span class="selo" data-tom="info">Em rota · 2 pedidos</span></p></div>
+            <button class="btn btn-icone btn-fantasma"><i data-ico="x" data-tam="16"></i></button>
+          </div>
+          <div class="linha g2 mt3">
+            <a class="btn btn-sm btn-contorno cresce"><i data-ico="phone" data-tam="13"></i> Ligar</a>
+            <a class="btn btn-sm btn-contorno cresce"><i data-ico="message-circle" data-tam="13"></i> WhatsApp</a>
+            <a class="btn btn-sm btn-contorno cresce"><i data-ico="smartphone" data-tam="13"></i> Link do app</a>
+          </div>
+        </div>
+        <div class="gaveta-corpo">
+          <div class="aviso" data-tom="alerta"><i data-ico="banknote" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">R$ 186,00 para devolver no caixa</span><span class="aviso-texto">4 pedidos em dinheiro, entregues e ainda sem acerto.</span></div></div>
+          <div>
+            <p class="secao-titulo">Entregas de hoje</p>
+            <table class="tabela">
+              <thead><tr><th>Pedido</th><th>Bairro</th><th>Saiu</th><th>Pagamento</th><th class="num">R$</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">#1043</td><td>Jardim Europa</td><td class="mono">20:58</td><td><span class="selo" data-tom="info">em rota</span></td><td class="num">58,00</td></tr>
+                <tr><td class="mono">#1040</td><td>Centro</td><td class="mono">20:44</td><td><span class="selo" data-tom="info">em rota</span></td><td class="num">72,90</td></tr>
+                <tr><td class="mono">#1031</td><td>Centro</td><td class="mono">20:02</td><td>Dinheiro</td><td class="num">48,00</td></tr>
+                <tr><td class="mono">#1027</td><td>Rosário</td><td class="mono">19:41</td><td>Pix · <span class="sutil">já pago</span></td><td class="num">63,10</td></tr>
+                <tr><td class="mono">#1022</td><td>São Luiz</td><td class="mono">19:20</td><td>Dinheiro</td><td class="num">74,90</td></tr>
+              </tbody>
+            </table>
+            <p class="t-micro mt2">+ 9 entregas anteriores · <a style="color:var(--primary)">ver todas</a></p>
+          </div>
+          <div>
+            <p class="secao-titulo">Acertos</p>
+            <div class="linha entre" style="padding:.5rem 0;border-bottom:1px solid var(--border)"><span><b>Ontem 23:10</b><br /><span class="t-micro">12 pedidos · Rafaela no Caixa 1</span></span><span class="mono">212,40</span></div>
+            <div class="linha entre" style="padding:.5rem 0"><span><b>27/10 23:32</b><br /><span class="t-micro">9 pedidos · diferença −2,00 (troco)</span></span><span class="mono">151,00</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Diálogos e estados</h2>
+  <div class="mk-grade">
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Novo entregador</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Lucas Oliveira" /></label>
+        <label class="campo"><span class="campo-rotulo">WhatsApp</span><input class="entrada" value="(37) 98810-4402" /><span class="campo-ajuda">É para onde vai o link do app e a rota.</span></label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Mandar o link do app no WhatsApp ao salvar</label>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Salvar</button></div>
+    </div>
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Desativar Carlos Augusto?</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="aviso" data-tom="alerta"><i data-ico="bike" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Está com <b>2 pedidos em rota</b> (#1040, #1043) e <b>R$ 186,00</b> a acertar. Os pedidos continuam com ele até serem concluídos.</span></div></div>
+        <p class="t-micro" style="margin:0">Some do “despachar com…” e o link do app para de funcionar. Os relatórios antigos mantêm o nome.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo">Desativar</button></div>
+    </div>
+    <div class="cartao" style="width:24rem"><div class="vazio"><i data-ico="bike" data-tam="26"></i><p class="t-corpo">Nenhum entregador ainda</p><p class="t-micro">Sem entregador cadastrado, pedido de entrega não pode ser despachado.</p><button class="btn btn-primario btn-sm mt2"><i data-ico="plus" data-tam="13"></i> Cadastrar o primeiro</button></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Ponto do avatar: azul = em rota (tem pedido <span class="mono">dispatched</span>), verde = ativo sem pedido, cinza = inativo. Não há “online/offline” do entregador.<br />
+      <strong>2.</strong> “A receber” e a lista da gaveta vêm de <span class="mono">orders</span> do período (como hoje); os acertos vêm de <span class="mono">cash_movements</span> com <span class="mono">kind = driver_settlement</span>.<br />
+      <strong>3.</strong> “Mandar o link ao salvar” abre o WhatsApp com a mensagem pronta; não envia sozinho.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

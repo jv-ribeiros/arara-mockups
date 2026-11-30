@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · posição por grade" data-estado="revisao" data-rota="/estoque" data-app="gestao" data-indice="../index.html" />
+<title>Arara · Estoque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 30rem; gap: 1rem; align-items: start; }
+  .linha-p { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 5rem 5rem 5rem 6rem; gap: .75rem; align-items: center; padding: .5rem 1rem; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .linha-p.cab { border-top: 0; background: var(--muted); font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; padding-block: .375rem; }
+  .linha-p[aria-selected="true"] { background: color-mix(in oklch, var(--primary) 6%, var(--card)); }
+  .saldos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .saldos div { border: 1px solid var(--border); border-radius: .625rem; padding: .5rem .625rem; }
+  .saldos b { display: block; font-family: var(--fonte-mono); font-size: 1.125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Gestão · apps/gestao · Estoque</p>
+  <h1 class="t-display mt2">Estoque · posição por grade</h1>
+  <p class="t-apoio mt2">
+    O Estoque do Deliverus controla <strong>insumo</strong> com ficha técnica: vende uma pizza e baixa farinha e queijo. Na moda não tem ficha. Cada variante é
+    um item de estoque, e a venda baixa a própria peça. Os princípios do Deliverus continuam (§21.0): movimento sempre com motivo, custo médio e fila de eventos.
+    A tela principal mostra a <strong>grade de cada peça</strong> (cores × tamanhos), que é como o lojista enxerga o estoque.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="estoque" data-area="estoque"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Posição de estoque</h1>
+      <span class="t-micro">1.412 variantes · 2.914 peças · 168.420,00 em custo</span>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="arrow-right-left" data-tam="14"></i> Ajuste</button>
+      <a class="btn btn-sm btn-primario" href="compras.html"><i data-ico="shopping-cart" data-tam="14"></i> Comprar</a>
+    </div>
+    <div class="conteudo coluna g4">
+      <div class="kpis">
+        <div class="cartao kpi"><span class="kpi-rotulo">Disponível</span><span class="kpi-valor">2.851</span><span class="kpi-apoio">pode vender agora</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Em condicional</span><span class="kpi-valor">37</span><span class="kpi-apoio">9 malas fora</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Reservado</span><span class="kpi-valor">26</span><span class="kpi-apoio">pedidos e IA</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Divergências</span><span class="kpi-valor" style="color:var(--alerta)">5</span><span class="kpi-apoio">vendidas com saldo 0</span></div>
+      </div>
+
+      <div class="duas">
+        <section class="cartao" style="overflow:hidden">
+          <div class="cartao-cab">
+            <div class="busca" style="width:13rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Peça, ref. ou EAN" /></div>
+            <div class="segmentado"><button aria-pressed="true">Todas</button><button>Furada · 41</button><button>Zeradas</button><button>Paradas 90+</button></div>
+          </div>
+          <div class="linha-p cab"><span></span><span>Peça</span><span class="num">Disp.</span><span class="num">Fora</span><span class="num">Furos</span><span class="num">Custo</span></div>
+          <div class="linha-p" aria-selected="true"><span class="foto mini" style="--amostra:#D9C7A7"></span><span><b>Vestido Midi Linho Alça Fina</b><br /><span class="sku">LUM-VE-0142</span></span><span class="num">24</span><span class="num">3</span><span class="num" style="color:var(--erro)">2</span><span class="num">2.697,60</span></div>
+          <div class="linha-p"><span class="foto mini" style="--amostra:#1F1D1C"></span><span><b>Calça Wide Leg Alfaiataria</b><br /><span class="sku">LUM-CA-0088</span></span><span class="num">24</span><span class="num">1</span><span class="num" style="color:var(--erro)">3</span><span class="num">2.371,20</span></div>
+          <div class="linha-p"><span class="foto mini" style="--amostra:#F4F4F2"></span><span><b>Tênis Casual Couro Branco</b><br /><span class="sku">LUM-CZ-0204</span></span><span class="num">15</span><span class="num">0</span><span class="num" style="color:var(--erro)">1</span><span class="num">2.535,00</span></div>
+          <div class="linha-p"><span class="foto mini" style="--amostra:#8DA4C0"></span><span><b>Jaqueta Jeans Oversized Lavagem Clara</b><br /><span class="sku">LUM-JA-0019</span></span><span class="num">9</span><span class="num">1</span><span class="num">0</span><span class="num">1.341,00</span></div>
+          <div class="linha-p"><span class="foto mini" style="--amostra:#1F1D1C"></span><span><b>Body Canelado Decote V</b><br /><span class="sku">LUM-BO-0007</span></span><span class="num">17</span><span class="num">2</span><span class="num">0</span><span class="num">560,00</span></div>
+        </section>
+
+        <section class="cartao cartao-corpo coluna g4">
+          <div class="linha g3"><span class="foto m" style="--amostra:#D9C7A7"></span><div><p class="t-sub">Vestido Midi Linho Alça Fina</p><p class="sku">LUM-VE-0142 · custo médio 112,40 · Serra Azul</p></div></div>
+          <!-- A grade de saldo. Tom só quando precisa de ação; célula tracejada = combinação que não existe. -->
+          <table class="grade">
+            <thead><tr><th></th><th>PP</th><th>P</th><th>M</th><th>G</th><th>GG</th><th class="tot">Total</th></tr></thead>
+            <tbody>
+              <tr><th class="cor"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia</th><td><span class="cel" data-tom="alerta">1</span></td><td><span class="cel">3</span></td><td><span class="cel" data-tom="alerta">1</span></td><td><span class="cel">4</span></td><td><span class="cel">2</span></td><td class="tot">11</td></tr>
+              <tr><th class="cor"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto</th><td><span class="cel" data-tom="alerta">1</span></td><td><span class="cel">3</span></td><td><span class="cel" data-tom="erro">0</span></td><td><span class="cel">3</span></td><td><span class="cel">2</span></td><td class="tot">9</td></tr>
+              <tr><th class="cor"><span class="amostra" style="--amostra:#B5573A"></span> Terracota</th><td><span class="cel fora" title="Não é feito em PP">—</span></td><td><span class="cel">2</span></td><td><span class="cel" data-tom="erro">0</span></td><td><span class="cel">2</span></td><td><span class="cel" data-tom="erro">0</span></td><td class="tot">4</td></tr>
+              <tr><th class="cor sutil">Total</th><td class="tot" style="text-align:center">2</td><td class="tot" style="text-align:center">8</td><td class="tot" style="text-align:center">1</td><td class="tot" style="text-align:center">9</td><td class="tot" style="text-align:center">4</td><td class="tot">24</td></tr>
+            </tbody>
+          </table>
+          <div class="saldos">
+            <div><span class="t-micro">Disponível</span><b>24</b></div>
+            <div><span class="t-micro">Condicional</span><b>2</b></div>
+            <div><span class="t-micro">Reservado</span><b>1</b></div>
+            <div><span class="t-micro">Mínimo/var.</span><b>2</b></div>
+          </div>
+          <div>
+            <p class="secao-titulo">Últimos movimentos · Areia M</p>
+            <table class="tabela">
+              <tbody>
+                <tr><td class="mono t-micro">28/11 15:12</td><td>Venda 4.918 · PDV</td><td class="num" style="color:var(--erro)">−1</td></tr>
+                <tr><td class="mono t-micro">25/11 10:40</td><td>Saiu em condicional #C-0297</td><td class="num sutil">−1 disp.</td></tr>
+                <tr><td class="mono t-micro">18/11 09:05</td><td>Entrada NF 33.590 · Serra Azul</td><td class="num" style="color:var(--ok)">+4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Disponível = físico − condicional − reservado. A loja online e os canais só enxergam o disponível menos a reserva de segurança.</li>
+      <li>“Furo” = variante ativa com disponível 0 (combinação inexistente não conta).</li>
+      <li>Reusa <span class="mono">@deliverus/estoque</span> (movimento, custo médio, fila) sem ficha técnica: a variante é o próprio item.</li>
+      <li>Multi-loja: o seletor de loja na barra filtra; “todas as lojas” soma. Transferência entre lojas fica para a v2.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

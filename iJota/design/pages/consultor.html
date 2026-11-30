@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Consultor · a consultora da empresa em tempo integral" data-estado="construido" data-rota="/consultor · gaveta em todas as telas · WhatsApp do dono" data-app="manager + gestao" data-indice="../index.html" />
+<title>Deliverus · Consultor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  :root { --cs: oklch(52% 0.2 300); --cs-2: #FB4300; --cs-muted: color-mix(in oklch, var(--cs) 9%, var(--card)); }
+  .mono { font-family: var(--fonte-mono); }
+  .sobe { color: var(--ok); } .desce { color: var(--erro); }
+
+  /* Botão da consultora na barra: sempre no canto direito, nos dois apps. */
+  .cs-btn { display: flex; align-items: center; gap: .4375rem; height: 2.125rem; padding: 0 .75rem 0 .625rem; border-radius: 99px; border: 0; font: inherit; font-size: .8125rem; font-weight: 700; color: white; cursor: pointer;
+    background: linear-gradient(120deg, var(--cs), var(--cs-2)); box-shadow: 0 0 0 1px rgba(255,255,255,.15) inset; position: relative; }
+  .cs-btn .n { min-width: 1.125rem; height: 1.125rem; padding: 0 .3rem; border-radius: 99px; background: white; color: var(--cs); font-size: .625rem; font-weight: 800; display: grid; place-items: center; }
+  .cs-btn.alerta::after { content: ""; position: absolute; inset: -3px; border-radius: 99px; border: 2px solid var(--cs-2); animation: pulso 1.6s ease-out infinite; }
+  @keyframes pulso { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.18); } }
+
+  /* Central */
+  .cs-cab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1.25rem 1.5rem; border-radius: 1rem; color: white;
+    background: radial-gradient(120% 140% at 0% 0%, oklch(40% 0.17 300), #17131c 70%); }
+  .cs-cab h2 { margin: 0; font-size: 1.1875rem; letter-spacing: -.02em; line-height: 1.35; }
+  .cs-cab p { margin: .375rem 0 0; color: rgba(255,255,255,.72); font-size: .8125rem; }
+  .cs-avatar { width: 3rem; height: 3rem; border-radius: 1rem; display: grid; place-items: center; background: linear-gradient(135deg, var(--cs), var(--cs-2)); }
+  .cs-vivo { display: inline-flex; align-items: center; gap: .375rem; font-size: .6875rem; font-weight: 700; color: rgba(255,255,255,.75); }
+  .cs-vivo::before { content: ""; width: .5rem; height: .5rem; border-radius: 99px; background: oklch(75% 0.17 150); box-shadow: 0 0 0 3px oklch(75% 0.17 150 / .25); }
+
+  .vitais { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .vital { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: .75rem .875rem; display: flex; flex-direction: column; gap: .25rem; position: relative; overflow: hidden; cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .vital::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--tom, var(--border)); }
+  .vital .r { font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; gap: .375rem; }
+  .vital .r .selo { margin-left: auto; text-transform: none; letter-spacing: 0; }
+  .vital .v { font-family: var(--fonte-mono); font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; display: flex; align-items: baseline; gap: .5rem; }
+  .vital .v small { font-size: .75rem; font-weight: 700; }
+  .vital .p { font-size: .75rem; color: var(--muted-foreground); line-height: 1.4; }
+  .spark { height: 1.75rem; width: 100%; }
+
+  .grade-cs { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1rem; align-items: start; }
+
+  /* Diagnóstico: o que mudou, por quê, quanto custa, o que fazer. */
+  .diag { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); display: grid; grid-template-columns: 3px minmax(0, 1fr); overflow: hidden; }
+  .diag > .barra { background: var(--tom); }
+  .diag-corpo { padding: .875rem 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .diag-topo { display: flex; align-items: flex-start; gap: .75rem; }
+  .diag-topo b { font-size: .9375rem; letter-spacing: -.01em; line-height: 1.35; }
+  .diag-topo .imp { margin-left: auto; text-align: right; white-space: nowrap; }
+  .diag-topo .imp .mono { font-size: 1.0625rem; font-weight: 700; display: block; color: var(--tom); }
+  .diag-topo .imp small { font-size: .6875rem; color: var(--muted-foreground); }
+  .porque { display: flex; flex-direction: column; gap: .25rem; margin: 0; padding: .625rem .75rem; border-radius: .625rem; background: var(--muted); font-size: .78125rem; list-style: none; }
+  .porque li { display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; gap: .5rem; align-items: baseline; }
+  .porque li .mono { font-size: .75rem; font-weight: 600; }
+  .diag .acoes { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+  .diag .fonte { font-size: .6875rem; color: var(--muted-foreground); margin-left: auto; }
+
+  .plano li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); gap: .5rem; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .plano li:first-child { border-top: 0; }
+  .plano small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .plano .chk { width: 1rem; height: 1rem; border-radius: .3rem; border: 1.5px solid var(--border); margin-top: .125rem; }
+  .plano .feito .chk { background: var(--ok); border-color: var(--ok); }
+  .plano .feito span:last-child { text-decoration: line-through; color: var(--muted-foreground); }
+
+  /* Conversa */
+  .chat { display: flex; flex-direction: column; gap: .625rem; }
+  .b-eu { align-self: flex-end; max-width: 85%; background: var(--primary); color: var(--primary-foreground); padding: .5rem .75rem; border-radius: 1rem 1rem .25rem 1rem; font-size: .8125rem; }
+  .b-cs { align-self: flex-start; max-width: 100%; background: var(--cs-muted); border: 1px solid color-mix(in oklch, var(--cs) 18%, transparent); padding: .625rem .75rem; border-radius: 1rem 1rem 1rem .25rem; font-size: .8125rem; line-height: 1.5; display: flex; flex-direction: column; gap: .5rem; }
+  .b-cs table { width: 100%; border-collapse: collapse; font-size: .75rem; }
+  .b-cs td, .b-cs th { padding: .25rem .375rem; border-top: 1px solid color-mix(in oklch, var(--cs) 15%, transparent); text-align: left; }
+  .b-cs th { font-size: .625rem; text-transform: uppercase; color: var(--muted-foreground); border-top: 0; }
+  .b-cs td.n, .b-cs th.n { text-align: right; font-family: var(--fonte-mono); }
+  .b-cs .fonte { font-size: .6875rem; color: var(--muted-foreground); }
+  .sugest { display: flex; flex-wrap: wrap; gap: .375rem; }
+  .sugest button { border: 1px solid var(--border); background: var(--card); border-radius: 99px; padding: .3125rem .625rem; font: inherit; font-size: .75rem; cursor: pointer; }
+  .pergunta { display: flex; gap: .5rem; align-items: center; border: 1.5px solid color-mix(in oklch, var(--cs) 35%, var(--border)); border-radius: 99px; padding: .3125rem .3125rem .3125rem .875rem; background: var(--card); }
+  .pergunta input { border: 0; outline: 0; flex: 1; font: inherit; font-size: .8125rem; background: transparent; color: inherit; }
+  .pergunta .btn { border-radius: 99px; }
+
+  /* Decomposição do CMV */
+  .cascata { display: grid; grid-template-columns: 12rem minmax(0, 1fr) 4.5rem; gap: .375rem .75rem; align-items: center; font-size: .8125rem; }
+  .cascata .trilho { position: relative; height: 1.5rem; }
+  .cascata .trilho i { position: absolute; top: .25rem; bottom: .25rem; border-radius: .25rem; background: var(--c, var(--erro)); }
+  .cascata .n { text-align: right; font-family: var(--fonte-mono); font-weight: 700; }
+  .cascata .tot { font-weight: 800; }
+
+  /* Gaveta sobre qualquer tela */
+  .tela-gav { position: relative; }
+  .cs-gaveta { position: absolute; right: 0; top: 3.25rem; bottom: 0; width: 27rem; background: var(--card); border-left: 1px solid var(--border); box-shadow: var(--sombra-lg); display: flex; flex-direction: column; z-index: 6; }
+  .cs-gaveta .cab { padding: .875rem 1rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: .625rem; }
+  .cs-gaveta .corpo { flex: 1; overflow: auto; padding: 1rem; display: flex; flex-direction: column; gap: .875rem; }
+  .cs-gaveta .pe { padding: .75rem 1rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: .5rem; }
+  .mini-av { width: 2rem; height: 2rem; border-radius: .625rem; display: grid; place-items: center; color: white; background: linear-gradient(135deg, var(--cs), var(--cs-2)); flex: none; }
+
+  /* Faixa dentro das telas */
+  .faixa-cs { display: flex; align-items: center; gap: .75rem; padding: .625rem .875rem; border-radius: .75rem; border: 1px solid color-mix(in oklch, var(--cs) 25%, var(--border)); background: var(--cs-muted); font-size: .8125rem; }
+  .faixa-cs b { font-weight: 700; }
+
+  /* WhatsApp */
+  .zaps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  .zap { border-radius: 1.25rem; background: #e7ddd3; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; border: 1px solid var(--border); }
+  .zap .q { align-self: flex-start; background: white; color: #111; border-radius: .75rem .75rem .75rem .2rem; padding: .5rem .625rem; font-size: .75rem; line-height: 1.45; box-shadow: 0 1px 1px rgba(0,0,0,.08); }
+  .zap .q.eu { align-self: flex-end; background: #d9fdd3; border-radius: .75rem .75rem .2rem .75rem; }
+  .zap .q small { display: block; text-align: right; color: #667; font-size: .625rem; margin-top: .125rem; }
+  .zap h4 { margin: 0; font-size: .75rem; color: #3b3b3b; display: flex; align-items: center; gap: .375rem; }
+
+  .vigia { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+  .vigia th { text-align: left; font-size: .6875rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted-foreground); padding: .5rem .625rem; border-bottom: 1px solid var(--border); }
+  .vigia td { padding: .5rem .625rem; border-top: 1px solid var(--border); vertical-align: top; }
+  .vigia td:first-child { font-weight: 700; white-space: nowrap; }
+  .vigia small { color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">apps/manager + apps/gestao · nova regra §23 · substitui o “Consultor da loja” (ia.html)</p>
+  <h1 class="t-display mt2">Consultor · a consultora da empresa, em tempo integral</h1>
+  <p class="t-apoio mt2" style="max-width:68rem">
+    Hoje o consultor só dá nota ao cardápio quando alguém clica em “Analisar”. A consultora nova <strong>vigia a empresa inteira o tempo todo</strong>
+    (vendas, CMV e margem, estoque, caixa, contas, operação, clientes, equipe e cardápio), <strong>percebe o que mudou</strong>, <strong>descobre o porquê</strong>
+    descendo até o insumo, o produto ou o dia da semana, diz <strong>quanto isso custa em reais</strong> e <strong>o que fazer</strong>, com o botão que já
+    prepara a ação. Ela fala primeiro, sem esperar pergunta: na barra de todas as telas, numa faixa dentro de cada tela e no WhatsApp do dono.
+    Responde qualquer pergunta sobre a empresa com os números da loja, e diz de onde tirou cada número.
+  </p>
+</div>
+
+<!-- ======================= 1. Central ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · A central da consultora</h2>
+<p class="t-apoio" style="max-width:66rem">Abre pelo botão da barra, em <b>Ver tudo</b>, ou pela área <b>Consultor</b> no seletor. É a primeira tela que o dono vê de manhã:
+o resumo dela, os sinais vitais da empresa, os diagnósticos do que mudou e o plano da semana.</p>
+<div class="tela-mk mt3"><div class="shell">
+  <header class="gs-topo">
+    <span class="gs-marca"><svg viewBox="80 160 432 368" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg> Deliverus <small>Consultor</small></span>
+    <div class="gs-area"><button><i data-ico="sparkles" data-tam="14"></i> Consultor <i data-ico="chevron-down" data-tam="12"></i></button></div>
+    <span class="gs-cresce"></span>
+    <span class="gs-chip"><i data-ico="store" data-tam="14"></i> Pizzaria Demo <i data-ico="chevron-down" data-tam="12"></i></span>
+    <button class="cs-btn alerta"><i data-ico="sparkles" data-tam="14"></i> Consultor <span class="n">5</span></button>
+    <span class="gs-chip"><span class="avatar" style="width:1.5rem;height:1.5rem;font-size:.5625rem">JV</span></span>
+  </header>
+  <nav class="lateral">
+    <a class="nav" aria-current="page"><i data-ico="sparkles" data-tam="15"></i> Hoje <span class="cont">5</span></a>
+    <a class="nav"><i data-ico="message-circle" data-tam="15"></i> Conversar</a>
+    <p class="nav-sec">Diagnósticos</p>
+    <a class="nav"><i data-ico="trending-up" data-tam="15"></i> Vendas</a>
+    <a class="nav"><i data-ico="percent" data-tam="15"></i> CMV e margem <span class="cont">2</span></a>
+    <a class="nav"><i data-ico="package" data-tam="15"></i> Estoque <span class="cont">1</span></a>
+    <a class="nav"><i data-ico="wallet" data-tam="15"></i> Caixa e contas</a>
+    <a class="nav"><i data-ico="bike" data-tam="15"></i> Operação <span class="cont">1</span></a>
+    <a class="nav"><i data-ico="users" data-tam="15"></i> Clientes <span class="cont">1</span></a>
+    <a class="nav"><i data-ico="utensils" data-tam="15"></i> Cardápio</a>
+    <a class="nav"><i data-ico="user" data-tam="15"></i> Equipe</a>
+    <p class="nav-sec">Acompanhar</p>
+    <a class="nav"><i data-ico="list-checks" data-tam="15"></i> Plano da semana</a>
+    <a class="nav"><i data-ico="file-text" data-tam="15"></i> Relatórios dela</a>
+    <a class="nav"><i data-ico="history" data-tam="15"></i> O que já resolvemos</a>
+    <div class="pe"><a class="nav"><i data-ico="settings" data-tam="15"></i> Como ela trabalha</a></div>
+  </nav>
+  <main class="principal">
+    <div class="conteudo coluna g4">
+      <div class="cs-cab">
+        <span class="cs-avatar"><i data-ico="sparkles" data-tam="22"></i></span>
+        <div>
+          <span class="cs-vivo">Vigiando agora · última leitura às 10:42</span>
+          <h2>Bom dia, João. As vendas estão boas, mas o lucro está escorrendo pelo CMV: subiu de 31% para 36% em duas semanas e já custou R$ 2.310 neste mês.</h2>
+          <p>Achei a causa principal: a muçarela da última nota da Laticínios Serra veio 22% mais cara, e a Calabresa G, que é a mais vendida, ficou com a margem 9 pontos menor.
+            Também tem massa sendo jogada fora 2× mais que o normal. Separei 5 coisas para hoje, na ordem do dinheiro.</p>
+        </div>
+        <div class="coluna g2" style="align-items:flex-end">
+          <div class="segmentado"><button aria-pressed="true">Hoje</button><button>Semana</button><button>Mês</button></div>
+          <button class="btn btn-sm" style="background:white;color:#17131c"><i data-ico="volume-2" data-tam="14"></i> Ouvir o resumo</button>
+        </div>
+      </div>
+
+      <!-- Sinais vitais: cada um abre o diagnóstico da área. -->
+      <div class="vitais">
+        <button class="vital" data-tom="ok"><span class="r"><i data-ico="trending-up" data-tam="13"></i> Vendas · ontem <span class="selo" data-tom="ok">+18%</span></span>
+          <span class="v">R$ 4.820 <small class="sobe">↑</small></span>
+          <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ok)" stroke-width="2" points="0,20 14,18 28,22 42,16 56,17 70,12 84,13 100,5"/></svg>
+          <span class="p">96 pedidos, acima da média das terças (R$ 4.085). O iFood puxou: +31%.</span></button>
+        <button class="vital" data-tom="erro"><span class="r"><i data-ico="percent" data-tam="13"></i> CMV · 14 dias <span class="selo" data-tom="erro">+5 pts</span></span>
+          <span class="v">36,1% <small class="desce">↑</small></span>
+          <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="var(--erro)" stroke-width="2" points="0,22 14,21 28,22 42,20 56,15 70,10 84,8 100,6"/><line x1="0" x2="100" y1="18" y2="18" stroke="var(--muted-foreground)" stroke-dasharray="3 3" stroke-width="1"/></svg>
+          <span class="p">Meta é 32%. Insumo mais caro (+3,1 pts), perda (+0,9) e mix (+1,2).</span></button>
+        <button class="vital" data-tom="alerta"><span class="r"><i data-ico="coins" data-tam="13"></i> Lucro do mês · projeção <span class="selo" data-tom="alerta">−12%</span></span>
+          <span class="v">R$ 18.400 <small class="desce">↓</small></span>
+          <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="var(--alerta)" stroke-width="2" points="0,8 14,9 28,7 42,10 56,12 70,14 84,15 100,16"/></svg>
+          <span class="p">Vende mais e lucra menos que outubro (R$ 20.900). Se o CMV voltar a 32%, fecha em R$ 21.700.</span></button>
+        <button class="vital" data-tom="ok"><span class="r"><i data-ico="wallet" data-tam="13"></i> Caixa em 30 dias <span class="selo" data-tom="ok">folga</span></span>
+          <span class="v">R$ 27.150</span>
+          <svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ok)" stroke-width="2" points="0,14 14,12 28,18 42,15 56,13 70,20 84,16 100,12"/></svg>
+          <span class="p">Menor ponto: R$ 9.820 no dia 05/12, depois da folha. Nenhum dia negativo.</span></button>
+        <button class="vital" data-tom="alerta"><span class="r"><i data-ico="package" data-tam="13"></i> Estoque <span class="selo" data-tom="alerta">2 acabam</span></span>
+          <span class="v">R$ 14.300 <small style="color:var(--muted-foreground)">parado</small></span>
+          <span class="p">Muçarela acaba sábado no ritmo atual e o fornecedor leva 2 dias. R$ 2.100 em bebida parada há 40 dias.</span></button>
+        <button class="vital" data-tom="erro"><span class="r"><i data-ico="bike" data-tam="13"></i> Operação <span class="selo" data-tom="erro">atraso</span></span>
+          <span class="v">22% <small class="desce">↑</small></span>
+          <span class="p">Entregas atrasadas na sexta e no sábado, das 20h às 22h. No resto da semana, 6%.</span></button>
+        <button class="vital" data-tom="alerta"><span class="r"><i data-ico="users" data-tam="13"></i> Clientes <span class="selo" data-tom="alerta">sumindo</span></span>
+          <span class="v">142 <small style="color:var(--muted-foreground)">sumiram</small></span>
+          <span class="p">Pediam toda semana e não pedem há mais de 30 dias. Gastavam R$ 78 por pedido.</span></button>
+        <button class="vital" data-tom="ok"><span class="r"><i data-ico="utensils" data-tam="13"></i> Cardápio <span class="selo" data-tom="ok">82</span></span>
+          <span class="v">82 <small style="color:var(--muted-foreground)">de 100</small></span>
+          <span class="p">7 produtos sem foto e 3 que não vendem há 30 dias. O resto está bem.</span></button>
+      </div>
+
+      <div class="grade-cs">
+        <div class="coluna g3">
+          <div class="linha g2" style="align-items:center"><p class="t-sub" style="margin:0">O que mudou e o que fazer</p><span class="t-micro">na ordem do dinheiro em jogo</span><span class="cresce"></span>
+            <div class="segmentado"><button aria-pressed="true">Pendentes 5</button><button>Resolvidos 12</button></div></div>
+
+          <article class="diag" data-tom="erro"><span class="barra"></span><div class="diag-corpo">
+            <div class="diag-topo"><span class="selo" data-tom="erro">CMV</span>
+              <b>A muçarela subiu 22% e a Calabresa G perdeu R$ 3,10 de margem por pizza</b>
+              <span class="imp"><span class="mono">−R$ 1.240</span><small>por mês, se nada mudar</small></span></div>
+            <ul class="porque">
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Muçarela na NF-e 4.512 da Laticínios Serra (12/11): R$ 38,90 o kg, antes R$ 31,80</span><span class="mono desce">+22%</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>A ficha da Calabresa G usa 280 g: custo foi de R$ 17,40 para R$ 20,50</span><span class="mono desce">+R$ 3,10</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Vende 400 por mês, a mais vendida da loja. Margem caiu de 58% para 49%</span><span class="mono desce">−9 pts</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Outros 2 fornecedores venderam muçarela à loja a R$ 33,50 nos últimos 90 dias</span><span class="mono sobe">−14%</span></li>
+            </ul>
+            <div class="acoes">
+              <button class="btn btn-sm btn-primario"><i data-ico="shopping-bag" data-tam="13"></i> Cotar com os outros 2</button>
+              <button class="btn btn-sm btn-contorno"><i data-ico="percent" data-tam="13"></i> Simular preço da pizza</button>
+              <button class="btn btn-sm btn-fantasma">Ver ficha</button>
+              <span class="fonte">Fontes: NF-e de compra, fichas técnicas, vendas de 30 dias</span>
+            </div>
+          </div></article>
+
+          <article class="diag" data-tom="erro"><span class="barra"></span><div class="diag-corpo">
+            <div class="diag-topo"><span class="selo" data-tom="erro">Operação</span>
+              <b>Sexta e sábado à noite, 1 em cada 5 entregas atrasa. E quem recebe atrasado volta 40% menos</b>
+              <span class="imp"><span class="mono">−R$ 980</span><small>por mês, em pedidos que não voltam</small></span></div>
+            <ul class="porque">
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Sexta e sábado, das 20h às 22h: 64 de 291 entregas depois do prazo</span><span class="mono desce">22%</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Nesses horários tem 3 motoboys escalados e 38 pedidos por hora no pico</span><span class="mono">12,7/moto</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Zona Jardim Europa promete 40 min e entrega, em média, em 58 min</span><span class="mono desce">+18 min</span></li>
+            </ul>
+            <div class="acoes">
+              <button class="btn btn-sm btn-primario">Subir o prazo do Jardim Europa para 60 min</button>
+              <button class="btn btn-sm btn-contorno">Escalar mais 1 motoboy na sexta</button>
+              <span class="fonte">Fontes: pedidos, eventos de entrega, escala</span>
+            </div>
+          </div></article>
+
+          <article class="diag" data-tom="alerta"><span class="barra"></span><div class="diag-corpo">
+            <div class="diag-topo"><span class="selo" data-tom="alerta">Estoque</span>
+              <b>A massa jogada fora dobrou nesta semana: 46 bolas, contra 22 na média</b>
+              <span class="imp"><span class="mono">−R$ 610</span><small>por mês</small></span></div>
+            <ul class="porque">
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>Todas as perdas com o motivo “passou do ponto”, lançadas no fechamento de segunda a quinta</span><span class="mono">46</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>A produção de massa ficou igual à da semana anterior, mas a venda de segunda a quinta caiu 11%</span><span class="mono desce">−11%</span></li>
+            </ul>
+            <div class="acoes">
+              <button class="btn btn-sm btn-primario">Produzir pela previsão de vendas</button>
+              <button class="btn btn-sm btn-fantasma">Ver perdas</button>
+              <span class="fonte">Fontes: movimentos de estoque, produção, vendas</span>
+            </div>
+          </div></article>
+
+          <article class="diag" data-tom="alerta"><span class="barra"></span><div class="diag-corpo">
+            <div class="diag-topo"><span class="selo" data-tom="alerta">Clientes</span>
+              <b>142 clientes que pediam toda semana sumiram há mais de 30 dias</b>
+              <span class="imp"><span class="mono">R$ 11.000</span><small>que eles gastavam por mês</small></span></div>
+            <ul class="porque">
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>58 deles tiveram o último pedido atrasado ou cancelado</span><span class="mono">41%</span></li>
+              <li><i data-ico="arrow-right" data-tam="12"></i><span>A maioria mora no Jardim Europa e no Centro, as zonas que mais atrasam</span><span class="mono">97</span></li>
+            </ul>
+            <div class="acoes">
+              <button class="btn btn-sm btn-primario"><i data-ico="send" data-tam="13"></i> Preparar mensagem com cupom de volta</button>
+              <button class="btn btn-sm btn-fantasma">Ver a lista</button>
+              <span class="fonte">Fontes: clientes, pedidos de 90 dias</span>
+            </div>
+          </div></article>
+
+          <article class="diag" data-tom="info"><span class="barra"></span><div class="diag-corpo">
+            <div class="diag-topo"><span class="selo" data-tom="info">Canais</span>
+              <b>A Margherita G vende 3× mais no iFood, mas lá deixa só 9% de margem. No cardápio próprio, 41%</b>
+              <span class="imp"><span class="mono">+R$ 720</span><small>por mês, se 30% migrar</small></span></div>
+            <div class="acoes">
+              <button class="btn btn-sm btn-primario">Criar cupom de 10% só no cardápio próprio</button>
+              <button class="btn btn-sm btn-fantasma">Margem por canal</button>
+              <span class="fonte">Fontes: DRE por canal, comissões do iFood</span>
+            </div>
+          </div></article>
+        </div>
+
+        <div class="coluna g3">
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub" style="margin:0">Plano da semana</p><span class="t-micro">3 de 6</span></div>
+            <div class="cartao-corpo"><ul class="plano" style="margin:0;padding:0;list-style:none">
+              <li class="feito"><span class="chk"></span><span>Pedir a cotação da muçarela<small>Feito por você, ontem</small></span></li>
+              <li class="feito"><span class="chk"></span><span>Pôr foto nas 3 sobremesas<small>Venda delas subiu 24% desde então</small></span></li>
+              <li class="feito"><span class="chk"></span><span>Pagar a Ambev sem juros até quarta</span></li>
+              <li><span class="chk"></span><span>Subir o prazo do Jardim Europa<small>Atraso custando R$ 980 por mês</small></span></li>
+              <li><span class="chk"></span><span>Cupom de volta para os 142 sumidos</span></li>
+              <li><span class="chk"></span><span>Reduzir a massa de segunda a quinta</span></li>
+            </ul></div></section>
+
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub linha g1" style="margin:0"><i data-ico="sparkles" data-tam="15"></i> Pergunte</p></div>
+            <div class="cartao-corpo coluna g3">
+              <div class="sugest">
+                <button>Por que o lucro caiu?</button><button>Qual pizza dá mais margem?</button><button>Posso contratar mais um motoboy?</button>
+                <button>Quanto preciso vender para pagar dezembro?</button><button>O que está parado no estoque?</button>
+              </div>
+              <div class="pergunta"><input placeholder="Pergunte qualquer coisa sobre a empresa…" /><button class="btn btn-sm btn-icone btn-fantasma" title="Falar"><i data-ico="mic" data-tam="15"></i></button><button class="btn btn-sm btn-icone btn-primario"><i data-ico="send" data-tam="14"></i></button></div>
+            </div></section>
+
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub" style="margin:0">Ela já resolveu com você</p></div>
+            <div class="cartao-corpo coluna g2" style="font-size:.8125rem">
+              <p style="margin:0"><b class="sobe mono">+R$ 1.870</b> por mês desde outubro</p>
+              <p class="t-micro" style="margin:0">Fornecedor de embalagem trocado (−R$ 640), juros evitados (−R$ 310), fotos e destaques (+R$ 920 em vendas).</p>
+            </div></section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= 2. Diagnóstico de uma área ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>2 · O diagnóstico vai até a causa</h2>
+<p class="t-apoio" style="max-width:66rem">Cada sinal vital abre o diagnóstico da área. Exemplo: <b>por que o CMV subiu</b>. Ela separa a variação em
+preço dos insumos, mix de vendas, perda e desconto, mostra o produto e o insumo que mais pesam e compara com o que a loja já pagou.</p>
+<div class="tela-mk mt3" style="max-width:68rem"><div class="conteudo coluna g4">
+  <div class="linha g2" style="align-items:center"><span class="mini-av"><i data-ico="sparkles" data-tam="15"></i></span>
+    <div><p class="t-sub" style="margin:0">CMV: de 31,0% para 36,1% em 14 dias</p><p class="t-micro" style="margin:0">Comparando 04 a 17/11 com as 4 semanas anteriores · meta 32%</p></div><span class="cresce"></span>
+    <div class="segmentado"><button aria-pressed="true">14 dias</button><button>30 dias</button><button>Mês a mês</button></div></div>
+
+  <section class="cartao"><div class="cartao-corpo coluna g2">
+    <div class="cascata">
+      <span>CMV de antes</span><span class="trilho"><i style="left:0;width:62%;--c:var(--muted-foreground)"></i></span><span class="n">31,0%</span>
+      <span>Insumos mais caros</span><span class="trilho"><i style="left:62%;width:6.2%"></i></span><span class="n desce">+3,1</span>
+      <span>Mix: mais Calabresa, menos Margherita</span><span class="trilho"><i style="left:68.2%;width:2.4%"></i></span><span class="n desce">+1,2</span>
+      <span>Perda e descarte</span><span class="trilho"><i style="left:70.6%;width:1.8%"></i></span><span class="n desce">+0,9</span>
+      <span>Cupons e descontos</span><span class="trilho"><i style="left:72.4%;width:.6%"></i></span><span class="n desce">+0,3</span>
+      <span>Preço novo da Portuguesa</span><span class="trilho"><i style="left:72.2%;width:.8%;--c:var(--ok)"></i></span><span class="n sobe">−0,4</span>
+      <span class="tot">CMV de agora</span><span class="trilho"><i style="left:0;width:72.2%;--c:var(--erro)"></i></span><span class="n tot desce">36,1%</span>
+    </div>
+  </div></section>
+
+  <div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <section class="cartao"><div class="cartao-cab"><p class="t-sub" style="margin:0">Insumos que mais subiram</p></div>
+      <table class="tabela"><thead><tr><th>Insumo</th><th style="text-align:right">Antes</th><th style="text-align:right">Agora</th><th style="text-align:right">Peso no CMV</th></tr></thead><tbody>
+        <tr><td>Muçarela · kg</td><td class="mono" style="text-align:right">31,80</td><td class="mono desce" style="text-align:right">38,90</td><td class="mono" style="text-align:right">+2,2 pts</td></tr>
+        <tr><td>Calabresa · kg</td><td class="mono" style="text-align:right">24,10</td><td class="mono desce" style="text-align:right">26,30</td><td class="mono" style="text-align:right">+0,5 pts</td></tr>
+        <tr><td>Caixa de pizza G</td><td class="mono" style="text-align:right">1,92</td><td class="mono desce" style="text-align:right">2,15</td><td class="mono" style="text-align:right">+0,4 pts</td></tr>
+      </tbody></table></section>
+    <section class="cartao"><div class="cartao-cab"><p class="t-sub" style="margin:0">Produtos que mais perderam margem</p></div>
+      <table class="tabela"><thead><tr><th>Produto</th><th style="text-align:right">Vendidos</th><th style="text-align:right">Margem</th><th style="text-align:right">Preço para voltar</th></tr></thead><tbody>
+        <tr><td>Calabresa G</td><td class="mono" style="text-align:right">412</td><td class="mono desce" style="text-align:right">58 → 49%</td><td class="mono" style="text-align:right">R$ 64,90</td></tr>
+        <tr><td>Quatro queijos G</td><td class="mono" style="text-align:right">188</td><td class="mono desce" style="text-align:right">55 → 44%</td><td class="mono" style="text-align:right">R$ 72,90</td></tr>
+        <tr><td>Margherita G</td><td class="mono" style="text-align:right">301</td><td class="mono desce" style="text-align:right">61 → 54%</td><td class="mono" style="text-align:right">R$ 56,90</td></tr>
+      </tbody></table></section>
+  </div>
+
+  <div class="b-cs" style="max-width:none">
+    <b class="linha g1"><i data-ico="sparkles" data-tam="14"></i> O que eu faria</b>
+    <span>1. <b>Cotar a muçarela</b> com a Queijaria Bom Pasto e a Distribuidora Real, que venderam a R$ 33,50 nos últimos 90 dias. Só isso devolve 1,5 ponto.</span>
+    <span>2. <b>Segurar o preço da Calabresa</b> por enquanto: ela é a porta de entrada e subir R$ 5 pode derrubar o volume. Se a cotação não vier, subo R$ 3 e aviso o efeito.</span>
+    <span>3. <b>Cortar a massa de segunda a quinta</b> para 70 bolas: devolve 0,9 ponto e não falta, pela previsão.</span>
+    <div class="acoes linha g2"><button class="btn btn-sm btn-primario">Fazer as 3</button><button class="btn btn-sm btn-contorno">Só a cotação</button><span class="t-micro">Nada muda sem você confirmar. Preço nunca muda sozinho.</span></div>
+  </div>
+</div></div>
+</div>
+
+<!-- ======================= 3. Gaveta em qualquer tela ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · O botão no canto direito, em todas as telas</h2>
+<p class="t-apoio" style="max-width:66rem">O botão fica na barra do painel de vendas e da Gestão. O número diz quantas coisas pedem atenção, e o anel pulsa quando
+alguma está custando dinheiro agora. Abre uma gaveta <b>sem sair da tela</b>, e ela já fala do que a pessoa está vendo. Aqui, no Estoque:</p>
+<div class="tela-mk mt3 tela-gav" style="height:46rem"><div class="shell">
+  <header class="gs-topo">
+    <span class="gs-marca"><svg viewBox="80 160 432 368" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg> Deliverus <small>Gestão</small></span>
+    <div class="gs-area"><button><i data-ico="package" data-tam="14"></i> Estoque <i data-ico="chevron-down" data-tam="12"></i></button></div>
+    <span class="gs-cresce"></span>
+    <span class="gs-chip"><i data-ico="store" data-tam="14"></i> Pizzaria Demo <i data-ico="chevron-down" data-tam="12"></i></span>
+    <button class="cs-btn alerta" aria-expanded="true"><i data-ico="sparkles" data-tam="14"></i> Consultor <span class="n">5</span></button>
+    <span class="gs-chip"><span class="avatar" style="width:1.5rem;height:1.5rem;font-size:.5625rem">JV</span></span>
+  </header>
+  <nav class="lateral">
+    <a class="nav" aria-current="page"><i data-ico="layout-grid" data-tam="15"></i> Painel</a>
+    <p class="nav-sec">Dia a dia</p>
+    <a class="nav"><i data-ico="scan-barcode" data-tam="15"></i> Operação</a>
+    <a class="nav"><i data-ico="check" data-tam="15"></i> Inventário</a>
+    <a class="nav"><i data-ico="arrow-right-left" data-tam="15"></i> Movimentos</a>
+  </nav>
+  <main class="principal"><div class="conteudo coluna g3" style="opacity:.55">
+    <h1 class="t-titulo" style="margin:0">Estoque</h1>
+    <div class="kpis"><div class="cartao kpi"><span class="r">Valor em estoque</span><span class="v">R$ 14.300</span></div><div class="cartao kpi"><span class="r">Abaixo do mínimo</span><span class="v">2</span></div><div class="cartao kpi"><span class="r">Perdas · 7 dias</span><span class="v">R$ 610</span></div><div class="cartao kpi"><span class="r">Giro</span><span class="v">11 dias</span></div></div>
+    <div class="cartao" style="height:16rem"></div>
+  </div></main>
+
+  <aside class="cs-gaveta">
+    <div class="cab"><span class="mini-av"><i data-ico="sparkles" data-tam="15"></i></span>
+      <div><b style="font-size:.9375rem">Consultor</b><p class="t-micro" style="margin:0">Olhando o Estoque com você</p></div><span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma">Ver tudo</button><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="15"></i></button></div>
+    <div class="corpo">
+      <div class="b-cs">
+        <span><b>No estoque, três coisas importam hoje:</b></span>
+        <span>1. A <b>muçarela acaba sábado</b> (sobram 18 kg e saem 6 kg por dia). O fornecedor leva 2 dias: o pedido tem que sair <b>até amanhã</b>.</span>
+        <span>2. A <b>massa jogada fora dobrou</b>: 46 bolas nesta semana, R$ 610 por mês.</span>
+        <span>3. Tem <b>R$ 2.100 em bebida parada</b> há 40 dias, quase tudo em Heineken long neck.</span>
+        <div class="linha g2" style="flex-wrap:wrap"><button class="btn btn-sm btn-primario">Montar pedido de compra</button><button class="btn btn-sm btn-contorno">Combo com a Heineken</button></div>
+      </div>
+      <div class="b-eu">E se eu comprar 40 kg de uma vez pra pegar desconto?</div>
+      <div class="b-cs">
+        <span>Dá, e compensa: a muçarela dura 25 dias fechada e você usa 40 kg em 7 dias. Com 8% de desconto, a economia é de R$ 124, e o caixa aguenta (o menor ponto do mês continua em R$ 8.300).</span>
+        <table><tr><th>Cenário</th><th class="n">Custo</th><th class="n">Caixa mín.</th></tr>
+          <tr><td>20 kg agora + 20 kg depois</td><td class="n">1.556</td><td class="n">9.820</td></tr>
+          <tr><td>40 kg com 8% off</td><td class="n">1.432</td><td class="n">8.300</td></tr></table>
+        <span class="fonte">De onde tirei: estoque atual, consumo de 30 dias, validade da ficha do insumo, fluxo de caixa.</span>
+        <button class="btn btn-sm btn-primario" style="align-self:flex-start">Montar pedido de 40 kg</button>
+      </div>
+    </div>
+    <div class="pe">
+      <div class="sugest"><button>O que mais está parado?</button><button>Qual o giro da muçarela?</button></div>
+      <div class="pergunta"><input placeholder="Pergunte sobre o estoque ou qualquer coisa…" /><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="mic" data-tam="15"></i></button><button class="btn btn-sm btn-icone btn-primario"><i data-ico="send" data-tam="14"></i></button></div>
+    </div>
+  </aside>
+</div></div>
+</div>
+
+<!-- ======================= 4. Faixa dentro das telas ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>4 · Ela aparece onde o problema está</h2>
+<p class="t-apoio" style="max-width:66rem">Uma faixa curta no topo da tela que tem o problema, ou no item da lista. Some quando resolve e pode ser dispensada.
+Não aparece se a tela não tem nada importante.</p>
+<div class="coluna g3 mt3" style="max-width:68rem">
+  <div class="faixa-cs"><span class="mini-av"><i data-ico="sparkles" data-tam="14"></i></span><span><b>Financeiro:</b> o lucro do mês caminha para R$ 18.400, 12% abaixo de outubro, com vendas maiores. A causa é o CMV.</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">Entender</button><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="14"></i></button></div>
+  <div class="faixa-cs"><span class="mini-av"><i data-ico="sparkles" data-tam="14"></i></span><span><b>Produto Calabresa G:</b> o custo subiu R$ 3,10 desde a última nota. Margem agora: 49%, antes 58%.</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">Simular preço</button></div>
+  <div class="faixa-cs"><span class="mini-av"><i data-ico="sparkles" data-tam="14"></i></span><span><b>A pagar:</b> a conta de luz veio 40% acima da média de 6 meses (R$ 2.380 contra R$ 1.700). Vale conferir a leitura.</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">Abrir conta</button></div>
+  <div class="faixa-cs"><span class="mini-av"><i data-ico="sparkles" data-tam="14"></i></span><span><b>PDV:</b> 9 pedidos esperando há mais de 4 minutos para aceitar. Sexta passada isso virou 3 cancelamentos.</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">Ligar o aceite automático</button></div>
+</div>
+</div>
+
+<!-- ======================= 5. WhatsApp do dono ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>5 · No WhatsApp do dono, sem precisar abrir o sistema</h2>
+<p class="t-apoio" style="max-width:66rem">Pelo WhatsApp da própria loja (o gateway que já existe, sem fornecedor novo), para o número do dono e de quem ele escolher.
+O dono escolhe o que recebe e em que horário. Dá para responder a mensagem com uma pergunta, e ela responde ali mesmo.</p>
+<div class="zaps mt3">
+  <div class="zap"><h4><i data-ico="sun" data-tam="13"></i> Todo dia às 8h</h4>
+    <div class="q">☀️ <b>Bom dia, João. Ontem:</b><br>R$ 4.820 em 96 pedidos (+18% sobre as terças).<br><br>⚠️ <b>Atenção:</b> o CMV está em 36% (meta 32%) por causa da muçarela.<br>📦 A muçarela acaba sábado: o pedido sai até amanhã.<br>💰 Hoje vence: Ambev, R$ 2.140.<br><br>Toque para ver os 5 pontos de hoje.<small>08:00</small></div></div>
+  <div class="zap"><h4><i data-ico="triangle-alert" data-tam="13"></i> Na hora, quando é grave</h4>
+    <div class="q">🚨 <b>Cancelamentos disparando agora</b><br>6 cancelados na última hora (normal: 1). 4 com o motivo “demorou demais”. Há 14 pedidos na fila e 2 motoboys na rua.<br><br>Quer que eu suba o prazo para 70 min até a fila baixar?<small>21:14</small></div>
+    <div class="q eu">sim<small>21:15</small></div>
+    <div class="q">Feito. O prazo volta a 45 min quando a fila tiver menos de 6 pedidos.<small>21:15</small></div></div>
+  <div class="zap"><h4><i data-ico="calendar" data-tam="13"></i> Segunda, a semana em 1 minuto</h4>
+    <div class="q">📊 <b>Semana 10 a 16/11</b><br>Vendas R$ 31.200 (+9%) · Lucro R$ 4.100 (−6%)<br><br>✅ Deu certo: fotos nas sobremesas (+24%)<br>❌ Pesou: muçarela (+R$ 580 no custo), atrasos no sábado<br><br>🎯 Para esta semana: cotação da muçarela, prazo do Jardim Europa e cupom de volta para 142 clientes.<small>seg 08:00</small></div></div>
+  <div class="zap"><h4><i data-ico="message-circle" data-tam="13"></i> Pergunta a qualquer hora</h4>
+    <div class="q eu">quanto eu lucrei em outubro?<small>13:02</small></div>
+    <div class="q">Em outubro o lucro foi de <b>R$ 20.900</b> (14,1% do faturamento de R$ 148.300). O melhor mês do ano até agora. O que mais ajudou foi o iFood (+22%), e o que mais pesou foi a folha com as férias do Carlos.<small>13:02</small></div></div>
+</div>
+</div>
+
+<!-- ======================= 6. O que ela vigia ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>6 · O que ela vigia, o tempo todo</h2>
+<p class="t-apoio" style="max-width:66rem">As contas rodam no banco e no pacote, sem IA e sem custo: a cada pedido fechado, a cada nota de compra, a cada movimento de
+estoque e de hora em hora. Ela compara com a própria loja (mesmo dia da semana, últimas 4 semanas, mesmo mês do ano passado) e só fala quando a mudança é grande o bastante.
+A IA entra para explicar, juntar as causas e responder.</p>
+<section class="cartao mt3" style="max-width:76rem"><table class="vigia">
+  <thead><tr><th>Área</th><th>O que ela percebe</th><th>Quando avisa</th><th>Plano</th></tr></thead><tbody>
+  <tr><td>Vendas</td><td>Queda ou alta por dia, hora, canal e bairro; ticket médio; produto que parou de sair; dia que vendeu muito abaixo do esperado <small>(previsão por dia da semana)</small></td><td>Fim do dia e na hora, se a venda até agora está 30% abaixo do esperado</td><td>Todos</td></tr>
+  <tr><td>CMV e margem</td><td>CMV subiu ou caiu, separado em preço do insumo, mix, perda e desconto; produto que perdeu margem; preço que não cobre o custo</td><td>A cada NF-e de compra e por semana</td><td>Max</td></tr>
+  <tr><td>Estoque</td><td>O que acaba antes da próxima entrega; o que está parado; perda acima do normal; divergência na contagem; compra mais cara que a última</td><td>A cada movimento e todo dia às 7h</td><td>Max</td></tr>
+  <tr><td>Caixa e contas</td><td>Dia em que o caixa fica negativo nos próximos 30 dias; conta fora do padrão (luz 40% acima); juros pagos; recebível atrasado; diferença na maquininha e no iFood</td><td>Todo dia e na hora, se o caixa vai ficar negativo</td><td>Max</td></tr>
+  <tr><td>Resultado</td><td>Lucro projetado do mês contra o mês passado e a meta; o que explica a diferença; margem por canal</td><td>Toda segunda e no fechamento do mês</td><td>Max</td></tr>
+  <tr><td>Operação</td><td>Atraso, cancelamento e tempo de aceite por hora e zona; fila crescendo agora; motoboy sobrecarregado</td><td>Na hora</td><td>Todos</td></tr>
+  <tr><td>Clientes</td><td>Cliente frequente que sumiu; queda de recompra; bairro que parou de pedir; nota baixa nas plataformas</td><td>Toda semana</td><td>Todos</td></tr>
+  <tr><td>Cardápio</td><td>O Raio-X atual (foto, descrição, nome, sem venda), agora rodando sozinho toda semana</td><td>Toda semana</td><td>Todos</td></tr>
+  <tr><td>Equipe</td><td>Folha e serviço contra o faturamento; hora extra subindo; escala abaixo do movimento</td><td>No fechamento da folha</td><td>Max</td></tr>
+</tbody></table></section>
+</div>
+
+<!-- ======================= 7. Regras ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 3rem">
+<h2>7 · Como ela trabalha</h2>
+<div class="g2 mt3" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:76rem">
+  <section class="cartao"><div class="cartao-corpo coluna g2" style="font-size:.8125rem;line-height:1.55">
+    <p style="margin:0"><b>Nunca inventa número.</b> Cada número vem de uma consulta à loja, e a resposta diz de onde veio. Se não tem o dado, ela diz que não tem e o que falta cadastrar.</p>
+    <p style="margin:0"><b>Nunca muda nada sozinha.</b> O botão prepara: o pedido de compra, o cupom, o prazo, a mensagem. A pessoa confirma. <b>Preço nunca muda sozinho.</b></p>
+    <p style="margin:0"><b>Fala em reais.</b> Todo diagnóstico diz quanto custa ou quanto rende por mês, e a lista sai nessa ordem.</p>
+    <p style="margin:0"><b>Aprende com a loja.</b> “Não faz sentido” cala aquele aviso e ajusta o limite. Ela acompanha o que foi feito e conta o resultado depois (“as fotos renderam +24%”).</p>
+  </div></section>
+  <section class="cartao"><div class="cartao-corpo coluna g2" style="font-size:.8125rem;line-height:1.55">
+    <p style="margin:0"><b>Quem vê o quê.</b> O dono vê tudo. O gerente vê só o que as permissões dele deixam (sem DRE, sem salários, se não tiver). Caixa e garçom não têm a consultora.</p>
+    <p style="margin:0"><b>Plano.</b> No Pro: vendas, operação, clientes e cardápio. No Max: soma CMV, estoque, caixa, resultado e equipe, porque esses dados vêm da Gestão.</p>
+    <p style="margin:0"><b>Custo.</b> As contas são grátis. Cada resumo e cada resposta gastam do limite do mês da IA (o mesmo de hoje), com o uso à mostra em “Como ela trabalha”.</p>
+    <p style="margin:0"><b>Onde mora.</b> As contas num pacote novo, <code>@deliverus/consultor</code>, que só lê os resumos de cada área (as áreas continuam sem se importar). As respostas numa edge function com ferramentas só de leitura.</p>
+  </div></section>
+</div>
+<div class="aviso mt3" data-tom="info" style="max-width:76rem"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo">
+  <span class="aviso-titulo">Para decidir na aprovação</span>
+  <span class="aviso-texto">1) O WhatsApp do dono sai pelo gateway da loja: a loja precisa ter o suplemento WhatsApp. Para quem não tem, só no sistema. Tudo bem?<br>
+  2) Para as respostas, um modelo de texto mais forte que o das descrições, no mesmo OpenRouter (troca por variável, sem fornecedor novo). Custa mais por pergunta.<br>
+  3) A central como área “Consultor” no seletor, morando no painel de vendas (que todo plano tem), além da gaveta nos dois apps.<br>
+  4) “Ouvir o resumo” (voz) fica para uma segunda etapa.</span>
+</div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

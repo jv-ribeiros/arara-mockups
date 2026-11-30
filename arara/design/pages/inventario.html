@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Inventário com leitor" data-estado="revisao" data-rota="/estoque/inventario/:id" data-app="gestao" data-indice="../index.html" />
+<title>Arara · Inventário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 2rem; align-items: start; }
+  .app-cel { padding: 1rem; display: flex; flex-direction: column; gap: .875rem; }
+  .bip { border-radius: 1rem; padding: 1rem; background: var(--ok-muted); border: 1px solid var(--ok-border); display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; align-items: center; }
+  .bip .grande { font-family: var(--fonte-mono); font-size: 2rem; font-weight: 800; color: var(--ok); line-height: 1; }
+  .bip-hist { display: flex; flex-direction: column; gap: .375rem; font-size: .8125rem; }
+  .bip-hist div { display: flex; justify-content: space-between; gap: .5rem; padding: .375rem 0; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Gestão · apps/gestao · Estoque</p>
+  <h1 class="t-display mt2">Inventário com leitor</h1>
+  <p class="t-apoio mt2">
+    O inventário do Deliverus (§21.7) é contado em quilo e unidade, com caderninho. O de loja de roupa é <strong>bipado peça por peça</strong>, por setor (arara, vitrine, estoque),
+    com o celular como coletor ou com leitor no notebook. A tela do escritório mostra o andamento e as diferenças. A do celular é o que a vendedora usa
+    andando entre as araras. A loja continua vendendo durante a contagem: venda feita depois do início do setor entra na conta.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="duas">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="inventario" data-area="estoque"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Inventário de novembro</h1>
+      <span class="selo" data-tom="info">Contando · 3 de 5 setores</span>
+      <span class="cresce"></span>
+      <button class="btn btn-primario" disabled title="Faltam 2 setores para contar">Fechar inventário</button>
+    </div>
+    <div class="conteudo coluna g4">
+      <section class="cartao" style="overflow:hidden">
+        <table class="tabela">
+          <thead><tr><th>Setor</th><th>Quem conta</th><th class="num">Esperado</th><th class="num">Bipado</th><th class="num">Diferença</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Arara 1 · vestidos</b></td><td>Bianca</td><td class="num">212</td><td class="num">209</td><td class="num" style="color:var(--erro)">−3</td><td><span class="selo" data-tom="ok">Contado</span></td></tr>
+            <tr><td><b>Arara 2 · calças e saias</b></td><td>Letícia</td><td class="num">184</td><td class="num">185</td><td class="num" style="color:var(--alerta)">+1</td><td><span class="selo" data-tom="ok">Contado</span></td></tr>
+            <tr><td><b>Vitrine</b></td><td>Bianca</td><td class="num">26</td><td class="num">26</td><td class="num">0</td><td><span class="selo" data-tom="ok">Contado</span></td></tr>
+            <tr><td><b>Estoque · fundo</b></td><td>Camila</td><td class="num">1.840</td><td class="num">1.102</td><td class="num sutil">—</td><td><span class="selo" data-tom="info">Contando · 60%</span></td></tr>
+            <tr><td><b>Calçados</b></td><td class="sutil">ninguém</td><td class="num">412</td><td class="num">0</td><td class="num sutil">—</td><td><span class="selo" data-tom="neutro">A contar</span></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Diferenças · setores contados</p><span class="t-micro">−2 peças · −224,80 em custo</span></div>
+        <table class="tabela">
+          <thead><tr><th>Peça</th><th>Variante</th><th class="num">Sistema</th><th class="num">Contado</th><th class="num">Dif.</th><th>Pista</th></tr></thead>
+          <tbody>
+            <tr><td>Vestido Midi Linho</td><td><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · G</span></td><td class="num">4</td><td class="num">3</td><td class="num" style="color:var(--erro)">−1</td><td class="t-micro">—</td></tr>
+            <tr><td>Vestido Midi Linho</td><td><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · M</span></td><td class="num">1</td><td class="num">2</td><td class="num" style="color:var(--alerta)">+1</td><td class="t-micro">Areia · G a menos: etiqueta trocada?</td></tr>
+            <tr><td>Saia Midi Plissada</td><td><span class="variante"><span class="amostra" style="--amostra:#6B6B3A"></span> Oliva · P</span></td><td class="num">2</td><td class="num">0</td><td class="num" style="color:var(--erro)">−2</td><td class="t-micro">está na mala #C-0291? <a href="condicional.html">ver</a></td></tr>
+            <tr><td>Sandália Rasteira</td><td><span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 37</span></td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="t-micro" style="color:var(--ok)">divergência do PDV resolvida</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div></div>
+
+<div>
+  <div class="mk-celular"><div class="mk-tela app-cel">
+    <div class="linha entre"><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="16"></i></button><p class="forte">Estoque · fundo</p><span class="t-micro">Camila</span></div>
+    <div class="barra-h"><i style="--v:60"></i></div>
+    <p class="t-micro">1.102 de ~1.840 peças</p>
+    <div class="cartao" style="aspect-ratio:4/3;display:grid;place-items:center;background:oklch(18% 0 0);color:white;border:0">
+      <div class="coluna g2" style="align-items:center"><i data-ico="scan-barcode" data-tam="40"></i><span class="t-micro" style="color:#ccc">Aponte para a etiqueta · ou use o leitor Bluetooth</span></div>
+    </div>
+    <!-- Retorno grande e com som: quem bipa olha a peça, não a tela. Verde = ok, amarelo = peça de outro setor, vermelho = EAN desconhecido. -->
+    <div class="bip">
+      <span class="foto" style="--amostra:#1F1D1C;width:4rem"></span>
+      <div><p class="forte">Calça Wide Leg Alfaiataria</p><span class="variante"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto · 42</span><div class="linha g2 mt1"><span class="grande">×3</span><span class="t-micro">desta variante neste setor</span></div></div>
+    </div>
+    <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Anterior: Body Canelado Preto M estava no setor Vitrine. Contado aqui mesmo assim.</span></div></div>
+    <div class="bip-hist">
+      <div><span>Calça Wide Leg · Preto 42</span><span class="mono">15:40:12</span></div>
+      <div><span>Calça Wide Leg · Preto 42</span><span class="mono">15:40:09</span></div>
+      <div><span>Body Canelado · Preto M</span><span class="mono">15:40:05</span></div>
+    </div>
+    <div class="linha g2" style="margin-top:auto"><button class="btn btn-contorno cresce"><i data-ico="undo-2" data-tam="14"></i> Desfazer último</button><button class="btn btn-primario cresce">Terminei o setor</button></div>
+  </div></div>
+  <p class="mk-legenda">Celular como coletor: câmera ou leitor Bluetooth pareado. Funciona offline e sobe quando voltar a rede.</p>
+</div>
+</div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Contagem por setor, com o esperado do setor vindo do endereço de prateleira. Sem endereço, o esperado só existe no total da loja.</li>
+      <li>Peças em condicional e reservadas não entram no esperado do setor: estão fora da arara.</li>
+      <li>Fechar o inventário gera os ajustes com motivo “inventário” (§21.7 do Deliverus) e a perda entra no CMV.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

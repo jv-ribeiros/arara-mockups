@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Caixa" data-estado="construido" data-rota="/pdv/caixa" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Caixa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .mov { display: grid; grid-template-columns: 2rem 3.5rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .5rem 0; font-size: .8125rem; }
+  .mov + .mov { border-top: 1px solid var(--border); }
+  .mov .ic { width: 2rem; height: 2rem; border-radius: .5rem; display: grid; place-items: center; background: var(--tom-muted, var(--muted)); color: var(--tom, var(--foreground)); }
+  .cedulas { display: grid; grid-template-columns: 1fr auto 5.5rem; gap: .375rem .75rem; align-items: center; font-size: .875rem; }
+  .cedulas .ced { font-family: var(--fonte-mono); font-weight: 600; }
+  .cedulas .qt { width: 7.5rem; }
+  .cedulas .sub { font-family: var(--fonte-mono); text-align: right; color: var(--muted-foreground); }
+  .dif td { font-weight: 650; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Caixa</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    Um caixa por terminal, aberto com fundo de troco. A tela responde a duas perguntas: <strong>quanto deveria haver na gaveta agora</strong>
+    e <strong>o que entrou e saiu, por quem</strong>. Sangria, suprimento e acerto de entregador ficam a um toque.
+    O fechamento é <strong>cego</strong>: o operador conta antes de ver o esperado, e a diferença aparece só depois, com justificativa.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="caixa" data-operador="RA"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 22rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="linha g3">
+        <div class="cresce"><p class="t-titulo">Caixa 1 · aberto</p><p class="t-micro">Aberto às 17:52 por Rafaela · fundo de troco 200,00 · 2h55 de turno</p></div>
+        <div class="segmentado"><button aria-pressed="true">Este caixa</button><button>Caixas anteriores</button></div>
+      </div>
+
+      <div class="kpis mt4">
+        <!-- O número que importa ao caixa: o que tem de estar na gaveta. Fica primeiro e maior. -->
+        <div class="cartao kpi" data-tom="ok"><span class="kpi-rotulo">Dinheiro na gaveta</span><span class="kpi-valor">678,50</span><span class="kpi-apoio">esperado agora</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Vendido</span><span class="kpi-valor">4.086,10</span><span class="kpi-apoio">58 pagamentos · cobrado</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Contas abertas</span><span class="kpi-valor">1.595,86</span><span class="kpi-apoio">9 mesas + 4 comandas</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Serviço do turno</span><span class="kpi-valor">286,40</span><span class="kpi-apoio">Diego 118,20 · Bianca 92,60 · Tiago 75,60</span></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem" class="mt4">
+        <div class="cartao"><div class="cartao-corpo">
+          <p class="pdv-sec-titulo">Por forma de pagamento</p>
+          <table class="tabela">
+            <thead><tr><th>Forma</th><th class="num">Qtd</th><th class="num">Abatido</th><th class="num">Cobrado</th></tr></thead>
+            <tbody>
+              <tr><td><i data-ico="banknote" data-tam="14"></i> Dinheiro</td><td class="num">14</td><td class="num">842,50</td><td class="num">842,50</td></tr>
+              <!-- Abatido ≠ cobrado por causa do ajuste da forma. O caixa confere o extrato pelo cobrado. -->
+              <tr><td><i data-ico="qr-code" data-tam="14"></i> Pix <span class="t-micro">−5%</span></td><td class="num">21</td><td class="num">1.301,47</td><td class="num">1.236,40</td></tr>
+              <tr><td><i data-ico="credit-card" data-tam="14"></i> Débito</td><td class="num">9</td><td class="num">688,90</td><td class="num">688,90</td></tr>
+              <tr><td><i data-ico="credit-card" data-tam="14"></i> Crédito <span class="t-micro">+3%</span></td><td class="num">11</td><td class="num">1.072,14</td><td class="num">1.104,30</td></tr>
+              <tr><td><i data-ico="ticket" data-tam="14"></i> Vale-refeição</td><td class="num">3</td><td class="num">214,00</td><td class="num">214,00</td></tr>
+              <tr style="font-weight:700"><td>Total</td><td class="num">58</td><td class="num">4.119,01</td><td class="num">4.086,10</td></tr>
+            </tbody>
+          </table>
+          <p class="t-micro mt2">Por origem: Salão 2.512,30 · Balcão 618,40 · Delivery pago na loja 955,40</p>
+        </div></div>
+
+        <div class="cartao"><div class="cartao-corpo">
+          <p class="pdv-sec-titulo">Gaveta (só dinheiro)</p>
+          <div class="tl"><span>Fundo de troco</span><span class="v">200,00</span></div>
+          <div class="tl"><span>Vendas em dinheiro</span><span class="v">+842,50</span></div>
+          <div class="tl"><span>Suprimentos</span><span class="v">+136,00</span></div>
+          <div class="tl"><span>Sangrias</span><span class="v" style="color:var(--erro)">−500,00</span></div>
+          <div class="tl grande"><span>Esperado</span><span class="v">678,50</span></div>
+
+          <p class="pdv-sec-titulo mt4">Movimentos</p>
+          <div class="mov" data-tom="erro"><span class="ic"><i data-ico="arrow-up-right" data-tam="14"></i></span><span class="num t-micro">20:15</span><span>Sangria · “excesso na gaveta”<br /><span class="t-micro">Rafaela · autorizado por João Vitor</span></span><span class="num">−500,00</span></div>
+          <div class="mov" data-tom="info"><span class="ic"><i data-ico="bike" data-tam="14"></i></span><span class="num t-micro">19:48</span><span>Acerto do entregador Carlos<br /><span class="t-micro">4 entregas pagas em dinheiro</span></span><span class="num">+86,00</span></div>
+          <div class="mov" data-tom="ok"><span class="ic"><i data-ico="arrow-down-left" data-tam="14"></i></span><span class="num t-micro">19:10</span><span>Suprimento · “troco em moedas”<br /><span class="t-micro">Rafaela</span></span><span class="num">+50,00</span></div>
+          <div class="mov" data-tom="neutro"><span class="ic"><i data-ico="lock-open" data-tam="14"></i></span><span class="num t-micro">17:52</span><span>Abertura<br /><span class="t-micro">Rafaela · contou 200,00</span></span><span class="num">200,00</span></div>
+        </div></div>
+      </div>
+    </main>
+
+    <aside class="pdv-painel" style="padding:1rem;gap:.5rem">
+      <p class="pdv-sec-titulo" style="margin:0">Movimentar</p>
+      <button class="btn btn-contorno btn-xl" style="justify-content:flex-start"><i data-ico="arrow-up-right" data-tam="18"></i> Sangria <span class="t-micro" style="margin-left:auto">tirar da gaveta</span></button>
+      <button class="btn btn-contorno btn-xl" style="justify-content:flex-start"><i data-ico="arrow-down-left" data-tam="18"></i> Suprimento <span class="t-micro" style="margin-left:auto">pôr na gaveta</span></button>
+      <button class="btn btn-contorno btn-xl" style="justify-content:flex-start"><i data-ico="bike" data-tam="18"></i> Acerto de entregador</button>
+      <button class="btn btn-contorno btn-xl" style="justify-content:flex-start"><i data-ico="printer" data-tam="18"></i> Imprimir parcial (X)</button>
+      <span class="cresce"></span>
+      <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Contas abertas não impedem o fechamento. Elas passam para o próximo caixa.</span></div></div>
+      <button class="btn btn-primario btn-xl"><i data-ico="lock" data-tam="18"></i> Fechar caixa</button>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Abrir, movimentar, acertar</h2>
+  <div class="mk-grade">
+    <div class="dialogo" style="width:24rem">
+      <div class="dialogo-cab"><p class="t-titulo">Abrir Caixa 1</p><p class="t-micro">Último fechamento: ontem 23:41 por Rafaela · deixou 200,00</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <span class="campo-rotulo">Fundo de troco contado</span>
+        <div class="visor"><small>R$</small>200,00</div>
+        <div class="teclado"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>,</button><button>0</button><button><i data-ico="arrow-left" data-tam="18"></i></button></div>
+        <p class="t-micro">Bate com o que ficou no fechamento anterior. Se não bater, a diferença fica registrada na abertura.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-primario btn-lg cresce">Abrir caixa com 200,00</button></div>
+    </div>
+
+    <div class="dialogo" style="width:24rem">
+      <div class="dialogo-cab"><p class="t-titulo">Sangria</p><p class="t-micro">Na gaveta agora: 678,50</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="visor"><small>R$</small>400,00</div>
+        <div class="campo"><span class="campo-rotulo">Motivo<span class="obrigatorio">*</span></span>
+          <div class="linha g1 quebra"><button class="btn btn-primario">Excesso na gaveta</button><button class="btn btn-contorno">Pagamento a fornecedor</button><button class="btn btn-contorno">Outro…</button></div>
+        </div>
+        <!-- Acima do limite da loja pede PIN de gerente, e o doer e o autorizador ficam gravados. -->
+        <div class="aviso" data-tom="alerta"><i data-ico="crown" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Acima de 300,00 precisa de PIN de gerente.</span></div></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Cancelar</button><button class="btn btn-primario btn-lg">Pedir PIN e registrar</button></div>
+    </div>
+
+    <div class="dialogo" style="width:28rem">
+      <div class="dialogo-cab"><p class="t-titulo">Acerto do entregador</p><p class="t-micro">Pedidos entregues pagos em dinheiro, ainda não acertados</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="segmentado"><button aria-pressed="true">Carlos · 4</button><button>Marina · 2</button></div>
+        <table class="tabela">
+          <thead><tr><th>Pedido</th><th>Hora</th><th class="num">Cobrado</th></tr></thead>
+          <tbody>
+            <tr><td class="num" style="text-align:left">#1043</td><td>18:22</td><td class="num">23,50</td></tr>
+            <tr><td class="num" style="text-align:left">#1047</td><td>18:51</td><td class="num">18,90</td></tr>
+            <tr><td class="num" style="text-align:left">#1052</td><td>19:14</td><td class="num">31,60</td></tr>
+            <tr><td class="num" style="text-align:left">#1055</td><td>19:30</td><td class="num">12,00</td></tr>
+            <tr style="font-weight:700"><td colspan="2">Entra na gaveta</td><td class="num">86,00</td></tr>
+          </tbody>
+        </table>
+        <p class="t-micro">Troco que o entregador levou já está descontado. Taxas do entregador são pagas no relatório de entregadores, não aqui.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Cancelar</button><button class="btn btn-primario btn-lg">Receber 86,00 do Carlos</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Fechamento cego</h2>
+  <p class="t-micro" style="max-width:52rem">Passo 1: o operador conta sem ver o esperado. Passo 2: o sistema mostra a diferença. Passo 3: justificar e imprimir o Z.</p>
+  <div class="mk-grade">
+    <div class="dialogo" style="width:30rem">
+      <div class="dialogo-cab"><p class="t-titulo">1 · Contar a gaveta</p><p class="t-micro">Conte as notas. O valor esperado só aparece depois.</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="cedulas">
+          <span class="ced">200,00</span><span class="passo qt"><button>−</button><output>1</output><button>+</button></span><span class="sub">200,00</span>
+          <span class="ced">100,00</span><span class="passo qt"><button>−</button><output>2</output><button>+</button></span><span class="sub">200,00</span>
+          <span class="ced">50,00</span><span class="passo qt"><button>−</button><output>3</output><button>+</button></span><span class="sub">150,00</span>
+          <span class="ced">20,00</span><span class="passo qt"><button>−</button><output>4</output><button>+</button></span><span class="sub">80,00</span>
+          <span class="ced">10,00</span><span class="passo qt"><button>−</button><output>2</output><button>+</button></span><span class="sub">20,00</span>
+          <span class="ced">5,00</span><span class="passo qt"><button>−</button><output>3</output><button>+</button></span><span class="sub">15,00</span>
+          <span class="ced">2,00</span><span class="passo qt"><button>−</button><output>4</output><button>+</button></span><span class="sub">8,00</span>
+          <span class="ced">Moedas</span><input class="entrada num qt" value="3,00" /><span class="sub">3,00</span>
+        </div>
+        <div class="tl grande"><span>Contado</span><span class="v">676,00</span></div>
+        <p class="campo-rotulo">Cartão e Pix: valor do relatório da maquininha e do extrato</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">
+          <label class="campo"><span class="campo-ajuda">Pix</span><input class="entrada num" value="1.236,40" /></label>
+          <label class="campo"><span class="campo-ajuda">Débito</span><input class="entrada num" value="688,90" /></label>
+          <label class="campo"><span class="campo-ajuda">Crédito</span><input class="entrada num" value="1.104,30" /></label>
+        </div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Voltar</button><button class="btn btn-primario btn-lg">Conferir</button></div>
+    </div>
+
+    <div class="dialogo" style="width:30rem">
+      <div class="dialogo-cab"><p class="t-titulo">2 · Conferência</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <table class="tabela">
+          <thead><tr><th>Forma</th><th class="num">Esperado</th><th class="num">Contado</th><th class="num">Diferença</th></tr></thead>
+          <tbody>
+            <tr class="dif"><td>Dinheiro</td><td class="num">678,50</td><td class="num">676,00</td><td class="num" style="color:var(--erro)">−2,50</td></tr>
+            <tr><td>Pix</td><td class="num">1.236,40</td><td class="num">1.236,40</td><td class="num" style="color:var(--ok)">0,00</td></tr>
+            <tr><td>Débito</td><td class="num">688,90</td><td class="num">688,90</td><td class="num" style="color:var(--ok)">0,00</td></tr>
+            <tr><td>Crédito</td><td class="num">1.104,30</td><td class="num">1.104,30</td><td class="num" style="color:var(--ok)">0,00</td></tr>
+            <tr><td>Vale-refeição</td><td class="num">214,00</td><td class="num t-micro">não conferido</td><td class="num">—</td></tr>
+          </tbody>
+        </table>
+        <label class="campo"><span class="campo-rotulo">Justificativa da diferença<span class="obrigatorio">*</span></span><input class="entrada" value="Troco dado a mais na mesa 4, provavelmente" /></label>
+        <div class="campo"><span class="campo-rotulo">Deixar na gaveta para o próximo caixa</span>
+          <div class="linha g2"><div class="visor" style="font-size:1.25rem;padding:.5rem .75rem;flex:1"><small>R$</small>200,00</div><span class="t-micro">Sangria final: 476,00</span></div>
+        </div>
+        <div class="aviso" data-tom="info"><i data-ico="layout-grid" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">9 mesas e 4 comandas abertas (1.595,86) continuam abertas e serão recebidas no próximo caixa.</span></div></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Recontar</button><button class="btn btn-primario btn-lg">Fechar e imprimir Z</button></div>
+    </div>
+
+    <div class="coluna g3" style="width:22rem">
+      <p class="t-micro forte" style="margin:0">Estados</p>
+      <div class="aviso" data-tom="erro"><i data-ico="banknote" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa fechado</span><span class="aviso-texto">A tela inteira vira o diálogo de abertura. O topo mostra “Caixa fechado” em vermelho em todos os modos.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="user" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa aberto por outra pessoa</span><span class="aviso-texto">Diego (garçom) não abre nem fecha caixa: botões esmaecem com “Só caixa ou gerente”.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="clock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa aberto há mais de 16 h</span><span class="aviso-texto">Provável esquecimento do fechamento de ontem. Fechar antes de abrir o de hoje.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="history" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixas anteriores</span><span class="aviso-texto">Lista com abertura, fechamento, operador, vendido e diferença. Reimprime o Z. Só leitura.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Contas: gaveta = 200,00 + 842,50 + 50,00 + 86,00 − 500,00 = <b>678,50</b>. Contado 676,00 → −2,50. Cobrado por forma soma 4.086,10.<br />
+      <strong>2.</strong> Tabelas novas <span class="mono">cash_sessions</span> (terminal, aberto por, fundo, fechado por, contado por forma em jsonb, justificativa) e <span class="mono">cash_movements</span> (tipo sangria/suprimento/acerto_entregador, valor, motivo, feito por, autorizado por).<br />
+      <strong>3.</strong> Pagamento de delivery feito na loja (balcão) entra neste caixa. Pagamento em dinheiro na entrega só entra pelo acerto do entregador, o que exige marcar o pedido como “acertado”.<br />
+      <strong>4.</strong> Limite de sangria sem PIN: <span class="mono">stores.cash_withdrawal_auth_cents</span> (padrão 300,00).<br />
+      <strong>5.</strong> “Terminal” é o navegador: um id salvo localmente e nomeado na primeira abertura (“Caixa 1”). Dois terminais não abrem o mesmo caixa.<br />
+      <strong>6.</strong> Funções novas: <span class="mono">open_cash_session</span>, <span class="mono">add_cash_movement</span>, <span class="mono">settle_driver_cash</span>, <span class="mono">cash_session_summary</span>, <span class="mono">close_cash_session</span>.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

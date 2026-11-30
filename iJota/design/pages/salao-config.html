@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Salão e equipe" data-estado="construido" data-rota="/loja/salao" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Salão e equipe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  /* Editor em grade: cada célula é uma posição. Mesa ocupa 1 célula; arrastar move, clicar edita. */
+  .grade-ed { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; padding: .75rem; border-radius: var(--radius); background: repeating-linear-gradient(0deg, transparent 0 calc(5.5rem - 1px), var(--border) calc(5.5rem - 1px) 5.5rem), var(--muted); }
+  .grade-ed .mesa { min-height: 5rem; cursor: grab; }
+  .grade-ed .slot { min-height: 5rem; border: 1.5px dashed var(--border); border-radius: .875rem; display: grid; place-items: center; color: var(--muted-foreground); }
+  .regra { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; gap: 1rem; align-items: center; padding: .75rem 0; }
+  .regra + .regra { border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Salão e equipe</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Tudo o que o PDV precisa saber antes do primeiro cliente sentar: <strong>onde ficam as mesas</strong>, <strong>quem trabalha</strong> (e o PIN de cada um),
+    <strong>para onde vai cada item</strong> (cozinha, bar ou sem preparo) e <strong>as regras da casa</strong>: serviço, couvert e o que exige gerente.
+    Uma loja que só faz delivery nunca precisa abrir esta tela.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="salao"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Salão e equipe</h1><span class="cresce"></span><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="abas-linha"><a aria-current="true">Mesas</a><a>Equipe</a><a>Setores</a><a>Regras da casa</a></div>
+
+      <div class="cartao"><div class="cartao-corpo">
+        <p class="t-sub">Como a loja atende no salão</p>
+        <div class="linha g2 mt3">
+          <div class="segmentado"><button>Só mesas</button><button>Só comandas</button><button aria-pressed="true">Mesas e comandas</button></div>
+          <span class="t-micro">Comandas de <input class="entrada num" style="width:4.5rem;height:2rem;display:inline-block" value="100" /> a <input class="entrada num" style="width:4.5rem;height:2rem;display:inline-block" value="299" /></span>
+        </div>
+      </div></div>
+
+      <div class="linha entre"><div class="segmentado"><button aria-pressed="true">Salão · 12</button><button>Varanda · 6</button><button><i data-ico="plus" data-tam="13"></i> Área</button></div><span class="t-micro">Arraste para posicionar. Clique para editar número e lugares.</span></div>
+
+      <div class="grade-ed">
+        <div class="mesa"><span class="mesa-num">1</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">2</span><span class="mesa-meta">2 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">3</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">4</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">5</span><span class="mesa-meta">6 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">6</span><span class="mesa-meta">2 lug.</span></div>
+        <div class="mesa" aria-selected="true"><span class="mesa-num">7</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">8</span><span class="mesa-meta">2 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">9</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">10</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">11</span><span class="mesa-meta">4 lug.</span></div>
+        <div class="mesa"><span class="mesa-num">12</span><span class="mesa-meta">2 lug.</span></div>
+        <div class="slot"><i data-ico="plus" data-tam="18"></i></div>
+        <div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div><div class="slot"></div>
+      </div>
+
+      <div class="cartao"><div class="cartao-corpo">
+        <div class="linha g3" style="align-items:end">
+          <label class="campo" style="width:7rem"><span class="campo-rotulo">Mesa nº</span><input class="entrada num" value="7" /></label>
+          <label class="campo" style="width:7rem"><span class="campo-rotulo">Lugares</span><input class="entrada num" value="4" /></label>
+          <label class="campo cresce"><span class="campo-rotulo">Área</span><select class="entrada"><option>Salão</option><option>Varanda</option></select></label>
+          <label class="chk"><span class="chave" aria-checked="true"></span> Ativa</label>
+          <!-- Mesa com histórico não se apaga: desativa. Some do mapa, fica nos relatórios. -->
+          <button class="btn btn-contorno" title="Mesa com contas no histórico: desative em vez de excluir" disabled><i data-ico="trash-2" data-tam="14"></i> Excluir</button>
+        </div>
+        <p class="t-micro mt2">Número único na loja, entre todas as áreas. A mesa 7 tem 214 contas no histórico, então só dá para desativar.</p>
+      </div></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Equipe</h2>
+  <p class="t-micro" style="max-width:52rem">Garçom não precisa de e-mail: entra no app pelo nome e pelo PIN. Caixa, gerente e dono têm login e também PIN, usado para trocar de operador no terminal e para autorizar.</p>
+  <div class="cartao mt3"><div class="cartao-corpo">
+    <div class="linha entre"><div class="busca" style="width:16rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Buscar pessoa" /></div><button class="btn btn-primario btn-sm"><i data-ico="plus" data-tam="14"></i> Pessoa</button></div>
+    <table class="tabela mt3">
+      <thead><tr><th>Pessoa</th><th>Papel</th><th>Acesso</th><th>PIN</th><th class="num">Serviço no mês</th><th>Ativo</th><th></th></tr></thead>
+      <tbody>
+        <tr><td><span class="avatar">JV</span> João Vitor</td><td><span class="selo" data-tom="roxo">Dono</span></td><td class="t-micro">painel + PDV · autoriza</td><td class="mono">••••</td><td class="num">—</td><td><span class="chave" aria-checked="true"></span></td><td><i data-ico="ellipsis" data-tam="15"></i></td></tr>
+        <tr><td><span class="avatar">RA</span> Rafaela</td><td><span class="selo" data-tom="info">Caixa</span></td><td class="t-micro">PDV, caixa, pedidos</td><td class="mono">••••</td><td class="num">—</td><td><span class="chave" aria-checked="true"></span></td><td><i data-ico="ellipsis" data-tam="15"></i></td></tr>
+        <tr><td><span class="avatar">DI</span> Diego</td><td><span class="selo" data-tom="neutro">Garçom</span></td><td class="t-micro">app do garçom</td><td class="mono">••••</td><td class="num">2.184,60</td><td><span class="chave" aria-checked="true"></span></td><td><i data-ico="ellipsis" data-tam="15"></i></td></tr>
+        <tr><td><span class="avatar">BI</span> Bianca</td><td><span class="selo" data-tom="neutro">Garçom</span></td><td class="t-micro">app do garçom</td><td class="mono">••••</td><td class="num">1.902,30</td><td><span class="chave" aria-checked="true"></span></td><td><i data-ico="ellipsis" data-tam="15"></i></td></tr>
+        <tr><td><span class="avatar">TI</span> Tiago</td><td><span class="selo" data-tom="neutro">Garçom</span></td><td class="t-micro">app do garçom</td><td><span class="selo" data-tom="alerta">sem PIN</span></td><td class="num">1.455,80</td><td><span class="chave" aria-checked="true"></span></td><td><button class="btn btn-sm btn-contorno">Definir PIN</button></td></tr>
+        <tr class="inativo"><td><span class="avatar">LU</span> Lucas</td><td><span class="selo" data-tom="neutro">Garçom</span></td><td class="t-micro">saiu em 30/09</td><td class="mono">—</td><td class="num">0,00</td><td><span class="chave"></span></td><td><i data-ico="ellipsis" data-tam="15"></i></td></tr>
+      </tbody>
+    </table>
+    <p class="t-micro mt3">PIN: 4 dígitos, único na loja, nunca exibido. Cinco erros seguidos bloqueiam o PIN por 5 minutos. Aparelhos ligados: <b>Caixa 1</b>, <b>Celular salão 1</b>, <b>Celular salão 2</b>, <b>TV cozinha</b> · <a>gerenciar</a></p>
+  </div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+    <div>
+      <h2>Setores de produção</h2>
+      <p class="t-micro">Cada categoria vai para um setor. Item “sem preparo” nasce pronto e não aparece em nenhuma tela de produção.</p>
+      <div class="cartao mt3"><div class="cartao-corpo">
+        <table class="tabela">
+          <thead><tr><th>Categoria</th><th>Setor</th></tr></thead>
+          <tbody>
+            <tr><td>Pizzas</td><td><select class="entrada" style="height:2rem"><option>Cozinha</option></select></td></tr>
+            <tr><td>Porções</td><td><select class="entrada" style="height:2rem"><option>Cozinha</option></select></td></tr>
+            <tr><td>Chopp e cerveja</td><td><select class="entrada" style="height:2rem"><option>Bar</option></select></td></tr>
+            <tr><td>Bebidas</td><td><select class="entrada" style="height:2rem"><option>Sem preparo</option></select></td></tr>
+            <tr><td>Sobremesas</td><td><select class="entrada" style="height:2rem"><option>Cozinha</option></select></td></tr>
+          </tbody>
+        </table>
+        <div class="linha g2 mt3 quebra">
+          <button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="13"></i> Setor</button>
+        </div>
+        <!-- Destino por setor: tela, impressora ou as duas. A cozinha costuma querer as duas: a TV organiza a fila e o papel vai preso na pizza. -->
+        <table class="tabela mt3">
+          <thead><tr><th>Setor</th><th>Tela</th><th>Impressora</th><th class="num">Alerta</th></tr></thead>
+          <tbody>
+            <tr><td><i data-ico="chef-hat" data-tam="13"></i> Cozinha</td><td><label class="chk"><span class="chave" aria-checked="true"></span> TV cozinha</label></td><td><label class="chk"><span class="chave" aria-checked="true"></span> Cozinha</label></td><td class="num">10/20 min</td></tr>
+            <tr><td><i data-ico="wine" data-tam="12"></i> Bar</td><td><label class="chk"><span class="chave"></span> —</label></td><td><label class="chk"><span class="chave" aria-checked="true"></span> Bar</label></td><td class="num">5/10 min</td></tr>
+          </tbody>
+        </table>
+        <p class="t-micro mt2">Impressoras e o que cada uma imprime: <a href="../patterns/impressoes.html">Configurações → Impressão</a>. Setor sem tela e sem impressora não pode ser salvo.</p>
+        <p class="t-micro mt2">Exceção por produto (ex.: o suco natural é feito no bar): em Produtos → produto → Setor.</p>
+      </div></div>
+    </div>
+
+    <div>
+      <h2>Regras da casa</h2>
+      <p class="t-micro">Valem para salão e comandas. Balcão e delivery não cobram serviço.</p>
+      <div class="cartao mt3"><div class="cartao-corpo">
+        <div class="regra"><div><p class="forte">Taxa de serviço</p><p class="t-micro">Sobre o consumo. O caixa tira com motivo, sem precisar de gerente.</p></div><div class="linha g2"><input class="entrada num" value="10" style="width:4.5rem" /><span>%</span><span class="chave" aria-checked="true"></span></div></div>
+        <div class="regra"><div><p class="forte">Couvert por pessoa</p><p class="t-micro">Multiplica pelo número de pessoas da mesa. 0 = sem couvert.</p></div><div class="linha g2"><span class="t-micro">R$</span><input class="entrada num" value="0,00" style="width:6rem" /></div></div>
+        <div class="regra"><div><p class="forte">Desconto sem autorização até</p><p class="t-micro">Acima disso, PIN de gerente ou dono.</p></div><div class="linha g2"><input class="entrada num" value="10" style="width:4.5rem" /><span>%</span></div></div>
+        <div class="regra"><div><p class="forte">Sangria sem autorização até</p><p class="t-micro">Acima disso, PIN de gerente ou dono.</p></div><div class="linha g2"><span class="t-micro">R$</span><input class="entrada num" value="300,00" style="width:6rem" /></div></div>
+        <div class="regra"><div><p class="forte">Mesa “esquecida” depois de</p><p class="t-micro">Sem lançamento nesse tempo, a mesa fica vermelha no mapa.</p></div><div class="linha g2"><input class="entrada num" value="25" style="width:4.5rem" /><span>min</span></div></div>
+        <div class="regra"><div><p class="forte">Sempre exigem PIN de gerente</p><p class="t-micro">Fixo, não configurável.</p></div><div class="t-micro" style="line-height:1.5">Cancelar item enviado<br />Cancelar conta<br />Reabrir conta<br />Estornar pagamento</div></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Pessoa nova</h2>
+  <div class="mk-grade">
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Adicionar pessoa</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Camila" /></label>
+        <div class="campo"><span class="campo-rotulo">Papel</span>
+          <div class="segmentado"><button aria-pressed="true">Garçom</button><button>Caixa</button><button>Gerente</button></div>
+          <span class="campo-ajuda">Garçom: só app do garçom e mapa. Não recebe, não dá desconto, não cancela item enviado.</span>
+        </div>
+        <label class="campo"><span class="campo-rotulo">PIN (4 dígitos)</span><input class="entrada num" value="••••" style="width:8rem" /><span class="campo-ajuda">Ou deixe em branco e a pessoa define no primeiro acesso, no aparelho da loja.</span></label>
+        <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Caixa e gerente precisam de e-mail para entrar no painel. Garçom, não.</span></div></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Adicionar</button></div>
+    </div>
+    <div class="coluna g3" style="width:24rem">
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">PIN já usado por outra pessoa</span><span class="aviso-texto">Escolha outro. O sistema não diz de quem é.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="crown" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Gerente vendo esta tela</span><span class="aviso-texto">Pode adicionar garçom e caixa, mas não gerente nem dono (“Só o dono”).</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="layout-grid" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Desativar mesa com conta aberta</span><span class="aviso-texto">Bloqueado: “Mesa 7 tem conta aberta. Feche ou transfira antes.”</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tabelas novas: <span class="mono">dining_areas</span> (nome, posição), <span class="mono">dining_tables</span> (número único por loja, área, lugares, col/lin, ativa), <span class="mono">production_sectors</span> (nome, destino tela/impressora, limites de alerta, <span class="mono">requires_start</span>), <span class="mono">store_devices</span>.<br />
+      <strong>2.</strong> Colunas novas em <span class="mono">stores</span>: <span class="mono">dine_in_mode</span>, <span class="mono">tab_number_min/max</span>, <span class="mono">service_percent</span>, <span class="mono">cover_cents</span>, <span class="mono">max_discount_percent_without_auth</span>, <span class="mono">cash_withdrawal_auth_cents</span>, <span class="mono">idle_table_minutes</span>. Em <span class="mono">categories</span>: <span class="mono">production_sector_id</span>. Em <span class="mono">products</span>: <span class="mono">code</span> e <span class="mono">production_sector_id</span> opcional.<br />
+      <strong>3.</strong> <span class="mono">store_members</span> ganha <span class="mono">display_name</span>, <span class="mono">pin_hash</span> (bcrypt via pgcrypto) e <span class="mono">user_id</span> anulável para garçom sem e-mail. O papel <span class="mono">waiter</span> entra no enum. Na tela, <span class="mono">staff</span> passa a se chamar “Caixa”.<br />
+      <strong>4.</strong> “Serviço no mês” vem de um relatório novo por garçom (<span class="mono">report_waiters</span>).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

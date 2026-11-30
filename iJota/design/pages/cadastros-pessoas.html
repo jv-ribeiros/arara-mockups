@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Cadastros · Pessoas: cadastro base e abas de especialização" data-estado="aprovado" data-rota="/cadastros/pessoas" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Pessoas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .abas-p { display: flex; gap: 1.25rem; border-bottom: 1px solid var(--border); padding: 0 1rem; }
+  .abas-p button { background: none; border: 0; padding: .75rem 0; font: 600 .8125rem var(--fonte, inherit); color: var(--muted-foreground); border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+  .abas-p button[aria-current="true"] { color: var(--foreground); border-color: var(--primary); }
+  .abas-p button[disabled] { opacity: .45; cursor: default; }
+  .grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .875rem 1rem; }
+  .grade .l2 { grid-column: span 2; }
+  .pe { display: flex; gap: .5rem; align-items: center; padding: .875rem 1rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · Cadastros · ajuste de tela existente (pré-aprovado)</p>
+  <h1 class="t-display mt2">Pessoas: cadastro base e abas</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">A pessoa é a entidade (nome, documento, contato, endereço). Abrir uma pessoa troca a lista pela página dela:
+    a aba <b>Cadastro</b> e uma aba por especialização marcada, de cada área (Fornecedor do Estoque; Fiado e Funcionário do Financeiro). Cada aba tem o seu Salvar.</p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Pessoa aberta · aba Cadastro</h2>
+<div class="cartao mt3" style="overflow:hidden;max-width:64rem">
+  <div class="cartao-cab"><button class="btn btn-sm btn-fantasma">‹ Pessoas</button><div><p class="t-titulo" style="margin:0">31 · Clínica Sorriso</p><p class="t-micro" style="margin:0">11.222.333/0001-81 · pessoa jurídica</p></div><span class="cresce"></span><span class="st" data-tom="ok">Cliente</span><span class="st" data-tom="info">Fornecedor</span></div>
+  <div class="abas-p"><button aria-current="true">Cadastro</button><button>Fornecedor</button><button>Fiado</button></div>
+  <div class="cartao-corpo coluna g4">
+    <div class="campo"><span class="campo-rotulo">Especializações</span><div class="linha g2 quebra"><span class="chip">Fornecedor ✓</span><span class="chip">Cliente ✓</span><span class="chip">Funcionário</span><span class="chip">Entregador</span><span class="chip">Plataforma</span><span class="chip">Transportadora</span></div></div>
+    <div class="grade">
+      <label class="campo l2"><span class="campo-rotulo">Nome</span><input class="entrada" value="Clínica Sorriso" /></label>
+      <label class="campo l2"><span class="campo-rotulo">Razão social</span><input class="entrada" value="Clínica Sorriso Odontologia Ltda" /></label>
+      <label class="campo"><span class="campo-rotulo">CPF ou CNPJ</span><input class="entrada" value="11.222.333/0001-81" /></label>
+      <label class="campo"><span class="campo-rotulo">Inscrição estadual</span><input class="entrada" value="isento" /></label>
+      <label class="campo"><span class="campo-rotulo">WhatsApp</span><input class="entrada" value="(31) 3333-4444" /></label>
+      <label class="campo"><span class="campo-rotulo">E-mail</span><input class="entrada" /></label>
+    </div>
+    <p class="t-sub" style="margin:0">Endereço</p>
+    <div class="grade">
+      <label class="campo"><span class="campo-rotulo">CEP</span><input class="entrada" /></label>
+      <label class="campo l2"><span class="campo-rotulo">Rua</span><input class="entrada" /></label>
+      <label class="campo"><span class="campo-rotulo">Número</span><input class="entrada" /></label>
+    </div>
+  </div>
+  <div class="pe"><label class="chk t-micro"><span class="chave" aria-checked="true"></span> Ativa</label><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Salvar cadastro</button></div>
+</div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Pessoa aberta · aba de especialização (Fiado)</h2>
+<div class="cartao mt3" style="overflow:hidden;max-width:64rem">
+  <div class="cartao-cab"><button class="btn btn-sm btn-fantasma">‹ Pessoas</button><div><p class="t-titulo" style="margin:0">31 · Clínica Sorriso</p><p class="t-micro" style="margin:0">11.222.333/0001-81 · pessoa jurídica</p></div><span class="cresce"></span></div>
+  <div class="abas-p"><button>Cadastro</button><button>Fornecedor</button><button aria-current="true">Fiado</button></div>
+  <div class="cartao-corpo coluna g4">
+    <label class="chk"><span class="chave" aria-checked="true"></span> Fiado liberado</label>
+    <div class="grade">
+      <label class="campo"><span class="campo-rotulo">Tipo</span><div class="segmentado"><button>Pessoa física</button><button aria-pressed="true">Convênio</button></div></label>
+      <label class="campo"><span class="campo-rotulo">Limite</span><input class="entrada num" value="1.500,00" /></label>
+      <label class="campo"><span class="campo-rotulo">Fecha dia · vence dia</span><div class="linha g2"><input class="entrada num" value="30" /><input class="entrada num" value="5" /></div></label>
+      <label class="campo"><span class="campo-rotulo">Desconto na fatura</span><input class="entrada num" value="0" /></label>
+    </div>
+  </div>
+  <div class="pe"><span class="t-micro cresce">Pessoa nova: as abas de especialização liberam depois de salvar o cadastro.</span><button class="btn btn-primario">Salvar fiado</button></div>
+</div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="info"><div class="aviso-corpo"><span class="aviso-texto">A lista continua igual (código, pessoa, CPF/CNPJ, especializações, contato, paginada). Marcar ou desmarcar uma especialização na aba Cadastro mostra ou esconde a aba dela.</span></div></div>
+</div>
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

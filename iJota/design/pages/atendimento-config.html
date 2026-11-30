@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="WhatsApp · configurar" data-estado="construido" data-rota="/atendimento/configurar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Configurar WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .cfg { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .cfg-nav { position: sticky; top: 4.5rem; display: flex; flex-direction: column; gap: .125rem; }
+  .cfg-nav a { padding: .4375rem .625rem; border-radius: .5rem; font-size: .8125rem; color: var(--muted-foreground); text-decoration: none; }
+  .cfg-nav a[aria-current="true"] { background: var(--muted); color: var(--foreground); font-weight: 600; }
+  .bloco-cfg { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+
+  .conexao { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--ok-border); background: var(--ok-muted); border-radius: var(--radius); }
+  .conexao .foto { width: 3rem; height: 3rem; border-radius: 99px; background: #E4572E; color: #fff; display: grid; place-items: center; font-weight: 800; }
+  .qr { width: 11rem; height: 11rem; border-radius: .75rem; border: 1px solid var(--border); background:
+    repeating-conic-gradient(var(--foreground) 0 25%, var(--card) 0 50%) 0 0 / 1.1rem 1.1rem; position: relative; }
+  .qr::after { content: ""; position: absolute; inset: 4.25rem; background: var(--card); border-radius: .375rem; }
+
+  /* Mensagem automática: chave, quando, texto editável e a prévia ao lado em balão. */
+  .msg { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 17rem; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--border); align-items: start; }
+  .msg:first-child { border-top: 0; padding-top: 0; }
+  .msg textarea { width: 100%; min-height: 4.5rem; resize: vertical; font: inherit; font-size: .8125rem; padding: .5rem .625rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: inherit; }
+  .var { font-family: var(--fonte-mono); font-size: .6875rem; padding: .0625rem .375rem; border-radius: .25rem; background: var(--info-muted); color: var(--info); border: 1px solid var(--info-border); cursor: pointer; }
+  .balao { background: #d9fdd3; color: #111b21; border-radius: .625rem .625rem 0 .625rem; padding: .5rem .625rem; font-size: .8125rem; line-height: 1.4; box-shadow: 0 1px .5px rgba(0,0,0,.13); white-space: pre-line; }
+  .balao .h { display: block; text-align: right; font-size: .625rem; color: #667781; margin-top: .125rem; }
+  .fundo-wa { background: #efeae2; border-radius: .625rem; padding: .625rem; }
+  .desligada { opacity: .5; }
+  .atalho { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 2.5rem; gap: .75rem; padding: .5rem 0; border-top: 1px solid var(--border); align-items: center; font-size: .8125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">WhatsApp · configurar</h1>
+  <p class="t-apoio mt2" style="max-width:58rem">
+    Ligar o WhatsApp da loja, escolher quais avisos do pedido saem sozinhos e o que o robô responde quando ninguém está olhando.
+    Mesma forma das Configurações: índice à esquerda e, em cada bloco, <strong>o que o cliente recebe</strong> à esquerda e os campos à direita.
+    Cada mensagem mostra a prévia já com os dados de um pedido de verdade, porque <span class="mono">{previsao}</span> não diz nada para o dono.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="atendimento"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="atendimento.html" title="Voltar para o atendimento"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Configurar WhatsApp</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma">Desfazer</button><button class="btn btn-primario btn-sm">Salvar</button>
+    </div>
+    <div class="conteudo cfg">
+      <nav class="cfg-nav">
+        <a aria-current="true">Conexão</a><a>Avisos do pedido</a><a>Robô</a><a>Respostas rápidas</a><a>Etiquetas</a><a>Quem atende</a>
+      </nav>
+      <div>
+        <!-- Conexão primeiro: sem ela nada abaixo funciona, e é o que mais cai (celular sem bateria, sem internet). -->
+        <section class="bloco-cfg" style="border-top:0;padding-top:0">
+          <div><p class="t-sub">Conexão</p><p class="t-micro mt1">O número da loja, conectado como um “aparelho” do WhatsApp, igual ao WhatsApp Web. O celular pode ficar desligado depois de conectado.</p></div>
+          <div class="coluna g3">
+            <div class="conexao">
+              <span class="foto">PD</span>
+              <div>
+                <p class="t-sub" style="margin:0">Pizzaria Demo · <span class="mono">(37) 99812-0000</span></p>
+                <p class="t-micro" style="margin:.125rem 0 0"><span class="selo" data-tom="ok"><span class="ponto"></span> Conectado</span> desde 22/10 às 17:40 · última mensagem há 2 min</p>
+              </div>
+              <div class="linha g2"><button class="btn btn-sm btn-contorno">Mandar teste para mim</button><button class="btn btn-sm btn-fantasma" style="color:var(--erro)">Desconectar</button></div>
+            </div>
+            <!-- v3: saúde do número no gateway (anti-ban). -->
+            <div class="linha g3 quebra t-micro">
+              <span class="selo" data-tom="info"><i data-ico="flame" data-tam="12"></i> Aquecendo · dia 3 de 7</span>
+              <span>Nos primeiros 7 dias o envio é mais devagar (até 8 por minuto e 40 contatos novos por dia) para o WhatsApp não estranhar o número novo.</span>
+              <span class="selo" data-tom="neutro">Fila: 0</span>
+            </div>
+            <!-- Não oficial = risco real de banimento. Dizer na tela, não no contrato: quem paga o pato é o dono. -->
+            <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo">
+              <span class="aviso-titulo">Conexão não oficial</span>
+              <span class="aviso-texto">Funciona como o WhatsApp Web, sem a API paga da Meta. O WhatsApp pode bloquear números que mandam mensagem em massa.
+                Por isso a Deliverus só responde quem chamou e avisa sobre pedidos feitos: <b>não manda promoção para a lista</b>. Use um número só da loja, de preferência WhatsApp Business.</span>
+            </div></div>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Avisos do pedido</p><p class="t-micro mt1">Saem sozinhos quando o pedido muda de etapa. Só para o telefone do pedido, nunca para a lista toda.</p>
+            <p class="t-micro mt2">Clique numa variável para inserir no texto.</p>
+            <p class="linha g1 quebra mt1"><span class="var">{nome}</span><span class="var">{numero}</span><span class="var">{previsao}</span><span class="var">{total}</span><span class="var">{pagamento}</span><span class="var">{entregador}</span><span class="var">{link}</span><span class="var">{motivo}</span><span class="var">{loja}</span></p>
+          </div>
+          <div class="coluna">
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Pedido recebido <span class="t-micro">· pedido do cardápio entrou no quadro</span></p>
+                <textarea>Oi, {nome}! Recebemos seu pedido {numero} ({total}, {pagamento}). Já já confirmamos aqui. Acompanhe: {link}</textarea></div>
+              <div class="fundo-wa"><div class="balao">Oi, Mariana! Recebemos seu pedido #1058 (R$ 116,00, dinheiro). Já já confirmamos aqui. Acompanhe: bandeja.app/pizzaria-demo/p/8F2K<span class="h">19:31 ✓✓</span></div></div>
+            </div>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Pedido aceito <span class="t-micro">· com a previsão em horário</span></p>
+                <textarea>Pedido {numero} confirmado! 🍕 Chega entre {previsao}.</textarea></div>
+              <div class="fundo-wa"><div class="balao">Pedido #1058 confirmado! 🍕 Chega entre 20:05 e 20:20.<span class="h">19:32 ✓✓</span></div></div>
+            </div>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Saiu para entrega</p>
+                <textarea>{entregador} saiu com seu pedido {numero}. {troco}</textarea>
+                <span class="t-micro">{troco} vira “Leva troco para R$ 150,00” quando é dinheiro, e some quando já está pago.</span></div>
+              <div class="fundo-wa"><div class="balao">Carlos saiu com seu pedido #1058. Leva troco para R$ 150,00.<span class="h">20:02 ✓✓</span></div></div>
+            </div>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Pronto para retirar <span class="t-micro">· só retirada</span></p>
+                <textarea>{nome}, seu pedido {numero} está pronto! Pode vir buscar 😉</textarea></div>
+              <div class="fundo-wa"><div class="balao">Mariana, seu pedido #1061 está pronto! Pode vir buscar 😉<span class="h">19:50 ✓✓</span></div></div>
+            </div>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Cancelado <span class="t-micro">· com o motivo escolhido no cancelamento</span></p>
+                <textarea>Seu pedido {numero} foi cancelado: {motivo}. Qualquer dúvida, é só responder aqui.</textarea></div>
+              <div class="fundo-wa"><div class="balao">Seu pedido #1058 foi cancelado: endereço fora da área de entrega. Qualquer dúvida, é só responder aqui.<span class="h">19:33 ✓✓</span></div></div>
+            </div>
+            <!-- Desligado por padrão: pós-venda é o primeiro tipo de mensagem que o WhatsApp lê como spam. -->
+            <div class="msg desligada">
+              <span class="chave" role="switch" aria-checked="false"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Obrigado, 1 h depois de entregue <span class="t-micro">· desligado por padrão</span></p>
+                <textarea>Obrigado pela preferência, {nome}! Você ganhou {moedas} moedas.</textarea></div>
+              <div class="fundo-wa"><div class="balao">Obrigado pela preferência, Mariana! Você ganhou 116 moedas.<span class="h">21:20 ✓✓</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Robô: três respostas fixas, ou a IA no lugar delas (v2, migração 064). A IA não gasta crédito da loja. -->
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Robô</p><p class="t-micro mt1">Responde sozinho quem chama. Quando alguém da loja responde a conversa, o robô fica quieto nela por 2 horas.</p></div>
+          <div class="coluna">
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0"><i data-ico="sparkles" data-tam="14"></i> Robô com IA <span class="selo" data-tom="ok">sem gastar crédito</span></p>
+                <span class="t-micro">Responde dúvidas com o cardápio, os preços, o horário e o pedido em andamento do cliente, e manda o link para pedir. Não inventa preço nem anota pedido: reclamação, troca, pagamento, áudio e o que não souber, ele avisa o cliente e deixa a conversa em <b>Esperando</b> para a equipe. Até 15 respostas por conversa por dia.</span>
+                <label class="campo mt1"><span class="campo-rotulo">Recado para o robô <span class="t-micro">(opcional)</span></span>
+                  <textarea>Entregamos só no Centro e no Bela Vista. Borda recheada custa R$ 8. Às segundas não abrimos.</textarea>
+                  <span class="campo-ajuda">O que o cardápio não diz e o cliente sempre pergunta. 92/1500</span></label></div>
+              <div class="fundo-wa"><div class="balao">Entregamos no Bela Vista sim! A calabresa grande sai R$ 49,90. Pede por aqui: deliverus.com.br/pizzaria-demo<span class="h">19:24 ✓✓</span></div></div>
+            </div>
+            <p class="t-micro mt2">Com a IA ligada, ela responde no lugar das mensagens abaixo. Elas voltam se a IA for desligada ou passar do limite do dia.</p>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Primeira mensagem do dia <span class="t-micro">· loja aberta</span></p>
+                <textarea>Oi, {nome}! Bem-vindo à {loja} 👋 Nosso cardápio com os preços e o pedido online: {cardapio}
+Se preferir, pode pedir por aqui mesmo que a gente te atende.</textarea></div>
+              <div class="fundo-wa"><div class="balao">Oi, Mariana! Bem-vindo à Pizzaria Demo 👋 Nosso cardápio com os preços e o pedido online: bandeja.app/pizzaria-demo
+Se preferir, pode pedir por aqui mesmo que a gente te atende.<span class="h">19:24 ✓✓</span></div></div>
+            </div>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Loja fechada <span class="t-micro">· usa os horários de Entrega e horários</span></p>
+                <textarea>Agora estamos fechados. Abrimos {abre}. Você já pode olhar o cardápio: {cardapio}</textarea></div>
+              <div class="fundo-wa"><div class="balao">Agora estamos fechados. Abrimos hoje às 18:00. Você já pode olhar o cardápio: bandeja.app/pizzaria-demo<span class="h">14:12 ✓✓</span></div></div>
+            </div>
+            <div class="msg">
+              <span class="chave" role="switch" aria-checked="true"></span>
+              <div class="coluna g2"><p class="forte" style="margin:0">Cliente com pedido em andamento <span class="t-micro">· responde a etapa atual</span></p>
+                <textarea>Seu pedido {numero} está {etapa}. Previsão: {previsao}. Já chamamos alguém para te responder.</textarea>
+                <span class="t-micro">Só na primeira mensagem depois de cada mudança de etapa: “cadê minha pizza?” três vezes não recebe três respostas iguais.</span></div>
+              <div class="fundo-wa"><div class="balao">Seu pedido #1058 está no forno. Previsão: 20:05 a 20:20. Já chamamos alguém para te responder.<span class="h">19:51 ✓✓</span></div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Respostas rápidas</p><p class="t-micro mt1">Digite <span class="mono">/</span> na conversa para usar. As variáveis se preenchem com o cliente e o último pedido dele.</p></div>
+          <div class="coluna">
+            <div class="atalho" style="border-top:0"><span class="mono forte">/pix</span><span class="truncar">Chave Pix: 12.345.678/0001-90 (Pizzaria Demo). Manda o comprovante aqui, por favor 🙏</span><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar /pix"><i data-ico="pencil" data-tam="13"></i></button></div>
+            <div class="atalho"><span class="mono forte">/tempo</span><span class="truncar">Hoje a entrega está levando de {tempo_entrega}. Retirada fica pronta em {tempo_retirada}.</span><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar /tempo"><i data-ico="pencil" data-tam="13"></i></button></div>
+            <div class="atalho"><span class="mono forte">/taxa</span><span class="truncar">A entrega para {bairro} custa {taxa}. Pedido mínimo {minimo}.</span><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar /taxa"><i data-ico="pencil" data-tam="13"></i></button></div>
+            <div class="atalho"><span class="mono forte">/endereco</span><span class="truncar">Estamos na R. Barão de Piumhi, 210, Centro. Retirada pelo portão lateral.</span><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar /endereco"><i data-ico="pencil" data-tam="13"></i></button></div>
+            <div class="mt2"><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="13"></i> Resposta rápida</button></div>
+          </div>
+        </section>
+
+        <section class="bloco-cfg">
+          <div><p class="t-sub">Quem atende</p><p class="t-micro mt1">Atendimento é do dia a dia: caixa responde. Garçom não vê conversa de cliente.</p></div>
+          <div class="coluna g3">
+            <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Caixa, gerente e dono veem o Atendimento</label>
+            <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Som e contador no PDV quando chega mensagem sem resposta</label>
+            <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Mostrar o nome de quem respondeu para o cliente <span class="t-micro">(“Rafaela: …”)</span></label>
+            <label class="campo" style="max-width:20rem"><span class="campo-rotulo">Esperando resposta vira alerta depois de</span>
+              <select class="entrada"><option>3 minutos</option><option selected>5 minutos</option><option>10 minutos</option></select></label>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Conectar (primeira vez ou depois de cair)</h2>
+  <!-- QR expira em ~60s no WhatsApp: a tela renova sozinha e mostra o passo a passo do lado, não num link de ajuda. -->
+  <div class="cartao cartao-corpo" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:2rem;max-width:44rem;align-items:center">
+    <div class="qr" role="img" aria-label="QR code para conectar"></div>
+    <div class="coluna g2">
+      <p class="t-sub" style="margin:0">Conecte o WhatsApp da loja</p>
+      <ol class="t-corpo" style="margin:0;padding-left:1.125rem;line-height:1.9">
+        <li>Abra o WhatsApp no celular da loja</li>
+        <li>Toque em <b>⋮ Mais opções</b> › <b>Aparelhos conectados</b></li>
+        <li>Toque em <b>Conectar um aparelho</b> e aponte para este código</li>
+      </ol>
+      <p class="t-micro" style="margin:0"><i data-ico="refresh-cw" data-tam="12"></i> O código muda a cada 60 s. Esta tela atualiza sozinha.</p>
+      <button class="btn btn-sm btn-fantasma" style="align-self:flex-start"><i data-ico="phone" data-tam="13"></i> Conectar com código de 8 letras em vez do QR</button>
+    </div>
+  </div>
+  <!-- v3: código de pareamento (sem câmera). O número é o da loja; o código vale alguns minutos. -->
+  <div class="cartao cartao-corpo mt4" style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:2rem;max-width:44rem;align-items:center">
+    <div class="mono" style="font-size:1.75rem;font-weight:700;letter-spacing:.2em;padding:1rem 1.25rem;border:1px dashed var(--border);border-radius:.75rem">K7QD-2M9X</div>
+    <div class="coluna g2">
+      <p class="t-sub" style="margin:0">Digite este código no celular da loja</p>
+      <ol class="t-corpo" style="margin:0;padding-left:1.125rem;line-height:1.9">
+        <li><b>⋮ Mais opções</b> › <b>Aparelhos conectados</b> › <b>Conectar um aparelho</b></li>
+        <li>Toque em <b>Conectar com número de telefone</b> e digite o código</li>
+      </ol>
+      <button class="btn btn-sm btn-fantasma" style="align-self:flex-start"><i data-ico="qr-code" data-tam="13"></i> Voltar para o QR</button>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>Etiquetas</h2>
+  <!-- A loja cadastra as etiquetas; a equipe marca nas conversas e filtra a lista por elas. -->
+  <div class="cartao cartao-corpo coluna g2" style="max-width:44rem">
+    <div class="linha g2"><span class="selo" data-tom="ok">VIP</span><span class="selo" data-tom="erro">Reclamação</span><span class="selo" data-tom="info">Encomenda</span><span class="selo" data-tom="roxo">Atacado</span></div>
+    <div class="linha g2"><input class="entrada" placeholder="Nova etiqueta" style="max-width:14rem" /><select class="entrada" style="width:auto"><option>Verde</option><option>Vermelha</option><option>Azul</option><option>Amarela</option><option>Roxa</option><option>Cinza</option></select><button class="btn btn-sm btn-contorno">Adicionar</button></div>
+    <p class="t-micro" style="margin:0">Até 12 etiquetas, 5 por conversa.</p>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="erro"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">WhatsApp desconectado há 12 min</span><span class="aviso-texto">Os avisos de pedido estão parados e ficam na fila por até 30 min. Conecte de novo pelo QR: o histórico não se perde. Também aparece no topo do PDV.</span></div><button class="btn btn-sm btn-contorno">Conectar</button></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Número bloqueado pelo WhatsApp</span><span class="aviso-texto">O WhatsApp suspendeu este número. Avisos de pedido desligados. Siga o recurso no app do WhatsApp ou conecte outro número.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa</span><span class="aviso-texto">Vê a conexão e usa as respostas rápidas, mas não edita: campos esmaecidos com “Só dono ou gerente”.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Texto com variável que não existe</span><span class="aviso-texto">“{previsão}” não é uma variável. Você quis dizer {previsao}? Salvar fica bloqueado até corrigir.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Não oficial = gateway de WhatsApp Web (Baileys, services/whatsapp) rodando 24 h numa VM, uma sessão por loja, com sessão guardada no banco (cifrada) e anti-ban (aquecimento, tetos, freio). Não roda na Vercel: precisa de processo sempre ligado.<br />
+      <strong>2.</strong> O servidor manda cada mensagem recebida para uma Edge Function do Supabase, que grava em <span class="mono">wa_conversations</span> / <span class="mono">wa_messages</span>; o painel lê por Realtime. Enviar é RPC → fila → servidor. Nada disso existe ainda no banco.<br />
+      <strong>3.</strong> A conversa é ligada ao cliente pelo telefone (<span class="mono">customers.phone</span>). Os avisos do pedido saem por trigger na mudança de status, como a impressão.<br />
+      <strong>4.</strong> Sem IA no robô na v1: três respostas fixas. IA que tira pedido pela conversa fica para depois.<br />
+      <strong>5.</strong> Mídia: recebe foto e áudio (mostra e toca), envia só texto e o link do cardápio na v1.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="WhatsApp · vendedora com IA" data-estado="revisao" data-rota="/atendimento" data-app="painel" data-indice="../index.html" />
+<title>Arara · WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .at { display: grid; grid-template-columns: 18rem minmax(0, 1fr) 20rem; height: 44rem; }
+  .lista { border-right: 1px solid var(--border); overflow-y: auto; background: var(--card); }
+  .conv { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .625rem; padding: .625rem .875rem; border-bottom: 1px solid var(--border); font-size: .8125rem; }
+  .conv[aria-current] { background: color-mix(in oklch, var(--primary) 7%, var(--card)); }
+  .chat { display: flex; flex-direction: column; min-height: 0; background: var(--muted); }
+  .msgs { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+  .bal { max-width: 70%; padding: .5rem .75rem; border-radius: .875rem; font-size: .8125rem; background: var(--card); border: 1px solid var(--border); }
+  .bal.eu { align-self: flex-end; background: var(--ok-muted); border-color: var(--ok-border); }
+  .bal .quem { font-size: .625rem; font-weight: 700; color: var(--muted-foreground); display: flex; gap: .25rem; align-items: center; margin-bottom: .125rem; }
+  .bal .h { font-size: .625rem; color: var(--muted-foreground); text-align: right; }
+  .vitrine { display: flex; gap: .375rem; margin: .375rem 0; }
+  .vitrine .foto { width: 5rem; }
+  .acao-ia { align-self: center; font-size: .6875rem; color: var(--muted-foreground); display: flex; gap: .375rem; align-items: center; background: var(--card); border: 1px dashed var(--border); padding: .25rem .625rem; border-radius: 99px; }
+  .compor { display: flex; gap: .5rem; padding: .75rem; border-top: 1px solid var(--border); background: var(--card); }
+  .ctx { border-left: 1px solid var(--border); background: var(--card); overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel · suplemento</p>
+  <h1 class="t-display mt2">WhatsApp · vendedora com IA</h1>
+  <p class="t-apoio mt2">
+    O gateway e o atendimento do Deliverus sem mudança (Baileys, anti-ban, fila, assumir conversa). Muda o <strong>robô</strong>: em vez de anotar pedido de cardápio,
+    ele <strong>vende como uma vendedora</strong>. Manda foto da peça, diz quais tamanhos tem de verdade no estoque, usa o tamanho que a cliente costuma vestir,
+    sugere o que combina e fecha com link de Pix. Quando a conversa pede gente (“vou passar aí pra provar”, reclamação, pedido de desconto), passa para a vendedora.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="atendimento" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="at">
+      <div class="lista">
+        <div style="padding:.75rem .875rem;border-bottom:1px solid var(--border)" class="coluna g2">
+          <div class="segmentado"><button aria-pressed="true">Todas</button><button>Com a IA · 9</button><button>Com gente · 3</button></div>
+        </div>
+        <div class="conv" aria-current="true"><span class="avatar">SA</span><div><p class="forte truncar">Sofia Andrade</p><p class="t-micro truncar">IA: Separei a sua no M! Segue o link…</p></div><span class="t-micro">15:38</span></div>
+        <div class="conv"><span class="avatar">MG</span><div><p class="forte truncar">Mariana Guimarães</p><p class="t-micro truncar">Pago ✓ · aguardando envio</p></div><span class="t-micro">15:20</span></div>
+        <div class="conv"><span class="avatar" style="background:var(--alerta-muted);color:var(--alerta)">PS</span><div><p class="forte truncar">Patrícia Souza</p><p class="t-micro truncar" style="color:var(--alerta)">Passou para Camila · quer negociar parcela</p></div><span class="t-micro">14:57</span></div>
+        <div class="conv"><span class="avatar">+55</span><div><p class="forte truncar">(31) 99418-2207</p><p class="t-micro truncar">Tem esse vestido no G? [foto do Instagram]</p></div><span class="t-micro">14:40</span></div>
+        <div class="conv"><span class="avatar">JR</span><div><p class="forte truncar">Juliana Ribeiro de Castro Albuquerque</p><p class="t-micro truncar">Lembrete da mala enviado</p></div><span class="t-micro">09:00</span></div>
+      </div>
+
+      <div class="chat">
+        <div class="linha g2" style="padding:.625rem 1rem;background:var(--card);border-bottom:1px solid var(--border)">
+          <span class="avatar">SA</span><div class="cresce"><p class="forte">Sofia Andrade</p><p class="t-micro">veste M · 4 compras · cashback 6,20</p></div>
+          <span class="selo" data-tom="roxo"><i data-ico="bot" data-tam="12"></i> IA atendendo</span>
+          <button class="btn btn-sm btn-contorno"><i data-ico="hand" data-tam="13"></i> Assumir</button>
+        </div>
+        <div class="msgs">
+          <div class="bal"><p>oi! vi a blusa de tricô vinho no insta, ainda tem? 😍</p><p class="h">15:31</p></div>
+          <span class="acao-ia"><i data-ico="search" data-tam="11"></i> consultou estoque: Blusa Tricô Canelado · Vinho · P 0 · M 3 · G 5</span>
+          <div class="bal eu">
+            <p class="quem"><i data-ico="bot" data-tam="10"></i> IA · Ateliê Lume</p>
+            <p>Oi, Sofia! Tem sim 💜 Pelo seu histórico você veste M, e no M ainda temos 3. Olha ela de perto:</p>
+            <div class="vitrine"><span class="foto" style="--amostra:#6E1F2E"></span><span class="foto" style="--amostra:#7A2737"></span></div>
+            <p><b>Blusa Tricô Canelado Gola Alta</b> · R$ 159,90 · ou 3x de 53,30</p>
+            <p class="h">15:32</p>
+          </div>
+          <div class="bal"><p>amei! e combina com o quê?</p><p class="h">15:34</p></div>
+          <div class="bal eu">
+            <p class="quem"><i data-ico="bot" data-tam="10"></i> IA · Ateliê Lume</p>
+            <p>Fica lindo com a Calça Wide Leg off-white, que também tem no seu 38. Levando as duas, o frete para Lourdes sai grátis 😉</p>
+            <div class="vitrine"><span class="foto" style="--amostra:#F2EDE3"></span></div>
+            <p class="h">15:35</p>
+          </div>
+          <div class="bal"><p>só a blusa por enquanto, vou buscar amanhã</p><p class="h">15:37</p></div>
+          <span class="acao-ia"><i data-ico="lock" data-tam="11"></i> reservou Vinho · M por 24h · pedido #1.320 · retirada</span>
+          <div class="bal eu">
+            <p class="quem"><i data-ico="bot" data-tam="10"></i> IA · Ateliê Lume</p>
+            <p>Separei a sua no M! Segue o link do Pix (159,90, ou 153,70 usando seu cashback de 6,20): <u>lume.arara.app/p/1320</u>. Fica reservada até amanhã às 15:37.</p>
+            <p class="h">15:38 ✓✓</p>
+          </div>
+        </div>
+        <div class="compor">
+          <input class="entrada" placeholder="Escrever como Ateliê Lume (assume a conversa)" />
+          <button class="btn btn-icone btn-contorno" title="Mandar peça do catálogo"><i data-ico="shirt" data-tam="16"></i></button>
+          <button class="btn btn-icone btn-primario"><i data-ico="send" data-tam="16"></i></button>
+        </div>
+      </div>
+
+      <aside class="ctx">
+        <div>
+          <p class="secao-titulo">Pedido desta conversa</p>
+          <div class="linha g2"><span class="foto mini" style="--amostra:#6E1F2E"></span><div class="cresce"><p class="forte">Blusa Tricô Canelado</p><span class="variante"><span class="amostra" style="--amostra:#6E1F2E"></span> Vinho · M</span></div><span class="num">159,90</span></div>
+          <div class="linha g2 mt2"><span class="selo" data-status="aguardando">Aguardando Pix</span><span class="selo" data-tom="info">Retirada amanhã</span></div>
+        </div>
+        <div>
+          <p class="secao-titulo">O que a IA pode fazer</p>
+          <div class="coluna g2 t-micro">
+            <label class="linha entre"><span>Mandar foto e preço</span><span class="chave" aria-checked="true"></span></label>
+            <label class="linha entre"><span>Reservar peça (até 24h)</span><span class="chave" aria-checked="true"></span></label>
+            <label class="linha entre"><span>Gerar link de pagamento</span><span class="chave" aria-checked="true"></span></label>
+            <label class="linha entre"><span>Dar desconto</span><span class="chave" aria-checked="false"></span></label>
+            <label class="linha entre"><span>Montar mala condicional</span><span class="chave" aria-checked="false"></span></label>
+          </div>
+        </div>
+        <div class="aviso" data-tom="neutro"><i data-ico="hand" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Passa para gente quando</span><span class="aviso-texto">pedem desconto, falam em troca ou defeito, querem provar na loja, ou a IA não acha a peça da foto.</span></div></div>
+        <p class="t-micro">Hoje: a IA atendeu 31 conversas, fechou 9 vendas (2.480,40) e passou 4 para a equipe.</p>
+      </aside>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>A IA lê estoque e preço ao vivo por ferramentas (não por prompt), e só oferece variante com saldo disponível (fora mala e reserva).</li>
+      <li>“Tem esse no G?” com foto do Instagram: a IA tenta achar a peça pela imagem na galeria da loja; sem certeza, pergunta ou passa para gente.</li>
+      <li>Reserva pela IA segura a variante por 24h e aparece no estoque como “reservado”. Sem pagamento, libera sozinha.</li>
+      <li>Créditos de IA: mesmo modelo de cobrança do Deliverus (planos e créditos).</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

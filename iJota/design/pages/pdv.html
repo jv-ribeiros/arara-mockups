@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Salão" data-estado="construido" data-rota="/pdv" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Salão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .alerta-l { display: flex; gap: .625rem; align-items: center; padding: .5rem 0; font-size: .8125rem; }
+  .alerta-l + .alerta-l { border-top: 1px solid var(--border); }
+  .alerta-l .ic { width: 2rem; height: 2rem; border-radius: .5rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); flex: none; }
+  .gar { display: flex; align-items: center; gap: .5rem; font-size: .8125rem; padding: .25rem 0; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Salão</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    A tela que fica aberta o turno inteiro no caixa. O mapa responde em um olhar <strong>o que precisa de alguém agora</strong>:
+    mesa pedindo a conta, prato pronto esfriando no passe, mesa esquecida. A cor da mesa é o estado e o canto traz o alerta.
+    Um toque seleciona e mostra o resumo ao lado, e o segundo toque abre a conta. Os modos do topo (Salão, Balcão, Online, Produção, Caixa)
+    trocam de tela sem perder o operador. Regras em <span class="mono">docs/regras.md §8</span>.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="salao" data-operador="RA"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 24rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="linha g3 entre">
+        <div class="segmentado"><button aria-pressed="true"><i data-ico="layout-grid" data-tam="14"></i> Mesas</button><button><i data-ico="ticket" data-tam="14"></i> Comandas <span class="selo" style="margin-left:.25rem">4</span></button></div>
+        <!-- Ir direto pelo número: no rush o caixa digita "7 ↵" em vez de procurar no mapa. -->
+        <div class="busca" style="width:15rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem;height:2.75rem" placeholder="Nº da mesa ou comanda ↵" /></div>
+      </div>
+
+      <!-- Filtro por estado com contagem: substitui a legenda. As cores continuam explicadas, e um toque esmaece o resto. -->
+      <div class="filtro-mesas mt3">
+        <button aria-pressed="true">Todas <b>18</b></button>
+        <button><i class="q livre"></i> Livres <b>8</b></button>
+        <button><i class="q" data-tom="info"></i> Ocupadas <b>7</b></button>
+        <button><i class="q" data-tom="alerta"></i> Conta <b>2</b></button>
+        <button><i class="q" data-tom="erro"></i> Atenção <b>1</b></button>
+        <button><i class="q" data-tom="ok"></i> Com pronto <b>2</b></button>
+      </div>
+
+      <p class="area-titulo mt4">Salão <span class="t-micro">· 7 de 12 ocupadas</span></p>
+      <!-- Cartão: número + estado em palavra no topo; quem e há quanto tempo no meio; total e pendências no pé. -->
+      <div class="mapa">
+        <a class="mesa livre"><span class="mesa-num">1</span><span class="mesa-meta">4 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <a class="mesa" data-tom="info"><div class="mesa-topo"><span class="mesa-num">2</span><span class="mesa-estado">22 min</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 2 · Bianca</span><div class="mesa-pe"><span class="mesa-total">84,40</span></div></a>
+        <a class="mesa livre"><span class="mesa-num">3</span><span class="mesa-meta">4 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <!-- Pediu a conta: alerta. O tempo é desde que pediu, porque é a espera que irrita. -->
+        <a class="mesa" data-tom="alerta"><div class="mesa-topo"><span class="mesa-num">4</span><span class="mesa-estado">Conta · 3 min</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 3 · Tiago</span><div class="mesa-pe"><span class="mesa-total">212,30</span></div></a>
+        <a class="mesa" data-tom="info"><div class="mesa-topo"><span class="mesa-num">5</span><span class="mesa-estado">35 min</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 6 · Diego</span><div class="mesa-pe"><span class="mesa-total">246,10</span><span class="mesa-chips"><span class="mesa-chip" data-tom="ok"><i data-ico="chef-hat" data-tam="11"></i> 1</span></span></div></a>
+        <a class="mesa livre"><span class="mesa-num">6</span><span class="mesa-meta">2 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <a class="mesa" data-tom="info" aria-selected="true" href="pdv-conta.html"><div class="mesa-topo"><span class="mesa-num">7</span><span class="mesa-estado">49 min</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 4 · Diego</span><div class="mesa-pe"><span class="mesa-total">187,66</span><span class="mesa-chips"><span class="mesa-chip" data-tom="ok"><i data-ico="chef-hat" data-tam="11"></i> 1</span><span class="mesa-chip" data-tom="neutro"><i data-ico="send" data-tam="11"></i> 3</span></span></div></a>
+        <!-- Atenção: ocupada e sem lançamento há 25+ min. Ninguém passou lá. -->
+        <a class="mesa" data-tom="erro"><div class="mesa-topo"><span class="mesa-num">8</span><span class="mesa-estado">25 min parada</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 2 · Bianca</span><div class="mesa-pe"><span class="mesa-total">38,00</span></div></a>
+        <!-- Mesas juntas: a 9 é a conta, a 10 aponta para ela. -->
+        <a class="mesa" data-tom="info"><div class="mesa-topo"><span class="mesa-num">9<span style="font-size:.875rem;color:var(--muted-foreground)">+10</span></span><span class="mesa-estado">1h05</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 8 · Tiago</span><div class="mesa-pe"><span class="mesa-total">398,50</span></div></a>
+        <a class="mesa" style="opacity:.6;border-style:dotted"><span class="mesa-num" style="color:var(--muted-foreground)">10</span><span class="mesa-meta">junto à mesa 9</span></a>
+        <a class="mesa livre"><span class="mesa-num">11</span><span class="mesa-meta">4 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <a class="mesa" data-tom="info"><div class="mesa-topo"><span class="mesa-num">12</span><span class="mesa-estado">4 min</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 2 · Diego</span><div class="mesa-pe"><span class="mesa-total vazio">sem itens ainda</span></div></a>
+      </div>
+
+      <p class="area-titulo mt6">Varanda <span class="t-micro">· 2 de 6 ocupadas</span></p>
+      <div class="mapa">
+        <a class="mesa" data-tom="info"><div class="mesa-topo"><span class="mesa-num">20</span><span class="mesa-estado">58 min</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 4 · Bianca</span><div class="mesa-pe"><span class="mesa-total">156,70</span></div></a>
+        <a class="mesa livre"><span class="mesa-num">21</span><span class="mesa-meta">4 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <!-- Pré-conta impressa (closing): o cliente está conferindo. -->
+        <a class="mesa" data-tom="alerta"><div class="mesa-topo"><span class="mesa-num">22</span><span class="mesa-estado">Conta · 20:39</span></div><span class="mesa-meta"><i data-ico="users" data-tam="12"></i> 2 · Tiago</span><div class="mesa-pe"><span class="mesa-total">98,20</span></div></a>
+        <a class="mesa livre"><span class="mesa-num">23</span><span class="mesa-meta">2 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <a class="mesa livre"><span class="mesa-num">24</span><span class="mesa-meta">6 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+        <a class="mesa livre"><span class="mesa-num">25</span><span class="mesa-meta">6 lugares</span><span class="mesa-abrir"><i data-ico="plus" data-tam="13"></i> Abrir</span></a>
+      </div>
+    </main>
+
+    <aside class="pdv-painel">
+      <div class="pdv-rola">
+        <!-- Resumo da mesa selecionada: o caixa confere sem abrir a conta. -->
+        <div class="pdv-sec">
+          <div class="linha entre"><p class="t-titulo">Mesa 7</p><span class="selo" data-tom="info">Ocupada</span></div>
+          <p class="t-micro mt1">Diego · 4 pessoas · aberta às 19:58 (49 min)</p>
+          <div class="mt3">
+            <div class="tl"><span>Consumo</span><span class="v">170,60</span></div>
+            <div class="tl"><span>Serviço 10%</span><span class="v">17,06</span></div>
+            <div class="tl"><span>Já pago</span><span class="v" style="color:var(--ok)">−40,00</span></div>
+            <div class="tl grande"><span>Falta</span><span class="v">147,66</span></div>
+          </div>
+          <p class="t-micro mt2"><span class="prod-status" data-tom="ok"><span class="ponto"></span> Pizza Grande pronta há 4 min</span> · 1 em preparo · 3 itens a enviar</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.375rem" class="mt3">
+            <a class="btn btn-primario btn-xl" href="pdv-conta.html" style="grid-column:1/-1">Abrir conta <i data-ico="arrow-right" data-tam="16"></i></a>
+            <button class="btn btn-contorno btn-lg"><i data-ico="printer" data-tam="15"></i> Pré-conta</button>
+            <a class="btn btn-contorno btn-lg" href="../modals/pdv-fechamento.html"><i data-ico="banknote" data-tam="15"></i> Receber</a>
+          </div>
+        </div>
+
+        <!-- Fila do que precisa de ação, em ordem de urgência. Tocar leva à mesa. -->
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Precisa de alguém · 4</p>
+          <div class="alerta-l" data-tom="alerta"><span class="ic"><i data-ico="receipt" data-tam="15"></i></span><span class="cresce"><b>Mesa 4</b> pediu a conta<br /><span class="t-micro">há 3 min · Tiago</span></span><i data-ico="chevron-right" data-tam="15"></i></div>
+          <div class="alerta-l" data-tom="ok"><span class="ic"><i data-ico="chef-hat" data-tam="15"></i></span><span class="cresce"><b>Mesa 7</b> Pizza Grande pronta<br /><span class="t-micro">há 4 min no passe · Diego</span></span><i data-ico="chevron-right" data-tam="15"></i></div>
+          <div class="alerta-l" data-tom="ok"><span class="ic"><i data-ico="chef-hat" data-tam="15"></i></span><span class="cresce"><b>Mesa 5</b> Pizza Broto pronta<br /><span class="t-micro">há 1 min · Diego</span></span><i data-ico="chevron-right" data-tam="15"></i></div>
+          <div class="alerta-l" data-tom="erro"><span class="ic"><i data-ico="clock" data-tam="15"></i></span><span class="cresce"><b>Mesa 8</b> 25 min sem pedir<br /><span class="t-micro">Bianca</span></span><i data-ico="chevron-right" data-tam="15"></i></div>
+        </div>
+
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Agora</p>
+          <div class="kpis" style="grid-template-columns:1fr 1fr;gap:.5rem">
+            <div class="cartao kpi" style="padding:.625rem .75rem"><span class="kpi-rotulo">Mesas</span><span class="kpi-valor" style="font-size:1.25rem">10/18</span><span class="kpi-apoio">31 pessoas</span></div>
+            <div class="cartao kpi" style="padding:.625rem .75rem"><span class="kpi-rotulo">Em aberto</span><span class="kpi-valor" style="font-size:1.25rem">1.595,86</span><span class="kpi-apoio">9 mesas + 4 comandas</span></div>
+          </div>
+          <p class="pdv-sec-titulo mt4">Garçons</p>
+          <div class="gar"><span class="avatar">DI</span><span class="cresce">Diego</span><span class="t-micro">mesas 5, 7, 12</span></div>
+          <div class="gar"><span class="avatar">BI</span><span class="cresce">Bianca</span><span class="t-micro">mesas 2, 8, 20</span></div>
+          <div class="gar"><span class="avatar">TI</span><span class="cresce">Tiago</span><span class="t-micro">mesas 4, 9+10, 22</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Comandas (cartões numerados)</h2>
+  <p class="t-micro" style="max-width:52rem">Mesma tela, aba Comandas. Para bar e balcão sem mesa. Digitar o número do cartão abre a comanda, ou cria uma se o número estiver livre.</p>
+  <div class="cartao mt3"><div class="cartao-corpo">
+    <div class="linha g3"><div class="busca" style="width:18rem"><i data-ico="ticket" data-tam="15"></i><input class="entrada" style="padding-left:2rem;height:2.75rem" value="118" /></div><button class="btn btn-primario btn-lg">Abrir comanda 118</button><span class="t-micro">Cartões de 100 a 299 · 4 em uso</span></div>
+    <div class="comandas mt4">
+      <div class="comanda" data-tom="info"><b>101</b><span>54,20 · 32 min</span></div>
+      <div class="comanda" data-tom="alerta"><b>107</b><span>pediu conta</span></div>
+      <div class="comanda" data-tom="info"><b>115</b><span>88,00 · 1h10</span></div>
+      <div class="comanda" data-tom="info"><b>120</b><span>31,80 · 8 min</span></div>
+    </div>
+  </div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <h2>Diálogos do mapa</h2>
+  <div class="mk-grade">
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Abrir mesa 6</p><p class="t-micro">Salão · 2 lugares</p></div>
+      <div class="dialogo-corpo coluna g4">
+        <div class="campo"><span class="campo-rotulo">Pessoas</span>
+          <!-- Toque, não digitação: 1 a 8 cobre 95% dos casos. -->
+          <div class="linha g1 quebra"><button class="btn btn-contorno btn-lg" style="width:3rem">1</button><button class="btn btn-primario btn-lg" style="width:3rem">2</button><button class="btn btn-contorno btn-lg" style="width:3rem">3</button><button class="btn btn-contorno btn-lg" style="width:3rem">4</button><button class="btn btn-contorno btn-lg" style="width:3rem">5</button><button class="btn btn-contorno btn-lg" style="width:3rem">6</button><button class="btn btn-contorno btn-lg" style="width:3rem">+</button></div>
+        </div>
+        <div class="campo"><span class="campo-rotulo">Garçom</span>
+          <div class="linha g1"><button class="btn btn-primario btn-lg"><span class="avatar" style="width:1.5rem;height:1.5rem;font-size:.5625rem">DI</span> Diego</button><button class="btn btn-contorno btn-lg">Bianca</button><button class="btn btn-contorno btn-lg">Tiago</button></div>
+          <span class="campo-ajuda">Sugerido: quem atende a área com menos mesas agora.</span>
+        </div>
+        <label class="campo"><span class="campo-rotulo">Nome da mesa ou cliente <span class="t-micro">(opcional)</span></span><input class="entrada" placeholder="Ex.: Aniversário da Júlia, ou telefone para moedas" /></label>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Cancelar</button><button class="btn btn-primario btn-lg">Abrir e lançar</button></div>
+    </div>
+
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Juntar mesas</p><p class="t-micro">Toque nas mesas que vão virar uma conta só</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="linha g2"><span class="mesa" data-tom="info" style="min-height:4rem;width:5rem"><span class="mesa-num">9</span><span class="mesa-meta">398,50</span></span><i data-ico="plus" data-tam="18"></i><span class="mesa livre" aria-selected="true" style="min-height:4rem;width:5rem"><span class="mesa-num">10</span><span class="mesa-meta">livre</span></span></div>
+        <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">A conta fica na <b>mesa 9</b>. Se a 10 tivesse conta aberta, os itens e pagamentos dela iriam para a 9.</span></div></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Cancelar</button><button class="btn btn-primario btn-lg">Juntar 9 + 10</button></div>
+    </div>
+
+    <div class="coluna g3" style="width:24rem">
+      <p class="t-micro forte" style="margin:0">Estados</p>
+      <div class="aviso" data-tom="erro"><i data-ico="banknote" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa fechado</span><span class="aviso-texto">Dá para abrir mesa e lançar. “Receber” fica desabilitado com “Abra o caixa para receber”, e o chip do topo fica vermelho.</span><div class="mt2"><a class="btn btn-sm btn-contorno" href="caixa.html">Abrir caixa</a></div></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem internet</span><span class="aviso-texto">Lançamentos ficam numa fila neste terminal e vão quando a conexão voltar (contador no topo). Receber pagamento fica bloqueado até sincronizar.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="user" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Operador garçom</span><span class="aviso-texto">Mesmo mapa. “Receber” esmaece (“Só caixa recebe”), e as mesas de outros garçons podem ser lançadas, mas com aviso.</span></div></div>
+      <div class="cartao"><div class="vazio"><i data-ico="layout-grid" data-tam="24"></i><p class="t-corpo">Nenhuma mesa selecionada</p><p class="t-micro">Painel da direita sem seleção: toque numa mesa para ver o resumo e toque de novo para abrir a conta. Embaixo continuam “Precisa de alguém” e “Agora”.</p></div></div>
+      <div class="cartao"><div class="vazio"><i data-ico="layout-grid" data-tam="24"></i><p class="t-corpo">Nenhuma mesa cadastrada</p><p class="t-micro">Cadastre áreas e mesas, ou use só comandas.</p><a class="btn btn-sm btn-primario mt2" href="salao-config.html">Configurar salão</a></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:2rem 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tudo em <span class="mono">docs/regras.md §8</span> (proposta): mesas, comandas, conta como pedido <span class="mono">dine_in</span>, papel <span class="mono">waiter</span> e PIN. Nada disso existe no banco. Vai para as migrations 12 e 13, depois da aprovação.<br />
+      <strong>2.</strong> O mapa é uma grade (coluna/linha), sem desenho livre: mais fácil de manter e funciona em tablet. Sem posição cadastrada, a grade preenche a largura (cartões de ~10rem). Com posição, usa o número de colunas da área (revisado em 2026-10-28: cartão com estado em palavra, garçom pelo nome, total maior, pendências em chips no pé, filtro por estado no lugar da legenda).<br />
+      <strong>3.</strong> Alertas: “atenção” = conta aberta sem lançamento há <span class="mono">stores.idle_table_minutes</span> (padrão 25). “Pronto” vem do status de produção do item.<br />
+      <strong>4.</strong> Tempo real pelo canal de <span class="mono">orders</span>/<span class="mono">order_items</span> da loja, igual ao quadro de pedidos.<br />
+      <strong>5.</strong> A fila offline guarda só lançamentos (idempotentes por uuid do item). Pagamento nunca vai para fila.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Clientes" data-estado="revisao" data-rota="/clientes" data-app="painel" data-indice="../index.html" />
+<title>Arara · Clientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .medidas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .medidas div { border: 1px solid var(--border); border-radius: .625rem; padding: .5rem .625rem; }
+  .medidas b { display: block; font-size: 1.125rem; }
+  .compras { display: flex; gap: .5rem; overflow-x: auto; }
+  .compras figure { margin: 0; width: 4.5rem; flex: none; }
+  .compras figcaption { font-size: .625rem; color: var(--muted-foreground); margin-top: .25rem; line-height: 1.3; }
+  .compras .foto { width: 100%; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Clientes</h1>
+  <p class="t-apoio mt2">
+    O cadastro de clientes do Deliverus (a Pessoa de <span class="mono">@deliverus/geral</span>) com o que a vendedora de roupa guarda de cabeça:
+    <strong>o tamanho que ela veste</strong> em cada tipo de peça, as cores que ela prefere, o que já comprou e o que está esperando chegar.
+    É isso que permite mandar “chegou a calça que você queria, no seu 38” em vez de um disparo para todo mundo.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="clientes" data-area="vendas"></nav>
+  <main class="principal" style="display:grid;grid-template-columns:minmax(0,1fr) 30rem">
+    <div>
+      <div class="topo">
+        <h1 class="t-titulo">Clientes</h1>
+        <span class="t-micro">2.184 clientes · 612 compraram nos últimos 90 dias</span>
+        <span class="cresce"></span>
+        <button class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="14"></i> Campanha</button>
+        <button class="btn btn-primario"><i data-ico="plus" data-tam="15"></i> Cliente</button>
+      </div>
+      <div class="conteudo coluna g3">
+        <div class="linha g2 quebra">
+          <div class="busca" style="width:16rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Nome, telefone ou CPF" /></div>
+          <div class="segmentado"><button aria-pressed="true">Todas</button><button>Melhores · 80</button><button>Sumidas 120+ dias</button><button>Aniversário no mês · 41</button><button>Crediário atrasado · 7</button></div>
+        </div>
+        <section class="cartao" style="overflow:hidden">
+          <table class="tabela">
+            <thead><tr><th>Cliente</th><th>Veste</th><th class="num">Última compra</th><th class="num">Gasto 12 meses</th><th>Situação</th></tr></thead>
+            <tbody>
+              <tr class="clicavel" style="background:color-mix(in oklch,var(--primary) 6%,transparent)"><td><b>Ana Luiza Prado</b><br /><span class="t-micro">(31) 98812-4471</span></td><td class="t-micro">M · 38 · 37</td><td class="num">há 2 dias</td><td class="num">4.812,30</td><td><span class="selo" data-tom="moeda">★ Top 10</span></td></tr>
+              <tr class="clicavel"><td><b>Juliana Ribeiro de Castro Albuquerque</b><br /><span class="t-micro">(31) 99702-1180</span></td><td class="t-micro">P · 36 · 36</td><td class="num">há 3 dias</td><td class="num">3.290,00</td><td><span class="selo" data-tom="alerta">Mala vence hoje</span></td></tr>
+              <tr class="clicavel"><td><b>Patrícia Souza</b><br /><span class="t-micro">(31) 98455-0932</span></td><td class="t-micro">G · 42 · 38</td><td class="num">há 41 dias</td><td class="num">1.874,60</td><td><span class="selo" data-tom="erro">2 parcelas atrasadas</span></td></tr>
+              <tr class="clicavel"><td><b>Fernanda Moreira</b><br /><span class="t-micro">(31) 99120-7764</span></td><td class="t-micro">M · 40 · —</td><td class="num">há 14 dias</td><td class="num">1.102,40</td><td></td></tr>
+              <tr class="clicavel"><td><b>Renata Lopes</b><br /><span class="t-micro">(31) 98007-3318</span></td><td class="t-micro sutil">não informado</td><td class="num">há 128 dias</td><td class="num">389,80</td><td><span class="selo" data-tom="neutro">Sumida</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </div>
+
+    <aside class="gaveta" style="width:auto;box-shadow:none">
+      <div class="gaveta-cab">
+        <div class="linha g3">
+          <span class="avatar" style="width:2.75rem;height:2.75rem;font-size:.875rem">AL</span>
+          <div class="cresce"><p class="t-sub">Ana Luiza Prado</p><p class="t-micro">Cliente desde mar/2023 · atende com Bianca · aniversário 14/12</p></div>
+          <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="14"></i></button>
+        </div>
+        <div class="linha g2 mt3">
+          <a class="btn btn-sm btn-contorno cresce" href="atendimento.html"><i data-ico="message-circle" data-tam="13"></i> WhatsApp</a>
+          <a class="btn btn-sm btn-contorno cresce" href="pdv.html"><i data-ico="scan-barcode" data-tam="13"></i> Nova venda</a>
+          <a class="btn btn-sm btn-contorno cresce" href="condicional.html"><i data-ico="briefcase" data-tam="13"></i> Mala</a>
+        </div>
+      </div>
+      <div class="gaveta-corpo">
+        <div>
+          <p class="secao-titulo">Veste</p>
+          <div class="medidas">
+            <div><span class="t-micro">Blusa</span><b>M</b></div>
+            <div><span class="t-micro">Calça</span><b>38</b></div>
+            <div><span class="t-micro">Vestido</span><b>M</b></div>
+            <div><span class="t-micro">Calçado</span><b>37</b></div>
+          </div>
+          <p class="t-micro mt2">Gosta de: <span class="amostra" style="--amostra:#D9C7A7;width:.75rem;height:.75rem"></span> neutros, <span class="amostra" style="--amostra:#6B6B3A;width:.75rem;height:.75rem"></span> oliva · linho e alfaiataria · não usa tomara que caia</p>
+        </div>
+        <div>
+          <p class="secao-titulo">Saldo com a loja</p>
+          <div class="linha g2 quebra">
+            <span class="selo" data-tom="moeda"><i data-ico="coins" data-tam="12"></i> Cashback 18,40</span>
+            <span class="selo" data-tom="info"><i data-ico="ticket" data-tam="12"></i> Vale-troca 79,90 · até 12/02</span>
+            <span class="selo" data-tom="ok"><i data-ico="book-open" data-tam="12"></i> Crediário em dia · 260,00 em aberto</span>
+          </div>
+        </div>
+        <div>
+          <p class="secao-titulo">Esperando chegar · avisa no WhatsApp</p>
+          <!-- Lista de espera por VARIANTE: entrou estoque daquele tamanho e cor, o aviso sai sozinho. -->
+          <div class="linha g2"><span class="foto mini" style="--amostra:#A8672F"></span><div class="cresce"><p class="forte">Calça Wide Leg Alfaiataria</p><span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 38</span></div><span class="selo" data-tom="ok">Chegou hoje · avisada</span></div>
+        </div>
+        <div>
+          <p class="secao-titulo">Comprou · 23 peças em 12 meses</p>
+          <div class="compras">
+            <figure><span class="foto" style="--amostra:#1F1D1C"></span><figcaption>Calça Wide Leg · Preto 38<br />28/11</figcaption></figure>
+            <figure><span class="foto" style="--amostra:#F2EDE3"></span><figcaption>Blusa Tricô · Off-white M<br />28/11</figcaption></figure>
+            <figure><span class="foto" style="--amostra:#A8672F"></span><figcaption>Rasteira · Caramelo 37<br />28/11</figcaption></figure>
+            <figure><span class="foto" style="--amostra:#6B6B3A"></span><figcaption>Saia Plissada · Oliva M<br />02/10</figcaption></figure>
+            <figure><span class="foto" style="--amostra:#D9C7A7"></span><figcaption>Camisa Linho · Areia M<br />02/10</figcaption></figure>
+          </div>
+        </div>
+        <dl class="par">
+          <dt>Ticket médio</dt><dd class="mono">418,40</dd>
+          <dt>Frequência</dt><dd>a cada 38 dias</dd>
+          <dt>Canal</dt><dd>Loja física 70% · WhatsApp 30%</dd>
+          <dt>Trocas</dt><dd>2 no ano (tamanho)</dd>
+        </dl>
+      </div>
+    </aside>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>“Veste” é preenchido sozinho pelo que ela mais compra (moda por tipo de peça) e a vendedora pode corrigir. Tipo de peça vem da categoria.</li>
+      <li>“Melhores” = top 80 por gasto em 12 meses; “Sumidas” = sem compra há 120 dias. Mesmo motor de segmentos da fidelidade do Deliverus.</li>
+      <li>Campanha no WhatsApp respeita o ritmo anti-ban do gateway (§10.0) e só vai para quem aceitou receber novidades (LGPD).</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

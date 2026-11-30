@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Peso no cardápio · cliente" data-estado="construido" data-rota="/:slug?produto=:id · /:slug/sacola · /:slug/pedido/:id" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Peso no cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .heroi-prod { height: 13rem; }
+  .corpo-prod { position: relative; margin-top: -1.5rem; background: var(--vt-sup); border-radius: 1.5rem 1.5rem 0 0; padding: 1.25rem 1.25rem 1rem; }
+  .corpo-prod h1 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; margin: 0; }
+  .corpo-prod p { color: var(--muted-foreground); font-size: .875rem; line-height: 1.5; margin: .5rem 0 0; }
+  .ctx { width: 390px; }
+  /* Escolher o peso: atalhos em pílula + passo. O número grande é o que vai para a sacola. */
+  .peso-box { padding: 0 1.25rem 1rem; }
+  .atalhos-peso { display: flex; gap: .5rem; flex-wrap: wrap; margin: .75rem 0; }
+  .atalhos-peso button { border: 1.5px solid var(--border); background: var(--vt-sup); border-radius: 99px; padding: .5rem .875rem; font: inherit; font-weight: 700; font-size: .875rem; }
+  .atalhos-peso button[aria-pressed="true"] { border-color: var(--loja); color: var(--loja); background: color-mix(in oklch, var(--loja) 8%, var(--vt-sup)); }
+  .passo-peso { display: grid; grid-template-columns: 3.25rem 1fr 3.25rem; align-items: center; border: 1.5px solid var(--border); border-radius: 1rem; overflow: hidden; }
+  .passo-peso button { height: 3.25rem; border: 0; background: var(--muted); font: inherit; font-size: 1.25rem; font-weight: 800; }
+  .passo-peso output { text-align: center; font-family: var(--fonte-mono); font-weight: 700; font-size: 1.5rem; }
+  .aprox { display: flex; justify-content: space-between; align-items: baseline; margin-top: .75rem; font-size: .875rem; color: var(--muted-foreground); }
+  .aprox b { font-family: var(--fonte-mono); font-size: 1.25rem; color: var(--foreground); }
+  .nota-peso { display: flex; gap: .5rem; align-items: flex-start; font-size: .75rem; color: var(--muted-foreground); background: var(--muted); border-radius: .75rem; padding: .625rem .75rem; margin-top: .75rem; line-height: 1.45; }
+  .kg-sel { font-family: var(--fonte-mono); font-size: .75rem; color: var(--muted-foreground); }
+  .mini { border-radius: 1rem; background: var(--vt-sup); border: 1px solid var(--border); padding: 1.25rem; }
+  .mini h3 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.02em; margin: .5rem 0 0; }
+  .mini .icone { width: 2.75rem; height: 2.75rem; border-radius: .875rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); }
+  .pesado { border: 1.5px solid var(--ok); background: color-mix(in oklch, var(--ok) 6%, var(--vt-sup)); border-radius: 1rem; padding: .875rem 1rem; }
+  .pesado .l2 { display: flex; justify-content: space-between; font-size: .8125rem; padding: .25rem 0; }
+  .pesado s { color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · regras §19.8</p>
+  <h1 class="t-display mt2">Peso no cardápio · cliente</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    O cliente do açougue ou do empório pede <strong>“1 kg de picanha”</strong> pelo cardápio (ou pela mesa, no QR). O valor é
+    <strong>aproximado</strong> até a loja pesar; depois da pesagem o pedido mostra o peso e o valor reais. A loja nunca cobra
+    mais que o pedido + a tolerância dela (10% por padrão). O outro lado está em <a href="peso-acerto.html">peso-acerto.html</a>.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>1 · Escolher o peso</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#9F1239;--loja-foreground:#fff"><div class="mk-tela vt" style="background:var(--vt-sup)">
+        <div class="heroi-prod ft">
+          <img src="https://images.unsplash.com/photo-1603048297172-c92544798d5a?w=800&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" />
+          <i data-ico="utensils" data-tam="40"></i>
+          <button class="bt-flut" style="position:absolute;top:.875rem;left:1rem" title="Fechar"><i data-ico="x" data-tam="18"></i></button>
+        </div>
+        <div class="corpo-prod">
+          <h1>Picanha bovina maturada</h1>
+          <p>Peça inteira ou em bifes, cortada na hora. Diga o corte na observação.</p>
+          <div class="linha g2 mt2"><span class="v-preco">R$ 69,90</span><span class="t-micro">/kg</span></div>
+        </div>
+        <div class="peso-box">
+          <!-- Atalhos: os pesos que mais saem. Só aparecem os que respeitam o mínimo e o passo do produto. -->
+          <div class="atalhos-peso"><button>500 g</button><button aria-pressed="true">1 kg</button><button>1,5 kg</button><button>2 kg</button></div>
+          <div class="passo-peso"><button title="−100 g">−</button><output>1,000 kg</output><button title="+100 g">+</button></div>
+          <div class="aprox"><span>1,000 kg × R$ 69,90</span><span>aprox. <b>R$ 69,90</b></span></div>
+          <!-- O "aprox." precisa do porquê na mesma tela: é aqui que a pessoa decide. -->
+          <div class="nota-peso"><i data-ico="scale" data-tam="16"></i><span>A loja pesa na hora de separar. O valor final pode mudar um pouco e <b>nunca passa de R$ 76,89</b> (10% a mais).</span></div>
+        </div>
+        <section class="grupo2" style="padding-bottom:1.25rem">
+          <label class="campo2"><span>Alguma observação?</span><textarea rows="2" placeholder="Ex.: em bifes de 2 cm">Em bifes de 2 cm, sem a capa</textarea></label>
+        </section>
+        <div class="acao-fixa">
+          <!-- Sem stepper de quantidade: o peso é a quantidade. -->
+          <button class="cta" style="flex:1"><span>Adicionar</span><span class="t">aprox. R$ 69,90</span></button>
+        </div>
+      </div></div>
+      <p class="mk-legenda">Passo de 100 g a partir de 300 g (configurado no produto). 1,000 kg × 69,90 = R$ 69,90; teto 1,100 kg = R$ 76,89.</p>
+    </div>
+
+    <div class="coluna g4 ctx" style="--loja:#9F1239;--loja-foreground:#fff">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">No cardápio · preço por quilo</p>
+        <div class="vt" style="border-radius:1rem;border:1px solid var(--border);background:var(--vt-sup);padding:.875rem 1rem">
+          <p class="forte" style="margin:0">Picanha bovina maturada</p>
+          <p class="t-micro mt1">Peça inteira ou em bifes, cortada na hora.</p>
+          <p class="mt2" style="margin-bottom:0"><span class="v-preco">R$ 69,90</span> <span class="t-micro">/kg · escolha o peso</span></p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">No mínimo · botão “−” desligado com o motivo</p>
+        <div class="vt" style="border-radius:1rem;border:1px solid var(--border);background:var(--vt-sup);padding:1rem">
+          <div class="passo-peso"><button disabled title="Mínimo 300 g" style="opacity:.4">−</button><output>0,300 kg</output><button>+</button></div>
+          <p class="t-micro mt2" style="margin-bottom:0">Mínimo de 300 g para este corte.</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Na mesa pelo QR · mesmo seletor</p>
+        <div class="vt" style="border-radius:1rem;border:1px solid var(--border);background:var(--vt-sup);padding:1rem">
+          <p class="t-micro" style="margin:0">Linguiça artesanal na brasa · <b>R$ 32,90/kg</b>. O garçom pesa antes da conta; na conta ao vivo o item aparece como <b>“aprox. 0,500 kg · a pesar”</b> até lá.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>2 · Sacola e checkout</h2>
+  <div class="mk-grade">
+    <div class="ctx vt" style="--loja:#9F1239;--loja-foreground:#fff;border-radius:1rem;border:1px solid var(--border);background:var(--vt-sup);padding:1rem 1.25rem">
+      <!-- Linha por peso: o peso pedido embaixo do nome, "aprox." no valor. Tocar abre o seletor de novo. -->
+      <div class="linha-sacola"><div class="cresce"><p class="forte" style="margin:0">Picanha bovina maturada</p><p class="kg-sel" style="margin:0">aprox. 1,000 kg · R$ 69,90/kg</p><p class="t-micro" style="margin:0">“Em bifes de 2 cm, sem a capa”</p></div><span class="mono">≈ 69,90</span></div>
+      <div class="linha-sacola"><div class="cresce"><p class="forte" style="margin:0">Linguiça toscana</p><p class="kg-sel" style="margin:0">aprox. 0,500 kg · R$ 32,90/kg</p></div><span class="mono">≈ 16,45</span></div>
+      <div class="linha-sacola"><div class="cresce"><p class="forte" style="margin:0">2× Cerveja Original 600 ml</p></div><span class="mono">16,00</span></div>
+      <div class="cartao2 resumo2 mt3">
+        <div class="l"><span>Subtotal aproximado</span><span>102,35</span></div>
+        <div class="l"><span>Entrega</span><span>7,00</span></div>
+        <div class="total"><span>Total aproximado</span><span>R$ 109,35</span></div>
+        <p class="t-micro mt2" style="margin-bottom:0">Picanha e linguiça são pesadas na loja. O total pode baixar, se vier mais leve, e fica no máximo em <b>R$ 117,98</b>. Pagamento na entrega.</p>
+      </div>
+    </div>
+    <div class="coluna g3 ctx">
+      <div class="aviso2" data-tom="alerta"><i data-ico="banknote" data-tam="18"></i><div><b>Troco</b><p>Troco para R$ 150,00: o entregador leva o troco do valor pesado (sai na via dele).</p></div></div>
+      <div class="aviso2" data-tom="info"><i data-ico="scale" data-tam="18"></i><div><b>Por que “aproximado”?</b><p>Carne e frios são cortados na hora. A loja nunca cobra mais que 10% acima do que você pediu.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>3 · Acompanhar · depois de pesado</h2>
+  <div class="mk-grade">
+    <div class="ctx" style="--loja:#9F1239;--loja-foreground:#fff">
+      <div class="mini" data-tom="roxo"><span class="icone"><i data-ico="scale" data-tam="20"></i></span><h3>Separando e pesando</h3><p class="t-micro mt1">O total pode mudar um pouco depois da pesagem.</p></div>
+      <!-- Pesado: o antes riscado e o real em verde. É o momento em que o cliente confere. -->
+      <div class="pesado mt3">
+        <p class="forte" style="margin:0 0 .25rem"><i data-ico="circle-check" data-tam="14"></i> Pesado às 19:42</p>
+        <div class="l2"><span>Picanha · <b>1,084 kg</b></span><span><s>69,90</s> <b>75,77</b></span></div>
+        <div class="l2"><span>Linguiça · <b>0,612 kg</b> <small class="t-micro">(cobrado 0,550, o teto)</small></span><span><s>16,45</s> <b>18,09</b></span></div>
+        <div class="l2" style="border-top:1px solid var(--border);margin-top:.25rem;padding-top:.5rem"><span class="forte">Total</span><span><s>109,35</s> <b>R$ 116,86</b></span></div>
+        <p class="t-micro" style="margin:.25rem 0 0">Troco para R$ 150,00: R$ 33,14.</p>
+      </div>
+    </div>
+    <div class="coluna g3 ctx">
+      <div class="mini" data-tom="ok"><span class="icone"><i data-ico="scale" data-tam="20"></i></span><h3>Veio mais leve</h3><p class="t-micro mt1">Picanha 0,962 kg: R$ 67,24 (era aprox. R$ 69,90). O total baixou para R$ 106,69.</p></div>
+      <div class="aviso2" data-tom="info"><i data-ico="message-circle" data-tam="18"></i><div><b>WhatsApp (suplemento)</b><p>“Seu pedido #1088 saiu para entrega. Depois da pesagem, o total ficou R$ 116,86.”</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> <span class="mono">get_menu</span> passa a trazer produto por quilo com <span class="mono">sell_online</span>: <span class="mono">sold_by</span>, <span class="mono">weight_step_g</span>, <span class="mono">weight_min_g</span>. A sacola guarda <span class="mono">weight_g</span> pedido; <span class="mono">place_order</span>/<span class="mono">place_qr_order</span> aceitam o peso só desses produtos e gravam <span class="mono">requested_weight_g</span>, <span class="mono">weight_source = 'estimated'</span>.<br />
+      <strong>2.</strong> Teto = <span class="mono">floor(preço/kg × min(pesado, pedido × (1 + tolerância)) / 1000)</span>. A faixa “no máximo” do checkout soma os tetos dos itens por peso.<br />
+      <strong>3.</strong> Atalhos: 250 g, 500 g, 1 kg, 1,5 kg e 2 kg, filtrados pelo mínimo e pelo passo; o último escolhido fica marcado.<br />
+      <strong>4.</strong> Sem pagamento online na v1, o acerto é só no valor cobrado na entrega ou retirada. Quando entrar Pix pelo app, o pedido pré-autoriza o teto.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

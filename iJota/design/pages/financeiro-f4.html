@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · F4: conciliar maquininha, plataformas e banco" data-estado="construido" data-rota="/financeiro/conciliar" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Financeiro · F4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .sel { position: relative; } .sel .entrada { padding-right: 2rem; }
+  .sel::after { content: "▾"; position: absolute; right: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .75rem; }
+  /* Do financeiro-receber.html (aprovado em 09/11): resumo da conciliação e o par extrato × sistema. */
+  .resumo-conc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .625rem; }
+  .resumo-conc button { text-align: left; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--card); padding: .625rem .75rem; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: .125rem; }
+  .resumo-conc button[aria-pressed="true"] { border-color: var(--tom); background: var(--tom-muted); }
+  .resumo-conc b { font-family: var(--fonte-mono); font-size: 1.125rem; }
+  .resumo-conc span { font-size: .6875rem; color: var(--muted-foreground); font-weight: 600; }
+  .banco { display: grid; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); gap: .5rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .banco:first-child { border-top: 0; }
+  .banco .box { border: 1px solid var(--border); border-radius: .625rem; padding: .5rem .625rem; background: var(--card); }
+  .banco .box.sug { border-style: dashed; border-color: var(--ok); background: color-mix(in oklch, var(--ok) 5%, var(--card)); }
+  .banco .box.vazio { border-style: dashed; color: var(--muted-foreground); }
+  .banco small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .banco .seta { justify-self: center; display: flex; }
+  /* Importar: área de soltar o arquivo e o mapa de colunas quando o leitor não reconhece. */
+  .soltar { min-width: 0; border: 2px dashed var(--border); border-radius: var(--radius); padding: 1.25rem; display: flex; gap: 1rem; align-items: center; background: var(--card); }
+  .soltar .ic { width: 2.75rem; height: 2.75rem; border-radius: .75rem; display: grid; place-items: center; background: var(--muted); flex: none; }
+  .mapa { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem; }
+  .regra { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .8fr) 5rem 2rem; gap: .75rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .regra:first-child { border-top: 0; }
+  .regra small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .cartao-corpo.coluna { display: flex; flex-direction: column; align-items: stretch; } .cartao-corpo.coluna > * { min-width: 0; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · apps/gestao · regras §20.6 · plano F4</p>
+  <h1 class="t-display mt2">Financeiro · F4: conciliações</h1>
+  <p class="t-apoio mt2" style="max-width:66rem">
+    Atualiza as conciliações de <a href="financeiro-receber.html">financeiro-receber.html</a> (aprovado em 09/11) aos padrões da Gestão e ao que o Deliverus
+    já grava: os <strong>recebíveis por forma e por ciclo da plataforma</strong> (F2) e as <strong>contas pagas e recebidas</strong> (F1–F3). Uma tela só,
+    <b>Conciliar</b>, com três abas. Tudo entra por arquivo (CSV/OFX); API de banco e de adquirente ficam para quando houver fornecedor.
+  </p>
+</div>
+
+<!-- ======================= Maquininha ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · Maquininha (venda a venda)</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Conciliar</h1><span class="cresce"></span>
+      <div class="segmentado"><button aria-pressed="true">Maquininha</button><button>Plataformas</button><button>Banco</button></div>
+      <button class="btn btn-sm btn-primario"><i data-ico="upload" data-tam="14"></i> Importar extrato</button></div>
+    <div class="conteudo coluna g4">
+      <div class="linha g3 quebra">
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:15rem" value="Stone · 3 importações" /></div>
+        <input class="entrada" type="month" style="width:auto;height:2.25rem" value="2026-10" />
+        <span class="t-micro">extrato de vendas de outubro · importado hoje 09:12 por João · 422 linhas · leitor <b>Stone (CSV do portal)</b></span>
+      </div>
+      <div class="resumo-conc">
+        <button data-tom="ok"><b>412</b><span>conciliadas</span></button>
+        <button data-tom="alerta" aria-pressed="true"><b>4</b><span>taxa acima da combinada</span></button>
+        <button data-tom="alerta"><b>3</b><span>venda sem extrato</span></button>
+        <button data-tom="info"><b>2</b><span>extrato sem venda</span></button>
+        <button data-tom="erro"><b>1</b><span>estorno ou chargeback</span></button>
+      </div>
+      <div class="cartao" style="overflow-x:auto">
+        <table class="tab-fin">
+          <thead><tr><th><input type="checkbox" /></th><th>Venda no Deliverus</th><th>Extrato da Stone</th><th class="num">Valor</th><th class="num">Taxa combinada</th><th class="num">Taxa cobrada</th><th class="num">Diferença</th><th></th></tr></thead>
+          <tbody>
+            <tr class="alerta"><td><input type="checkbox" checked /></td><td>#1032 · Salão · 18/10 21:14<small>Crédito (forma do PDV)</small></td><td>18/10 21:14 · crédito Master<small>NSU 004812</small></td><td class="num">186,00</td><td class="num">3,10% · 5,77</td><td class="num neg">3,49% · 6,49</td><td class="num neg">−0,72</td><td><button class="btn btn-sm btn-contorno">Aceitar</button></td></tr>
+            <tr class="alerta"><td><input type="checkbox" checked /></td><td>#1047 · Balcão · 19/10 20:02<small>Crédito</small></td><td>19/10 20:03 · crédito Master<small>NSU 005119</small></td><td class="num">94,50</td><td class="num">3,10% · 2,93</td><td class="num neg">3,49% · 3,30</td><td class="num neg">−0,37</td><td><button class="btn btn-sm btn-contorno">Aceitar</button></td></tr>
+            <tr><td></td><td>#1102 · Delivery · 24/10 20:40<small>Crédito · pago na entrega</small></td><td class="t-micro">—</td><td class="num">72,00</td><td class="num">3,10%</td><td class="num">—</td><td class="num">—</td><td><div class="sel"><select class="entrada" style="height:1.875rem;font-size:.75rem"><option>Sem extrato…</option><option>Foi em outra maquininha</option><option>Foi em dinheiro</option><option>Ignorar</option></select></div></td></tr>
+            <tr><td></td><td class="t-micro">—</td><td>27/10 13:05 · débito Elo<small>NSU 006230</small></td><td class="num">38,00</td><td class="num">—</td><td class="num">2,10%</td><td class="num">—</td><td><button class="btn btn-sm btn-contorno">Lançar receita avulsa</button></td></tr>
+            <tr class="erro"><td></td><td>#0988 · Delivery · 12/10<small>Crédito</small></td><td>Chargeback · 28/10<small>contestado pelo portador</small></td><td class="num neg">−142,00</td><td class="num">—</td><td class="num">—</td><td class="num neg">−142,00</td><td><button class="btn btn-sm btn-contorno">Lançar estorno</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pag"><span>1–5 de 10</span><span class="cresce"></span><button aria-current="true">1</button><button>2</button></div>
+      </div>
+      <div class="linha g3 quebra">
+        <span class="t-micro cresce">2 selecionadas · aceitar lança −1,09 em <b>Despesas variáveis › Taxas de cartão e Pix</b> e o recebível passa a esperar o que o extrato diz.</span>
+        <button class="btn btn-sm btn-primario">Aceitar selecionadas</button>
+      </div>
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">A Stone está cobrando 3,49% no crédito, e a forma “Crédito” está com 3,10%</span><span class="aviso-texto">Em outubro, R$ 12,64 a mais em 4 vendas. Se o contrato mudou, atualize a taxa em Cadastros › Recebimento: os recebíveis ainda não recebidos são recalculados.</span></div><button class="btn btn-sm btn-contorno">Atualizar taxa</button></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Importar ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>2 · Importar (gaveta)</h2>
+<p class="t-micro" style="max-width:60rem">O mesmo importador nas três abas. Reconhece o arquivo pelo cabeçalho; quando não reconhece, pede as colunas uma vez e guarda o mapa para o próximo arquivo igual.</p>
+<div class="g2i mt3">
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Importar extrato da maquininha</p></div>
+    <div class="cartao-corpo coluna g3" style="padding-top:0">
+      <div class="soltar"><span class="ic"><i data-ico="upload" data-tam="20"></i></span><div><b>Solte o arquivo aqui ou escolha</b><small class="t-micro" style="display:block">CSV ou Excel do portal: Stone, Cielo, Rede, PagBank, GetNet, Mercado Pago</small></div></div>
+      <div class="aviso" data-tom="info"><div class="aviso-corpo"><span class="aviso-titulo">vendas-2026-10.csv · Stone reconhecida</span><span class="aviso-texto">422 linhas de 01 a 31/10 · 16 já importadas antes (ignoradas pela chave da transação)</span></div></div>
+      <div class="linha g2"><span class="cresce"></span><button class="btn btn-sm btn-contorno">Cancelar</button><button class="btn btn-sm btn-primario">Importar e conciliar</button></div>
+    </div></div>
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Não reconheci este arquivo</p><span class="t-micro">diga o que é cada coluna</span></div>
+    <div class="cartao-corpo coluna g3" style="padding-top:0">
+      <div class="mapa">
+        <label class="campo"><span class="campo-rotulo">Data e hora</span><div class="sel"><select class="entrada"><option>Coluna A · “Data venda”</option></select></div></label>
+        <label class="campo"><span class="campo-rotulo">Valor bruto</span><div class="sel"><select class="entrada"><option>Coluna D · “Valor”</option></select></div></label>
+        <label class="campo"><span class="campo-rotulo">Taxa</span><div class="sel"><select class="entrada"><option>Coluna F · “MDR”</option></select></div></label>
+        <label class="campo"><span class="campo-rotulo">Modalidade</span><div class="sel"><select class="entrada"><option>Coluna B · “Produto”</option></select></div></label>
+        <label class="campo"><span class="campo-rotulo">Identificador</span><div class="sel"><select class="entrada"><option>Coluna H · “NSU”</option></select></div></label>
+      </div>
+      <p class="t-micro" style="margin:0">Prévia: 18/10 21:14 · crédito · 186,00 · taxa 6,49 · NSU 004812</p>
+      <div class="linha g2"><span class="cresce"></span><button class="btn btn-sm btn-primario">Guardar o mapa e importar</button></div>
+    </div></div>
+</div>
+</div>
+
+<!-- ======================= Plataformas ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · Plataformas (pedido a pedido)</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Conciliar</h1><span class="cresce"></span>
+      <div class="segmentado"><button>Maquininha</button><button aria-pressed="true">Plataformas</button><button>Banco</button></div>
+      <button class="btn btn-sm btn-primario"><i data-ico="upload" data-tam="14"></i> Importar relatório</button></div>
+    <div class="conteudo coluna g4">
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Ciclo</th><th>Plataforma</th><th class="num">Previsto</th><th class="num">Caiu</th><th class="num">Diferença</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr class="clicavel alerta"><td><b>27/10–02/11</b><small>repasse de 05/11</small></td><td>iFood</td><td class="num">5.139,20</td><td class="num">4.952,80</td><td class="num neg">−186,40</td><td><span class="st" data-tom="alerta">para aceitar</span></td></tr>
+            <tr class="clicavel"><td>20–26/10<small>repasse de 29/10</small></td><td>iFood</td><td class="num">4.880,10</td><td class="num">4.880,10</td><td class="num">0,00</td><td><span class="st" data-tom="ok">conciliado</span></td></tr>
+            <tr class="clicavel"><td>27/10–02/11<small>repasse de 05/11</small></td><td>99Food</td><td class="num">412,30</td><td class="num">—</td><td class="num">—</td><td><span class="st" data-tom="neutro">sem relatório</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">iFood · ciclo 27/10–02/11</p><span class="t-micro">116 pedidos no relatório · 115 casados pelo número do pedido · 1 sem pedido no Deliverus</span></div>
+        <table class="tab-fin">
+          <thead><tr><th>Pedido</th><th>O que aconteceu</th><th class="num">Vendido</th><th class="num">Previsto</th><th class="num">Repassado</th><th class="num">Diferença</th><th>Vai para</th></tr></thead>
+          <tbody>
+            <tr class="alerta"><td>iFood 7741 · #1118<small>28/10 20:31</small></td><td>Cancelado pelo cliente depois de pronto · cobrado da loja</td><td class="num">68,90</td><td class="num">50,85</td><td class="num neg">−12,40</td><td class="num neg">−63,25</td><td class="t-micro">Deduções › Estornos e cancelamentos</td></tr>
+            <tr class="alerta"><td>iFood 7802 · #1124<small>29/10 21:05</small></td><td>Cancelado · item faltando (loja)</td><td class="num">54,00</td><td class="num">39,85</td><td class="num">0,00</td><td class="num neg">−39,85</td><td class="t-micro">Deduções › Estornos e cancelamentos</td></tr>
+            <tr class="alerta"><td>14 pedidos<small>30/10 a 01/11</small></td><td>Promoção “Pizza em dobro” custeada pela loja</td><td class="num">812,00</td><td class="num">599,26</td><td class="num">515,96</td><td class="num neg">−83,30</td><td class="t-micro">Despesas variáveis › Marketing e anúncios</td></tr>
+            <tr><td>101 pedidos</td><td>Conferem com o previsto</td><td class="num">6.105,10</td><td class="num">4.449,24</td><td class="num">4.449,24</td><td class="num">0,00</td><td></td></tr>
+            <tr class="total"><td colspan="2">Total do ciclo</td><td class="num">7.040,00</td><td class="num">5.139,20</td><td class="num">4.952,80</td><td class="num neg">−186,40</td><td></td></tr>
+          </tbody>
+        </table>
+        <div class="linha g2" style="padding:.75rem 1rem"><span class="t-micro cresce">Aceitar lança as diferenças nas categorias e o recebível do ciclo passa a esperar 4.952,80. A comissão a mais que o combinado vira aviso para atualizar a plataforma.</span><button class="btn btn-sm btn-contorno">Exportar para contestar</button><button class="btn btn-sm btn-primario">Aceitar e conciliar</button></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Banco ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>4 · Banco (OFX ou CSV)</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Conciliar</h1><span class="cresce"></span>
+      <div class="segmentado"><button>Maquininha</button><button>Plataformas</button><button aria-pressed="true">Banco</button></div>
+      <button class="btn btn-sm btn-primario"><i data-ico="upload" data-tam="14"></i> Importar extrato</button></div>
+    <div class="conteudo coluna g4">
+      <div class="linha g3 quebra">
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:13rem" value="2 · Inter" /></div>
+        <span class="t-micro">extrato de 01 a 09/11 · 43 movimentos · <b>31 casados sozinhos</b> · 12 para você</span>
+        <span class="cresce"></span>
+        <span class="selo" data-tom="ok"><i data-ico="circle-check" data-tam="12"></i> saldo do banco 12.315,40 = sistema 12.315,40</span>
+      </div>
+      <div class="resumo-conc" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <button data-tom="info" aria-pressed="true"><b>12</b><span>para você</span></button>
+        <button data-tom="ok"><b>4</b><span>sugestões para confirmar</span></button>
+        <button data-tom="alerta"><b>8</b><span>sem par · classificar</span></button>
+        <button data-tom="neutro"><b>31</b><span>conciliados</span></button>
+      </div>
+      <section class="cartao"><div class="cartao-corpo">
+        <div class="banco"><div class="box"><b>08/11 · PIX REC STONE INSTITUICAO</b><small>crédito · + 1.402,10</small></div><span class="seta" style="color:var(--ok)"><i data-ico="arrow-right" data-tam="16"></i></span><div class="box sug"><b>Débito de 07/11 · Stone</b><small>recebível previsto 1.402,10 · mesmo valor e dia</small><div class="linha g2 mt1"><button class="btn btn-sm btn-primario">Confirmar recebido</button><button class="btn btn-sm btn-fantasma">Outro</button></div></div></div>
+        <div class="banco"><div class="box"><b>06/11 · PAG BOLETO VIVO</b><small>débito · − 129,90</small></div><span class="seta" style="color:var(--ok)"><i data-ico="arrow-right" data-tam="16"></i></span><div class="box sug"><b>Internet · Vivo</b><small>conta a pagar de 05/11 · aberta · 129,90 · pessoa “Vivo”</small><div class="linha g2 mt1"><button class="btn btn-sm btn-primario">Confirmar e marcar paga</button><button class="btn btn-sm btn-fantasma">Outro</button></div></div></div>
+        <div class="banco"><div class="box"><b>05/11 · DEP DINHEIRO AG 0001</b><small>crédito · + 2.000,00</small></div><span class="seta" style="color:var(--ok)"><i data-ico="arrow-right" data-tam="16"></i></span><div class="box sug"><b>Depósito do cofre · caixa Z 212</b><small>sangria com destino “depósito” de 04/11 · 2.000,00</small><div class="linha g2 mt1"><button class="btn btn-sm btn-primario">Confirmar</button></div></div></div>
+        <div class="banco"><div class="box"><b>07/11 · TARIFA PACOTE SERVICOS</b><small>débito · − 49,90</small></div><span class="seta" style="color:var(--muted-foreground)"><i data-ico="arrow-right" data-tam="16"></i></span><div class="box vazio"><b style="color:var(--foreground)">Sem par · lançar como</b><div class="linha g2 mt1 quebra"><div class="sel" style="flex:1;min-width:12rem"><input class="entrada" style="height:2rem" value="324 · Administrativo › Tarifas bancárias" /></div><label class="chk t-micro"><span class="chave" aria-checked="true"></span> sempre que vier “TARIFA PACOTE”</label><button class="btn btn-sm btn-primario">Lançar</button></div></div></div>
+        <div class="banco"><div class="box"><b>08/11 · PIX ENV JOAO SILVA</b><small>débito · − 300,00</small></div><span class="seta" style="color:var(--muted-foreground)"><i data-ico="arrow-right" data-tam="16"></i></span><div class="box vazio"><b style="color:var(--foreground)">Sem par · lançar como</b><div class="linha g2 mt1 quebra"><div class="sel" style="flex:1;min-width:12rem"><input class="entrada" style="height:2rem" placeholder="Categoria: código ou nome…" /></div><div class="sel" style="width:11rem"><input class="entrada" style="height:2rem" placeholder="Pessoa (opcional)" /></div><button class="btn btn-sm btn-primario" disabled>Lançar</button></div></div></div>
+      </div></section>
+      <div class="cartao"><div class="cartao-cab"><p class="t-sub">Regras aprendidas</p><span class="t-micro">aplicadas sozinhas na próxima importação</span></div>
+        <div class="cartao-corpo" style="padding-top:0">
+          <div class="regra"><div><b>contém “TARIFA PACOTE”</b><small>débito · Inter</small></div><span>Administrativo › Tarifas bancárias</span><span class="t-micro">sem pessoa</span><span class="t-micro">usada 3×</span><button class="btn btn-sm btn-fantasma btn-icone"><i data-ico="x" data-tam="14"></i></button></div>
+          <div class="regra"><div><b>contém “CEMIG”</b><small>débito · todas as contas</small></div><span>Contas da casa › Energia</span><span class="t-micro">Cemig</span><span class="t-micro">usada 2×</span><button class="btn btn-sm btn-fantasma btn-icone"><i data-ico="x" data-tam="14"></i></button></div>
+        </div></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Para revisar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Lateral: <b>Conciliar</b> entra em “Dia a dia”, uma tela com três abas. O Painel ganha “N para conciliar”, e a F6 confere a conciliação antes de fechar o mês.<br />
+      <strong>2.</strong> Maquininha: o PDV não guarda bandeira nem NSU, então o casamento é por <b>valor + horário (± 3 min) + modalidade</b> (débito, crédito, Pix, voucher). Se empatar, o mais perto no horário. A taxa combinada é a da forma (Cadastros › Recebimento).<br />
+      <strong>3.</strong> Aceitar a diferença acerta o recebível para o valor do extrato e lança a diferença em Taxas de cartão e Pix. Extrato sem venda vira “Outras receitas”. Estorno ou chargeback vira dedução “Estornos e cancelamentos” ligada ao pedido.<br />
+      <strong>4.</strong> Plataformas: CSV de “Conciliação financeira” do iFood, casado pelo número do pedido da integração. As outras plataformas entram quando tiverem relatório exportável. Aceitar acerta o recebível do ciclo e lança cada diferença na sua categoria.<br />
+      <strong>5.</strong> Banco: OFX de qualquer banco e CSV com mapa de colunas. Movimento repetido é ignorado pela chave (FITID ou data + valor + texto). Casa sozinho o que já está pago no sistema e sugere conta aberta (valor igual, data ± 3 dias, nome da pessoa). O resto se classifica com categoria, e a regra fica aprendida.<br />
+      <strong>6.</strong> Saldo do banco × sistema no último dia do extrato: se não bater, mostra a diferença e os movimentos sem par.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

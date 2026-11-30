@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · F1: a pagar como documento, contas, plano e configurar" data-estado="aprovado" data-rota="/financeiro · /financeiro/pagar · /financeiro/pagar/:id · /cadastros/contas · /cadastros/plano · /cadastros/centros · /financeiro/configurar" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Financeiro · F1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  /* Padrões da Gestão (iguais ao Estoque): documento de ERP, autocomplete "código · nome", tabela paginada. */
+  .doc-cab { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1rem; }
+  .doc-totais { display: grid; grid-template-columns: 1fr auto; gap: .375rem 1rem; font-size: .8125rem; }
+  .doc-totais b { text-align: right; font-family: var(--fonte-mono); }
+  .doc-totais .grande { font-size: 1.125rem; }
+  .doc-acoes { display: flex; align-items: center; gap: .5rem; padding: .75rem 0; border-top: 1px solid var(--border); }
+  .sel { position: relative; } .sel .entrada { padding-right: 2rem; }
+  .sel::after { content: "▾"; position: absolute; right: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .75rem; }
+  .sel .cod { font-family: var(--fonte-mono); color: var(--muted-foreground); }
+  .pag { display: flex; align-items: center; gap: .5rem; padding: .5rem .875rem; border-top: 1px solid var(--border); font-size: .75rem; color: var(--muted-foreground); }
+  .pag .cresce { flex: 1; }
+  .lote { display: flex; align-items: center; gap: .75rem; padding: .625rem .875rem; border-radius: var(--radius); background: var(--foreground); color: var(--background); font-size: .8125rem; }
+  .lote .btn { background: var(--background); color: var(--foreground); }
+  .boleto { font-family: var(--fonte-mono); font-size: .8125rem; letter-spacing: .03em; }
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+  .arvore td:first-child { white-space: nowrap; }
+  .arvore tr.filha td:first-child { padding-left: 2rem; }
+  .arvore tr.pai td { font-weight: 650; background: var(--muted); }
+  .tom { display: inline-block; width: .5rem; height: .5rem; border-radius: 99px; background: var(--c); margin-right: .375rem; }
+  .bloco { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+  .bloco:first-child { border-top: 0; padding-top: 0; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · apps/gestao · regras §20.1–20.3 · plano F1</p>
+  <h1 class="t-display mt2">Financeiro · F1: base e a pagar</h1>
+  <p class="t-apoio mt2" style="max-width:66rem">
+    Atualiza <a href="financeiro-pagar.html">financeiro-pagar.html</a> (aprovado em 09/11) aos padrões da Gestão: a conta a pagar vira
+    <strong>documento de ERP</strong> (cabeçalho, parcelas, rateio, totais), seleção por <strong>autocomplete “código · nome”</strong>, tabelas com
+    <strong>10 linhas e paginação</strong>, pessoa do <strong>cadastro único de Pessoas</strong> e contas, plano e centros em <strong>Cadastros</strong>.
+    XML de nota não entra mais por aqui: a nota é do Estoque (Notas fiscais) e a <strong>escrituração gera as parcelas</strong> sozinha.
+  </p>
+</div>
+
+<!-- ======================= Lista ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · A pagar</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">A pagar</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="scan-barcode" data-tam="14"></i> Boleto</button>
+      <button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="14"></i> Conta a pagar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="kpis" style="--n:4">
+        <div class="cartao kpi"><span class="r">Vencidas</span><span class="v neg">R$ 964,80</span><span class="a">2 contas</span></div>
+        <div class="cartao kpi"><span class="r">Para aprovar</span><span class="v">R$ 3.418,20</span><span class="a">3 contas</span></div>
+        <div class="cartao kpi"><span class="r">Próximos 7 dias</span><span class="v">R$ 13.054,90</span><span class="a">9 contas</span></div>
+        <div class="cartao kpi"><span class="r">Pago no mês</span><span class="v">R$ 11.276,90</span><span class="a">31 contas · juros 9,60</span></div>
+      </div>
+      <div class="linha g2 quebra">
+        <div class="segmentado"><button>Vencidas 2</button><button>Para aprovar 3</button><button aria-pressed="true">Abertas</button><button>Pagas</button><button>Canceladas</button></div>
+        <span class="cresce"></span>
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:13rem" placeholder="Pessoa: código ou nome" /></div>
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:12rem" placeholder="Categoria" /></div>
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:10rem" placeholder="Centro de custo" /></div>
+        <input class="entrada" type="month" style="width:auto;height:2.25rem" value="2026-11" />
+      </div>
+      <div class="lote"><b>3 selecionadas · R$ 5.464,80</b><span class="cresce"></span><button class="btn btn-sm">Aprovar</button><button class="btn btn-sm">Pagar em lote</button><button class="btn btn-sm">Planilha</button></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th style="width:2rem"><input type="checkbox" /></th><th>Vence</th><th>Conta</th><th>Categoria · centro</th><th>Situação</th><th class="num">Valor</th><th></th></tr></thead>
+          <tbody>
+            <tr class="erro"><td><input type="checkbox" checked /></td><td class="neg"><b>05/11</b><small class="neg">há 4 dias</small></td><td><b>Gás</b><small><span class="mono">P-0031</span> Liquigás · boleto <i data-ico="paperclip" data-tam="11"></i></small></td><td><span class="cat" style="--c:#0891b2"><i class="p"></i> 4.3 Contas da casa · Gás</span><small>rateio pelo faturamento</small></td><td><span class="st" data-tom="erro">vencida</span></td><td class="num">480,00</td><td><button class="btn btn-sm btn-primario">Pagar</button></td></tr>
+            <tr class="erro"><td><input type="checkbox" checked /></td><td class="neg"><b>07/11</b><small class="neg">há 2 dias</small></td><td><b>Água</b><small><span class="mono">P-0032</span> Copasa · boleto</small></td><td><span class="cat" style="--c:#0891b2"><i class="p"></i> 4.3 Contas da casa · Água</span></td><td><span class="st" data-tom="erro">vencida</span></td><td class="num">484,80</td><td><button class="btn btn-sm btn-primario">Pagar</button></td></tr>
+            <tr class="alerta"><td><input type="checkbox" /></td><td>12/11</td><td><b>Distribuidora Bebidas BH</b><small>NF 18.204 · parcela 2 de 3 · <span class="auto" data-o="xml">nota de entrada</span></small></td><td><span class="cat" style="--c:#d97706"><i class="p"></i> 2.1 Compras · Bebidas</span><small>Salão 60% · Delivery 40%</small></td><td><span class="st" data-tom="info">para aprovar</span><small>acima do limite do gerente</small></td><td class="num">1.284,90</td><td><button class="btn btn-sm btn-contorno">Aprovar</button></td></tr>
+            <tr><td><input type="checkbox" checked /></td><td>10/11 <small>amanhã</small></td><td><b>Aluguel</b><small><i data-ico="repeat" data-tam="11"></i> todo dia 10 · Imobiliária Centro</small></td><td><span class="cat" style="--c:#7c3aed"><i class="p"></i> 4.2 Ocupação · Aluguel</span></td><td><span class="st" data-tom="neutro">aberta</span></td><td class="num">4.500,00</td><td><button class="btn btn-sm btn-contorno">Pagar</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>14/11</td><td><b>Energia</b><small>Cemig · <i data-ico="repeat" data-tam="11"></i> 5º dia útil · estimado</small></td><td><span class="cat" style="--c:#0891b2"><i class="p"></i> 4.3 Contas da casa · Energia</span></td><td><span class="st" data-tom="alerta">confirmar valor</span><small>média de 3 meses</small></td><td class="num">~980,00</td><td><button class="btn btn-sm btn-contorno">Confirmar</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>21/11</td><td><b>Financiamento do forno</b><small>Banco do Brasil · parcela 7 de 24</small></td><td><span class="cat" style="--c:#64748b"><i class="p"></i> 6.1 Investimento · Equipamentos</span><small>fora da DRE (só fluxo)</small></td><td><span class="st" data-tom="neutro">aberta</span></td><td class="num">1.420,00</td><td><button class="btn btn-sm btn-contorno">Pagar</button></td></tr>
+          </tbody>
+        </table>
+        <div class="pag"><span>1–10 de 42</span><span class="cresce"></span><select class="entrada" style="width:auto;height:1.75rem"><option>10 por página</option><option>20</option><option>50</option></select><button class="btn btn-sm btn-fantasma">‹</button><b>1</b> / 5<button class="btn btn-sm btn-fantasma">›</button></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Documento ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>2 · Conta a pagar como documento</h2>
+<p class="t-apoio">Uma tela para manual, boleto, parcelada e recorrente. O boleto lido preenche pessoa (pelo CNPJ), valor e vencimento; repetido é recusado.</p>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><div><p class="t-micro" style="margin:0">A pagar · nova</p><h1 class="t-titulo">Conta a pagar · Copasa</h1></div><span class="cresce"></span><span class="st" data-tom="neutro">rascunho</span></div>
+    <div class="conteudo coluna g4">
+      <div class="cartao"><div class="cartao-cab"><p class="t-sub">Cabeçalho</p></div>
+        <div class="cartao-corpo coluna g3">
+          <label class="campo"><span class="campo-rotulo">Linha digitável ou código de barras (opcional)</span>
+            <input class="entrada boleto" value="83640000004-6 84800109000-1 12345678901-2 11202611075-0" />
+            <span class="campo-ajuda" style="color:var(--ok)">Arrecadação · Copasa · R$ 484,80 · vence 07/11/2026 · não lançado antes</span></label>
+          <div class="doc-cab">
+            <label class="campo" style="grid-column:span 2"><span class="campo-rotulo">Pessoa</span><div class="sel"><input class="entrada" value="P-0032 · Copasa" /></div><span class="campo-ajuda">CNPJ 17.281.106/0001-03 · categoria padrão 4.3 Água</span></label>
+            <label class="campo" style="grid-column:span 2"><span class="campo-rotulo">Descrição</span><input class="entrada" value="Água · consumo de outubro" /></label>
+            <label class="campo"><span class="campo-rotulo">Documento</span><input class="entrada" value="Fatura 10/2026" /></label>
+            <label class="campo"><span class="campo-rotulo">Competência (DRE)</span><input class="entrada" type="month" value="2026-10" /></label>
+            <label class="campo"><span class="campo-rotulo">Forma</span><div class="sel"><input class="entrada" value="Boleto" /></div></label>
+            <label class="campo"><span class="campo-rotulo">Sai da conta (prevista)</span><div class="sel"><input class="entrada" value="C-01 · Inter" /></div></label>
+          </div>
+        </div></div>
+
+      <div class="duas">
+        <div class="coluna g4">
+          <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Condição e parcelas</p>
+            <div class="segmentado"><button aria-pressed="true">À vista</button><button>Parcelado</button><button>Recorrente</button></div></div>
+            <div class="cartao-corpo coluna g3">
+              <div class="linha g3 quebra" style="align-items:flex-end">
+                <label class="campo"><span class="campo-rotulo">Valor</span><input class="entrada num" style="width:8rem" value="484,80" /></label>
+                <label class="campo"><span class="campo-rotulo">1º vencimento</span><input class="entrada" type="date" value="2026-11-07" /></label>
+                <label class="chk"><span class="chave"></span> Valor estimado (confirmar quando chegar a conta)</label>
+              </div>
+              <p class="t-micro" style="margin:0"><b>Parcelado:</b> nº de parcelas e intervalo (30 dias ou mesmo dia do mês); divide sem sobrar centavo, a diferença vai na última. <b>Recorrente:</b> mensal (dia fixo ou N-ésimo dia útil), quinzenal, semanal ou anual, até uma data ou sem fim; gera os próximos 3 meses e o resto vai nascendo. Vencimento em fim de semana ou feriado nacional vai para o próximo dia útil.</p>
+            </div>
+            <table class="tab-fin">
+              <thead><tr><th>#</th><th>Vencimento</th><th class="num">Valor</th><th>Situação</th></tr></thead>
+              <tbody><tr><td>1 de 1</td><td>09/11 <small>07/11 é sábado → próximo dia útil</small></td><td class="num">484,80</td><td><span class="st" data-tom="neutro">aberta</span></td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Categoria e centro de custo</p><span class="t-micro">soma 100%</span></div>
+            <table class="tab-fin">
+              <thead><tr><th>Categoria</th><th>Centro de custo</th><th class="num">%</th><th class="num">Valor</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><div class="sel"><input class="entrada" value="4.3.2 · Água" /></div></td><td><div class="sel"><input class="entrada" value="Rateio pelo faturamento" /></div></td><td class="num"><input class="entrada num" style="width:4.5rem" value="100" /></td><td class="num">484,80</td><td></td></tr>
+                <tr class="mais"><td colspan="5"><button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Dividir em outra categoria ou centro</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="coluna g4">
+          <div class="cartao"><div class="cartao-cab"><p class="t-sub">Totais</p></div>
+            <div class="cartao-corpo"><div class="doc-totais">
+              <span>Valor</span><b>R$ 484,80</b>
+              <span>Parcelas</span><b>1</b>
+              <span>Total</span><b class="grande">R$ 484,80</b>
+            </div></div></div>
+          <div class="cartao"><div class="cartao-cab"><p class="t-sub">Aprovação</p></div>
+            <div class="cartao-corpo coluna g2"><p class="t-micro" style="margin:0">Você pode aprovar até R$ 5.000. Acima disso, ou em categoria marcada (Investimento), a conta nasce “para aprovar”.</p></div></div>
+          <div class="cartao"><div class="cartao-cab"><p class="t-sub">Anexos</p></div>
+            <div class="cartao-corpo coluna g2"><span class="chip"><i data-ico="paperclip" data-tam="12"></i> boleto-copasa-out.pdf</span><button class="btn btn-sm btn-contorno" style="align-self:flex-start"><i data-ico="upload" data-tam="13"></i> Anexar</button></div></div>
+        </div>
+      </div>
+
+      <div class="doc-acoes"><button class="btn btn-sm btn-fantasma">← A pagar</button><span class="cresce"></span>
+        <button class="btn btn-sm btn-contorno">Salvar</button><button class="btn btn-sm btn-primario">Salvar e pagar</button></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Conta aberta / pagar ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · Conta aberta: pagar, parcial, desfazer</h2>
+<div class="g2i mt3">
+  <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Distribuidora Bebidas BH · NF 18.204</p><span class="st" data-tom="alerta">parcial</span></div>
+    <div class="cartao-corpo"><p class="t-micro" style="margin:0">Veio da nota de entrada escriturada (Estoque → Notas fiscais): pessoa, parcelas, categoria e centro da operação. Valor e vencimento editam aqui enquanto não pagos.</p></div>
+    <table class="tab-fin">
+      <thead><tr><th>#</th><th>Vence</th><th class="num">Valor</th><th class="num">Pago</th><th>Situação</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>1/3</td><td>28/10</td><td class="num">1.284,90</td><td class="num">1.284,90</td><td><span class="st" data-tom="ok">paga</span><small>28/10 · Inter</small></td><td><button class="btn btn-sm btn-fantasma">Desfazer</button></td></tr>
+        <tr><td>2/3</td><td>12/11</td><td class="num">1.284,90</td><td class="num">600,00</td><td><span class="st" data-tom="alerta">parcial</span><small>falta 684,90</small></td><td><button class="btn btn-sm btn-primario">Pagar</button></td></tr>
+        <tr><td>3/3</td><td>26/11</td><td class="num">1.284,90</td><td class="num">—</td><td><span class="st" data-tom="neutro">aberta</span></td><td><button class="btn btn-sm btn-contorno">Pagar</button></td></tr>
+      </tbody>
+    </table>
+    <div class="cartao-corpo"><p class="secao-titulo">Pagamentos</p>
+      <table class="tab-fin"><tbody>
+        <tr><td>28/10 · Inter</td><td>1/3</td><td class="num">1.284,90</td><td class="t-micro">Rafaela</td></tr>
+        <tr><td>10/11 · Cofre</td><td>2/3 · parcial</td><td class="num">600,00</td><td class="t-micro">Marcos · comprovante</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="dialogo" style="width:100%">
+    <div class="dialogo-cab"><p class="t-titulo">Pagar 3 contas</p><p class="t-micro">Gás, Água e Aluguel · R$ 5.464,80</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="linha g3"><label class="campo cresce"><span class="campo-rotulo">Pago em</span><input class="entrada" type="date" value="2026-11-09" /></label>
+        <label class="campo cresce"><span class="campo-rotulo">Saiu de</span><div class="sel"><input class="entrada" value="C-01 · Inter · saldo 12.315,40" /></div></label></div>
+      <table class="tab-fin">
+        <thead><tr><th>Conta</th><th class="num">Em aberto</th><th class="num">Juros</th><th class="num">Multa</th><th class="num">Desconto</th><th class="num">Pagar</th></tr></thead>
+        <tbody>
+          <tr><td>Gás · venceu 05/11</td><td class="num">480,00</td><td class="num"><input class="entrada num" style="width:4.5rem;height:1.75rem" value="0,64" /></td><td class="num"><input class="entrada num" style="width:4.5rem;height:1.75rem" value="9,60" /></td><td class="num">—</td><td class="num"><input class="entrada num" style="width:5.5rem;height:1.75rem" value="490,24" /></td></tr>
+          <tr><td>Água · venceu 07/11</td><td class="num">484,80</td><td class="num">—</td><td class="num"><input class="entrada num" style="width:4.5rem;height:1.75rem" value="4,85" /></td><td class="num">—</td><td class="num"><input class="entrada num" style="width:5.5rem;height:1.75rem" value="489,65" /></td></tr>
+          <tr><td>Aluguel</td><td class="num">4.500,00</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><input class="entrada num" style="width:5.5rem;height:1.75rem" value="4.500,00" /></td></tr>
+          <tr class="total"><td>Total</td><td class="num">5.464,80</td><td class="num">0,64</td><td class="num">14,45</td><td class="num">0,00</td><td class="num">5.479,89</td></tr>
+        </tbody>
+      </table>
+      <p class="t-micro" style="margin:0">Pagar menos que o aberto deixa o resto aberto (parcial). Juros e multa vão para “Despesas financeiras”; desconto para “Descontos obtidos” (Configurar). Desfazer pede o motivo e fica no histórico.</p>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-sm btn-contorno"><i data-ico="paperclip" data-tam="13"></i> Comprovante</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Pagar 3 contas</button></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================= Cadastros ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>4 · Cadastros: contas, plano de contas e centros de custo</h2>
+<p class="t-apoio">Na seção Cadastros da lateral, junto de Produtos e Pessoas. Código sequencial em todos.</p>
+<div class="g2i mt3">
+  <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Contas</p><button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="13"></i> Conta</button></div>
+    <table class="tab-fin">
+      <thead><tr><th>Cód.</th><th>Conta</th><th>Tipo</th><th class="num">Saldo inicial</th><th class="num">Saldo hoje</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">C-01</td><td><b>Inter</b><small>Ag. 0001 · CC 1234-5</small></td><td>Banco</td><td class="num">8.000,00 <small>01/10</small></td><td class="num">12.315,40</td></tr>
+        <tr><td class="mono">C-02</td><td><b>Cofre</b></td><td>Dinheiro</td><td class="num">500,00 <small>01/10</small></td><td class="num">1.240,00</td></tr>
+        <tr><td class="mono">C-03</td><td><b>Stone</b></td><td>Maquininha</td><td class="num">0,00</td><td class="num">3.880,10</td></tr>
+        <tr><td class="mono">C-04</td><td><b>iFood</b></td><td>Plataforma</td><td class="num">0,00</td><td class="num">2.104,60</td></tr>
+      </tbody>
+    </table>
+    <div class="pag"><span>4 contas</span><span class="cresce"></span></div>
+  </div>
+  <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Centros de custo</p><button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="13"></i> Centro</button></div>
+    <table class="tab-fin">
+      <thead><tr><th>Cód.</th><th>Centro</th><th>Venda automática</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">1</td><td><b>Salão</b></td><td>Salão</td></tr>
+        <tr><td class="mono">2</td><td><b>Delivery próprio</b></td><td>Delivery</td></tr>
+        <tr><td class="mono">3</td><td><b>Plataformas</b></td><td>Plataformas</td></tr>
+        <tr><td class="mono">4</td><td><b>Balcão</b></td><td>Balcão</td></tr>
+        <tr><td class="mono">5</td><td><b>Administrativo</b></td><td class="t-micro">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="cartao mt4" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Plano de contas</p><span class="t-micro">modelo de restaurante em dois níveis · o tipo é o que a DRE usa</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">Mostrar ocultas</button><button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="13"></i> Categoria</button></div>
+  <table class="tab-fin arvore">
+    <thead><tr><th>Cód.</th><th>Categoria</th><th>Tipo na DRE</th><th class="num">No mês</th><th></th></tr></thead>
+    <tbody>
+      <tr class="pai"><td class="mono">2</td><td><span class="tom" style="--c:#d97706"></span>Compras</td><td>Estoque (vira CMV pelo consumo)</td><td class="num">13.114,00</td><td><button class="btn btn-sm btn-fantasma">+ subcategoria</button></td></tr>
+      <tr class="filha"><td class="mono">2.1</td><td>Bebidas</td><td class="t-micro">herda</td><td class="num">1.284,90</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+      <tr class="filha"><td class="mono">2.2</td><td>Hortifruti</td><td class="t-micro">herda</td><td class="num">2.640,00</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+      <tr class="pai"><td class="mono">4</td><td><span class="tom" style="--c:#0891b2"></span>Despesas fixas</td><td>Despesa fixa</td><td class="num">8.364,80</td><td><button class="btn btn-sm btn-fantasma">+ subcategoria</button></td></tr>
+      <tr class="filha"><td class="mono">4.2</td><td>Aluguel</td><td class="t-micro">herda</td><td class="num">4.500,00</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+      <tr class="filha"><td class="mono">4.3</td><td>Água</td><td class="t-micro">herda</td><td class="num">484,80</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+      <tr class="pai"><td class="mono">6</td><td><span class="tom" style="--c:#64748b"></span>Investimentos</td><td>Investimento (fora da DRE)</td><td class="num">1.420,00</td><td><button class="btn btn-sm btn-fantasma">+ subcategoria</button></td></tr>
+    </tbody>
+  </table>
+  <div class="pag"><span>1–10 de 38</span><span class="cresce"></span><button class="btn btn-sm btn-fantasma">‹</button><b>1</b> / 4<button class="btn btn-sm btn-fantasma">›</button></div>
+</div>
+</div>
+
+<!-- ======================= Configurar e painel ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>5 · Configurar e painel da F1</h2>
+<div class="g2i mt3">
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Financeiro · Configurar</p><button class="btn btn-sm btn-primario">Salvar</button></div>
+    <div class="cartao-corpo">
+      <section class="bloco"><div><p class="t-sub" style="margin:0">Aprovação</p><p class="t-micro">Quem lança sem poder aprovar.</p></div>
+        <div class="coluna g3">
+          <label class="campo"><span class="campo-rotulo">Gerente aprova até</span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="width:8rem" value="5.000,00" /></div></label>
+          <label class="campo"><span class="campo-rotulo">Sempre pede aprovação nas categorias</span><div class="sel"><input class="entrada" value="6 · Investimentos" /></div></label>
+          <p class="t-micro" style="margin:0">Dono aprova tudo. Caixa não vê o financeiro.</p></div></section>
+      <section class="bloco"><div><p class="t-sub" style="margin:0">Pagamento</p><p class="t-micro">Para onde vão juros, multa e desconto.</p></div>
+        <div class="coluna g3">
+          <label class="campo"><span class="campo-rotulo">Juros e multa pagos</span><div class="sel"><input class="entrada" value="5.4 · Despesas financeiras" /></div></label>
+          <label class="campo"><span class="campo-rotulo">Descontos obtidos</span><div class="sel"><input class="entrada" value="1.9 · Descontos obtidos" /></div></label>
+          <label class="campo"><span class="campo-rotulo">Conta padrão de pagamento</span><div class="sel"><input class="entrada" value="C-01 · Inter" /></div></label></div></section>
+      <section class="bloco"><div><p class="t-sub" style="margin:0">Recorrência</p></div>
+        <div class="coluna g3"><label class="campo"><span class="campo-rotulo">Gerar com antecedência</span><div class="segmentado"><button>1 mês</button><button aria-pressed="true">3 meses</button><button>6 meses</button></div></label></div></section>
+    </div></div>
+  <div class="coluna g4">
+    <div class="kpis" style="--n:3">
+      <div class="cartao kpi"><span class="r">Saldo hoje</span><span class="v">R$ 19.540,10</span><span class="a">4 contas</span></div>
+      <div class="cartao kpi"><span class="r">A pagar 7 dias</span><span class="v">R$ 13.054,90</span><span class="a">2 vencidas</span></div>
+      <div class="cartao kpi"><span class="r">Para aprovar</span><span class="v">R$ 3.418,20</span><span class="a">3 contas</span></div>
+    </div>
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Painel na F1</p></div>
+      <div class="cartao-corpo"><p class="t-micro" style="margin:0">Saldo por conta, a pagar da semana (vencidas e para aprovar em destaque) e as próximas contas. O painel completo de <a href="financeiro.html">financeiro.html</a> (fluxo, recebíveis, DRE) chega com F2–F5.</p></div>
+      <table class="tab-fin"><tbody>
+        <tr><td>Inter</td><td class="num">12.315,40</td></tr><tr><td>Cofre</td><td class="num">1.240,00</td></tr><tr><td>Stone</td><td class="num">3.880,10</td></tr><tr><td>iFood</td><td class="num">2.104,60</td></tr>
+      </tbody></table></div>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Para revisar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Lateral: <b>Financeiro</b> (Painel, A pagar, Configurar) e em <b>Cadastros</b> Contas, Plano de contas e Centros de custo. Fornecedores do mockup antigo = Pessoas (cadastro único); a ficha de gasto por pessoa entra depois.<br />
+      <strong>2.</strong> XML só pelo Estoque: escriturar a nota gera as parcelas (já funciona). Aqui o boleto e o lançamento manual.<br />
+      <strong>3.</strong> Saldo da conta = inicial + pagamentos/recebimentos até a data. Sem conciliação na F1 (F4).<br />
+      <strong>4.</strong> Feriados nacionais fixos e móveis (Carnaval, Sexta-feira Santa, Corpus Christi) no cálculo de dia útil; feriado municipal fica para a loja cadastrar depois.<br />
+      <strong>5.</strong> Anexos no Storage do Supabase (bucket privado por loja), PDF ou imagem até 10 MB.<br />
+      <strong>6.</strong> Lembretes por WhatsApp/e-mail ficam para a F6 (serviço externo a escolher).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

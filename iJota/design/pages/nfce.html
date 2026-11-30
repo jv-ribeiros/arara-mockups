@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="NFC-e · notas" data-estado="construido" data-rota="/suplementos/nfce" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Notas fiscais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .nota-linha td { vertical-align: top; }
+  .rejeicao { margin-top: .25rem; font-size: .75rem; color: var(--erro); }
+  .rejeicao b { font-family: var(--fonte-mono); font-weight: 600; }
+
+  /* Cupom 80 mm: largura real (~72 mm de área útil), fonte mono como sai na térmica. */
+  .danfe { width: 19rem; padding: 1rem .875rem 1.25rem; background: #fff; color: #111; font-family: var(--fonte-mono); font-size: .6875rem; line-height: 1.45; box-shadow: var(--sombra-lg); border-radius: .25rem; }
+  .danfe .c { text-align: center; }
+  .danfe hr { border: 0; border-top: 1px dashed #999; margin: .5rem 0; }
+  .danfe .r { display: flex; justify-content: space-between; gap: .5rem; }
+  .danfe .qr { width: 7.5rem; height: 7.5rem; margin: .5rem auto; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / .75rem .75rem; }
+  .danfe b { font-weight: 700; }
+
+  .pdv-dlg { width: 26rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Suplementos · apps/manager</p>
+  <h1 class="t-display mt2">NFC-e · notas</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    As notas do dia, com o que precisa de alguém <strong>no topo</strong>: rejeitada, pendente e em contingência. Rejeição vem traduzida,
+    com o motivo da SEFAZ e o que fazer (“NCM do Guaraná 2L não existe → corrigir o produto”), e não só o código.
+    Cancelar, reimprimir, mandar ao cliente e baixar o XML ficam na linha da nota. O PDV só mostra o resultado: quem resolve é o gerente, aqui.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="suplementos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Notas fiscais</h1>
+      <span class="selo" data-tom="ok" style="margin-left:.25rem"><span class="ponto"></span> Produção · SEFAZ-MG no ar</span>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma"><i data-ico="download" data-tam="14"></i> XMLs do período</button>
+      <a class="btn btn-sm btn-contorno" href="nfce-config.html"><i data-ico="settings" data-tam="14"></i> Configurar</a>
+    </div>
+    <div class="conteudo coluna g4">
+
+      <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div class="cartao kpi"><span class="kpi-rotulo">Autorizadas hoje</span><span class="kpi-valor">86</span><span class="kpi-apoio">R$ 5.912,40</span></div>
+        <div class="cartao kpi" data-tom="erro"><span class="kpi-rotulo">Rejeitadas</span><span class="kpi-valor" style="color:var(--erro)">1</span><span class="kpi-apoio">precisa corrigir e reenviar</span></div>
+        <div class="cartao kpi" data-tom="alerta"><span class="kpi-rotulo">Contingência</span><span class="kpi-valor" style="color:var(--alerta)">2</span><span class="kpi-apoio">transmitir até amanhã 21:10</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Canceladas</span><span class="kpi-valor">1</span><span class="kpi-apoio">hoje</span></div>
+      </div>
+
+      <div class="linha g3">
+        <div class="busca" style="width:18rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Nº da nota, pedido, CPF ou chave" /></div>
+        <div class="segmentado"><button aria-pressed="true">Todas</button><button>Precisa de ação <span class="selo" data-tom="erro" style="margin-left:.25rem">3</span></button><button>Autorizadas</button><button>Canceladas</button></div>
+        <span class="cresce"></span>
+        <button class="btn btn-sm btn-contorno"><i data-ico="calendar" data-tam="14"></i> Hoje</button>
+      </div>
+
+      <div class="cartao">
+        <table class="tabela">
+          <thead><tr><th style="width:6rem">Nota</th><th>Hora</th><th>Pedido</th><th>Consumidor</th><th class="num">Valor</th><th>Situação</th><th style="width:12rem"></th></tr></thead>
+          <tbody>
+            <!-- Rejeitada: motivo da SEFAZ traduzido + o que fazer, com atalho para onde se corrige. -->
+            <tr class="nota-linha">
+              <td class="num">1203</td><td class="num">21:41</td><td><a href="pedidos.html">#1074</a> · balcão</td><td class="t-micro">não informado</td><td class="num">27,00</td>
+              <td><span class="selo" data-tom="erro"><span class="ponto"></span> Rejeitada</span>
+                <p class="rejeicao"><b>778</b> NCM do <b>Guaraná 2L</b> (2202.1000) não existe. Corrija o NCM no produto e reenvie.</p></td>
+              <td><div class="linha g1" style="justify-content:flex-end"><a class="btn btn-sm btn-contorno" href="produto-editar.html">Corrigir produto</a><button class="btn btn-sm btn-primario">Reenviar</button></div></td>
+            </tr>
+            <!-- Contingência offline: saiu impressa sem internet, ainda não foi para a SEFAZ. Tem prazo. -->
+            <tr class="nota-linha">
+              <td class="num">1201</td><td class="num">21:10</td><td><a>Mesa 7</a></td><td class="t-micro">CPF •••.456.789-•• </td><td class="num">187,66</td>
+              <td><span class="selo" data-tom="alerta"><span class="ponto"></span> Contingência</span>
+                <p class="t-micro" style="margin:.25rem 0 0">Emitida sem internet. Vai sozinha quando a conexão voltar. Prazo: amanhã 21:10.</p></td>
+              <td><div class="linha g1" style="justify-content:flex-end"><button class="btn btn-sm btn-contorno"><i data-ico="refresh-cw" data-tam="13"></i> Transmitir agora</button></div></td>
+            </tr>
+            <tr class="nota-linha">
+              <td class="num">1204</td><td class="num">21:48</td><td><a>#1076</a> · delivery</td><td>Mariana Costa</td><td class="num">116,00</td>
+              <td><span class="selo" data-tom="ok"><span class="ponto"></span> Autorizada</span></td>
+              <td><div class="linha g1" style="justify-content:flex-end">
+                <button class="btn btn-sm btn-icone btn-fantasma" title="Reimprimir cupom"><i data-ico="printer" data-tam="14"></i></button>
+                <button class="btn btn-sm btn-icone btn-fantasma" title="Mandar o link no WhatsApp"><i data-ico="send" data-tam="14"></i></button>
+                <button class="btn btn-sm btn-icone btn-fantasma" title="Baixar XML"><i data-ico="download" data-tam="14"></i></button>
+                <!-- Cancelar só nos primeiros 30 min: depois o botão esmaece e diz por quê. -->
+                <button class="btn btn-sm btn-fantasma" style="color:var(--erro)">Cancelar <span class="t-micro">· 22 min</span></button>
+              </div></td>
+            </tr>
+            <tr class="nota-linha">
+              <td class="num">1202</td><td class="num">21:22</td><td><a>#1072</a> · retirada</td><td class="t-micro">não informado</td><td class="num">58,00</td>
+              <td><span class="selo" data-tom="ok"><span class="ponto"></span> Autorizada</span></td>
+              <td><div class="linha g1" style="justify-content:flex-end">
+                <button class="btn btn-sm btn-icone btn-fantasma" title="Reimprimir cupom"><i data-ico="printer" data-tam="14"></i></button>
+                <button class="btn btn-sm btn-icone btn-fantasma" title="Baixar XML"><i data-ico="download" data-tam="14"></i></button>
+                <button class="btn btn-sm btn-fantasma" disabled title="O prazo de cancelamento da NFC-e é de 30 minutos. Depois disso, fale com o contador.">Cancelar</button>
+              </div></td>
+            </tr>
+            <tr class="nota-linha" style="opacity:.6">
+              <td class="num">1199</td><td class="num">20:51</td><td><a>#1068</a> · balcão</td><td class="t-micro">não informado</td><td class="num" style="text-decoration:line-through">42,00</td>
+              <td><span class="selo" data-tom="neutro">Cancelada</span><p class="t-micro" style="margin:.25rem 0 0">Rafaela · “cliente desistiu antes de levar o pedido”</p></td>
+              <td><div class="linha g1" style="justify-content:flex-end"><button class="btn btn-sm btn-icone btn-fantasma" title="Baixar XML"><i data-ico="download" data-tam="14"></i></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Venda sem nota: pedido pago que, por configuração manual ou erro antes do envio, não tem nota. -->
+      <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo">
+        <span class="aviso-titulo">3 vendas de hoje sem nota</span>
+        <span class="aviso-texto">Pedidos pagos que não geraram NFC-e (emissão manual no delivery). <a style="color:var(--primary)">Ver e emitir</a></span>
+      </div></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>No PDV</h2>
+  <p class="t-micro" style="max-width:56rem">A nota entra no fechamento que já existe (<a href="../modals/pdv-fechamento.html">receber e fechar</a> e <a href="balcao.html">balcão</a>), sem tela nova. O caixa só faz duas coisas: digitar o CPF se o cliente pedir, e entregar o cupom.</p>
+  <div class="mk-grade mt3" style="align-items:start">
+    <div class="dialogo pdv-dlg">
+      <div class="dialogo-cab"><p class="t-titulo">Receber · Mesa 7</p><p class="t-micro">Falta R$ 147,66</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <!-- CPF fica no fechamento, não no começo: é quando o cliente lembra de pedir. -->
+        <label class="campo"><span class="campo-rotulo">CPF ou CNPJ na nota <span class="t-micro">(opcional)</span></span>
+          <div class="linha g2"><input class="entrada mono cresce" value="123.456.789-09" /><button class="btn btn-sm btn-fantasma" title="Tirar o CPF"><i data-ico="x" data-tam="14"></i></button></div>
+          <span class="campo-ajuda">Dígito conferido. Fica salvo no cadastro do cliente para a próxima.</span></label>
+        <div class="formas"><button class="forma" aria-pressed="true"><i data-ico="credit-card" data-tam="16"></i> Crédito</button><button class="forma"><i data-ico="banknote" data-tam="16"></i> Dinheiro</button></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno btn-lg">Voltar</button><button class="btn btn-primario btn-lg">Receber 147,66 e emitir</button></div>
+    </div>
+
+    <div class="coluna g3" style="width:24rem">
+      <p class="t-micro forte" style="margin:0">Resultado (toast no canto, some em 6 s)</p>
+      <div class="aviso" data-tom="ok"><i data-ico="circle-check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">NFC-e 1204 autorizada</span><span class="aviso-texto">Cupom saindo na impressora do caixa.</span><div class="linha g2 mt2"><button class="btn btn-sm btn-contorno"><i data-ico="printer" data-tam="13"></i> Imprimir de novo</button><button class="btn btn-sm btn-fantasma"><i data-ico="send" data-tam="13"></i> WhatsApp</button></div></div></div>
+      <!-- Rejeição NÃO trava o caixa: a venda já está paga. O caixa só fica sabendo; o gerente resolve na tela de notas. -->
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Venda feita, nota não saiu</span><span class="aviso-texto">A SEFAZ recusou a NFC-e (produto com NCM inválido). O gerente já foi avisado e reenvia em Notas fiscais. Pode entregar o pedido.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem internet: nota em contingência</span><span class="aviso-texto">O cupom sai com “EMITIDA EM CONTINGÊNCIA” e vai para a SEFAZ sozinho quando a conexão voltar.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="receipt" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Emissão manual</span><span class="aviso-texto">Com “Manual” na configuração, o pedido pago mostra o botão <b>Emitir NFC-e</b> no detalhe e no quadro.</span></div></div>
+    </div>
+
+    <div class="coluna g2">
+      <p class="t-micro forte" style="margin:0">Cupom (DANFE NFC-e, 80 mm)</p>
+      <div class="danfe">
+        <p class="c" style="margin:0"><b>PIZZARIA DEMO ALIMENTOS LTDA</b><br />CNPJ 12.345.678/0001-90 · IE 001234567.00-12<br />R. Barão de Piumhi, 210 · Centro · Piumhi/MG</p>
+        <hr />
+        <p class="c" style="margin:0"><b>Documento Auxiliar da Nota Fiscal<br />de Consumidor Eletrônica</b></p>
+        <hr />
+        <div class="r"><span>1 Pizza Grande (8 fatias)</span><span>61,00</span></div>
+        <div style="color:#555">&nbsp;&nbsp;1 UN x 61,00 · Calabresa/Portuguesa, Borda Catupiry</div>
+        <div class="r"><span>2 Refrigerante 2L</span><span>24,00</span></div>
+        <div style="color:#555">&nbsp;&nbsp;2 UN x 12,00</div>
+        <hr />
+        <div class="r"><span>Qtd. total de itens</span><span>3</span></div>
+        <div class="r"><span>Valor total R$</span><span>85,00</span></div>
+        <div class="r"><span>Acréscimos (serviço 10%)</span><span>8,50</span></div>
+        <div class="r"><b>Valor a pagar R$</b><b>93,50</b></div>
+        <div class="r"><span>Cartão de crédito</span><span>93,50</span></div>
+        <hr />
+        <p class="c" style="margin:0">Consulte pela chave de acesso em<br />www.fazenda.mg.gov.br/nfce/consulta<br /><span style="font-size:.625rem">3126 1012 3456 7800 0190 6500 1000 0012 0410 0012 3456</span></p>
+        <hr />
+        <p class="c" style="margin:0">CONSUMIDOR CPF 123.456.789-09</p>
+        <p class="c" style="margin:.375rem 0 0"><b>NFC-e nº 1204 Série 1 · 28/10/2026 21:48</b><br />Protocolo 131260000123456 · 28/10/2026 21:48</p>
+        <div class="qr"></div>
+        <p class="c" style="margin:0;font-size:.625rem">Tributos totais incidentes (Lei 12.741/2012): R$ 12,58</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Diálogos</h2>
+  <div class="mk-grade" style="align-items:start">
+    <div class="dialogo" style="width:28rem">
+      <div class="dialogo-cab"><p class="t-titulo">Cancelar NFC-e 1204?</p><p class="t-micro">#1076 · Mariana Costa · R$ 116,00 · resta 22 min do prazo</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <label class="campo"><span class="campo-rotulo">Justificativa<span class="obrigatorio">*</span></span><textarea class="entrada" rows="2">Cliente desistiu antes da entrega</textarea><span class="campo-ajuda">Mínimo de 15 letras (regra da SEFAZ). Vai junto no evento de cancelamento.</span></label>
+        <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Cancelar também o pedido #1076</label>
+        <p class="t-micro" style="margin:0">Pagamento recebido não é estornado sozinho: faça o estorno no caixa.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo">Cancelar nota</button></div>
+    </div>
+
+    <div id="inutilizar" class="dialogo" style="width:28rem">
+      <div class="dialogo-cab"><p class="t-titulo">Inutilizar numeração</p><p class="t-micro">Números que nunca viraram nota precisam ser avisados à SEFAZ.</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="aviso" data-tom="alerta" style="padding:.5rem .75rem"><i data-ico="triangle-alert" data-tam="15"></i><div class="aviso-corpo"><span class="aviso-texto">Encontramos um buraco: <b>1188 a 1189</b> (série 1) não foram usados.</span></div></div>
+        <div class="linha g3"><label class="campo" style="width:7rem"><span class="campo-rotulo">De</span><input class="entrada num" value="1188" /></label><label class="campo" style="width:7rem"><span class="campo-rotulo">Até</span><input class="entrada num" value="1189" /></label></div>
+        <label class="campo"><span class="campo-rotulo">Justificativa<span class="obrigatorio">*</span></span><input class="entrada" value="Falha de comunicação na emissão" /></label>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-primario">Inutilizar 2 números</button></div>
+    </div>
+
+    <div class="coluna g3" style="width:24rem">
+      <p class="t-micro forte" style="margin:0">Vazios e restrições</p>
+      <div class="cartao"><div class="vazio"><i data-ico="receipt" data-tam="24"></i><p class="t-corpo">Nenhuma nota hoje</p><p class="t-micro">As notas aparecem aqui assim que a primeira venda for paga.</p></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa</span><span class="aviso-texto">Vê as notas do dia e reimprime. Cancelar, inutilizar e reenviar só gerente ou dono (ou com PIN de gerente no PDV).</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="cloud-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">SEFAZ-MG fora do ar</span><span class="aviso-texto">Faixa no topo desta tela e do PDV. As notas saem em contingência e são transmitidas quando a SEFAZ voltar.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Como foi construído (docs/regras.md §11)</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Uma nota por pedido concluído (<span class="mono">fiscal_documents</span>: pedido, série, número, chave, status, protocolo, link do XML, motivo da rejeição). Mesa dividida gera uma nota só, com o CPF informado no fechamento. Emissor: BrasilNFe (Edge Function <span class="mono">nfce</span>).<br />
+      <strong>2.</strong> A emissão é assíncrona: o pagamento grava e põe a nota numa fila. Uma Edge Function chama a API de emissão e grava a resposta, e o PDV fica sabendo por Realtime. Assim a SEFAZ lenta nunca segura o caixa.<br />
+      <strong>3.</strong> O cupom é impresso pelo Deliverus Print (documento novo <span class="mono">nfce</span> em <span class="mono">print_jobs</span>), com o QR Code gerado pela API.<br />
+      <strong>4.</strong> Cancelamento só até 30 min depois da autorização (prazo da NFC-e). Depois disso o botão esmaece e explica. Cancelar a nota não estorna o pagamento.<br />
+      <strong>5.</strong> Contingência offline (tpEmis 9) é responsabilidade da API escolhida. Se ela não suportar, a venda sem internet fica “pendente” e a nota sai quando a conexão voltar.<br />
+      <strong>6.</strong> Taxa de serviço, couvert e taxa de entrega entram como “outras despesas” (<span class="mono">vOutro</span>), não como item, com frete 9 (sem frete): assim o total da nota é o total do pedido. Desconto e cupom são rateados entre os itens. Cancelar a nota não cancela o pedido.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

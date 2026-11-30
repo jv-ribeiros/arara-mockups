@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Marketing e tráfego" data-estado="construido" data-rota="/suplementos/marketing" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Marketing e tráfego</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .kpis3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .kpi { padding: .75rem 1rem; display: flex; flex-direction: column; gap: .125rem; }
+  .kpi-rotulo { font-size: .6875rem; font-weight: 650; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+  .kpi-valor { font-size: 1.375rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .kpi-apoio { font-size: .75rem; color: var(--muted-foreground); }
+  .tags { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
+  .tag-cartao { display: flex; flex-direction: column; gap: .625rem; padding: 1rem; }
+  .tag-cartao p { margin: 0; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Suplementos · apps/manager</p>
+  <h1 class="t-display mt2">Marketing e tráfego</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Antes era um cartão “Pixel e análise” com dois campos. Agora é um suplemento pago com todas as tags de anúncio num lugar só
+    e, no topo, a pergunta que o dono faz de verdade: <strong>quantos pedidos e quanto dinheiro cada campanha trouxe</strong>.
+    A resposta vem do próprio pedido (utm_*, gclid, fbclid), não do painel de cada anunciante, que conta diferente e some quando o cliente recusa cookies.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="suplementos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="suplementos.html" title="Voltar para Suplementos"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Marketing e tráfego</h1>
+    </div>
+    <div class="conteudo coluna g4" style="max-width:68rem">
+
+      <!-- Primeiro o resultado, depois a configuração: quem abre esta tela quer saber se o anúncio vende. -->
+      <section class="cartao">
+        <div class="cartao-cab">
+          <div><p class="t-sub" style="margin:0">De onde vieram os pedidos do cardápio</p>
+            <p class="t-micro" style="margin:.125rem 0 0">Pelo link do anúncio (utm_*, gclid, fbclid) ou pelo site de onde o cliente chegou.</p></div>
+          <div class="segmentado"><button>7 dias</button><button aria-pressed="true">30 dias</button><button>90 dias</button></div>
+        </div>
+        <div class="cartao-corpo coluna g3">
+          <div class="kpis3">
+            <div class="cartao kpi"><span class="kpi-rotulo">Pedidos pelo cardápio</span><span class="kpi-valor">412</span><span class="kpi-apoio">R$ 33.184,60</span></div>
+            <div class="cartao kpi"><span class="kpi-rotulo">Vieram de campanha ou link</span><span class="kpi-valor">187</span><span class="kpi-apoio">45% dos pedidos</span></div>
+            <div class="cartao kpi"><span class="kpi-rotulo">Clientes novos por campanha</span><span class="kpi-valor">64</span><span class="kpi-apoio">primeiro pedido na loja</span></div>
+          </div>
+          <table class="tabela">
+            <thead><tr><th>Origem</th><th>Meio</th><th>Campanha</th><th class="num">Pedidos</th><th class="num">Faturado · R$</th><th class="num">Ticket médio</th><th class="num">Clientes novos</th></tr></thead>
+            <tbody>
+              <tr><td class="forte">Direto (sem campanha)</td><td class="t-micro">—</td><td>—</td><td class="num">225</td><td class="num">17.802,40</td><td class="num">79,12</td><td class="num">9</td></tr>
+              <tr><td class="forte">Instagram</td><td class="t-micro">anuncio</td><td>pizza-em-dobro-terca</td><td class="num">96</td><td class="num">8.412,90</td><td class="num">87,63</td><td class="num">38</td></tr>
+              <tr><td class="forte">Google</td><td class="t-micro">cpc</td><td>—</td><td class="num">41</td><td class="num">3.690,10</td><td class="num">90,00</td><td class="num">14</td></tr>
+              <tr><td class="forte">Instagram</td><td class="t-micro">bio</td><td>—</td><td class="num">38</td><td class="num">2.659,20</td><td class="num">69,98</td><td class="num">3</td></tr>
+              <tr><td class="forte">Panfleto</td><td class="t-micro">impresso</td><td>bairro-centro-outubro</td><td class="num">12</td><td class="num">620,00</td><td class="num">51,67</td><td class="num">9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <div class="cartao-cab">
+          <div><p class="t-sub" style="margin:0">Tags no cardápio</p>
+            <p class="t-micro" style="margin:.125rem 0 0">Entram só no cardápio público, nunca no painel. A compra só é enviada depois que o servidor grava o pedido.</p></div>
+          <button class="btn btn-sm btn-primario">Salvar</button>
+        </div>
+        <div class="cartao-corpo coluna g3">
+          <div class="tags">
+            <div class="cartao tag-cartao"><div class="linha entre"><p class="forte">Meta Pixel (Facebook e Instagram)</p><span class="selo" data-tom="ok"><span class="ponto"></span> Ativo</span></div>
+              <label class="campo"><span class="campo-rotulo">ID do pixel</span><input class="entrada mono" value="1234567890123456" /><span class="campo-ajuda">Só os números. Gerenciador de Eventos › Fontes de dados.</span></label>
+              <p class="t-micro">Envia: <span class="mono">PageView · ViewContent · AddToCart · InitiateCheckout · Purchase</span></p></div>
+            <div class="cartao tag-cartao"><div class="linha entre"><p class="forte">Google Analytics 4</p><span class="selo" data-tom="ok"><span class="ponto"></span> Ativo</span></div>
+              <label class="campo"><span class="campo-rotulo">ID da métrica</span><input class="entrada mono" value="G-7QX2K9LM3P" /><span class="campo-ajuda">Administrador › Fluxos de dados. Começa com G-.</span></label>
+              <p class="t-micro">Envia: <span class="mono">page_view · view_item · add_to_cart · begin_checkout · purchase</span></p></div>
+            <!-- Google Ads precisa dos dois campos: sem o rótulo, a conversão não tem para onde ir. -->
+            <div class="cartao tag-cartao"><div class="linha entre"><p class="forte">Google Ads</p><span class="selo" data-tom="ok"><span class="ponto"></span> Ativo</span></div>
+              <label class="campo"><span class="campo-rotulo">ID da conta (tag)</span><input class="entrada mono" value="AW-981234567" /></label>
+              <label class="campo"><span class="campo-rotulo">Rótulo da conversão “Compra”</span><input class="entrada mono" value="kQx3CLb8_YkZEJ2" /><span class="campo-ajuda">O texto depois da barra em send_to.</span></label>
+              <p class="t-micro">Envia: <span class="mono">conversão na compra, com o valor do pedido</span></p></div>
+            <div class="cartao tag-cartao"><div class="linha entre"><p class="forte">TikTok Pixel</p><span class="selo" data-tom="neutro">Desligado</span></div>
+              <label class="campo"><span class="campo-rotulo">ID do pixel</span><input class="entrada mono" placeholder="C4ABCDEF1234567890" /><span class="campo-ajuda">TikTok Ads › Ferramentas › Eventos.</span></label>
+              <p class="t-micro">Envia: <span class="mono">ViewContent · AddToCart · InitiateCheckout · CompletePayment</span></p></div>
+            <div class="cartao tag-cartao"><div class="linha entre"><p class="forte">Google Tag Manager</p><span class="selo" data-tom="neutro">Desligado</span></div>
+              <label class="campo"><span class="campo-rotulo">ID do contêiner</span><input class="entrada mono" placeholder="GTM-XXXXXXX" /><span class="campo-ajuda">Para agência que já usa Tag Manager.</span></label>
+              <p class="t-micro">Envia: <span class="mono">os mesmos eventos no dataLayer (padrão GA4)</span></p></div>
+          </div>
+          <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Com alguma tag ligada, o cardápio mostra o aviso de cookies (LGPD). Se o cliente recusar, nada é enviado. Nenhum dado pessoal (nome, telefone, endereço) vai para as tags.</span></div></div>
+        </div>
+      </section>
+
+      <!-- Sem link com utm, todo pedido vira "Direto". O gerador resolve isso sem o dono saber o que é utm. -->
+      <section class="cartao">
+        <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Link para anúncio</p><p class="t-micro" style="margin:.125rem 0 0">Use um link por campanha. Assim a tabela de cima diz qual anúncio vendeu.</p></div></div>
+        <div class="cartao-corpo coluna g3">
+          <div class="tres">
+            <label class="campo"><span class="campo-rotulo">Onde vai o link</span><select class="entrada"><option>Instagram</option></select></label>
+            <label class="campo"><span class="campo-rotulo">Tipo</span><select class="entrada"><option>Anúncio pago</option></select></label>
+            <label class="campo"><span class="campo-rotulo">Nome da campanha</span><input class="entrada" value="pizza em dobro terça" /></label>
+          </div>
+          <div class="linha g2"><input class="entrada mono cresce" readonly value="https://deliverus.com.br/pizzaria-demo?utm_source=instagram&utm_medium=anuncio&utm_campaign=pizza-em-dobro-terca" /><button class="btn btn-sm btn-contorno"><i data-ico="copy" data-tam="14"></i> Copiar</button></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem" class="mt3">
+    <div class="aviso" data-tom="neutro" style="opacity:.75"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Suplemento não contratado</span><span class="aviso-texto">A tela explica o que ele faz e pede para falar com a Deliverus. O cardápio não carrega nenhuma tag.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Quem mexe</span><span class="aviso-texto">Gerente e dono. Caixa e garçom não veem esta tela.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Formato errado</span><span class="aviso-texto">“Salvar” fica desligado e diz qual campo: “ID do pixel: confira o formato”. Google Ads exige o ID e o rótulo juntos.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Aviso de cookies no cardápio</span><span class="aviso-texto">Barra no rodapé com “Recusar” e “Aceitar” (cor da loja). Só aparece se a loja tiver alguma tag. A escolha fica no aparelho.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Como foi construído</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Ligado por loja em <span class="mono">store_addons</span> (<span class="mono">marketing</span>); o cardápio lê as tags por <span class="mono">get_marketing</span>, que não devolve nada sem o suplemento.<br />
+      <strong>2.</strong> A origem do pedido é guardada no aparelho por 30 dias (último clique) e gravada em <span class="mono">orders.utm</span> pelo <span class="mono">place_order</span>. Não depende de consentimento: não vai para terceiros.<br />
+      <strong>3.</strong> Sem API de conversões (Meta CAPI, Google Enhanced Conversions) nesta versão: tudo pelo navegador, depois do “Aceitar”.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

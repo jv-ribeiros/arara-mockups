@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Peso no cardápio · pesar e acertar" data-estado="construido" data-rota="/pdv/pedidos · /pdv/mesa/:numero · /cardapio/produtos/:id" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Pesar e acertar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .kg { font-family: var(--fonte-mono); font-size: .6875rem; color: var(--muted-foreground); }
+  .pesar-selo { display: inline-flex; align-items: center; gap: .25rem; font-size: .625rem; font-weight: 800; letter-spacing: .04em; color: var(--alerta); border: 1px solid currentColor; border-radius: .25rem; padding: 0 .3125rem; }
+  /* Uma linha por item a pesar: pedido | pesado | cobrado. A coluna "cobrado" mostra o teto quando passou. */
+  .lp { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 7.5rem 5.5rem; gap: .75rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--border); font-size: .875rem; }
+  .lp.cab { font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .04em; border-top: 0; padding-top: 0; }
+  .lp .num, .lp .mono { font-family: var(--fonte-mono); text-align: right; }
+  .lp.atual { background: color-mix(in oklch, var(--primary) 5%, transparent); margin: 0 -1rem; padding-left: 1rem; padding-right: 1rem; }
+  .lp small { display: block; font-size: .6875rem; color: var(--muted-foreground); }
+  .lido { font-family: var(--fonte-mono); font-weight: 700; font-size: 1.125rem; text-align: right; }
+  .lido[data-st="estavel"] { color: var(--ok); }
+  .lido[data-st="ok"] { color: var(--foreground); }
+  .teto { color: var(--alerta); font-size: .6875rem; display: block; text-align: right; }
+  .card-q { border: 1px solid var(--border); border-left: .25rem solid var(--alerta); border-radius: var(--radius); background: var(--card); padding: .75rem .875rem; width: 19rem; }
+  .papel { width: 18rem; background: white; color: #111; font-family: var(--fonte-mono); font-size: .75rem; line-height: 1.55; padding: 1rem 1.125rem; box-shadow: var(--sombra-lg); border: 1px solid var(--border); }
+  .papel .r { display: flex; justify-content: space-between; gap: .5rem; }
+  .papel hr { border: 0; border-top: 1px dashed #999; margin: .5rem 0; }
+  .papel .inv { background: #111; color: white; padding: 0 .25rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV e painel · apps/manager · regras §19.8</p>
+  <h1 class="t-display mt2">Peso no cardápio · pesar e acertar</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    O pedido com item por quilo chega com valor aproximado e um selo <strong>PESAR</strong>. Antes de ficar pronto (ou de sair para entrega),
+    alguém pesa: o mesmo visor da balança, a etiqueta ou o peso digitado. O sistema cobra o real, com teto de pedido + tolerância, e
+    refaz o total e o troco. O lado do cliente está em <a href="peso-cardapio.html">peso-cardapio.html</a>.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>1 · Quadro de pedidos</h2>
+  <div class="linha g4 mt3" style="align-items:flex-start;flex-wrap:wrap">
+    <!-- Selo no cartão: dá para ver de longe quais pedidos precisam passar na balança. -->
+    <div class="card-q">
+      <div class="linha entre"><b>#1088 · Mariana Couto</b><span class="pesar-selo"><i data-ico="scale" data-tam="11"></i> PESAR 2</span></div>
+      <p class="t-micro mt1">Entrega · Centro · aceito 19:31 · aprox. R$ 109,35</p>
+      <p class="t-micro">1,000 kg Picanha · 0,500 kg Linguiça · 2× Cerveja</p>
+      <div class="linha g2 mt2"><button class="btn btn-sm btn-primario"><i data-ico="scale" data-tam="14"></i> Pesar</button>
+        <!-- Pronto bloqueado diz o motivo. -->
+        <button class="btn btn-sm btn-contorno" disabled title="Pese os itens por quilo">Pronto</button></div>
+    </div>
+    <div class="card-q" style="border-left-color:var(--ok)">
+      <div class="linha entre"><b>#1088 · Mariana Couto</b><span class="selo" data-tom="ok">pesado</span></div>
+      <p class="t-micro mt1">Entrega · Centro · <b>R$ 116,86</b> <s>109,35</s></p>
+      <div class="linha g2 mt2"><button class="btn btn-sm btn-primario">Pronto</button><button class="btn btn-sm btn-fantasma">Pesar de novo</button></div>
+    </div>
+    <div class="aviso" data-tom="neutro" style="max-width:22rem"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Pesar de novo</span><span class="aviso-texto">Até sair para entrega dá para corrigir a pesagem (fica no histórico do pedido). Depois de despachado, só pela edição.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>2 · Pesar os itens do pedido</h2>
+  <div class="linha g4 mt3" style="align-items:flex-start;flex-wrap:wrap">
+    <div class="dialogo" style="width:40rem">
+      <div class="dialogo-cab"><p class="t-titulo">Pesar · #1088 Mariana Couto</p><p class="t-micro">Ponha cada item na balança e toque na linha. Enter confirma o peso e passa para o próximo.</p></div>
+      <div class="dialogo-corpo">
+        <div class="lp cab"><span>Item</span><span class="num">Pedido</span><span class="num">Pesado</span><span class="num">Cobra</span></div>
+        <div class="lp">
+          <span><b>Picanha bovina maturada</b><small>“Em bifes de 2 cm, sem a capa” · 69,90/kg</small></span>
+          <span class="num">≈ 1,000</span>
+          <span class="lido" data-st="ok">1,084 <small style="display:inline">balança</small></span>
+          <span class="mono"><b>75,77</b></span>
+        </div>
+        <!-- Linha atual: lendo a balança ao vivo. Passou do teto: cobra o teto e diz isso na linha. -->
+        <div class="lp atual">
+          <span><b>Linguiça toscana</b><small>32,90/kg · teto 0,550 kg (+10%)</small></span>
+          <span class="num">≈ 0,500</span>
+          <span><span class="lido" data-st="estavel">0,612</span><span class="teto">acima do teto</span></span>
+          <span class="mono"><b>18,09</b><small style="text-align:right">de 0,550</small></span>
+        </div>
+        <div class="linha entre mt3" style="font-size:.875rem">
+          <span class="t-apoio">Itens 109,86 · entrega 7,00 · <b>antes 109,35</b></span>
+          <span><span class="t-micro">Total</span> <b class="mono" style="font-size:1.375rem">R$ 116,86</b></span>
+        </div>
+        <p class="t-micro" style="margin:.25rem 0 0;text-align:right">Troco para 150,00: o entregador leva <b>33,14</b> (era 40,65).</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-fantasma"><i data-ico="keyboard" data-tam="14"></i> Digitar</button><button class="btn btn-fantasma"><i data-ico="scan-barcode" data-tam="14"></i> Etiqueta</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Confirmar pesagem</button></div>
+    </div>
+    <div class="coluna g3" style="max-width:22rem">
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Muito abaixo do pedido</span><span class="aviso-texto">Picanha 0,640 kg para 1 kg pedido: “Pesou 36% a menos. Confira se é isso mesmo.” Confirma do mesmo jeito (o cliente paga menos).</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="scale" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem balança no computador</span><span class="aviso-texto">A coluna “Pesado” vira campo. Peso digitado fica marcado (e pede PIN se a loja ligou).</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="barcode" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Etiqueta</span><span class="aviso-texto">Bipar a etiqueta da balança preenche a linha do mesmo produto que ainda não foi pesada.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>3 · Na mesa (QR)</h2>
+  <div class="linha g4 mt3" style="align-items:flex-start;flex-wrap:wrap">
+    <div class="pdv-moldura" style="width:27rem"><div class="pdv-painel" style="height:auto;border-left:0">
+      <div class="rodada"><div class="rodada-cab"><i data-ico="check" data-tam="12"></i> Rodada 2 · 20:14 · pelo QR</div>
+        <div class="lc"><span class="q">1×</span><span><span class="n">Linguiça artesanal na brasa</span><br /><span class="kg">aprox. 0,500 kg · 32,90/kg</span> <span class="pesar-selo">A PESAR</span></span><span class="v">≈ 16,45 <button class="btn btn-sm btn-contorno" style="height:1.5rem;margin-left:.25rem">Pesar</button></span></div>
+        <div class="lc"><span class="q">2×</span><span><span class="n">Chopp Brahma 300 ml</span></span><span class="v">23,80</span></div>
+      </div>
+      <div class="totais"><div class="tl grande"><span>Falta (aprox.)</span><span class="v">≈ 40,25</span></div></div>
+      <div class="acoes" style="padding:0 1rem 1rem"><button class="acao" disabled title="Pese a linguiça antes da pré-conta"><i data-ico="printer" data-tam="16"></i> Pré-conta</button></div>
+    </div></div>
+    <p class="t-micro" style="max-width:26rem">Na mesa, a pesagem acontece na cozinha ou na churrasqueira, antes de servir. “Pesar” abre o mesmo diálogo da seção 2, só com os itens da mesa. Pré-conta e receber ficam bloqueados com o motivo enquanto houver item a pesar.</p>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>4 · Produto e configurações</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start" class="mt3">
+    <div class="cartao"><div class="cartao-corpo coluna g3">
+      <p class="t-sub">Editar produto · Preço · Por quilo</p>
+      <!-- Desligado por padrão: o buffet do restaurante não deve aparecer no delivery por engano. -->
+      <label class="chk"><span class="chave" aria-checked="true"></span><span>Vender no cardápio e na mesa<br /><span class="t-micro">O cliente escolhe o peso; a loja pesa antes de sair.</span></span></label>
+      <div class="linha g3">
+        <label class="campo cresce"><span class="campo-rotulo">De quanto em quanto</span><div class="entrada-prefixo"><input class="entrada num" style="text-align:left" value="100" /><span>g</span></div></label>
+        <label class="campo cresce"><span class="campo-rotulo">Mínimo</span><div class="entrada-prefixo"><input class="entrada num" style="text-align:left" value="300" /><span>g</span></div></label>
+      </div>
+      <p class="t-micro">Atalhos que o cliente vê: 500 g · 1 kg · 1,5 kg · 2 kg.</p>
+    </div></div>
+    <div class="cartao"><div class="cartao-corpo coluna g3">
+      <p class="t-sub">Configurações → Balança · Pedido por peso</p>
+      <label class="campo" style="max-width:14rem"><span class="campo-rotulo">Cobrar no máximo</span><div class="entrada-prefixo"><input class="entrada num" style="text-align:left" value="10" /><span>% acima do pedido</span></div></label>
+      <p class="t-micro">Pediu 1 kg e veio 1,200 kg: com 10%, cobra 1,100 kg. A diferença fica com a loja; é o que deixa o cliente confiar no “aproximado”.</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>5 · Papel</h2>
+  <div class="linha mt3" style="gap:2rem;align-items:flex-start;flex-wrap:wrap">
+    <div class="papel">
+      <p style="text-align:center;font-weight:700">PEDIDO #1088 · ENTREGA</p><hr />
+      <div class="r"><span>1 x PICANHA BOVINA MATURADA</span><span>≈69,90</span></div><div>&nbsp;&nbsp;aprox. 1,000 kg <span class="inv">PESAR</span></div><div>&nbsp;&nbsp;OBS: EM BIFES DE 2 CM, SEM A CAPA</div>
+      <div class="r"><span>1 x LINGUICA TOSCANA</span><span>≈16,45</span></div><div>&nbsp;&nbsp;aprox. 0,500 kg <span class="inv">PESAR</span></div>
+      <div class="r"><span>2 x CERVEJA ORIGINAL 600ML</span><span>16,00</span></div><hr />
+      <div class="r" style="font-weight:700"><span>TOTAL APROX.</span><span>109,35</span></div>
+    </div>
+    <div class="papel">
+      <p style="text-align:center;font-weight:700">VIA DO ENTREGADOR · #1088</p><hr />
+      <div class="r"><span>PICANHA 1,084 kg</span><span>75,77</span></div>
+      <div class="r"><span>LINGUICA 0,550 kg (teto)</span><span>18,09</span></div>
+      <div class="r"><span>2 x CERVEJA</span><span>16,00</span></div>
+      <div class="r"><span>ENTREGA</span><span>7,00</span></div><hr />
+      <div class="r" style="font-weight:700"><span>COBRAR · DINHEIRO</span><span>116,86</span></div>
+      <div class="r"><span>LEVAR DE TROCO</span><span>33,14</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Banco: <span class="mono">products.sell_online</span>, <span class="mono">weight_step_g</span>, <span class="mono">weight_min_g</span>; <span class="mono">order_items.requested_weight_g</span>, <span class="mono">weighed_at</span>, <span class="mono">weighed_by_member_id</span>, <span class="mono">weight_source</span> ganha <span class="mono">estimated</span>; <span class="mono">stores.weight_tolerance_percent</span>.<br />
+      <strong>2.</strong> <span class="mono">weigh_order_items(pedido, [{item, gramas, fonte}])</span> grava, aplica o teto e recalcula como o <span class="mono">edit_order</span>; evento <span class="mono">weighed</span> com antes e depois. Funciona pelo painel (pedido) e pelo terminal (conta da mesa).<br />
+      <strong>3.</strong> Guardas: <span class="mono">ready</span>/<span class="mono">dispatched</span> recusam pedido com item <span class="mono">estimated</span> (<span class="mono">weigh_required</span>); <span class="mono">request_bill</span> e pagamento da conta também.<br />
+      <strong>4.</strong> A via do entregador automática sai ao despachar, que já exige pesado. O pedido completo sai no aceite com “aprox.” e “PESAR”.<br />
+      <strong>5.</strong> Relatório de produtos conta o peso cobrado; o pedido guarda o pedido, o pesado e o cobrado.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Tamanhos e cores" data-estado="revisao" data-rota="/catalogo/grades" data-app="painel" data-indice="../index.html" />
+<title>Arara · Tamanhos e cores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .gr { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .75rem; align-items: center; padding: .625rem 1rem; border-top: 1px solid var(--border); }
+  .tamv { display: flex; gap: .25rem; flex-wrap: wrap; }
+  .tamv span { min-width: 2rem; height: 1.625rem; padding: 0 .375rem; border-radius: .375rem; border: 1px solid var(--border); font-size: .75rem; font-weight: 650; display: inline-grid; place-items: center; background: var(--card); }
+  .cr { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) 6rem 4rem auto; gap: .75rem; align-items: center; padding: .5rem 1rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Tamanhos e cores</h1>
+  <p class="t-apoio mt2">
+    As listas que a loja reaproveita em todas as peças. Uma <strong>grade de tamanhos</strong> é uma sequência ordenada (PP antes de P, 36 antes de 38) e
+    a ordem importa, porque é nela que a loja online e os relatórios mostram os tamanhos. As <strong>cores</strong> têm nome e uma amostra. A amostra é o que aparece
+    na bolinha da loja online, então “Areia” de uma peça é a mesma “Areia” de outra.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="grades" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Tamanhos e cores</h1></div>
+    <div class="conteudo duas">
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Grades de tamanho</p><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Grade</button></div>
+        <div class="gr" style="border-top:0">
+          <div><p class="forte">Letras</p><div class="tamv mt1"><span>PP</span><span>P</span><span>M</span><span>G</span><span>GG</span><span>XGG</span></div></div>
+          <span class="t-micro">94 peças</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="14"></i></button>
+        </div>
+        <div class="gr">
+          <div><p class="forte">Numeração feminina</p><div class="tamv mt1"><span>34</span><span>36</span><span>38</span><span>40</span><span>42</span><span>44</span><span>46</span></div></div>
+          <span class="t-micro">41 peças</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="14"></i></button>
+        </div>
+        <div class="gr">
+          <div><p class="forte">Calçados</p><div class="tamv mt1"><span>33</span><span>34</span><span>35</span><span>36</span><span>37</span><span>38</span><span>39</span><span>40</span></div></div>
+          <span class="t-micro">32 peças</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="14"></i></button>
+        </div>
+        <div class="gr">
+          <div><p class="forte">Infantil</p><div class="tamv mt1"><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span><span>14</span></div></div>
+          <span class="t-micro">nenhuma peça</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="14"></i></button>
+        </div>
+        <div class="gr">
+          <div><p class="forte">Único</p><div class="tamv mt1"><span>U</span></div></div>
+          <span class="t-micro">19 peças</span><span class="selo" data-tom="neutro" title="Grade do sistema, não pode ser apagada">Padrão</span>
+        </div>
+        <div class="cartao-corpo" style="border-top:1px solid var(--border)">
+          <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Tamanho em uso não pode ser apagado, só escondido. Apagar “XGG” quebraria 6 variantes com estoque.</span></div></div>
+        </div>
+      </section>
+
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Cores</p><div class="linha g2"><div class="busca" style="width:11rem"><i data-ico="search" data-tam="14"></i><input class="entrada" style="padding-left:2rem;height:1.875rem" placeholder="Buscar cor" /></div><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Cor</button></div></div>
+        <div class="cr t-legenda" style="border-top:0;background:var(--muted);padding-block:.3125rem"><span></span><span>NOME</span><span>AMOSTRA</span><span class="num">PEÇAS</span><span></span></div>
+        <div class="cr"><span class="amostra g" style="--amostra:#1F1D1C"></span><span class="forte">Preto</span><span class="sku">#1F1D1C</span><span class="num">72</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <div class="cr"><span class="amostra g" style="--amostra:#F2EDE3"></span><span class="forte">Off-white</span><span class="sku">#F2EDE3</span><span class="num">48</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <div class="cr"><span class="amostra g" style="--amostra:#D9C7A7"></span><span class="forte">Areia</span><span class="sku">#D9C7A7</span><span class="num">31</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <div class="cr"><span class="amostra g" style="--amostra:#6B6B3A"></span><span class="forte">Verde oliva</span><span class="sku">#6B6B3A</span><span class="num">17</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <div class="cr"><span class="amostra g" style="--amostra:#B5573A"></span><span class="forte">Terracota</span><span class="sku">#B5573A</span><span class="num">14</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <div class="cr"><span class="amostra g" style="--amostra:#8DA4C0"></span><span class="forte">Jeans claro</span><span class="sku">#8DA4C0</span><span class="num">11</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <!-- Estampa não cabe numa cor sólida: a amostra vira uma foto recortada do tecido. -->
+        <div class="cr"><span class="amostra g" style="background:repeating-radial-gradient(circle at 30% 30%, #F2EDE3 0 2px, #1F2A44 2px 5px)"></span><span><span class="forte">Poá marinho</span> <span class="selo" data-tom="neutro">estampa</span></span><span class="t-micro">foto do tecido</span><span class="num">6</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+        <div class="cr" style="opacity:.55" title="Escondida: não aparece para novas peças"><span class="amostra g" style="--amostra:#E7B7C4"></span><span class="forte">Rosa bebê</span><span class="t-micro">escondida</span><span class="num">0</span><i data-ico="grip-vertical" data-tam="14" class="sutil"></i></div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>A loja começa com as grades Letras, Numeração feminina, Calçados e Único, e as 12 cores mais comuns. Tudo editável.</li>
+      <li>Marketplaces têm tabela própria de cor/tamanho; o de-para é feito em Canais de venda, não aqui.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

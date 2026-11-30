@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Cupons" data-estado="construido" data-rota="/marketing/cupons" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Cupons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .alvo { border: 1.5px solid var(--border); border-radius: var(--radius); padding: .625rem .75rem; display: flex; flex-direction: column; gap: .125rem; background: var(--card); }
+  .alvo[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 6%, var(--card)); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Cupons</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Cada cupom diz <strong>no que</strong> desconta (itens, entrega ou pedido), <strong>quanto</strong> (R$ ou %) e <strong>para quem</strong>.
+    A lista mostra o uso real ao lado do limite, para o dono ver se o cupom “pegou” sem abrir relatório.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="cupons"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Cupons</h1><span class="cresce"></span><button class="btn btn-primario"><i data-ico="plus" data-tam="15"></i> Novo cupom</button></div>
+    <div class="conteudo coluna g4">
+      <div class="segmentado"><button aria-pressed="true">Ativos</button><button>Agendados</button><button>Encerrados</button></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tabela">
+          <thead><tr><th>Código</th><th>Desconto</th><th>Regras</th><th>Validade</th><th>Usos</th><th class="num">Desconto dado R$</th><th>Ativo</th></tr></thead>
+          <tbody>
+            <tr class="clicavel"><td><span class="mono forte">BEMVINDO</span></td><td>10% nos itens</td><td class="t-micro">1º pedido · login · mín. R$ 40,00</td><td class="t-micro">sem fim</td>
+              <td style="min-width:9rem"><span class="num">212</span> <span class="t-micro">sem limite</span></td><td class="num">2.140,50</td><td><span class="chave" aria-checked="true"></span></td></tr>
+            <tr class="clicavel"><td><span class="mono forte">FRETEGRATIS</span></td><td>Entrega grátis</td><td class="t-micro">mín. R$ 50,00 · 1 por cliente</td><td class="t-micro">até 30/11</td>
+              <!-- Uso contra limite: barra. Perto de acabar (>80%) fica em alerta. -->
+              <td style="min-width:9rem"><span class="num">168</span><span class="t-micro"> / 200</span><div class="barra-h mt1" data-tom="alerta"><i style="--v:84"></i></div></td><td class="num">1.096,00</td><td><span class="chave" aria-checked="true"></span></td></tr>
+            <tr class="clicavel"><td><span class="mono forte">PIZZA10</span></td><td>R$ 10,00 no pedido</td><td class="t-micro">mín. R$ 70,00</td><td class="t-micro">até 31/10 <span style="color:var(--alerta)">· acaba em 5 dias</span></td>
+              <td style="min-width:9rem"><span class="num">41</span><span class="t-micro"> / 300</span><div class="barra-h mt1"><i style="--v:14"></i></div></td><td class="num">410,00</td><td><span class="chave" aria-checked="true"></span></td></tr>
+            <tr class="clicavel inativo"><td><span class="mono forte">SEGUNDA15</span></td><td>15% nos itens</td><td class="t-micro">só segundas · pausado</td><td class="t-micro">sem fim</td>
+              <td><span class="num">9</span> <span class="t-micro">sem limite</span></td><td class="num">88,20</td><td><span class="chave" aria-checked="false"></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Criar / editar</h2>
+  <div class="mk-grade">
+    <div class="gaveta" style="position:static;height:auto">
+      <div class="gaveta-cab"><p class="t-titulo">Novo cupom</p></div>
+      <div class="gaveta-corpo">
+        <label class="campo"><span class="campo-rotulo">Código<span class="obrigatorio">*</span></span><input class="entrada mono" value="PIZZA10" style="text-transform:uppercase" /><span class="campo-ajuda">O cliente digita assim. Maiúsculas e minúsculas tanto faz.</span></label>
+        <div class="campo"><span class="campo-rotulo">Desconta em</span>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">
+            <div class="alvo"><span class="forte">Itens</span><span class="t-micro">Subtotal dos produtos</span></div>
+            <div class="alvo"><span class="forte">Entrega</span><span class="t-micro">Só a taxa</span></div>
+            <div class="alvo" aria-checked="true"><span class="forte">Pedido</span><span class="t-micro">Itens + entrega</span></div>
+          </div>
+        </div>
+        <div class="linha g2" style="align-items:flex-end">
+          <div class="segmentado"><button aria-pressed="true">R$</button><button>%</button></div>
+          <label class="campo cresce"><span class="campo-rotulo">Valor</span><input class="entrada num" style="text-align:left" value="10,00" /></label>
+        </div>
+        <label class="campo"><span class="campo-rotulo">Pedido mínimo</span><div class="entrada-prefixo"><span>R$</span><input class="entrada" value="70,00" /></div><span class="campo-ajuda">Conta só os itens, sem entrega.</span></label>
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Começa</span><input class="entrada" value="20/10/2026" /></label><label class="campo cresce"><span class="campo-rotulo">Termina</span><input class="entrada" value="31/10/2026 23:59" /></label></div>
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Limite total de usos</span><input class="entrada num" style="text-align:left" value="300" /></label><label class="campo cresce"><span class="campo-rotulo">Por cliente</span><input class="entrada num" style="text-align:left" placeholder="sem limite" /></label></div>
+        <label class="chk"><span class="chave" aria-checked="false"></span> Só no primeiro pedido do cliente</label>
+        <!-- "Por cliente" e "1º pedido" exigem saber quem é: o servidor recusa sem login
+             (coupon_invalid/login_required). A tela avisa, não há chave para isso. -->
+        <p class="campo-ajuda">Com limite por cliente ou “só no 1º pedido”, o cliente precisa estar logado para usar.</p>
+        <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">O cliente vê: <b>“R$ 10,00 de desconto em pedidos acima de R$ 70,00 · até 31/10”</b></span></div></div>
+      </div>
+      <div class="gaveta-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Criar cupom</button></div>
+    </div>
+    <div class="coluna g3" style="width:24rem">
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Já existe um cupom PIZZA10</span><span class="aviso-texto">Encerrado em 2025. Reative-o ou escolha outro código.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Cupom já usado 41 vezes</span><span class="aviso-texto">Mudar valor ou regras vale só para os próximos pedidos. Para trocar o código, encerre este e crie outro.</span></div></div>
+      <div class="cartao"><div class="vazio"><i data-ico="ticket" data-tam="24"></i><p class="t-corpo">Nenhum cupom ativo</p><p class="t-micro">Comece pelo de boas-vindas: 10% no primeiro pedido.</p><button class="btn btn-primario btn-sm mt2">Criar BEMVINDO</button></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> As colunas Usos e Desconto dado vêm de uma função nova <span class="mono">coupon_stats(store_id)</span> (migration 11), que agrega <span class="mono">order_discounts</span> de pedidos não cancelados.<br />
+      <strong>2.</strong> O código é único por loja, sem diferenciar maiúsculas (índice em <span class="mono">normalize_text(code)</span>, que já existe), e o código não é editável depois do primeiro uso.<br />
+      <strong>3.</strong> “Só segundas” não existe no banco. O cupom SEGUNDA15 só ilustra pausado: dia da semana fica fora da v1.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · a pagar, fornecedores e equipe" data-estado="aprovado" data-rota="/financeiro/pagar · /financeiro/fornecedores · /financeiro/equipe" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Financeiro · a pagar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .lote { display: flex; align-items: center; gap: .75rem; padding: .625rem .875rem; border-radius: var(--radius); background: var(--foreground); color: var(--background); font-size: .8125rem; }
+  .lote .btn { background: var(--background); color: var(--foreground); }
+  .rateio { display: grid; grid-template-columns: minmax(0, 1fr) 9rem 5.5rem 6rem 1.5rem; gap: .5rem; align-items: center; font-size: .8125rem; }
+  .boleto { font-family: var(--fonte-mono); font-size: .8125rem; letter-spacing: .03em; }
+  .ficha { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.25rem; }
+  .barras-mes { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; align-items: end; height: 6rem; }
+  .barras-mes div { background: var(--primary); border-radius: 3px 3px 0 0; opacity: .8; position: relative; }
+  .barras-mes span { position: absolute; bottom: -1.125rem; left: 0; right: 0; text-align: center; font-size: .5625rem; color: var(--muted-foreground); font-family: var(--fonte-mono); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §20.2–20.4 · 2 de 4</p>
+  <h1 class="t-display mt2">Financeiro · a pagar, fornecedores e equipe</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    Quase nada é digitado: a conta entra pelo <strong>XML da nota</strong> (fornecedor, parcelas e itens), pelo <strong>código de barras do boleto</strong>
+    ou pela <strong>recorrência</strong>. Folha, serviço dos garçons e entregadores saem das contas e entregas do Deliverus. Quem não pode aprovar
+    lança “para aprovar”; o dono aprova e paga em lote. <a href="financeiro.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= Lista ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="scan-barcode" data-tam="14"></i> Boleto</button>
+      <button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="14"></i> XML da nota</button>
+      <button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="14"></i> Conta a pagar</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Fluxo de caixa</a><a aria-current="page">A pagar</a><a>A receber</a><a>Conciliar</a><a>Equipe</a><a>Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="kpis" style="--n:4">
+        <div class="cartao kpi"><span class="r">Vencidas</span><span class="v neg">R$ 964,80</span><span class="a">2 contas</span></div>
+        <div class="cartao kpi"><span class="r">Para aprovar</span><span class="v">R$ 3.418,20</span><span class="a">3 contas do Marcos</span></div>
+        <div class="cartao kpi"><span class="r">Próximos 7 dias</span><span class="v">R$ 13.054,90</span><span class="a">9 contas</span></div>
+        <div class="cartao kpi"><span class="r">Pago no mês</span><span class="v">R$ 11.276,90</span><span class="a">31 contas · juros 9,60</span></div>
+      </div>
+      <div class="linha g2 quebra">
+        <div class="segmentado"><button>Vencidas 2</button><button>Para aprovar 3</button><button aria-pressed="true">Abertas</button><button>Pagas</button><button>Canceladas</button></div>
+        <span class="cresce"></span>
+        <div class="busca"><i data-ico="search" data-tam="14"></i><input class="entrada" style="padding-left:2rem;height:2.25rem;width:13rem" placeholder="Fornecedor, descrição, NF" /></div>
+        <select class="entrada" style="width:auto;height:2.25rem"><option>Categoria</option></select>
+        <select class="entrada" style="width:auto;height:2.25rem"><option>Centro de custo</option></select>
+        <select class="entrada" style="width:auto;height:2.25rem"><option>Novembro</option></select>
+      </div>
+      <!-- Seleção em lote: pagar várias da mesma conta de uma vez (dia de pagar fornecedor). -->
+      <div class="lote"><b>3 selecionadas · R$ 5.464,80</b><span class="cresce"></span><button class="btn btn-sm">Aprovar</button><button class="btn btn-sm">Pagar em lote</button><button class="btn btn-sm">Exportar</button></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th style="width:2rem"><input type="checkbox" /></th><th>Vence</th><th>Conta</th><th>Categoria · centro</th><th>Situação</th><th class="num">Valor</th><th></th></tr></thead>
+          <tbody>
+            <tr class="erro"><td><input type="checkbox" checked /></td><td class="neg"><b>05/11</b><small class="neg">há 4 dias</small></td><td><b>Gás</b><small>Liquigás · <span class="auto" data-o="boleto">boleto</span> <i data-ico="paperclip" data-tam="11"></i></small></td><td><span class="cat" style="--c:#0891b2"><i class="p"></i> Contas da casa · Gás</span><small>rateio pelo faturamento</small></td><td><span class="st" data-tom="erro">vencida</span></td><td class="num">480,00</td><td><button class="btn btn-sm btn-primario">Pagar</button></td></tr>
+            <tr class="erro"><td><input type="checkbox" checked /></td><td class="neg"><b>07/11</b><small class="neg">há 2 dias</small></td><td><b>Água</b><small>Copasa · <span class="auto" data-o="boleto">boleto</span></small></td><td><span class="cat" style="--c:#0891b2"><i class="p"></i> Contas da casa · Água</span></td><td><span class="st" data-tom="erro">vencida</span></td><td class="num">484,80</td><td><button class="btn btn-sm btn-primario">Pagar</button></td></tr>
+            <tr class="alerta"><td><input type="checkbox" /></td><td>12/11</td><td><b>Distribuidora Bebidas BH</b><small>NF 18.204 · parcela 2 de 3 · <span class="auto" data-o="xml">xml</span></small></td><td><span class="cat" style="--c:#d97706"><i class="p"></i> Compras · Bebidas</span><small>Salão 60% · Delivery 40%</small></td><td><span class="st" data-tom="info">para aprovar</span><small>lançada por Marcos</small></td><td class="num">1.284,90</td><td><button class="btn btn-sm btn-contorno">Aprovar</button></td></tr>
+            <tr><td><input type="checkbox" checked /></td><td>10/11 <small>amanhã</small></td><td><b>Aluguel</b><small><i data-ico="repeat" data-tam="11"></i> todo dia 10 · Imobiliária Centro</small></td><td><span class="cat" style="--c:#7c3aed"><i class="p"></i> Ocupação · Aluguel</span><small>rateio pelo faturamento</small></td><td><span class="st" data-tom="neutro">aberta</span></td><td class="num">4.500,00</td><td><button class="btn btn-sm btn-contorno">Pagar</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>14/11</td><td><b>Energia</b><small>Cemig · <i data-ico="repeat" data-tam="11"></i> valor estimado</small></td><td><span class="cat" style="--c:#0891b2"><i class="p"></i> Contas da casa · Energia</span></td><td><span class="st" data-tom="alerta">confirmar valor</span><small>média 3 meses</small></td><td class="num">~980,00</td><td><button class="btn btn-sm btn-contorno">Confirmar</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>19/11</td><td><b>Hortifruti Bom Preço</b><small>NF 4.112 · 23 itens · <span class="auto" data-o="xml">xml</span></small></td><td><span class="cat" style="--c:#d97706"><i class="p"></i> Compras · Hortifruti</span></td><td><span class="st" data-tom="neutro">aberta</span></td><td class="num">2.640,00</td><td><button class="btn btn-sm btn-contorno">Pagar</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>20/11</td><td><b>Folha · 1ª quinzena</b><small>4 funcionários · <span class="auto">equipe</span></small></td><td><span class="cat" style="--c:#2563eb"><i class="p"></i> Pessoal · Salários</span><small>por centro de cada funcionário</small></td><td><span class="st" data-tom="neutro">aberta</span></td><td class="num">6.200,00</td><td><button class="btn btn-sm btn-contorno">Ver folha</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>21/11</td><td><b>Financiamento do forno</b><small>Banco do Brasil · parcela 7 de 24</small></td><td><span class="cat" style="--c:#64748b"><i class="p"></i> Investimento · Equipamentos</span><small>fora da DRE (só fluxo)</small></td><td><span class="st" data-tom="neutro">aberta</span></td><td class="num">1.420,00</td><td><button class="btn btn-sm btn-contorno">Pagar</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Lançar ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Lançar: manual, boleto ou XML</h2>
+  <div class="g2i mt3">
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Conta a pagar</p>
+        <div class="segmentado mt2"><button aria-pressed="true">Manual</button><button><i data-ico="scan-barcode" data-tam="13"></i> Boleto</button><button><i data-ico="upload" data-tam="13"></i> XML</button></div></div>
+      <div class="dialogo-corpo coluna g3">
+        <!-- Boleto: a linha digitável preenche banco, valor e vencimento; a câmera do celular lê o código de barras. -->
+        <label class="campo"><span class="campo-rotulo">Linha digitável ou código de barras</span>
+          <input class="entrada boleto" value="23793.38128 60082.719243 47003.453206 4 96520000048480" />
+          <span class="campo-ajuda" style="color:var(--ok)">Bradesco · R$ 484,80 · vence 07/11/2026 · já cadastrado este boleto? não</span></label>
+        <div class="linha g3">
+          <label class="campo cresce"><span class="campo-rotulo">Fornecedor</span><input class="entrada" value="Copasa" /><span class="campo-ajuda">CNPJ do boleto: 17.281.106/0001-03 · cadastro encontrado</span></label>
+          <label class="campo" style="width:9rem"><span class="campo-rotulo">Competência</span><select class="entrada"><option>Outubro</option></select></label>
+        </div>
+        <div class="linha g3">
+          <label class="campo cresce"><span class="campo-rotulo">Descrição</span><input class="entrada" value="Água · consumo de outubro" /></label>
+          <label class="campo" style="width:9rem"><span class="campo-rotulo">Vence</span><input class="entrada" type="date" value="2026-11-07" /></label>
+        </div>
+        <!-- Rateio: a mesma conta em mais de uma categoria/centro (ex.: compra com bebida e limpeza). -->
+        <div class="campo"><span class="campo-rotulo">Categoria e centro de custo</span>
+          <div class="rateio"><select class="entrada"><option>Contas da casa · Água</option></select><select class="entrada"><option>Rateio pelo faturamento</option></select><input class="entrada num" value="100%" /><span class="mono" style="text-align:right">484,80</span><span></span></div>
+          <button class="btn btn-sm btn-fantasma mt1" style="align-self:flex-start;color:var(--primary)"><i data-ico="plus" data-tam="13"></i> Dividir em outra categoria</button></div>
+        <div class="linha g3 quebra">
+          <label class="campo"><span class="campo-rotulo">Repetir</span><div class="segmentado"><button aria-pressed="true">Não</button><button>Mensal</button><button>Quinzenal</button><button>Parcelas</button></div></label>
+          <label class="chk" style="align-self:flex-end"><span class="chave"></span> Já paguei</label>
+        </div>
+        <div class="linha g2"><button class="btn btn-sm btn-contorno"><i data-ico="paperclip" data-tam="13"></i> Anexar</button><span class="t-micro">boleto-copasa-out.pdf anexado</span></div>
+      </div>
+      <div class="dialogo-pe"><span class="t-micro cresce">Você pode aprovar até R$ 5.000</span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Salvar</button></div>
+    </div>
+
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">XML da nota · Hortifruti Bom Preço</p><p class="t-micro">NF-e 4.112 · série 1 · emitida 09/11 · chave 3126 1112 …8841 · R$ 2.640,00</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="aviso" data-tom="ok"><i data-ico="circle-check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Fornecedor novo cadastrado pelo CNPJ 12.345.678/0001-90. Nota não estava lançada.</span></div></div>
+        <div><p class="forte" style="margin:0 0 .25rem">Parcelas → contas a pagar</p>
+          <table class="tab-fin"><tbody>
+            <tr><td>1 de 2</td><td>19/11</td><td class="num">1.320,00</td></tr>
+            <tr><td>2 de 2</td><td>03/12</td><td class="num">1.320,00</td></tr>
+          </tbody></table></div>
+        <div><p class="forte" style="margin:0 0 .25rem">Itens → histórico de compras <span class="t-micro">(e estoque, quando entrar)</span></p>
+          <table class="tab-fin">
+            <thead><tr><th>Item da nota</th><th class="num">Qtd</th><th class="num">Unit.</th><th class="num">Antes</th></tr></thead>
+            <tbody>
+              <tr><td>TOMATE ITALIANO KG</td><td class="num">40 kg</td><td class="num">7,90</td><td class="num neg">6,80 ↑16%</td></tr>
+              <tr><td>CEBOLA ROXA KG</td><td class="num">20 kg</td><td class="num">5,40</td><td class="num">5,40</td></tr>
+              <tr><td>MANJERICAO MACO</td><td class="num">30 un</td><td class="num">3,20</td><td class="num pos">3,50 ↓9%</td></tr>
+              <tr><td class="t-micro" colspan="4">+ 20 itens</td></tr>
+            </tbody>
+          </table></div>
+        <label class="campo"><span class="campo-rotulo">Categoria</span><select class="entrada"><option>Compras · Hortifruti (padrão do fornecedor)</option></select></label>
+      </div>
+      <div class="dialogo-pe"><span class="t-micro cresce">Também dá para encaminhar o e-mail da nota para notas+pizzariademo@deliverus.com.br</span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Lançar 2 parcelas</button></div>
+    </div>
+  </div>
+
+  <div class="g2i mt4">
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Pagar 3 contas</p><p class="t-micro">Gás, Água e Aluguel · R$ 5.464,80</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="linha g3"><label class="campo cresce"><span class="campo-rotulo">Pago em</span><input class="entrada" type="date" value="2026-11-09" /></label>
+          <label class="campo cresce"><span class="campo-rotulo">Saiu de</span><select class="entrada"><option>Inter · saldo 12.315,40</option></select></label></div>
+        <table class="tab-fin">
+          <thead><tr><th>Conta</th><th class="num">Valor</th><th class="num">Juros/multa</th><th class="num">Desconto</th><th class="num">Pago</th></tr></thead>
+          <tbody>
+            <tr><td>Gás · venceu 05/11</td><td class="num">480,00</td><td class="num"><input class="entrada num" style="width:5rem;height:1.75rem" value="9,60" /></td><td class="num">—</td><td class="num">489,60</td></tr>
+            <tr><td>Água · venceu 07/11</td><td class="num">484,80</td><td class="num"><input class="entrada num" style="width:5rem;height:1.75rem" value="4,85" /></td><td class="num">—</td><td class="num">489,65</td></tr>
+            <tr><td>Aluguel</td><td class="num">4.500,00</td><td class="num">—</td><td class="num">—</td><td class="num">4.500,00</td></tr>
+            <tr class="total"><td>Total</td><td class="num">5.464,80</td><td class="num">14,45</td><td class="num">0,00</td><td class="num">5.479,25</td></tr>
+          </tbody>
+        </table>
+        <p class="t-micro" style="margin:0">Juros e multa vão para “Despesas financeiras”. Comprovante: um por conta ou um só para o lote.</p>
+      </div>
+      <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Pagar 3 contas</button></div>
+    </div>
+    <div class="coluna g3">
+      <div class="aviso" data-tom="info"><i data-ico="check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Aprovação</span><span class="aviso-texto">Gerente com limite de R$ 5.000: conta acima disso ou de categoria marcada (Investimento) fica “para aprovar”. O dono aprova da lista ou pelo resumo no WhatsApp.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="bell" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Lembretes</span><span class="aviso-texto">WhatsApp do dono: véspera e dia do vencimento, e um resumo toda segunda (“esta semana: 9 contas, R$ 13.054,90”).</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Boleto ou nota repetida</span><span class="aviso-texto">“Este boleto já foi lançado em 02/11 (Água · outubro).” Não deixa salvar de novo.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Fornecedores ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Fornecedores · ficha</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1><span class="cresce"></span><button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="14"></i> Fornecedor</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Fluxo de caixa</a><a>A pagar</a><a>A receber</a><a>Conciliar</a><a>Equipe</a><a aria-current="page">Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="ficha">
+        <div class="cartao" style="overflow:hidden">
+          <table class="tab-fin"><thead><tr><th>Fornecedor</th><th class="num">Mês</th></tr></thead><tbody>
+            <tr style="background:color-mix(in oklch, var(--primary) 6%, transparent)"><td><b>Atacadão</b><small>Compras · mercearia</small></td><td class="num">5.280</td></tr>
+            <tr><td><b>Hortifruti Bom Preço</b><small>Compras · hortifruti</small></td><td class="num">2.640</td></tr>
+            <tr><td><b>Distribuidora Bebidas BH</b><small>Compras · bebidas</small></td><td class="num">1.284</td></tr>
+            <tr><td><b>Laticínios Serra</b><small>Compras · queijos</small></td><td class="num">3.910</td></tr>
+            <tr><td><b>Liquigás</b><small>Contas da casa</small></td><td class="num">480</td></tr>
+          </tbody></table>
+        </div>
+        <div class="coluna g4">
+          <div class="cartao"><div class="cartao-corpo">
+            <div class="linha entre"><div><p class="t-sub" style="margin:0">Atacadão</p><p class="t-micro" style="margin:0">CNPJ 75.315.333/0001-09 · Pix CNPJ · prazo padrão 14 dias · categoria Compras · Mercearia</p></div><button class="btn btn-sm btn-contorno">Editar</button></div>
+            <div class="kpis mt3" style="--n:3">
+              <div class="kpi" style="padding:0"><span class="r">Últimos 6 meses</span><span class="v">R$ 29.840</span></div>
+              <div class="kpi" style="padding:0"><span class="r">Em aberto</span><span class="v">R$ 2.640</span><span class="a">1 boleto · 18/11</span></div>
+              <div class="kpi" style="padding:0"><span class="r">% das compras</span><span class="v">28%</span><span class="a">maior fornecedor</span></div>
+            </div>
+          </div></div>
+          <div class="g2i">
+            <div class="cartao"><div class="cartao-cab"><p class="t-sub">Gasto por mês</p></div><div class="cartao-corpo" style="padding-bottom:1.75rem">
+              <div class="barras-mes"><div style="height:62%"><span>jun</span></div><div style="height:70%"><span>jul</span></div><div style="height:58%"><span>ago</span></div><div style="height:76%"><span>set</span></div><div style="height:88%"><span>out</span></div><div style="height:34%"><span>nov</span></div></div>
+            </div></div>
+            <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Mais comprados (pelas notas)</p></div>
+              <table class="tab-fin"><tbody>
+                <tr><td>Mussarela peça kg</td><td class="num">31,90</td><td class="num neg">↑ 8% em 3 meses</td></tr>
+                <tr><td>Farinha de trigo 25 kg</td><td class="num">89,00</td><td class="num">estável</td></tr>
+                <tr><td>Calabresa kg</td><td class="num">24,50</td><td class="num neg">↑ 5%</td></tr>
+              </tbody></table></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Equipe ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Equipe · folha, serviço dos garçons e entregadores</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1><span class="cresce"></span><div class="segmentado"><button aria-pressed="true">Folha</button><button>Serviço</button><button>Entregadores</button></div></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Fluxo de caixa</a><a>A pagar</a><a>A receber</a><a>Conciliar</a><a aria-current="page">Equipe</a><a>Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Folha de novembro</p><span class="t-micro">pagamento dias 20 e 05 · gera as contas a pagar</span></div>
+        <table class="tab-fin">
+          <thead><tr><th>Pessoa</th><th>Função · centro</th><th class="num">Salário</th><th class="num">VT + VR</th><th class="num">Adiant.</th><th class="num">Encargos est.</th><th class="num">13º/férias prov.</th><th class="num">Custo do mês</th></tr></thead>
+          <tbody>
+            <tr><td><b>Rafaela Souza</b></td><td>Caixa · Balcão</td><td class="num">2.100,00</td><td class="num">420,00</td><td class="num neg">−300,00</td><td class="num">168,00</td><td class="num">466,67</td><td class="num">3.154,67</td></tr>
+            <tr><td><b>Diego Alves</b></td><td>Garçom · Salão</td><td class="num">1.800,00</td><td class="num">380,00</td><td class="num">—</td><td class="num">144,00</td><td class="num">400,00</td><td class="num">2.724,00</td></tr>
+            <tr><td><b>Paulo Mendes</b></td><td>Pizzaiolo · rateio</td><td class="num">3.200,00</td><td class="num">420,00</td><td class="num neg">−500,00</td><td class="num">256,00</td><td class="num">711,11</td><td class="num">4.587,11</td></tr>
+            <tr><td><b>Ana Lima</b></td><td>Cozinha · rateio</td><td class="num">2.300,00</td><td class="num">420,00</td><td class="num">—</td><td class="num">184,00</td><td class="num">511,11</td><td class="num">3.415,11</td></tr>
+            <tr class="total"><td colspan="2">4 pessoas</td><td class="num">9.400,00</td><td class="num">1.640,00</td><td class="num neg">−800,00</td><td class="num">752,00</td><td class="num">2.088,89</td><td class="num">13.880,89</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g2i">
+        <!-- Serviço é do garçom: sai da receita, vira "a repassar" e só a parte retida pela casa fica como receita. -->
+        <section class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Serviço (10%) de outubro</p><span class="selo" data-tom="roxo">repasse dia 10</span></div>
+          <div class="cartao-corpo" style="padding-top:0"><p class="t-micro" style="margin:0 0 .5rem">Cobrado nas contas R$ 2.725,50 · casa retém 20% (R$ 545,10, vira receita) · a repassar <b>R$ 2.180,40</b>, pelas contas de cada garçom.</p></div>
+          <table class="tab-fin"><tbody>
+            <tr><td>Diego Alves</td><td class="t-micro">142 contas</td><td class="num">912,60</td></tr>
+            <tr><td>Lucas Pereira</td><td class="t-micro">118 contas</td><td class="num">741,30</td></tr>
+            <tr><td>Bia Rocha</td><td class="t-micro">84 contas</td><td class="num">526,50</td></tr>
+            <tr class="total"><td colspan="2">Gerar repasse (3 contas a pagar)</td><td class="num">2.180,40</td></tr>
+          </tbody></table></section>
+        <section class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Entregadores · 03–09/11</p><span class="t-micro">diária 40,00 + R$ 6,00 por entrega</span></div>
+          <table class="tab-fin">
+            <thead><tr><th>Entregador</th><th class="num">Dias</th><th class="num">Entregas</th><th class="num">A receber</th><th class="num">Já pegou</th><th class="num">Pagar</th></tr></thead>
+            <tbody>
+              <tr><td>Carlos</td><td class="num">6</td><td class="num">71</td><td class="num">666,00</td><td class="num neg">−120,00</td><td class="num">546,00</td></tr>
+              <tr><td>Joaquim</td><td class="num">5</td><td class="num">54</td><td class="num">524,00</td><td class="num">—</td><td class="num">524,00</td></tr>
+              <tr><td>Rodrigo</td><td class="num">2</td><td class="num">17</td><td class="num">182,00</td><td class="num neg">−40,00</td><td class="num">142,00</td></tr>
+              <tr class="total"><td colspan="5">Fechar semana (3 contas a pagar)</td><td class="num">1.212,00</td></tr>
+            </tbody>
+          </table></section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Encargos e provisão de 13º/férias são estimativa para a DRE (% configurável, padrão Simples: 8% FGTS; 13º e férias = 2/9 do salário por mês). A folha oficial continua com o contador.<br />
+      <strong>2.</strong> Serviço: rateio pelas contas que o garçom atendeu (<span class="mono">waiter_member_id</span>, §8.5) ou igual entre os do turno; retenção da casa configurável (0–40%).<br />
+      <strong>3.</strong> Entregadores: diária por dia com entrega + valor por entrega fixo ou pela zona; “já pegou” = dinheiro retido no acerto (8.9).<br />
+      <strong>4.</strong> XML por upload ou e-mail encaminhado para um endereço da loja. Busca automática de notas na SEFAZ (manifestação do destinatário) fica para depois: precisa do certificado A1 da loja (o mesmo da NFC-e).<br />
+      <strong>5.</strong> Leitura de boleto pelo padrão FEBRABAN (banco e concessionária). Pagar o boleto pelo Deliverus (API do banco) não entra: o dono paga no app do banco e marca pago (ou a conciliação marca).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

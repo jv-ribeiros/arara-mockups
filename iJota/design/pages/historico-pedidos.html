@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Histórico de pedidos" data-estado="construido" data-rota="/pedidos/historico" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Histórico de pedidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Histórico de pedidos</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Tudo que saiu do quadro: concluídos e cancelados. Serve para achar um pedido (“o cliente ligou reclamando
+    do de ontem”) e conferir o caixa. Clicar na linha abre a mesma gaveta de detalhe do quadro.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="pedidos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="pedidos.html"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Histórico de pedidos</h1>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="14"></i> Exportar xlsx</button>
+    </div>
+    <div class="conteudo">
+      <!-- Filtros na ordem de uso real: período primeiro (quase sempre "ontem"/"hoje"). -->
+      <div class="linha g2 quebra">
+        <div class="segmentado"><button>Hoje</button><button aria-pressed="true">Ontem</button><button>7 dias</button><button>Mês</button><button>Período…</button></div>
+        <div class="busca" style="width:18rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Nº, cliente ou telefone" /></div>
+        <button class="btn btn-sm btn-contorno">Status: todos <i data-ico="chevron-down" data-tam="13"></i></button>
+        <button class="btn btn-sm btn-contorno">Origem: todas <i data-ico="chevron-down" data-tam="13"></i></button>
+        <button class="btn btn-sm btn-contorno">Pagamento: todos <i data-ico="chevron-down" data-tam="13"></i></button>
+        <button class="btn btn-sm btn-contorno">Entregador <i data-ico="chevron-down" data-tam="13"></i></button>
+      </div>
+
+      <!-- Resumo DO FILTRO, não do dia: confere com o caixa sem abrir Relatórios. -->
+      <div class="linha g4 mt4 t-micro">
+        <span><b class="forte" style="color:var(--foreground)">41</b> pedidos</span>
+        <span><b class="num forte" style="color:var(--foreground)">R$ 3.214,70</b> recebidos</span>
+        <span>Pix <b class="num">1.402,15</b> · Dinheiro <b class="num">806,00</b> · Débito <b class="num">612,40</b> · Crédito <b class="num">394,15</b></span>
+        <span style="color:var(--erro)">2 cancelados · R$ 128,00 fora da soma</span>
+      </div>
+
+      <div class="cartao mt3" style="overflow:hidden">
+        <table class="tabela">
+          <thead><tr><th>Nº</th><th>Quando</th><th>Cliente</th><th>Tipo</th><th>Pagamento</th><th>Entregador</th><th>Status</th><th class="num">Total R$</th></tr></thead>
+          <tbody>
+            <tr class="clicavel"><td class="mono forte">#1037</td><td>Qui 23:41</td><td>Bruno Ferreira</td><td><span class="linha g1"><i data-ico="bike" data-tam="13"></i> Quinzinho</span></td><td>Débito</td><td>Carlos</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">112,00</td></tr>
+            <tr class="clicavel"><td class="mono forte">#1036</td><td>Qui 23:12</td><td>Lúcia Helena de Oliveira Fagundes</td><td><span class="linha g1"><i data-ico="bike" data-tam="13"></i> Jardim Europa</span></td><td>Crédito</td><td>Marina</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">216,30</td></tr>
+            <tr class="clicavel"><td class="mono forte">#1035</td><td>Qui 22:58</td><td>João Pedro <span class="selo" data-tom="info">Balcão</span></td><td><span class="linha g1"><i data-ico="store" data-tam="13"></i> Retirada</span></td><td>Dinheiro</td><td class="sutil">—</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">57,00</td></tr>
+            <!-- Cancelado: valor riscado (não soma) e motivo na própria linha. -->
+            <tr class="clicavel inativo"><td class="mono forte">#1034</td><td>Qui 22:40</td><td>Rafael Souza</td><td><span class="linha g1"><i data-ico="bike" data-tam="13"></i> Água Vermelha</span></td><td>Pix</td><td class="sutil">—</td><td><span class="selo" data-status="cancelled" title="Sem entregador disponível">Cancelado · sem entregador</span></td><td class="num"><s>64,00</s></td></tr>
+            <tr class="clicavel"><td class="mono forte">#1033</td><td>Qui 22:31</td><td>Mariana Couto</td><td><span class="linha g1"><i data-ico="bike" data-tam="13"></i> Centro</span></td><td>Pix</td><td>Carlos</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">75,05</td></tr>
+            <tr class="clicavel"><td class="mono forte">#1032</td><td>Qui 22:05</td><td>Felipe Andrade</td><td><span class="linha g1"><i data-ico="bike" data-tam="13"></i> Água Vermelha</span></td><td>Dinheiro</td><td>Marina</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">74,00</td></tr>
+            <tr class="clicavel"><td class="mono forte">#1031</td><td>Qui 21:47</td><td>Carla Menezes <span class="selo" data-tom="info">Balcão</span></td><td><span class="linha g1"><i data-ico="store" data-tam="13"></i> Retirada</span></td><td>Pix</td><td class="sutil">—</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">63,65</td></tr>
+          </tbody>
+        </table>
+        <div class="linha entre" style="padding:.625rem .875rem"><span class="t-micro">1–7 de 41</span><div class="linha g1"><button class="btn btn-sm btn-contorno" disabled title="Primeira página"><i data-ico="chevron-left" data-tam="14"></i></button><button class="btn btn-sm btn-contorno"><i data-ico="chevron-right" data-tam="14"></i></button></div></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="cartao"><div class="vazio"><i data-ico="search" data-tam="22"></i><p class="t-corpo">Nenhum pedido com “Marcos” ontem</p><p class="t-micro">A busca respeita o período. Tente “7 dias”.</p><button class="btn btn-sm btn-contorno mt2">Buscar em 7 dias</button></div></div>
+    <div class="cartao"><div class="vazio"><i data-ico="receipt" data-tam="22"></i><p class="t-corpo">Ainda não há pedidos concluídos</p><p class="t-micro">Os pedidos aparecem aqui quando saem do quadro.</p></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> A lista é <span class="mono">select</span> direto em <span class="mono">orders</span> (RLS), paginada com <span class="mono">range</span>. A soma por pagamento do topo usa <span class="mono">report_breakdown(..., 'payment')</span> com o mesmo período. Os filtros de status e origem não entram nessa soma. Se precisar, cria uma função dedicada.<br />
+      <strong>2.</strong> O export xlsx é gerado no navegador (SheetJS) a partir da consulta filtrada, sem limite de página.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

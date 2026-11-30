@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="IA para o cardápio" data-estado="construido" data-rota="/suplementos/ia" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · IA para o cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .uso { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .uso .cartao { padding: .875rem 1rem; display: flex; flex-direction: column; gap: .375rem; }
+  .uso p { margin: 0; }
+  .barra { height: .375rem; border-radius: 99px; background: var(--muted); overflow: hidden; }
+  .barra i { display: block; height: 100%; background: var(--primary); border-radius: 99px; }
+
+  /* Raio-X: nota grande à esquerda, o que pesa na nota à direita. */
+  .rx-topo { display: grid; grid-template-columns: 9rem minmax(0, 1fr) auto; gap: 1.25rem; align-items: center; }
+  .nota { width: 8rem; height: 8rem; border-radius: 99px; display: grid; place-items: center; text-align: center;
+          background: conic-gradient(var(--alerta) 0 62%, var(--muted) 62% 100%); }
+  .nota > div { width: 6.5rem; height: 6.5rem; border-radius: 99px; background: var(--card); display: grid; place-items: center; align-content: center; }
+  .nota b { font-family: var(--fonte-mono); font-size: 2rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .pesos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .peso { padding: .625rem .75rem; border-radius: var(--radius); border: 1px solid var(--tom-border); background: var(--tom-muted); }
+  .peso p { margin: 0; }
+  .peso b { font-family: var(--fonte-mono); font-size: 1.25rem; color: var(--tom); }
+
+  .achado { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--border); align-items: start; }
+  .achado p { margin: 0; }
+  .ft { width: 3.5rem; height: 3.5rem; border-radius: .625rem; background: var(--muted); display: grid; place-items: center; color: var(--muted-foreground); overflow: hidden; }
+  .antes-depois { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: .625rem; align-items: center; margin-top: .5rem; }
+  .antes-depois > div { padding: .5rem .625rem; border-radius: .5rem; font-size: .8125rem; }
+  .antes { background: var(--muted); color: var(--muted-foreground); text-decoration: line-through; text-decoration-color: color-mix(in oklch, currentColor 40%, transparent); }
+  .depois { background: var(--ok-muted); border: 1px solid var(--ok-border); }
+  .acoes { display: flex; gap: .375rem; flex-wrap: wrap; justify-content: flex-end; }
+
+  .ia-btn { display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; font-weight: 650; color: var(--primary); background: none; border: 0; padding: 0; cursor: pointer; }
+  .pop { width: 26rem; background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.1); box-shadow: var(--sombra-lg); padding: .5rem; }
+  .pop button.op { display: block; width: 100%; text-align: left; padding: .5rem .625rem; border: 0; background: none; border-radius: .5rem; font: inherit; font-size: .8125rem; cursor: pointer; color: inherit; }
+  .pop button.op:hover { background: var(--muted); }
+  .campo-ia { display: flex; justify-content: space-between; align-items: center; }
+
+  .foto-ia { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .gerada { width: 14rem; aspect-ratio: 1; border-radius: .875rem; position: relative; overflow: hidden;
+            background: radial-gradient(circle at 50% 45%, #f4c27a 0 28%, #c9562e 29% 34%, #f0d9b0 35% 40%, #3a2a22 41% 100%); }
+  .gerada .tag { position: absolute; left: .5rem; bottom: .5rem; font-size: .625rem; font-weight: 700; background: oklch(0% 0 0 / .55); color: white; padding: .125rem .375rem; border-radius: .25rem; }
+  .prompt { font-family: var(--fonte-mono); font-size: .75rem; line-height: 1.5; padding: .75rem; border-radius: .625rem; background: var(--muted); white-space: pre-wrap; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Suplementos · apps/manager</p>
+  <h1 class="t-display mt2">IA para o cardápio</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Cardápio bom vende mais e o dono não tem tempo de escrever. A IA faz três coisas: <strong>sugere títulos e descrições</strong> no próprio
+    editor de produto, faz um <strong>Raio-X</strong> do cardápio inteiro com o que mais está atrapalhando a venda, e escreve o
+    <strong>prompt da foto</strong>. Gerar a foto pronta é cobrado à parte, por crédito. A conta da IA (OpenRouter) é da Deliverus; a loja paga o suplemento.
+  </p>
+</div>
+
+<!-- ═════════════ 1. Tela do suplemento ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="suplementos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="suplementos.html" title="Voltar para Suplementos"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">IA para o cardápio</h1>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="settings" data-tam="14"></i> Jeito de escrever</button>
+    </div>
+    <div class="conteudo coluna g4" style="max-width:72rem">
+
+      <!-- Uso sempre à vista: a loja sabe quanto ainda pode pedir antes de travar no meio do cadastro. -->
+      <div class="uso">
+        <div class="cartao"><p class="t-micro">Sugestões de texto em novembro</p><p class="forte"><span class="mono">318</span> de 500</p><div class="barra"><i style="width:64%"></i></div><p class="t-micro">Renova em 01/12</p></div>
+        <div class="cartao"><p class="t-micro">Créditos de foto</p><p class="forte"><span class="mono">7</span> fotos</p><div class="barra"><i style="width:35%;background:var(--roxo)"></i></div><p class="t-micro">1 crédito = 1 foto gerada · <a style="color:var(--primary)">comprar mais</a></p></div>
+        <div class="cartao"><p class="t-micro">Último Raio-X</p><p class="forte">ontem às 16:40</p><p class="t-micro">48 produtos analisados · 21 sugestões, 6 já aplicadas</p></div>
+      </div>
+
+      <section class="cartao">
+        <div class="cartao-cab">
+          <div><p class="t-sub" style="margin:0">Raio-X do cardápio</p>
+            <p class="t-micro" style="margin:.125rem 0 0">O que mais atrapalha a venda, na ordem do que mais pesa. Nada muda sem você tocar em “Aplicar”, e preço nunca muda sozinho.</p></div>
+          <button class="btn btn-sm btn-primario"><i data-ico="refresh-cw" data-tam="14"></i> Fazer de novo</button>
+        </div>
+        <div class="cartao-corpo coluna g4">
+          <div class="rx-topo">
+            <div class="nota"><div><b>62</b><span class="t-micro">de 100</span></div></div>
+            <div class="pesos">
+              <div class="peso" data-tom="erro"><b>9</b><p class="t-micro">sem foto · produto sem foto vende até 3× menos</p></div>
+              <div class="peso" data-tom="alerta"><b>14</b><p class="t-micro">descrição vazia ou curta demais</p></div>
+              <div class="peso" data-tom="alerta"><b>3</b><p class="t-micro">nome abreviado ou em CAIXA ALTA</p></div>
+              <div class="peso" data-tom="info"><b>5</b><p class="t-micro">não venderam nos últimos 30 dias</p></div>
+            </div>
+            <div class="segmentado"><button aria-pressed="true">Pendentes 15</button><button>Aplicadas 6</button><button>Ignoradas</button></div>
+          </div>
+
+          <div>
+            <!-- Nome: antes → depois lado a lado. Aplicar troca só o nome. -->
+            <div class="achado">
+              <span class="ft"><i data-ico="utensils" data-tam="18"></i></span>
+              <div>
+                <p class="forte">PIZZA CALAB. ACEB. G <span class="selo" data-tom="alerta">nome</span></p>
+                <p class="t-micro">Abreviado e em caixa alta: o cliente não acha na busca por “calabresa” e parece erro de digitação.</p>
+                <div class="antes-depois"><div class="antes">PIZZA CALAB. ACEB. G</div><i data-ico="arrow-right" data-tam="14"></i><div class="depois">Pizza Calabresa Acebolada · Grande</div></div>
+              </div>
+              <div class="acoes"><button class="btn btn-sm btn-fantasma">Ignorar</button><button class="btn btn-sm btn-contorno">Outra sugestão</button><button class="btn btn-sm btn-primario">Aplicar</button></div>
+            </div>
+
+            <div class="achado">
+              <span class="ft"><i data-ico="utensils" data-tam="18"></i></span>
+              <div>
+                <p class="forte">Pizza Portuguesa <span class="selo" data-tom="alerta">descrição</span></p>
+                <p class="t-micro">Sem descrição. É a 3ª mais vista do cardápio e a 11ª em vendas: o cliente abre, não entende o que vem e volta.</p>
+                <div class="antes-depois"><div class="antes">(vazio)</div><i data-ico="arrow-right" data-tam="14"></i><div class="depois">Presunto, ovos, cebola, ervilha e azeitona sobre muçarela derretida, com orégano. Clássica de verdade.</div></div>
+                <p class="t-micro mt1">Escrito a partir dos complementos e do nome. Confira se os ingredientes batem com a receita da casa.</p>
+              </div>
+              <div class="acoes"><button class="btn btn-sm btn-fantasma">Ignorar</button><button class="btn btn-sm btn-contorno">Outra sugestão</button><button class="btn btn-sm btn-primario">Aplicar</button></div>
+            </div>
+
+            <!-- Foto: o Raio-X não gera sozinho (custa crédito). Oferece o prompt grátis e a foto paga. -->
+            <div class="achado">
+              <span class="ft" style="border:1.5px dashed var(--erro-border);color:var(--erro)"><i data-ico="image" data-tam="18"></i></span>
+              <div>
+                <p class="forte">Brownie com Sorvete <span class="selo" data-tom="erro">sem foto</span></p>
+                <p class="t-micro">Sobremesa é compra por impulso: sem foto, quase ninguém adiciona. Tire uma foto no celular ou gere uma.</p>
+              </div>
+              <div class="acoes"><button class="btn btn-sm btn-fantasma">Ignorar</button><button class="btn btn-sm btn-contorno"><i data-ico="copy" data-tam="13"></i> Prompt da foto</button><button class="btn btn-sm btn-primario"><i data-ico="image" data-tam="13"></i> Gerar foto · 1 crédito</button></div>
+            </div>
+
+            <!-- Preço: só aponta, nunca muda. Decisão de preço é do dono. -->
+            <div class="achado">
+              <span class="ft"><i data-ico="utensils" data-tam="18"></i></span>
+              <div>
+                <p class="forte">Pizza Quatro Queijos · Grande <span class="selo" data-tom="info">não vendeu</span></p>
+                <p class="t-micro">Nenhuma venda em 30 dias. Está 22% acima da média das pizzas grandes (R$ 58,90 contra R$ 48,30) e fica no fim da categoria.</p>
+                <p class="t-corpo mt1">Sugestões: subir na ordem da categoria, marcar como destaque por uma semana ou rever o preço.</p>
+              </div>
+              <div class="acoes"><button class="btn btn-sm btn-fantasma">Ignorar</button><button class="btn btn-sm btn-contorno">Abrir o produto</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ═════════════ 2. No editor de produto ═════════════ -->
+<div class="mk-secao">
+  <h2>No editor de produto</h2>
+  <p class="t-apoio mt2" style="max-width:56rem">Os botões ficam no rótulo de cada campo, onde a dúvida acontece. Cada clique gasta 1 sugestão do mês. Sem o suplemento, os botões não aparecem.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,28rem) minmax(0,1fr);gap:1.5rem;align-items:start" class="mt4">
+    <div class="cartao cartao-corpo coluna g3">
+      <label class="campo"><span class="campo-rotulo campo-ia"><span>Nome<span class="obrigatorio">*</span></span><button class="ia-btn" type="button"><i data-ico="zap" data-tam="13"></i> Sugerir</button></span>
+        <input class="entrada" value="PIZZA CALAB. ACEB. G" /></label>
+      <div class="pop">
+        <p class="t-legenda" style="margin:.25rem .625rem .375rem">Toque para usar · gasta 1 de 182 restantes</p>
+        <button class="op">Pizza Calabresa Acebolada · Grande</button>
+        <button class="op">Calabresa com Cebola Roxa (8 fatias)</button>
+        <button class="op">Calabresa Acebolada da Casa · G</button>
+        <div class="linha entre" style="padding:.25rem .625rem 0"><button class="ia-btn"><i data-ico="refresh-cw" data-tam="12"></i> Outras três</button><span class="t-legenda">jeito: descontraído</span></div>
+      </div>
+      <label class="campo"><span class="campo-rotulo campo-ia"><span>Descrição</span><button class="ia-btn" type="button"><i data-ico="zap" data-tam="13"></i> Escrever</button></span>
+        <textarea class="entrada" rows="3">Calabresa fatiada fininha, cebola roxa e muçarela, com borda dourada. Sai do forno a lenha.</textarea>
+        <span class="campo-ajuda">Escrita pela IA. Confira os ingredientes antes de salvar.</span></label>
+    </div>
+
+    <div class="cartao cartao-corpo coluna g3">
+      <div class="campo-ia"><p class="t-sub" style="margin:0">Foto</p><span class="t-micro">7 créditos</span></div>
+      <div class="foto-ia">
+        <div class="gerada"><span class="tag">Gerada por IA</span></div>
+        <div class="coluna g3">
+          <div>
+            <p class="forte" style="margin:0 0 .375rem">Prompt da foto <span class="t-micro">grátis · use em qualquer gerador ou passe para o fotógrafo</span></p>
+            <div class="prompt">Foto de cardápio, vista de cima a 45°, pizza grande de calabresa acebolada em tábua de madeira escura, fatias de calabresa e anéis de cebola roxa sobre muçarela derretida, borda dourada, luz natural lateral suave, fundo desfocado, sem texto, sem mãos, formato quadrado.</div>
+            <button class="ia-btn mt2"><i data-ico="copy" data-tam="12"></i> Copiar prompt</button>
+          </div>
+          <div class="linha g2">
+            <button class="btn btn-sm btn-contorno"><i data-ico="refresh-cw" data-tam="13"></i> Gerar outra · 1 crédito</button>
+            <button class="btn btn-sm btn-primario"><i data-ico="check" data-tam="13"></i> Usar esta foto</button>
+          </div>
+          <!-- Foto gerada tem de parecer o produto de verdade: propaganda enganosa é problema do dono com o Procon. -->
+          <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Foto ilustrativa. Use só se parecer com o que sai da cozinha: o cliente reclama (e pode ir ao Procon) quando a pizza chega diferente da foto.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt6">Jeito de escrever</h2>
+  <div class="dialogo mt3" style="width:34rem">
+    <div class="dialogo-cab"><p class="t-titulo">Jeito de escrever da loja</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="campo"><span class="campo-rotulo">Tom</span>
+        <div class="segmentado"><button aria-pressed="true">Descontraído</button><button>Direto</button><button>Caprichado</button></div></div>
+      <label class="campo"><span class="campo-rotulo">O que a IA precisa saber da loja</span>
+        <textarea class="entrada" rows="3">Pizzaria de família desde 1998, forno a lenha, massa de fermentação natural de 48 h. Não usamos "gourmet".</textarea>
+        <span class="campo-ajuda">Vai junto em toda sugestão. Palavras que a loja não usa também entram aqui.</span></label>
+      <label class="chk"><span class="chave" role="switch" aria-checked="false"></span> Usar emoji nas descrições</label>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-primario">Salvar</button></div>
+  </div>
+</div>
+
+<!-- ═════════════ Estados ═════════════ -->
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem" class="mt3">
+    <div class="aviso" data-tom="alerta"><i data-ico="timer" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sugestões do mês acabaram</span><span class="aviso-texto">Os 500 de novembro foram usados. Renova em 01/12. O Raio-X continua mostrando o que falta (essa parte é automática); só a escrita espera.</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="image" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem créditos de foto</span><span class="aviso-texto">“Gerar foto” fica desligado com o motivo. O prompt continua grátis.</span></div><button class="btn btn-sm btn-contorno">Comprar créditos</button></div>
+    <div class="aviso" data-tom="erro"><i data-ico="cloud-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">IA não respondeu</span><span class="aviso-texto">Nada foi gasto. Tente de novo em instantes. Foto que falhou devolve o crédito.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Suplemento não contratado</span><span class="aviso-texto">A tela aparece inteira com o Raio-X de exemplo; os botões de gerar ficam desligados com “Fale com a Deliverus”.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Quem usa</span><span class="aviso-texto">Gerente e dono (quem edita o cardápio). Caixa e garçom não veem.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido e perguntas</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> A chave do OpenRouter é da Deliverus (segredo <span class="mono">OPENROUTER_API_KEY</span>) e só a Edge Function <span class="mono">ia</span> usa. Nunca vai para o navegador.<br />
+      <strong>2.</strong> Cada chamada grava loja, função, modelo, tokens e o <b>custo real</b> que o OpenRouter devolve (<span class="mono">ai_usage</span>). Assim você vê quanto cada loja te custa contra o que paga.<br />
+      <strong>3.</strong> Limite mensal de sugestões por loja (proteção de custo): proposto <b>500/mês</b>. Ajustável por loja pela Deliverus.<br />
+      <strong>4.</strong> Foto por crédito: a Deliverus adiciona créditos na loja (sem pagamento dentro do sistema por enquanto). Foto que falha devolve o crédito.<br />
+      <strong>5.</strong> Raio-X: as contas (sem foto, descrição curta, nome em caixa alta, não vendeu, preço fora da média da categoria, mais visto × mais vendido quando o pixel estiver ligado) são feitas no banco, sem IA e sem custo. A IA só escreve as sugestões de nome e descrição.<br />
+      <strong>6. Pergunta — modelos:</strong> texto num modelo barato e rápido via OpenRouter (ex.: <span class="mono">google/gemini-2.5-flash</span>) e foto num modelo de imagem do OpenRouter (ex.: <span class="mono">google/gemini-2.5-flash-image</span>). Ficam em variável de ambiente, trocáveis sem código. Quer outros?<br />
+      <strong>7. Pergunta — preços:</strong> do suplemento e do crédito de foto, a definir.<br />
+      <strong>Construído depois (2026-11-04):</strong> “Jeito da loja” ganhou <b>Estilo das fotos</b> (estúdio com fundo branco, cor da marca, ambientado), igual para o cardápio todo;
+      e <b>Gerar com IA</b> para logo e capa (Configurações) e para destaques (Ofertas e banners), 1 crédito cada.<br />
+      <strong>Consultor da loja:</strong> o Raio-X virou análise da loja inteira com nota por área (cardápio, complementos, vitrine, entrega, operação, marketing; tocar filtra),
+      <b>Parecer do consultor</b> (resumo, prioridades da semana, pontos fortes) e cada achado com o botão que resolve. Regras em docs/regras.md §14.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

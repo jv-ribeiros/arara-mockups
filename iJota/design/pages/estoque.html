@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · painel e insumos" data-estado="aprovado" data-rota="/estoque · /estoque/insumos · /estoque/insumos/:id" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Estoque · painel e insumos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  /* Barra de nível: mínimo e ponto de pedido marcados; a cor diz se precisa comprar. */
+  .nivel { position: relative; height: .5rem; border-radius: 99px; background: var(--muted); min-width: 7rem; }
+  .nivel i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; width: calc(var(--p) * 1%); background: var(--c, var(--ok)); }
+  .nivel b { position: absolute; top: -.1875rem; bottom: -.1875rem; width: 2px; background: var(--foreground); opacity: .35; left: calc(var(--m) * 1%); }
+  .pend { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .pend:first-child { border-top: 0; }
+  .pend .ic { width: 2rem; height: 2rem; border-radius: .5rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); }
+  .pend small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .mov { display: grid; grid-template-columns: 5rem 6.5rem minmax(0, 1fr) 6rem 6rem; gap: .75rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .mov small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §21 · 1 de 4</p>
+  <h1 class="t-display mt2">Estoque · painel e insumos</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    O estoque serve para três coisas: <strong>custo certo de cada prato</strong>, <strong>não faltar</strong> e <strong>achar o dinheiro que some</strong>.
+    A venda baixa os insumos pela ficha técnica, a nota do fornecedor entra pelo XML e o resto é contagem no celular. As outras telas:
+    <a href="estoque-ficha.html">ficha técnica e engenharia de cardápio</a> · <a href="estoque-movimentos.html">operação e compras</a> · <a href="estoque-fiscal.html">notas de entrada (fiscal)</a> · <a href="estoque-config.html">configuração</a> ·
+    <a href="estoque-inventario.html">inventário e CMV teórico × real</a>.
+  </p>
+</div>
+
+<!-- ======================= Painel ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Estoque</h1>
+      <select class="entrada" style="width:auto;height:2rem"><option>Todos os locais</option><option>Depósito</option><option>Câmara fria</option><option>Cozinha</option><option>Bar</option></select>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="trash-2" data-tam="14"></i> Perda</button>
+      <button class="btn btn-sm btn-contorno"><i data-ico="chef-hat" data-tam="14"></i> Produzir</button>
+      <button class="btn btn-sm btn-contorno"><i data-ico="package" data-tam="14"></i> Receber</button>
+      <button class="btn btn-sm btn-primario"><i data-ico="check" data-tam="14"></i> Contar</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a aria-current="page">Painel</a><a>Insumos</a><a>Fichas técnicas <span class="selo" data-tom="alerta" style="font-size:.5625rem">4 sem ficha</span></a><a>Operação</a><a>Compras <span class="selo" data-tom="erro" style="font-size:.5625rem">7</span></a><a>Fiscal <span class="selo" data-tom="alerta" style="font-size:.5625rem">5</span></a><a>Inventário</a><a>Relatórios</a><a>Configurar</a></nav>
+      <div class="kpis" style="--n:5">
+        <div class="cartao kpi"><span class="r">Valor em estoque</span><span class="v">R$ 14.862</span><span class="a">186 insumos · 4 locais</span></div>
+        <div class="cartao kpi"><span class="r">CMV teórico · nov</span><span class="v">30,4%</span><span class="a">pelas fichas vendidas · meta 32%</span></div>
+        <div class="cartao kpi"><span class="r">CMV real · out</span><span class="v ale">33,1%</span><span class="a">pela contagem · <b class="neg">R$ 701 de diferença</b></span></div>
+        <div class="cartao kpi"><span class="r">Perdas · nov</span><span class="v">R$ 412,30</span><span class="a">2,3% das compras · 18 registros</span></div>
+        <div class="cartao kpi"><span class="r">Cobertura média</span><span class="v">9 dias</span><span class="a">7 insumos abaixo do ponto de pedido</span></div>
+      </div>
+      <div class="g2">
+        <section class="cartao"><div class="cartao-cab"><p class="t-sub">Precisa de você</p></div>
+          <div class="cartao-corpo" style="padding-top:0">
+            <div class="pend" data-tom="erro"><span class="ic"><i data-ico="package" data-tam="16"></i></span><div><b>7 insumos abaixo do ponto de pedido</b><small>Calabresa (4,7 dias), Caixa pizza G (2 dias), Catupiry… · 3 fornecedores</small></div><button class="btn btn-sm btn-primario">Lista de compras</button></div>
+            <div class="pend" data-tom="erro"><span class="ic"><i data-ico="triangle-alert" data-tam="16"></i></span><div><b>Azeitona preta ficou negativa (−340 g)</b><small>vendeu mais do que entrou: nota não lançada ou contagem errada</small></div><button class="btn btn-sm btn-contorno">Ajustar</button></div>
+            <div class="pend" data-tom="alerta"><span class="ic"><i data-ico="upload" data-tam="16"></i></span><div><b>2 notas com itens sem ligação</b><small>Laticínios Serra NF 9.812 · “REQUEIJAO CULIN 1,5KG” não é insumo ainda</small></div><button class="btn btn-sm btn-contorno">Ligar itens</button></div>
+            <div class="pend" data-tom="alerta"><span class="ic"><i data-ico="layers" data-tam="16"></i></span><div><b>4 produtos vendidos sem ficha técnica</b><small>Petit gâteau, Suco natural, Isca de frango, Combo casal · não baixam nada</small></div><button class="btn btn-sm btn-contorno">Criar fichas</button></div>
+            <div class="pend" data-tom="alerta"><span class="ic"><i data-ico="trending-up" data-tam="16"></i></span><div><b>Mussarela subiu 8% em 3 meses</b><small>13 pizzas passaram da meta de CMV (32%) · Margherita está em 36,1%</small></div><button class="btn btn-sm btn-contorno">Ver pratos</button></div>
+            <div class="pend" data-tom="info"><span class="ic"><i data-ico="check" data-tam="16"></i></span><div><b>Contagem da semana: curva A (18 insumos)</b><small>a última foi há 8 dias · leva uns 15 minutos</small></div><button class="btn btn-sm btn-contorno">Contar agora</button></div>
+          </div></section>
+        <div class="coluna g4">
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub">Onde o CMV real fugiu · outubro</p><a class="t-micro" style="color:var(--primary)">inventário</a></div>
+            <div class="cartao-corpo" style="padding-top:0">
+              <table class="tab-fin"><tbody>
+                <tr><td>Mussarela</td><td class="num">−8,4 kg</td><td class="num neg">−267,96</td></tr>
+                <tr><td>Calabresa</td><td class="num">−5,1 kg</td><td class="num neg">−124,95</td></tr>
+                <tr><td>Chopp (barril)</td><td class="num">−11,2 L</td><td class="num neg">−112,00</td></tr>
+                <tr><td>Bacon</td><td class="num">−2,9 kg</td><td class="num neg">−98,60</td></tr>
+                <tr><td class="t-micro" colspan="2">outros 22 insumos</td><td class="num neg">−97,49</td></tr>
+              </tbody></table>
+              <p class="t-micro mt2" style="margin-bottom:0">Mussarela some 280 g por dia além da ficha: porção acima dos 180 g, ou perda não lançada.</p>
+            </div></section>
+          <section class="cartao"><div class="cartao-cab"><p class="t-sub">Perdas · novembro</p></div>
+            <div class="cartao-corpo coluna g2" style="padding-top:0">
+              <div class="linha entre t-micro"><span>Venceu / estragou</span><span class="mono">R$ 168,40</span></div><div class="barra-h" style="--p:41;--c:var(--erro)"><i></i></div>
+              <div class="linha entre t-micro"><span>Errou o preparo / queimou</span><span class="mono">R$ 121,30</span></div><div class="barra-h" style="--p:29;--c:var(--alerta)"><i></i></div>
+              <div class="linha entre t-micro"><span>Refeição de funcionário</span><span class="mono">R$ 86,60</span></div><div class="barra-h" style="--p:21"><i></i></div>
+              <div class="linha entre t-micro"><span>Cortesia</span><span class="mono">R$ 36,00</span></div><div class="barra-h" style="--p:9"><i></i></div>
+            </div></section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Insumos ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Insumos</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Estoque</h1><span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="download" data-tam="14"></i> Exportar</button><button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="14"></i> Insumo</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a aria-current="page">Insumos</a><a>Fichas técnicas</a><a>Operação</a><a>Compras</a><a>Fiscal</a><a>Inventário</a><a>Relatórios</a><a>Configurar</a></nav>
+      <div class="linha g2 quebra">
+        <div class="segmentado"><button aria-pressed="true">Todos 186</button><button>Abaixo do ponto 7</button><button>Negativos 1</button><button>Sem movimento 30 dias 12</button></div>
+        <span class="cresce"></span>
+        <div class="busca"><i data-ico="search" data-tam="14"></i><input class="entrada" style="padding-left:2rem;height:2.25rem;width:13rem" placeholder="Insumo ou código" /></div>
+        <select class="entrada" style="width:auto;height:2.25rem"><option>Categoria</option></select>
+      </div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Insumo</th><th>Local</th><th class="num">Em estoque</th><th style="width:9rem">Nível <small style="display:inline;text-transform:none">(| = ponto de pedido)</small></th><th class="num">Cobertura</th><th class="num">Custo médio</th><th class="num">Valor</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mussarela peça</b><small>Laticínios · compra em kg · Laticínios Serra</small></td><td>Câmara fria</td><td class="num">18,40 kg</td><td><div class="nivel" style="--p:46;--m:50;--c:var(--alerta)"><i></i><b></b></div></td><td class="num ale">8 dias</td><td class="num">31,90/kg</td><td class="num">586,96</td></tr>
+            <tr class="erro"><td><b>Calabresa</b><small>Carnes · compra em kg · Atacadão</small></td><td>Câmara fria</td><td class="num">4,20 kg</td><td><div class="nivel" style="--p:21;--m:30;--c:var(--erro)"><i></i><b></b></div></td><td class="num neg">4,7 dias</td><td class="num">24,50/kg</td><td class="num">102,90</td></tr>
+            <tr class="erro"><td><b>Caixa de pizza G</b><small>Embalagens · fardo 50 un · Embalagens Minas</small></td><td>Depósito</td><td class="num">140 un</td><td><div class="nivel" style="--p:23;--m:40;--c:var(--erro)"><i></i><b></b></div></td><td class="num neg">2 dias</td><td class="num">1,85/un</td><td class="num">259,00</td></tr>
+            <tr><td><b>Farinha de trigo</b><small>Mercearia · saco 25 kg · Atacadão</small></td><td>Depósito</td><td class="num">62,0 kg</td><td><div class="nivel" style="--p:62;--m:30"><i></i><b></b></div></td><td class="num">12 dias</td><td class="num">3,56/kg</td><td class="num">220,72</td></tr>
+            <tr><td><b>Tomate italiano</b><small>Hortifruti · kg · validade 7 dias · Hortifruti Bom Preço</small></td><td>Cozinha</td><td class="num">22,5 kg</td><td><div class="nivel" style="--p:56;--m:25"><i></i><b></b></div></td><td class="num">6 dias</td><td class="num">7,90/kg</td><td class="num">177,75</td></tr>
+            <tr class="erro"><td><b>Azeitona preta fatiada</b><small>Mercearia · balde 2 kg</small></td><td>Cozinha</td><td class="num neg">−0,34 kg</td><td><div class="nivel" style="--p:0;--m:25;--c:var(--erro)"><i></i><b></b></div></td><td class="num neg">—</td><td class="num">23,80/kg</td><td class="num neg">−8,09</td></tr>
+            <tr><td><b>Coca-Cola lata 350 ml</b><small>Bebidas · revenda · fardo 12 un</small></td><td>Bar</td><td class="num">96 un</td><td><div class="nivel" style="--p:64;--m:30"><i></i><b></b></div></td><td class="num">11 dias</td><td class="num">3,10/un</td><td class="num">297,60</td></tr>
+            <tr><td><b>Massa de pizza G</b> <span class="selo" data-tom="roxo" style="font-size:.5625rem">preparo</span><small>produzida na casa · rende 12 por receita</small></td><td>Câmara fria</td><td class="num">34 un</td><td><div class="nivel" style="--p:57;--m:33"><i></i><b></b></div></td><td class="num">1,5 dia</td><td class="num">1,62/un</td><td class="num">55,08</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Ficha do insumo ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Ficha do insumo · Mussarela peça</h2>
+  <div class="g2 mt3">
+    <div class="coluna g4">
+      <div class="cartao"><div class="cartao-corpo coluna g3">
+        <div class="linha g3">
+          <label class="campo cresce"><span class="campo-rotulo">Nome</span><input class="entrada" value="Mussarela peça" /></label>
+          <label class="campo"><span class="campo-rotulo">Categoria</span><select class="entrada"><option>Laticínios</option></select></label>
+        </div>
+        <!-- Unidade de uso é a da ficha técnica; a de compra é como vem na nota. O fator converte sozinho. -->
+        <div class="linha g3">
+          <label class="campo"><span class="campo-rotulo">Unidade de uso</span><div class="segmentado"><button aria-pressed="true">g</button><button>ml</button><button>un</button></div></label>
+        </div>
+        <!-- Listas do insumo em tabela, na ordem do que mais se usa: como compra, de quem, onde fica, códigos. -->
+        <table class="tab-fin">
+          <thead><tr><th>Unidade de compra</th><th class="num">Contém</th><th></th></tr></thead>
+          <tbody><tr><td>peça</td><td class="num">≈ 4 kg</td><td>×</td></tr>
+            <tr><td>caixa 4 peças</td><td class="num">≈ 16 kg</td><td>×</td></tr>
+            <tr><td colspan="3" style="background:var(--muted);color:var(--primary)">+ unidade de compra</td></tr></tbody>
+        </table>
+        <table class="tab-fin">
+          <thead><tr><th>Fornecedor</th><th>Vende em</th><th>Código na nota</th><th class="num">Último preço</th><th></th></tr></thead>
+          <tbody><tr><td>Laticínios Serra</td><td>caixa 4 peças</td><td class="mono">004512</td><td class="num">31,90/kg<small>02/11</small></td><td>×</td></tr>
+            <tr><td>Atacadão</td><td>peça</td><td class="mono">—</td><td class="num">32,40/kg<small>18/10</small></td><td>×</td></tr>
+            <tr><td colspan="5" style="background:var(--muted);color:var(--primary)">+ fornecedor</td></tr></tbody>
+        </table>
+        <table class="tab-fin">
+          <thead><tr><th>Local</th><th class="num">Mínimo</th><th class="num">Ponto de pedido</th><th class="num">Máximo</th><th class="num">Agora</th></tr></thead>
+          <tbody><tr><td>Câmara fria</td><td class="num">15 kg</td><td class="num">20 kg</td><td class="num">40 kg</td><td class="num ale">18,40 kg</td></tr>
+            <tr><td>Cozinha</td><td class="num">2 kg</td><td class="num">3 kg</td><td class="num">6 kg</td><td class="num">4,10 kg</td></tr></tbody>
+        </table>
+        <div class="linha g4 quebra">
+          <label class="chk"><span class="chave"></span> Controla lote e validade</label>
+          <label class="chk"><span class="chave" aria-checked="true"></span> Acabou → desliga os produtos que usam</label>
+        </div>
+        <p class="t-micro" style="margin:0">Usada em 21 fichas (14 sabores, 3 bordas, 4 porções). Nenhum fornecedor é o padrão: a lista de compras sugere o de menor último preço.</p>
+      </div></div>
+      <div class="cartao"><div class="cartao-cab"><p class="t-sub">Últimos movimentos</p><a class="t-micro" style="color:var(--primary)">todos</a></div>
+        <div class="cartao-corpo" style="padding-top:0">
+          <div class="mov"><span class="t-micro">09/11 20:41</span><span class="st" data-tom="neutro">venda</span><div>Mesa 7 · Pizza G Calabresa/Portuguesa<small>ficha: 90 g + 90 g</small></div><span class="mono neg" style="text-align:right">−180 g</span><span class="mono" style="text-align:right">18,40 kg</span></div>
+          <div class="mov"><span class="t-micro">09/11 19:10</span><span class="st" data-tom="roxo">transferência</span><div>Câmara fria → Cozinha<small>Paulo</small></div><span class="mono" style="text-align:right">4,00 kg</span><span class="mono" style="text-align:right">—</span></div>
+          <div class="mov"><span class="t-micro">08/11 10:02</span><span class="st" data-tom="ok">entrada</span><div>Laticínios Serra · NF 9.812<small>6 peças · 24,6 kg · 31,90/kg <span class="auto" data-o="xml">xml</span></small></div><span class="mono pos" style="text-align:right">+24,6 kg</span><span class="mono" style="text-align:right">32,70 kg</span></div>
+          <div class="mov"><span class="t-micro">07/11 23:30</span><span class="st" data-tom="erro">perda</span><div>Venceu · 1 peça aberta há 6 dias<small>Ana</small></div><span class="mono neg" style="text-align:right">−1,2 kg</span><span class="mono" style="text-align:right">8,10 kg</span></div>
+          <div class="mov"><span class="t-micro">03/11 15:20</span><span class="st" data-tom="info">contagem</span><div>Contagem curva A · ajuste<small>esperado 12,4 · contado 11,6</small></div><span class="mono neg" style="text-align:right">−0,8 kg</span><span class="mono" style="text-align:right">11,60 kg</span></div>
+        </div></div>
+    </div>
+    <div class="coluna g4">
+      <div class="kpis" style="--n:2">
+        <div class="cartao kpi"><span class="r">Custo médio</span><span class="v">R$ 31,90/kg</span><span class="a">último 31,90 · há 3 meses 29,50</span></div>
+        <div class="cartao kpi"><span class="r">Consumo médio</span><span class="v">2,3 kg/dia</span><span class="a">últimos 28 dias · sexta 4,1 kg</span></div>
+      </div>
+      <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Preço por fornecedor</p></div>
+        <table class="tab-fin"><thead><tr><th>Fornecedor</th><th class="num">Último</th><th class="num">Quando</th></tr></thead><tbody>
+          <tr><td>Laticínios Serra</td><td class="num">31,90</td><td class="num">08/11</td></tr>
+          <tr><td>Atacadão</td><td class="num pos">30,49</td><td class="num">21/10</td></tr>
+          <tr><td>Distribuidora Minas</td><td class="num">33,20</td><td class="num">02/09</td></tr>
+        </tbody></table></div>
+      <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">O Atacadão vendeu 4,4% mais barato em outubro. Em 70 kg por mês, são R$ 98,70.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tabelas: <span class="mono">stock_items</span>, <span class="mono">stock_units</span> (fator de compra), <span class="mono">stock_locations</span>, <span class="mono">stock_levels</span> (saldo, mínimo, ponto, máximo por local), <span class="mono">stock_moves</span> (tipo, quantidade em unidade de uso, custo unitário na hora, origem, local de/para, quem), <span class="mono">stock_lots</span> (opcional).<br />
+      <strong>2.</strong> Saldo = soma dos movimentos (com um saldo materializado por local, atualizado por trigger). Custo médio recalculado a cada entrada.<br />
+      <strong>3.</strong> Cobertura = saldo ÷ consumo médio dos últimos 28 dias (pelo dia da semana, quando houver histórico).<br />
+      <strong>4.</strong> “Acabou → desliga” liga o <span class="mono">active</span> do produto e do item de complemento que dependem do insumo, e religa na próxima entrada. A loja escolhe por insumo.<br />
+      <strong>5.</strong> Estoque e Financeiro são um módulo só (Gestão), contratados juntos. O CMV da DRE vem sempre do estoque (consumo); o painel mostra também a posição fiscal (notas escrituradas) ao lado da gerencial no relatório de posição.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

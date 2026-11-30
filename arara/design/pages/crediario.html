@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Crediário" data-estado="revisao" data-rota="/financeiro/crediario" data-app="gestao" data-indice="../index.html" />
+<title>Arara · Crediário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 26rem; gap: 1rem; align-items: start; }
+  .parc { display: grid; grid-template-columns: 1.25rem 3rem minmax(0, 1fr) 6rem 6rem; gap: .75rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .caixa-sel { width: 1.25rem; height: 1.25rem; border-radius: .375rem; border: 1.5px solid var(--border); display: grid; place-items: center; }
+  .caixa-sel.on { background: var(--primary); border-color: var(--primary); color: white; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Gestão · apps/gestao · Financeiro</p>
+  <h1 class="t-display mt2">Crediário</h1>
+  <p class="t-apoio mt2">
+    O “fiado” do Deliverus (§20.5) virou carnê. Loja de roupa de bairro vende parcelado no próprio nome há décadas, e é isso que segura a cliente.
+    A tela é a carteira: <strong>quanto está na rua</strong>, <strong>quem atrasou</strong> e <strong>o que entra no mês</strong>. Receber uma parcela pode ser feito aqui
+    ou no caixa do PDV, e a cobrança sai pelo WhatsApp com o Pix da parcela.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="crediario" data-area="financeiro"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Crediário</h1>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="14"></i> Cobrar atrasadas · 7</button>
+    </div>
+    <div class="conteudo coluna g4">
+      <div class="kpis">
+        <div class="cartao kpi"><span class="kpi-rotulo">Na rua</span><span class="kpi-valor">38.412,60</span><span class="kpi-apoio">214 clientes · 512 parcelas</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Vence em dezembro</span><span class="kpi-valor">11.920,40</span><span class="kpi-apoio">188 parcelas</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Atrasado</span><span class="kpi-valor" style="color:var(--erro)">2.318,70</span><span class="kpi-apoio">7 clientes · 6,0% da carteira</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Perdido 12 meses</span><span class="kpi-valor">1,4%</span><span class="kpi-apoio">atraso &gt; 90 dias</span></div>
+      </div>
+      <div class="duas">
+        <section class="cartao" style="overflow:hidden">
+          <div class="cartao-cab"><div class="segmentado"><button aria-pressed="true">Atrasadas · 7</button><button>Vencem esta semana · 31</button><button>Todas</button></div></div>
+          <table class="tabela">
+            <thead><tr><th>Cliente</th><th class="num">Atraso</th><th class="num">Em atraso</th><th class="num">Total em aberto</th><th>Cobrança</th></tr></thead>
+            <tbody>
+              <tr class="clicavel" style="background:color-mix(in oklch,var(--primary) 6%,transparent)"><td><b>Patrícia Souza</b><br /><span class="t-micro">2 parcelas · carnê da venda 4.511</span></td><td class="num" style="color:var(--erro)">34 dias</td><td class="num">412,30</td><td class="num">824,60</td><td class="t-micro">WhatsApp ontem · negociando com Camila</td></tr>
+              <tr class="clicavel"><td><b>Cláudia Mendes</b><br /><span class="t-micro">1 parcela</span></td><td class="num" style="color:var(--alerta)">6 dias</td><td class="num">138,47</td><td class="num">415,41</td><td class="t-micro">lembrete automático enviado</td></tr>
+              <tr class="clicavel"><td><b>Rosângela Teixeira Vasconcelos</b><br /><span class="t-micro">3 parcelas · 2 carnês</span></td><td class="num" style="color:var(--erro)">97 dias</td><td class="num">1.180,00</td><td class="num">1.180,00</td><td><span class="selo" data-tom="erro">Bloqueada · perdido?</span></td></tr>
+              <tr class="clicavel"><td><b>Daniela Rocha</b><br /><span class="t-micro">1 parcela</span></td><td class="num" style="color:var(--alerta)">3 dias</td><td class="num">96,00</td><td class="num">192,00</td><td class="t-micro">—</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="cartao cartao-corpo coluna g3">
+          <div class="linha entre"><p class="t-sub">Patrícia Souza</p><span class="selo" data-tom="erro">Crediário bloqueado</span></div>
+          <p class="t-micro">Limite 1.500,00 · usa 824,60 · cliente desde 2021 · nunca perdeu parcela antes</p>
+          <div>
+            <p class="secao-titulo">Parcelas em aberto · marque para receber</p>
+            <div class="parc"><span class="caixa-sel on"><i data-ico="check" data-tam="12"></i></span><span class="mono">2/4</span><span>Venda 4.511 · venceu 25/10</span><span class="num" style="color:var(--erro)">206,15</span><span class="num t-micro">+ 4,12 multa</span></div>
+            <div class="parc"><span class="caixa-sel on"><i data-ico="check" data-tam="12"></i></span><span class="mono">3/4</span><span>Venda 4.511 · venceu 25/11</span><span class="num" style="color:var(--erro)">206,15</span><span class="num t-micro">+ 4,12 multa</span></div>
+            <div class="parc"><span class="caixa-sel"></span><span class="mono">4/4</span><span>Venda 4.511 · vence 25/12</span><span class="num">206,15</span><span></span></div>
+            <div class="parc"><span class="caixa-sel"></span><span class="mono">1/1</span><span>Venda 4.790 · vence 05/01</span><span class="num">206,15</span><span></span></div>
+          </div>
+          <div class="tl linha entre"><span class="forte">Receber agora</span><span class="num forte" style="font-size:1.125rem">420,54</span></div>
+          <div class="linha g2">
+            <button class="btn btn-contorno cresce"><i data-ico="qr-code" data-tam="14"></i> Mandar Pix</button>
+            <button class="btn btn-primario cresce">Receber no caixa</button>
+          </div>
+          <button class="btn btn-sm btn-fantasma"><i data-ico="calendar-clock" data-tam="14"></i> Renegociar (reparcelar o atrasado)</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Multa de 2% e juros de 1% ao mês por atraso, configuráveis. Juros nesta tela estão zerados por arredondamento no exemplo.</li>
+      <li>Parcela é um título a receber do Financeiro do Deliverus (§20.5) com origem “crediário” e cliente; conciliação e DRE não mudam.</li>
+      <li>Bloqueio automático com 1 parcela atrasada há mais de 10 dias; desbloqueio ao pagar ou por gerente.</li>
+      <li>Sem negativação (SPC/Serasa) na v1.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

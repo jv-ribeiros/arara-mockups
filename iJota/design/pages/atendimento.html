@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="WhatsApp · atendimento" data-estado="construido" data-rota="/atendimento" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Atendimento no WhatsApp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* ---------- Apresentação (vai para o cliente da Deliverus, não para o app) ---------- */
+  .vitrine { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 3rem; align-items: center; }
+  .passos { display: flex; flex-direction: column; gap: 1rem; counter-reset: p; }
+  .passo-v { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .875rem; align-items: start; }
+  .passo-v::before { counter-increment: p; content: counter(p); width: 2.25rem; height: 2.25rem; border-radius: 99px; background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-weight: 800; }
+  .passo-v p { margin: 0; }
+  .ganhos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+  .ganhos .kpi-valor { font-size: 1.5rem; }
+
+  /* Celular do cliente: visual de WhatsApp genérico (sem logo), só para ilustrar. */
+  .wa { display: flex; flex-direction: column; height: 100%; background: #efeae2; font-size: .8125rem; color: #111b21; }
+  .wa-topo { display: flex; align-items: center; gap: .625rem; padding: 2.25rem .875rem .625rem; background: #008069; color: #fff; }
+  .wa-topo .foto { width: 2.25rem; height: 2.25rem; border-radius: 99px; background: #E4572E; display: grid; place-items: center; font-weight: 800; font-size: .75rem; }
+  .wa-corpo { flex: 1; overflow-y: auto; padding: .75rem .75rem 1rem; display: flex; flex-direction: column; gap: .3125rem; scrollbar-width: none; }
+  .b { max-width: 82%; padding: .375rem .5rem .25rem; border-radius: .5rem; box-shadow: 0 1px .5px rgba(0,0,0,.13); line-height: 1.38; white-space: pre-line; }
+  .b .h { float: right; font-size: .625rem; color: #667781; margin: .375rem 0 0 .5rem; }
+  .b.eu { align-self: flex-end; background: #d9fdd3; }       /* cliente */
+  .b.loja { align-self: flex-start; background: #fff; }      /* loja */
+  .b .quem { display: block; font-size: .6875rem; font-weight: 700; color: #a5521b; }
+  .b .lk { color: #027eb5; text-decoration: underline; }
+  .b.auto .quem { color: #5b61c9; }
+  .dia { align-self: center; font-size: .6875rem; background: #fff; color: #54656f; padding: .125rem .5rem; border-radius: .375rem; margin: .375rem 0; box-shadow: 0 1px .5px rgba(0,0,0,.1); }
+  .cartao-link { display: block; margin: -.125rem -.25rem .25rem; border-radius: .375rem; overflow: hidden; background: #f0f2f5; }
+  .cartao-link .img { height: 4.5rem; background: linear-gradient(135deg, #E4572E, #f6a04d); display: grid; place-items: center; color: #fff; font-weight: 800; }
+  .cartao-link .tx { padding: .375rem .5rem; font-size: .75rem; }
+  .wa-pe { display: flex; gap: .5rem; padding: .5rem; align-items: center; }
+  .wa-pe span { flex: 1; background: #fff; border-radius: 99px; padding: .5rem .875rem; color: #8696a0; }
+  .wa-pe b { width: 2.5rem; height: 2.5rem; border-radius: 99px; background: #00a884; display: grid; place-items: center; color: #fff; }
+
+  /* ---------- Caixa de entrada do painel ---------- */
+  .inbox { display: grid; grid-template-columns: 20rem minmax(0, 1fr) 18rem; height: 44rem; border-top: 1px solid var(--border); }
+  .conversas { border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .conversas .busca { padding: .75rem; display: flex; flex-direction: column; gap: .5rem; border-bottom: 1px solid var(--border); }
+  .conversas ul { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
+  .cv { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: .625rem; padding: .625rem .75rem; border-bottom: 1px solid var(--border); cursor: pointer; align-items: center; }
+  .cv[aria-current="true"] { background: var(--muted); }
+  .cv .av { width: 2.5rem; height: 2.5rem; border-radius: 99px; background: var(--muted); display: grid; place-items: center; font-weight: 700; font-size: .75rem; color: var(--muted-foreground); }
+  .cv .ultima { font-size: .75rem; color: var(--muted-foreground); }
+  .cv .lado { display: flex; flex-direction: column; align-items: flex-end; gap: .25rem; font-size: .6875rem; color: var(--muted-foreground); }
+  .cv .nlidas { min-width: 1.25rem; height: 1.25rem; padding: 0 .375rem; border-radius: 99px; background: var(--ok); color: #fff; font-size: .6875rem; font-weight: 700; display: grid; place-items: center; }
+  .cv.esperando .lado .espera { color: var(--erro); font-weight: 700; }
+
+  .chat { display: flex; flex-direction: column; min-height: 0; background: var(--background); }
+  .chat-cab { display: flex; align-items: center; gap: .75rem; padding: .625rem 1rem; border-bottom: 1px solid var(--border); background: var(--card); }
+  .msgs { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: .375rem; }
+  .m { max-width: 70%; padding: .5rem .75rem; border-radius: .75rem; font-size: .8125rem; line-height: 1.45; white-space: pre-line; }
+  .m .h { display: block; font-size: .6875rem; color: var(--muted-foreground); margin-top: .125rem; }
+  .m.cli { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: .25rem; }
+  .m.nos { align-self: flex-end; background: var(--primary); color: var(--primary-foreground); border-bottom-right-radius: .25rem; }
+  .m.nos .h { color: color-mix(in oklch, var(--primary-foreground) 70%, transparent); text-align: right; }
+  /* Mensagem automática sai com outro tom: a equipe vê o que o robô já disse sem confundir com gente. */
+  .m.auto { align-self: flex-end; background: var(--info-muted); color: var(--foreground); border: 1px dashed var(--info-border); border-bottom-right-radius: .25rem; }
+  .m.auto .h { text-align: right; }
+  .evento { align-self: center; font-size: .6875rem; color: var(--muted-foreground); display: inline-flex; gap: .375rem; align-items: center; padding: .25rem .625rem; border-radius: 99px; background: var(--muted); margin: .375rem 0; }
+  .compor { border-top: 1px solid var(--border); background: var(--card); padding: .625rem .75rem; display: flex; flex-direction: column; gap: .5rem; }
+  .compor .rapidas { display: flex; gap: .375rem; flex-wrap: wrap; }
+  .compor .rapidas button { border: 1px solid var(--border); background: var(--background); border-radius: 99px; padding: .1875rem .625rem; font-size: .75rem; cursor: pointer; }
+  .compor .campo-msg { display: flex; gap: .5rem; align-items: flex-end; }
+  .compor textarea { flex: 1; resize: none; height: 2.5rem; font: inherit; font-size: .8125rem; padding: .5625rem .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--background); color: inherit; }
+
+  .ficha { border-left: 1px solid var(--border); padding: 1rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; background: var(--card); }
+  .ficha .bl { display: flex; flex-direction: column; gap: .375rem; }
+  .ficha .dado { display: flex; justify-content: space-between; font-size: .8125rem; }
+  .ficha .dado span:first-child { color: var(--muted-foreground); }
+  .ped { border: 1px solid var(--border); border-radius: .625rem; padding: .625rem .75rem; display: flex; flex-direction: column; gap: .375rem; }
+
+  /* v3 (migração 065): atendimento completo. */
+  .etqs { display: flex; gap: .25rem; flex-wrap: wrap; }
+  .etq { font-size: .625rem; font-weight: 600; padding: .0625rem .4375rem; border-radius: 99px; border: 1px solid var(--tom-border, var(--border)); background: var(--tom-muted, var(--muted)); color: var(--tom, var(--muted-foreground)); }
+  .resp { width: 1.25rem; height: 1.25rem; border-radius: 99px; background: var(--info-muted); color: var(--info); font-size: .5625rem; font-weight: 800; display: grid; place-items: center; }
+  .m { position: relative; }
+  .m.nota { align-self: stretch; max-width: none; background: var(--alerta-muted); border: 1px solid var(--alerta-border); color: var(--foreground); border-radius: .5rem; }
+  .cita { display: block; border-left: 3px solid currentColor; padding: .25rem .5rem; margin: -.125rem -.25rem .375rem; border-radius: .375rem; background: color-mix(in oklch, currentColor 8%, transparent); font-size: .75rem; opacity: .85; }
+  .reacoes { position: absolute; bottom: -.75rem; right: .5rem; display: flex; gap: .125rem; background: var(--card); border: 1px solid var(--border); border-radius: 99px; padding: 0 .3125rem; font-size: .75rem; line-height: 1.375rem; color: var(--foreground); }
+  .m.cli .reacoes { right: auto; left: .5rem; }
+  .acoes-m { position: absolute; top: -.875rem; right: .25rem; display: flex; gap: .125rem; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; padding: .125rem; box-shadow: 0 2px 8px rgb(0 0 0 / .12); }
+  .acoes-m button { border: 0; background: transparent; padding: .125rem .3125rem; cursor: pointer; font-size: .8125rem; border-radius: .375rem; color: var(--foreground); }
+  .doc { display: flex; gap: .5rem; align-items: center; padding: .5rem; border-radius: .5rem; background: var(--muted); margin: -.125rem -.25rem .375rem; min-width: 14rem; }
+  .apagada { text-decoration: line-through; opacity: .6; }
+  .barra-resp { display: flex; gap: .5rem; align-items: center; border-left: 3px solid var(--primary); background: var(--muted); padding: .375rem .625rem; border-radius: .375rem; font-size: .75rem; }
+  .gravando { display: flex; gap: .625rem; align-items: center; flex: 1; height: 2.5rem; padding: 0 .75rem; border-radius: .625rem; background: var(--erro-muted); color: var(--erro); font-weight: 600; font-size: .8125rem; }
+  .gravando .ponto-rec { width: .625rem; height: .625rem; border-radius: 99px; background: var(--erro); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Suplemento · WhatsApp · apps/manager</p>
+  <h1 class="t-display mt2">Atendimento no WhatsApp</h1>
+  <p class="t-apoio mt2" style="max-width:58rem">
+    Duas partes. A primeira é a <strong>vitrine</strong>: o que mostrar para o dono da pizzaria, com o celular do cliente dele e o que acontece sozinho.
+    A segunda é a <strong>tela de verdade</strong> do painel: conversas à esquerda, a conversa no meio e, à direita, quem é o cliente e o pedido dele.
+    O ponto central: a conversa e o pedido estão juntos. Ninguém precisa abrir o quadro para responder “cadê minha pizza?”.
+  </p>
+</div>
+
+<!-- ===================================================================== -->
+<div class="mk-secao">
+  <h2>Vitrine · para apresentar</h2>
+  <div class="vitrine">
+    <div class="mk-celular"><div class="mk-tela">
+      <div class="wa">
+        <div class="wa-topo"><i data-ico="arrow-left" data-tam="18"></i><span class="foto">PD</span>
+          <div class="cresce"><b style="display:block">Pizzaria Demo</b><span style="font-size:.6875rem;opacity:.85">online</span></div></div>
+        <div class="wa-corpo">
+          <span class="dia">HOJE</span>
+          <div class="b eu">Boa noite! Vocês tão abertos? Queria uma pizza<span class="h">19:24 ✓✓</span></div>
+          <div class="b loja auto"><span class="quem">Pizzaria Demo</span>Oi, Mariana! Bem-vindo à Pizzaria Demo 👋 Nosso cardápio com os preços e o pedido online:
+            <span class="cartao-link"><span class="img">🍕 Pizzaria Demo</span><span class="tx"><b>Cardápio · Pizzaria Demo</b><br />Peça online, entrega 30 a 45 min</span></span><span class="lk">bandeja.app/pizzaria-demo</span>
+Se preferir, pode pedir por aqui mesmo que a gente te atende.<span class="h">19:24</span></div>
+          <div class="b loja auto"><span class="quem">Pizzaria Demo</span>Oi, Mariana! Recebemos seu pedido #1058 (R$ 116,00, dinheiro). Já já confirmamos aqui.
+Acompanhe: <span class="lk">bandeja.app/pizzaria-demo/p/8F2K</span><span class="h">19:31</span></div>
+          <div class="b loja auto"><span class="quem">Pizzaria Demo</span>Pedido #1058 confirmado! 🍕 Chega entre 20:05 e 20:20.<span class="h">19:32</span></div>
+          <div class="b eu">Consegue trazer troco pra 150?<span class="h">19:40 ✓✓</span></div>
+          <div class="b loja"><span class="quem">Rafaela</span>Consigo sim, Mariana! Já anotei no pedido 😉<span class="h">19:41</span></div>
+          <div class="b loja auto"><span class="quem">Pizzaria Demo</span>Carlos saiu com seu pedido #1058. Leva troco para R$ 150,00.<span class="h">20:02</span></div>
+          <div class="b eu">Chegou! Obrigada 😋<span class="h">20:16 ✓✓</span></div>
+        </div>
+        <div class="wa-pe"><span>Mensagem</span><b><i data-ico="mic" data-tam="18"></i></b></div>
+      </div>
+    </div></div>
+
+    <div>
+      <p class="t-display" style="font-size:1.75rem;line-height:1.2;margin:0">O cliente chama no WhatsApp.<br />O pedido entra organizado. Os avisos saem sozinhos.</p>
+      <div class="passos mt6">
+        <div class="passo-v"><div><p class="forte">Cliente chama, o robô responde na hora</p><p class="t-micro">Com o link do cardápio, mesmo às 19h de sexta com a cozinha lotada. Fechado? Ele avisa a hora que abre.</p></div></div>
+        <div class="passo-v"><div><p class="forte">O pedido cai no quadro, sem digitar nada</p><p class="t-micro">Pedido pelo link entra pronto, com endereço, taxa e troco calculados. Nada de anotar no papel e errar o bairro.</p></div></div>
+        <div class="passo-v"><div><p class="forte">Cada etapa vira uma mensagem</p><p class="t-micro">Recebido, confirmado com horário, saiu para entrega, pronto para retirar. O cliente para de perguntar “cadê?”.</p></div></div>
+        <div class="passo-v"><div><p class="forte">Quando precisa de gente, a equipe assume</p><p class="t-micro">No painel, a conversa aparece ao lado do pedido e do histórico do cliente. Responde com um clique em “/pix” ou “/tempo”.</p></div></div>
+      </div>
+      <!-- Números da vitrine são exemplo e estão rotulados assim: prometer resultado é problema comercial. -->
+      <div class="ganhos">
+        <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Resposta</span><span class="kpi-valor">na hora</span><span class="kpi-apoio">robô responde em segundos, 24 h</span></div>
+        <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">“Cadê meu pedido?”</span><span class="kpi-valor">menos</span><span class="kpi-apoio">o aviso chega antes da pergunta</span></div>
+        <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Taxa do app</span><span class="kpi-valor">0%</span><span class="kpi-apoio">pedido direto, sem comissão por venda</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2 style="max-width:80rem;margin-inline:auto">Tela do painel · /atendimento</h2>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="atendimento"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">WhatsApp</h1>
+      <span class="selo" data-tom="ok"><span class="ponto"></span> (37) 99812-0000 conectado</span>
+      <!-- Número recém-conectado: o gateway segura o ritmo por 7 dias (anti-ban). -->
+      <span class="selo" data-tom="info" title="Nos primeiros 7 dias o envio é mais devagar para o WhatsApp não bloquear o número"><i data-ico="flame" data-tam="12"></i> Aquecendo · dia 3 de 7</span>
+      <span class="cresce"></span>
+      <label class="chk t-micro"><span class="chave" role="switch" aria-checked="true"></span> Robô ligado</label>
+      <a class="btn btn-sm btn-contorno" href="atendimento-config.html"><i data-ico="settings" data-tam="14"></i> Configurar</a>
+    </div>
+    <div class="inbox">
+      <!-- Lista ordenada por quem espera resposta há mais tempo, não pela última mensagem: quem espera é o problema. -->
+      <aside class="conversas">
+        <div class="busca">
+          <input class="entrada" placeholder="Buscar nome, telefone ou #pedido" />
+          <div class="segmentado" style="align-self:flex-start"><button aria-pressed="true">Esperando <b>3</b></button><button aria-pressed="false">Minhas</button><button aria-pressed="false">Com pedido</button><button aria-pressed="false">Todas</button><button aria-pressed="false">Resolvidas</button></div>
+          <!-- Etiquetas da loja como filtro rápido (cadastradas em Configurar › Etiquetas). -->
+          <div class="etqs"><span class="etq" data-tom="ok">VIP</span><span class="etq" data-tom="erro">Reclamação</span><span class="etq" data-tom="info">Encomenda</span></div>
+        </div>
+        <ul>
+          <li class="cv esperando"><span class="av">JS</span><div style="min-width:0"><p class="forte truncar" style="margin:0">João Silva <span class="etq" data-tom="erro">Reclamação</span></p><p class="ultima truncar" style="margin:0">🎤 Áudio · 0:14</p></div><div class="lado"><span class="espera">8 min</span><span class="nlidas">2</span></div></li>
+          <li class="cv esperando" aria-current="true"><span class="av" style="background:#fde3d9;color:#a5521b">MC</span><div style="min-width:0"><p class="forte truncar" style="margin:0">Mariana Couto <span class="selo" data-status="accepted" style="font-size:.625rem">#1058</span></p><p class="ultima truncar" style="margin:0">Consegue trazer troco pra 150?</p></div><div class="lado"><span class="espera">1 min</span><span class="resp" title="Com Rafaela">RA</span></div></li>
+          <li class="cv esperando"><span class="av">+55</span><div style="min-width:0"><p class="forte truncar mono" style="margin:0">(37) 99104-2287</p><p class="ultima truncar" style="margin:0">Vcs entregam no Jardim América?</p></div><div class="lado"><span>agora</span><span class="nlidas">1</span></div></li>
+          <li class="cv"><span class="av">PH</span><div style="min-width:0"><p class="forte truncar" style="margin:0">Pedro Henrique <span class="selo" data-status="dispatched" style="font-size:.625rem">#1055</span></p><p class="ultima truncar" style="margin:0"><i data-ico="bot" data-tam="12"></i> Carlos saiu com seu pedido #1055…</p></div><div class="lado"><span>19:38</span></div></li>
+          <li class="cv"><span class="av">AL</span><div style="min-width:0"><p class="forte truncar" style="margin:0">Ana Luiza Bernardes de Oliveira</p><p class="ultima truncar" style="margin:0">Rafaela: Perfeito, até amanhã!</p></div><div class="lado"><span>19:02</span></div></li>
+          <li class="cv"><span class="av">RT</span><div style="min-width:0"><p class="forte truncar" style="margin:0">Roberto Tavares <span class="selo" data-status="completed" style="font-size:.625rem">#1049</span></p><p class="ultima truncar" style="margin:0">📷 Foto</p></div><div class="lado"><span>18:47</span></div></li>
+        </ul>
+      </aside>
+
+      <section class="chat">
+        <div class="chat-cab">
+          <span class="av" style="width:2.25rem;height:2.25rem;border-radius:99px;background:#fde3d9;color:#a5521b;display:grid;place-items:center;font-weight:700;font-size:.75rem">MC</span>
+          <div class="cresce"><p class="forte" style="margin:0">Mariana Couto</p><p class="t-micro mono" style="margin:0">(37) 99812-4471</p></div>
+          <!-- Atribuir: quem responde assume sozinho; dá para passar para outra pessoa. -->
+          <select class="entrada" style="width:auto;height:2rem;font-size:.75rem" title="Quem cuida desta conversa"><option>Com Rafaela</option><option>Ninguém</option><option>Carlos</option></select>
+          <button class="btn btn-sm btn-fantasma" title="Etiquetas"><i data-ico="tag" data-tam="14"></i> Etiquetas</button>
+          <button class="btn btn-sm btn-fantasma" title="Pausar o robô só nesta conversa"><i data-ico="bot" data-tam="14"></i> Robô pausado até 21:40</button>
+          <button class="btn btn-sm btn-contorno"><i data-ico="check" data-tam="14"></i> Resolvida</button>
+        </div>
+        <div class="msgs">
+          <span class="evento"><i data-ico="clock" data-tam="12"></i> Hoje</span>
+          <div class="m cli">Boa noite! Vocês tão abertos? Queria uma pizza<span class="h">19:24</span></div>
+          <div class="m auto"><b class="t-micro"><i data-ico="bot" data-tam="12"></i> Robô · boas-vindas</b><br />Oi, Mariana! Bem-vindo à Pizzaria Demo 👋 Nosso cardápio com os preços e o pedido online: bandeja.app/pizzaria-demo<span class="h">19:24 ✓✓</span></div>
+          <span class="evento"><i data-ico="receipt" data-tam="12"></i> Pedido #1058 feito pelo cardápio · R$ 116,00</span>
+          <div class="m auto"><b class="t-micro"><i data-ico="bot" data-tam="12"></i> Aviso · pedido recebido</b><br />Oi, Mariana! Recebemos seu pedido #1058 (R$ 116,00, dinheiro). Já já confirmamos aqui. Acompanhe: bandeja.app/pizzaria-demo/p/8F2K<span class="h">19:31 ✓✓</span></div>
+          <span class="evento"><i data-ico="check" data-tam="12"></i> Rafaela aceitou o #1058</span>
+          <div class="m auto"><b class="t-micro"><i data-ico="bot" data-tam="12"></i> Aviso · pedido aceito</b><br />Pedido #1058 confirmado! 🍕 Chega entre 20:05 e 20:20.<span class="h">19:32 ✓✓</span></div>
+          <div class="m cli">Consegue trazer troco pra 150?<span class="h">19:40</span></div>
+          <!-- v2 (migração 064): foto e áudio guardados aparecem e tocam; a IA marca "Robô · IA". -->
+          <div class="m cli"><span style="display:block;margin:-.125rem -.375rem .375rem;width:12rem;height:9rem;border-radius:.5rem;background:linear-gradient(135deg,#d9b38c,#8a5a3b)"></span>É esse prédio azul, portão do lado<span class="h">19:41</span></div>
+          <div class="m cli"><span style="display:flex;align-items:center;gap:.5rem;width:14rem;height:2.25rem;padding:0 .5rem;border-radius:999px;background:var(--muted)"><i data-ico="play" data-tam="14"></i><span style="flex:1;height:3px;background:var(--border)"></span><span class="t-micro">0:07</span></span><span class="h">19:41</span></div>
+          <div class="m auto"><b class="t-micro"><i data-ico="bot" data-tam="12"></i> Robô · IA</b><br />Anotado, Mariana! Já avisei a equipe sobre o troco e o portão 😉<span class="h">19:41 ✓✓</span><span class="reacoes">🙏</span></div>
+          <!-- v3: nota interna (só a equipe vê), resposta citando, reação, PDF, localização, apagada, mandada pelo celular. -->
+          <div class="m nota"><b class="t-micro"><i data-ico="lock" data-tam="12"></i> Nota interna · Rafaela</b><br />Cliente fiel, sempre pede troco. Mandar o Carlos que conhece o prédio.<span class="h">19:42</span></div>
+          <div class="m cli"><span class="doc"><i data-ico="file-text" data-tam="18"></i><span class="cresce"><b class="t-micro">comprovante-pix.pdf</b><br /><span class="t-micro">PDF · abrir</span></span></span>Mandei o pix da outra vez, ficou crédito?<span class="h">19:44</span></div>
+          <div class="m nos"><span class="cita"><b>Mariana</b><br />Mandei o pix da outra vez, ficou crédito?</span>Ficou sim, R$ 12,00. Já desconto no próximo 😉<span class="h">19:45 ✓✓</span><span class="reacoes">❤️</span>
+            <span class="acoes-m"><button title="Responder citando"><i data-ico="reply" data-tam="13"></i></button><button>👍</button><button>❤️</button><button>😂</button><button>🙏</button></span></div>
+          <div class="m cli"><span class="doc"><i data-ico="map-pin" data-tam="18"></i><span class="cresce"><b class="t-micro">Localização</b><br /><span class="t-micro">Abrir no mapa</span></span></span><span class="h">19:46</span></div>
+          <div class="m cli"><span class="apagada">pode mandar sem cebola</span><span class="h">19:46 · apagada pelo cliente</span></div>
+          <div class="m nos"><b class="t-micro"><i data-ico="smartphone" data-tam="12"></i> Celular da loja</b><br />Beleza, sai sem cebola!<span class="h">19:47 ✓✓</span></div>
+        </div>
+        <div class="compor">
+          <div class="barra-resp"><i data-ico="reply" data-tam="13"></i><span class="cresce truncar">Respondendo <b>Mariana</b>: Mandei o pix da outra vez, ficou crédito?</span><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Cancelar"><i data-ico="x" data-tam="13"></i></button></div>
+          <!-- Sugestão pelo contexto: tem pedido em dinheiro aberto → oferece anotar o troco no pedido, não só responder. -->
+          <div class="aviso" data-tom="info" style="padding:.5rem .75rem"><i data-ico="banknote" data-tam="14"></i><div class="aviso-corpo"><span class="aviso-texto">Anotar <b>troco para R$ 150,00</b> no pedido #1058? Sai na via do entregador.</span></div><button class="btn btn-sm btn-contorno">Anotar</button></div>
+          <div class="rapidas"><button>/pix</button><button>/tempo</button><button>/taxa</button><button>/endereco</button><button><i data-ico="store" data-tam="12"></i> Mandar cardápio</button><button><i data-ico="receipt" data-tam="12"></i> Mandar status do #1058</button></div>
+          <!-- Responder (sai para o cliente) ou Nota (fica só na equipe, fundo amarelo). -->
+          <div class="segmentado" style="align-self:flex-start"><button aria-pressed="true"><i data-ico="send" data-tam="12"></i> Responder</button><button aria-pressed="false"><i data-ico="lock" data-tam="12"></i> Nota interna</button></div>
+          <div class="campo-msg">
+            <button class="btn btn-icone btn-fantasma" aria-label="Anexar" title="Foto, PDF ou vídeo (o texto vai como legenda)"><i data-ico="paperclip" data-tam="16"></i></button>
+            <textarea placeholder="Responder Mariana… (/ para respostas rápidas)">Consigo sim, Mariana! Já anotei no pedido 😉</textarea>
+            <button class="btn btn-icone btn-fantasma" aria-label="Gravar áudio" title="Gravar áudio (chega como mensagem de voz)"><i data-ico="mic" data-tam="16"></i></button>
+            <button class="btn btn-primario" aria-label="Enviar"><i data-ico="send" data-tam="16"></i></button>
+          </div>
+          <!-- Gravando: troca o campo por esta faixa. -->
+          <div class="campo-msg"><span class="gravando"><span class="ponto-rec"></span> Gravando 0:07 <span class="cresce"></span><button class="btn btn-sm btn-fantasma" style="color:inherit">Descartar</button></span><button class="btn btn-primario" aria-label="Enviar áudio"><i data-ico="send" data-tam="16"></i></button></div>
+        </div>
+      </section>
+
+      <aside class="ficha">
+        <div class="bl">
+          <p class="t-legenda" style="margin:0">CLIENTE</p>
+          <p class="t-sub" style="margin:0">Mariana Couto</p>
+          <div class="dado"><span>Pedidos</span><b class="num">14</b></div>
+          <div class="dado"><span>Gasto total</span><b class="num">R$ 1.284,50</b></div>
+          <div class="dado"><span>Moedas</span><b class="num">312</b></div>
+          <div class="dado"><span>Último antes deste</span><span>há 9 dias</span></div>
+          <a class="btn btn-sm btn-fantasma" style="align-self:flex-start;padding-left:0">Abrir cliente <i data-ico="external-link" data-tam="12"></i></a>
+        </div>
+        <hr class="separador" />
+        <div class="bl">
+          <p class="t-legenda" style="margin:0">ETIQUETAS</p>
+          <div class="etqs"><span class="etq" data-tom="ok">VIP ✓</span><span class="etq">Reclamação</span><span class="etq">Encomenda</span></div>
+          <div class="dado"><span>Com</span><b>Rafaela</b></div>
+        </div>
+        <hr class="separador" />
+        <div class="bl">
+          <p class="t-legenda" style="margin:0">PEDIDO EM ANDAMENTO</p>
+          <div class="ped">
+            <div class="linha entre"><b>#1058</b><span class="selo" data-status="accepted">Aceito</span></div>
+            <p class="t-micro" style="margin:0">Entrega · R. Barão de Piumhi, 455, ap 302 · Centro</p>
+            <p class="t-micro" style="margin:0">1 Pizza Grande (½ Calabresa, ½ Portuguesa) · 1 Refrigerante 2L</p>
+            <div class="dado"><span>Total · dinheiro</span><b class="num">R$ 116,00</b></div>
+            <div class="dado"><span>Previsão</span><b>20:05 a 20:20</b></div>
+            <button class="btn btn-sm btn-contorno">Abrir pedido</button>
+          </div>
+        </div>
+        <hr class="separador" />
+        <div class="bl">
+          <p class="t-legenda" style="margin:0">SEM PEDIDO ABERTO?</p>
+          <button class="btn btn-sm btn-contorno" style="justify-content:flex-start"><i data-ico="store" data-tam="14"></i> Lançar pedido no balcão</button>
+          <p class="t-micro" style="margin:0">Abre o Balcão já com o telefone e os endereços dela.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ===================================================================== -->
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="erro"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">WhatsApp desconectado</span><span class="aviso-texto">Faixa no topo da tela e no PDV. As conversas continuam visíveis; responder fica desabilitado com “Conecte o WhatsApp para responder”.</span></div><button class="btn btn-sm btn-contorno">Conectar</button></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="clock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Esperando há mais de 5 min</span><span class="aviso-texto">O tempo na lista fica vermelho e o contador do menu pisca no PDV. Som uma vez por conversa, não a cada mensagem.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="user" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Número sem cadastro</span><span class="aviso-texto">A ficha mostra “Cliente novo” com o telefone e o botão “Lançar pedido no balcão”. O cadastro nasce no primeiro pedido, como hoje.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Mensagem não entregue</span><span class="aviso-texto">Ícone vermelho no balão e “Reenviar”. Aviso de pedido que falha não trava o pedido, só fica marcado.</span></div></div>
+    <div class="vazio cartao cartao-corpo"><i data-ico="inbox" data-tam="24"></i><p class="t-corpo">Ninguém esperando resposta</p><p class="t-micro">Conversas novas aparecem aqui. O robô cuida das boas-vindas.</p></div>
+    <div class="aviso" data-tom="info"><i data-ico="zap" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Suplemento não contratado</span><span class="aviso-texto">O item “WhatsApp” aparece no menu esmaecido; a tela mostra a vitrine acima com “Falar com a Deliverus para ativar”.</span></div></div>
+    <!-- v3: saúde do gateway. -->
+    <div class="aviso" data-tom="alerta"><i data-ico="octagon-pause" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Envios pausados até 21:10</span><span class="aviso-texto">Muitas mensagens falharam seguidas: o gateway freou por 30 min para o WhatsApp não bloquear o número. Respostas ficam na fila e saem depois.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="server-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Servidor do WhatsApp fora do ar</span><span class="aviso-texto">O Deliverus não fala com o gateway há mais de 3 min. As mensagens ficam guardadas e saem quando ele voltar. Avise o suporte.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="bell-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Cliente pediu para sair</span><span class="aviso-texto">Mandou “SAIR”: não recebe boas-vindas nem o “obrigado”. Os avisos dos pedidos que ele fizer continuam. A ficha mostra o selo.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Motor: gateway de WhatsApp (services/whatsapp) numa VM, genérico, com banco próprio; o Deliverus fala com ele pela edge function <code>whatsapp</code>. Mensagens gravadas no Supabase e lidas por Realtime.<br />
+      <strong>2.</strong> Uma conversa por telefone por loja. Conversa ligada ao pedido aberto mais recente desse telefone.<br />
+      <strong>3.</strong> “Resolvida” tira da aba Esperando e vai para Resolvidas; a próxima mensagem do cliente reabre. Quem responde assume a conversa se ninguém tinha assumido.<br />
+      <strong>4.</strong> Pedido pela conversa é lançado no Balcão (já existe), não dentro do chat, na v1.<br />
+      <strong>5.</strong> Os números da vitrine são argumentos, não métricas medidas: “0% de taxa” vale porque a Deliverus não cobra por pedido. Confirmar o modelo de cobrança antes de mostrar.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

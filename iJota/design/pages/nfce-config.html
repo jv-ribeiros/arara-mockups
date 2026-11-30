@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="NFC-e · configurar" data-estado="construido" data-rota="/suplementos/nfce/configurar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Configurar NFC-e</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .cfg { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+  .cfg-nav { position: sticky; top: 4.5rem; display: flex; flex-direction: column; gap: .125rem; }
+  .cfg-nav a { display: flex; align-items: center; gap: .5rem; padding: .4375rem .625rem; border-radius: .5rem; font-size: .8125rem; color: var(--muted-foreground); text-decoration: none; }
+  .cfg-nav a[aria-current="true"] { background: var(--muted); color: var(--foreground); font-weight: 600; }
+  .cfg-nav .ponto { margin-left: auto; }
+  .bloco-cfg { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+
+  /* Faixa de situação: o que impede a nota de sair, em ordem. Verde só quando tudo está certo. */
+  .situacao { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .passo-fiscal { display: flex; gap: .625rem; align-items: flex-start; padding: .75rem .875rem; border-radius: var(--radius); border: 1px solid var(--tom-border); background: var(--tom-muted); }
+  .passo-fiscal .ic { width: 1.75rem; height: 1.75rem; border-radius: 99px; display: grid; place-items: center; background: var(--tom); color: white; flex: none; }
+  .passo-fiscal p { margin: 0; }
+
+  .cert { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .cert .ic { width: 2.75rem; height: 2.75rem; border-radius: .75rem; display: grid; place-items: center; background: var(--ok-muted); color: var(--ok); border: 1px solid var(--ok-border); }
+  .validade { height: .375rem; border-radius: 99px; background: var(--muted); overflow: hidden; margin-top: .375rem; }
+  .validade i { display: block; height: 100%; background: var(--alerta); border-radius: 99px; }
+
+  .quando { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 14rem; gap: 1rem; padding: .875rem 0; border-top: 1px solid var(--border); align-items: center; }
+  .quando:first-child { border-top: 0; padding-top: 0; }
+  .padroes td .mono { font-size: .75rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Suplementos · apps/manager</p>
+  <h1 class="t-display mt2">NFC-e · configurar</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    Tudo que a loja precisa preencher <strong>uma vez</strong> para a nota sair sozinha: empresa, certificado, CSC, numeração e
+    quando emitir. O topo diz em português o que ainda falta, na ordem em que a SEFAZ vai reclamar. O que é por produto (NCM, CFOP,
+    CSOSN) fica no próprio produto, com padrão por categoria e da loja, para a nota nunca travar por um item sem cadastro.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="suplementos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="nfce.html" title="Voltar para as notas"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Configurar NFC-e</h1>
+      <span class="selo" data-tom="alerta" style="margin-left:.25rem"><span class="ponto"></span> Homologação</span>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma">Desfazer</button><button class="btn btn-primario btn-sm">Salvar</button>
+    </div>
+    <div class="conteudo coluna g4">
+
+      <!-- Checklist de pronto-para-produção. Cada passo leva ao bloco que resolve. -->
+      <div class="situacao">
+        <div class="passo-fiscal" data-tom="ok"><span class="ic"><i data-ico="check" data-tam="15"></i></span><div><p class="forte">Empresa</p><p class="t-micro">CNPJ e IE conferidos na SEFAZ-MG</p></div></div>
+        <div class="passo-fiscal" data-tom="ok"><span class="ic"><i data-ico="check" data-tam="15"></i></span><div><p class="forte">Certificado A1</p><p class="t-micro">Vence em 41 dias</p></div></div>
+        <div class="passo-fiscal" data-tom="ok"><span class="ic"><i data-ico="check" data-tam="15"></i></span><div><p class="forte">Nota de teste</p><p class="t-micro">Autorizada em homologação às 15:02</p></div></div>
+        <div class="passo-fiscal" data-tom="alerta"><span class="ic"><i data-ico="arrow-right" data-tam="15"></i></span><div><p class="forte">Ir para produção</p><p class="t-micro">Falta o CSC de produção</p></div></div>
+      </div>
+
+      <div class="cfg">
+        <nav class="cfg-nav">
+          <a aria-current="true">Empresa <span class="ponto" data-tom="ok"></span></a>
+          <a>Certificado digital <span class="ponto" data-tom="alerta"></span></a>
+          <a>CSC e ambiente <span class="ponto" data-tom="alerta"></span></a>
+          <a>Numeração</a>
+          <a>Quando emitir</a>
+          <a>Padrões fiscais</a>
+          <a>Impressão e envio</a>
+          <a>Contador</a>
+        </nav>
+        <div>
+          <section class="bloco-cfg" style="border-top:0;padding-top:0">
+            <div><p class="t-sub">Empresa</p><p class="t-micro mt1">Dados do emitente, iguais ao cadastro na SEFAZ. Vêm do CNPJ: confira e corrija só o que estiver diferente do cartão CNPJ.</p></div>
+            <div class="coluna g3">
+              <div class="duas">
+                <label class="campo"><span class="campo-rotulo">CNPJ<span class="obrigatorio">*</span></span>
+                  <div class="linha g2"><input class="entrada mono cresce" value="12.345.678/0001-90" /><button class="btn btn-sm btn-contorno" title="Busca razão social e endereço na Receita">Buscar dados</button></div></label>
+                <label class="campo"><span class="campo-rotulo">Inscrição estadual<span class="obrigatorio">*</span></span><input class="entrada mono" value="001.234567.00-12" /></label>
+              </div>
+              <div class="duas">
+                <label class="campo"><span class="campo-rotulo">Razão social</span><input class="entrada" value="Pizzaria Demo Alimentos Ltda" /></label>
+                <label class="campo"><span class="campo-rotulo">Nome fantasia <span class="t-micro">(sai no cupom)</span></span><input class="entrada" value="Pizzaria Demo" /></label>
+              </div>
+              <div class="campo"><span class="campo-rotulo">Regime tributário<span class="obrigatorio">*</span></span>
+                <!-- Muda o que aparece no produto: Simples usa CSOSN, regime normal usa CST + alíquota. -->
+                <div class="segmentado"><button aria-pressed="true">Simples Nacional</button><button>Simples · excesso de sublimite</button><button>Regime normal</button><button>MEI</button></div>
+                <span class="campo-ajuda">Na dúvida, pergunte ao contador. Define os códigos que aparecem em cada produto.</span></div>
+              <div class="tres">
+                <label class="campo" style="grid-column:span 2"><span class="campo-rotulo">Endereço fiscal</span><input class="entrada" value="R. Barão de Piumhi, 210 · Centro" /></label>
+                <label class="campo"><span class="campo-rotulo">CEP</span><input class="entrada mono" value="37925-000" /></label>
+              </div>
+              <p class="t-micro" style="margin:0">Município <b>Piumhi/MG</b> · código IBGE <span class="mono">3150901</span> · preenchido pelo CEP.</p>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Certificado digital</p><p class="t-micro mt1">O A1 (arquivo .pfx) do CNPJ, o mesmo que o contador usa. Fica guardado criptografado e só o emissor usa. A Deliverus nunca mostra a senha de volta.</p></div>
+            <div class="coluna g3">
+              <div class="cert">
+                <span class="ic"><i data-ico="shield-check" data-tam="20"></i></span>
+                <div>
+                  <p class="forte" style="margin:0">PIZZARIA DEMO ALIMENTOS LTDA:12345678000190</p>
+                  <p class="t-micro" style="margin:.125rem 0 0">A1 · emitido por AC Certisign · válido até <b>08/12/2026</b> (41 dias)</p>
+                  <div class="validade"><i style="width:11%"></i></div>
+                </div>
+                <div class="linha g2"><button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="14"></i> Trocar</button></div>
+              </div>
+              <!-- Aviso começa 45 dias antes: renovar certificado leva dias (videoconferência, pagamento). -->
+              <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo">
+                <span class="aviso-titulo">Certificado vence em 41 dias</span>
+                <span class="aviso-texto">Sem certificado válido, nenhuma nota sai. Renove com a certificadora e envie o arquivo novo aqui. O aviso também aparece no topo do PDV nos últimos 7 dias.</span>
+              </div></div>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">CSC e ambiente</p><p class="t-micro mt1">O CSC (código de segurança do contribuinte) gera o QR Code do cupom. Ele é pedido no site da SEFAZ do estado, separado para homologação e produção.</p></div>
+            <div class="coluna g3">
+              <div class="campo"><span class="campo-rotulo">Ambiente</span>
+                <div class="segmentado"><button aria-pressed="true"><i data-ico="flask-conical" data-tam="14"></i> Homologação (teste)</button><button disabled title="Preencha o CSC de produção primeiro">Produção</button></div>
+                <span class="campo-ajuda">Em homologação a nota não tem valor fiscal e sai escrita “SEM VALOR FISCAL”. Use para testar a impressão e os produtos.</span></div>
+              <div class="duas">
+                <div class="cartao cartao-corpo coluna g2" style="background:var(--muted)">
+                  <p class="forte" style="margin:0">Homologação <span class="selo" data-tom="ok">ok</span></p>
+                  <label class="campo"><span class="campo-rotulo">ID do CSC</span><input class="entrada mono" value="000001" /></label>
+                  <label class="campo"><span class="campo-rotulo">CSC</span><input class="entrada mono" value="••••••••••••••••••••••••••••••••••••" /></label>
+                </div>
+                <div class="cartao cartao-corpo coluna g2">
+                  <p class="forte" style="margin:0">Produção <span class="selo" data-tom="alerta">falta</span></p>
+                  <label class="campo"><span class="campo-rotulo">ID do CSC</span><input class="entrada mono" placeholder="ex.: 000001" /></label>
+                  <label class="campo"><span class="campo-rotulo">CSC</span><input class="entrada mono" placeholder="36 letras e números" /></label>
+                </div>
+              </div>
+              <a class="btn btn-sm btn-fantasma" style="align-self:flex-start;color:var(--primary);padding:0"><i data-ico="external-link" data-tam="13"></i> Como pedir o CSC na SEFAZ-MG</a>
+              <button class="btn btn-sm btn-contorno" style="align-self:flex-start"><i data-ico="send" data-tam="14"></i> Emitir nota de teste (R$ 1,00)</button>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Numeração</p><p class="t-micro mt1">Cada nota tem série e número em sequência. Quem vinha de outro sistema continua de onde parou, para não repetir número.</p></div>
+            <div class="coluna g3">
+              <div class="tres">
+                <label class="campo"><span class="campo-rotulo">Série</span><input class="entrada num" value="1" /></label>
+                <label class="campo"><span class="campo-rotulo">Próximo número</span><input class="entrada num" value="1205" /></label>
+                <div class="campo"><span class="campo-rotulo">Última autorizada</span><p class="num forte" style="margin:.5rem 0 0">1204 · hoje 21:48</p></div>
+              </div>
+              <!-- Mais de um caixa emitindo ao mesmo tempo: a numeração é do servidor, não do terminal. -->
+              <p class="t-micro" style="margin:0">Os números saem do servidor, um por vez, mesmo com dois caixas emitindo juntos. Número pulado (nota que não chegou a sair) aparece em <a href="nfce.html#inutilizar">Notas › Inutilizar</a>.</p>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Quando emitir</p><p class="t-micro mt1">Automático é o padrão: a nota sai quando a venda é paga, sem ninguém lembrar. Manual deixa um botão “Emitir NFC-e” no pedido.</p></div>
+            <div class="coluna">
+              <div class="quando">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte" style="margin:0">Balcão e venda rápida</p><p class="t-micro">Ao receber o pagamento no PDV.</p></div>
+                <select class="entrada"><option selected>Automático</option><option>Manual</option></select>
+              </div>
+              <div class="quando">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte" style="margin:0">Mesa e comanda</p><p class="t-micro">Ao fechar a conta. Conta dividida tem uma nota por pagador que pedir CPF, e uma para o resto.</p></div>
+                <select class="entrada"><option selected>Automático</option><option>Manual</option></select>
+              </div>
+              <div class="quando">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte" style="margin:0">Delivery e retirada do cardápio</p><p class="t-micro">Pago online: ao aceitar. Pago na entrega: ao concluir o pedido.</p></div>
+                <select class="entrada"><option selected>Automático</option><option>Manual</option></select>
+              </div>
+              <div class="quando">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte" style="margin:0">Perguntar CPF na nota</p><p class="t-micro">Campo no fechamento e no balcão. Cliente com CPF no cadastro já vem preenchido.</p></div>
+                <span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Padrões fiscais</p><p class="t-micro mt1">Valem para todo produto que não tiver o próprio. A ordem é: produto › categoria › padrão da loja.</p>
+              <p class="t-micro mt2"><b>7 produtos</b> usam o padrão da loja. <a href="produtos.html" style="color:var(--primary)">Ver quais</a></p></div>
+            <div class="coluna g3">
+              <div class="tres">
+                <label class="campo"><span class="campo-rotulo">NCM padrão</span><input class="entrada mono" value="1905.90.90" /><span class="campo-ajuda">Outros produtos de padaria</span></label>
+                <label class="campo"><span class="campo-rotulo">CFOP</span><select class="entrada"><option selected>5102 · venda de mercadoria</option><option>5101 · venda de produção própria</option><option>5405 · com ST</option></select></label>
+                <label class="campo"><span class="campo-rotulo">CSOSN</span><select class="entrada"><option selected>102 · sem permissão de crédito</option><option>103 · isenção por faixa</option><option>500 · ICMS já cobrado por ST</option></select></label>
+              </div>
+              <table class="tabela padroes">
+                <thead><tr><th>Categoria</th><th>NCM</th><th>CFOP</th><th>CSOSN</th><th class="num">Produtos</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td>Pizzas</td><td><span class="mono">1905.90.90</span></td><td><span class="mono">5102</span></td><td><span class="mono">102</span></td><td class="num">14</td><td><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar Pizzas"><i data-ico="pencil" data-tam="13"></i></button></td></tr>
+                  <!-- Bebida industrializada costuma ter ST: o padrão da categoria já resolve CEST e CSOSN 500. -->
+                  <tr><td>Bebidas</td><td><span class="mono">2202.10.00</span></td><td><span class="mono">5405</span></td><td><span class="mono">500</span></td><td class="num">9</td><td><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar Bebidas"><i data-ico="pencil" data-tam="13"></i></button></td></tr>
+                  <tr><td>Sobremesas</td><td class="t-micro">padrão da loja</td><td class="t-micro">—</td><td class="t-micro">—</td><td class="num">4</td><td><button class="btn btn-sm btn-icone btn-fantasma" aria-label="Editar Sobremesas"><i data-ico="pencil" data-tam="13"></i></button></td></tr>
+                </tbody>
+              </table>
+              <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Complementos (borda, adicionais) entram no valor do item principal e não precisam de NCM próprio. Os tributos aproximados do rodapé (Lei 12.741) são calculados pela tabela IBPT a partir do NCM.</span></div></div>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Impressão e envio</p><p class="t-micro mt1">O cupom (DANFE NFC-e) sai na impressora do caixa pelo Deliverus Print, em 80 mm ou 58 mm.</p></div>
+            <div class="coluna g3">
+              <div class="duas">
+                <label class="campo"><span class="campo-rotulo">Imprimir o cupom</span><select class="entrada"><option selected>Sempre</option><option>Só quando o cliente pedir</option><option>Nunca (só envio)</option></select></label>
+                <label class="campo"><span class="campo-rotulo">Impressora</span><select class="entrada"><option selected>Caixa · Elgin i9 (80 mm)</option></select></label>
+              </div>
+              <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Mandar o link da nota no WhatsApp do pedido <span class="t-micro">(precisa do suplemento WhatsApp)</span></label>
+              <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Mostrar o link da nota na tela de acompanhar do cardápio</label>
+              <label class="chk"><span class="chave" role="switch" aria-checked="false"></span> Juntar o cupom fiscal com a via do pedido (uma impressão só)</label>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Contador</p><p class="t-micro mt1">Todo dia 1, os XMLs do mês anterior vão por e-mail, num .zip, com o resumo de autorizadas, canceladas e inutilizadas.</p></div>
+            <div class="coluna g3">
+              <div class="duas">
+                <label class="campo"><span class="campo-rotulo">E-mail do contador</span><input class="entrada" value="fiscal@contabilidadepiumhi.com.br" /></label>
+                <div class="campo"><span class="campo-rotulo">Último envio</span><p class="t-corpo" style="margin:.5rem 0 0">01/10 · setembro · 2.318 notas <span class="selo" data-tom="ok">entregue</span></p></div>
+              </div>
+              <button class="btn btn-sm btn-contorno" style="align-self:flex-start"><i data-ico="download" data-tam="14"></i> Baixar XMLs de um período</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="erro"><i data-ico="shield-check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Certificado vencido</span><span class="aviso-texto">As vendas continuam, mas sem nota. Elas ficam em “Pendentes” e saem todas de uma vez quando o certificado novo for enviado.</span></div><button class="btn btn-sm btn-contorno">Enviar certificado</button></div>
+    <div class="aviso" data-tom="erro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Senha do certificado não confere</span><span class="aviso-texto">O arquivo abriu, mas a senha está errada. É a senha que a certificadora mandou na emissão, não a do e-CNPJ no computador.</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Certificado de outro CNPJ</span><span class="aviso-texto">O arquivo é de 98.765.432/0001-10, e a loja está como 12.345.678/0001-90. Envie o certificado da loja ou corrija o CNPJ.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Gerente e caixa</span><span class="aviso-texto">Gerente vê tudo e edita padrões fiscais e impressão. Certificado, CSC e ambiente só o dono. Caixa não vê esta tela.</span></div></div>
+  </div>
+
+  <h2 class="mt6">Ir para produção (confirmação)</h2>
+  <div class="dialogo" style="width:30rem">
+    <div class="dialogo-cab"><p class="t-titulo">Começar a emitir de verdade?</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <p class="t-micro" style="margin:0">A partir de agora toda venda gera nota com valor fiscal, enviada à SEFAZ-MG. Notas de teste não contam e a numeração de produção começa em <b>1205</b>.</p>
+      <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Já testei a impressão do cupom em homologação</label>
+      <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> O contador conferiu NCM, CFOP e CSOSN dos produtos</label>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-primario">Ir para produção</button></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Como foi construído: API BrasilNFe (token da empresa, ou cadastro pela Deliverus com o token da conta), configuração em store_fiscal (sem store_addons), IBPT digitado na loja/produto, XMLs do mês em .zip para baixar (sem e-mail automático) e uma nota por conta de mesa</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> A Deliverus não fala direto com a SEFAZ. Usa a API da BrasilNFe, que assina o XML, cuida das 27 SEFAZ, da contingência e das mudanças de layout. O certificado e o CSC vão para essa API, e o banco guarda só a referência, a validade e o resultado.<br />
+      <strong>2.</strong> Ligado por loja em <span class="mono">store_addons</span> (suplemento <span class="mono">nfce</span>), como os outros. A configuração fiscal fica em <span class="mono">store_fiscal</span> (CNPJ, IE, regime, série, ambiente, padrões), separada de <span class="mono">stores</span>, porque só dono e gerente leem.<br />
+      <strong>3.</strong> Ordem do fiscal por item: produto › categoria › loja. Emitir nunca trava por item sem NCM, porque sempre há o padrão da loja. O aviso “7 produtos usam o padrão” é para o contador revisar.<br />
+      <strong>4.</strong> Reforma tributária: em 2026 o grupo IBS/CBS entra em teste no layout. Simples Nacional fica de fora até 2027. Regime normal precisa de CST e <span class="mono">cClassTrib</span> do IBS/CBS por produto (campo no produto, em “Avançado”). Confirmar com o contador e com a API escolhida.<br />
+      <strong>5.</strong> Venda de mesa dividida: uma nota por pagador que pediu CPF e uma nota com o restante. Pagamento parcial sem CPF não gera nota separada.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

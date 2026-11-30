@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Produto e complementos" data-estado="construido" data-rota="/:slug?produto=:id" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Produto e complementos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .heroi-prod { height: 15rem; }
+  .corpo-prod { position: relative; margin-top: -1.5rem; background: var(--vt-sup); border-radius: 1.5rem 1.5rem 0 0; padding: 1.25rem 1.25rem 1rem; }
+  .corpo-prod h1 { font-size: 1.375rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; margin: 0; }
+  .corpo-prod p { color: var(--muted-foreground); font-size: .875rem; line-height: 1.5; margin: .5rem 0 0; }
+  .ctx { width: 390px; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Produto e complementos</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Abre por cima do cardápio (folha no celular, diálogo de 34rem no computador). Cada grupo diz em uma linha
+    <strong>o que precisa escolher e como é cobrado</strong>; o botão final mostra o preço que vai para a sacola,
+    calculado pela mesma regra do servidor (<span class="mono">@bandeja/pricing</span>).
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · Pizza Grande, tudo escolhido</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt" style="background:var(--vt-sup)">
+        <div class="heroi-prod ft">
+          <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" />
+          <i data-ico="flame" data-tam="40"></i>
+          <button class="bt-flut" style="position:absolute;top:.875rem;left:1rem" title="Fechar"><i data-ico="x" data-tam="18"></i></button>
+        </div>
+        <div class="corpo-prod">
+          <h1>Pizza Grande (8 fatias)</h1>
+          <p>Massa de fermentação natural, assada no forno a lenha. Monte com até 2 sabores: cobramos pelo sabor mais caro.</p>
+        </div>
+
+        <!-- Grupo obrigatório: pílula escura "Obrigatório" até cumprir; vira "✓ 2 de 2" verde.
+             A regra de cobrança vem escrita no subtítulo, em português. -->
+        <section class="grupo2">
+          <div class="grupo2-cab">
+            <div><h3>Sabores</h3><p>Escolha até 2 · vale o preço do mais caro</p></div>
+            <span class="pilula ok"><i data-ico="check" data-tam="12"></i> 2 de 2</span>
+          </div>
+          <button class="opc" role="checkbox" aria-checked="true"><div class="cresce"><p class="nome">Calabresa</p><p class="desc">Calabresa, cebola roxa e azeitona preta</p></div><span class="preco">R$ 48,00</span><span class="ctl caixa"><i data-ico="check" data-tam="14"></i></span></button>
+          <!-- Em "vale o mais caro", o sabor que define o preço fica em negrito. -->
+          <button class="opc" role="checkbox" aria-checked="true"><div class="cresce"><p class="nome">Portuguesa</p><p class="desc">Presunto, ovo, cebola e ervilha</p></div><span class="preco vale">R$ 52,00</span><span class="ctl caixa"><i data-ico="check" data-tam="14"></i></span></button>
+          <!-- Cheio: as outras esmaecem, não somem. O cliente vê que existem e desmarca uma para trocar. -->
+          <button class="opc off" role="checkbox" aria-checked="false" title="Máximo 2: desmarque um para trocar"><div class="cresce"><p class="nome">Mussarela</p><p class="desc">Mussarela, tomate e orégano</p></div><span class="preco">R$ 45,00</span><span class="ctl caixa"></span></button>
+          <button class="opc off" role="checkbox" aria-checked="false"><div class="cresce"><p class="nome">Camarão</p><p class="desc">Camarão ao alho e catupiry</p></div><span class="preco">R$ 69,00</span><span class="ctl caixa"></span></button>
+        </section>
+
+        <!-- Opcional de um só: "Sem borda" é uma opção explícita. Radio sem jeito de desmarcar era armadilha. -->
+        <section class="grupo2">
+          <div class="grupo2-cab"><div><h3>Borda recheada</h3><p>Escolha 1</p></div><span class="pilula">Opcional</span></div>
+          <button class="opc" role="radio" aria-checked="false"><div class="cresce"><p class="nome">Sem borda</p></div><span class="ctl radio"></span></button>
+          <button class="opc" role="radio" aria-checked="true"><div class="cresce"><p class="nome">Catupiry</p></div><span class="preco">+ R$ 9,00</span><span class="ctl radio"></span></button>
+          <button class="opc" role="radio" aria-checked="false"><div class="cresce"><p class="nome">Cheddar</p></div><span class="preco">+ R$ 9,00</span><span class="ctl radio"></span></button>
+          <button class="opc" role="radio" aria-checked="false"><div class="cresce"><p class="nome">Chocolate</p></div><span class="preco">+ R$ 11,00</span><span class="ctl radio"></span></button>
+        </section>
+
+        <!-- Quantidade com grátis: a unidade que saiu de graça é marcada na linha, não só abatida do total. -->
+        <section class="grupo2">
+          <div class="grupo2-cab"><div><h3>Adicionais</h3><p>Até 6 · o mais barato sai grátis</p></div><span class="pilula">2 de 6</span></div>
+          <div class="opc"><div class="cresce"><p class="nome">Bacon</p><p class="desc">até 3</p></div><span class="preco">+ R$ 6,00</span>
+            <span class="qtd"><button><i data-ico="minus" data-tam="14"></i></button><output>1</output><button><i data-ico="plus" data-tam="14"></i></button></span></div>
+          <div class="opc"><div class="cresce"><p class="nome">Milho</p><p class="desc"><span class="gratis2">1 grátis</span></p></div><span class="preco"><s>R$ 3,00</s></span>
+            <span class="qtd"><button><i data-ico="minus" data-tam="14"></i></button><output>1</output><button><i data-ico="plus" data-tam="14"></i></button></span></div>
+          <div class="opc"><div class="cresce"><p class="nome">Azeitona</p></div><span class="preco">+ R$ 3,00</span>
+            <span class="qtd"><button disabled><i data-ico="minus" data-tam="14"></i></button><output>0</output><button><i data-ico="plus" data-tam="14"></i></button></span></div>
+        </section>
+
+        <section class="grupo2" style="padding-bottom:1.25rem">
+          <label class="campo2"><span>Alguma observação?</span><textarea rows="2" placeholder="Ex.: sem cebola, bem assada">Metade sem cebola</textarea><small style="text-align:right">17/140</small></label>
+        </section>
+
+        <div class="acao-fixa">
+          <span class="qtd grande"><button disabled title="Mínimo 1"><i data-ico="minus" data-tam="16"></i></button><output>1</output><button><i data-ico="plus" data-tam="16"></i></button></span>
+          <button class="cta"><span>Adicionar</span><span class="t">R$ 67,00</span></button>
+        </div>
+      </div></div>
+      <p class="mk-legenda">52,00 (Portuguesa, o mais caro) + 9,00 (borda) + 6,00 (bacon; milho grátis) = R$ 67,00.</p>
+    </div>
+
+    <div class="coluna g4 ctx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Falta escolher o obrigatório</p>
+        <!-- O botão diz o que falta; tocar nele rola até o grupo e acende a pílula em vermelho. -->
+        <div class="vt" style="border-radius:1rem;overflow:hidden;border:1px solid var(--border);background:var(--vt-sup)">
+          <section class="grupo2"><div class="grupo2-cab"><div><h3>Sabores</h3><p>Escolha até 2 · vale o preço do mais caro</p></div><span class="pilula falta">Escolha 1</span></div></section>
+          <div class="acao-fixa" style="position:static"><span class="qtd grande"><button disabled><i data-ico="minus" data-tam="16"></i></button><output>1</output><button><i data-ico="plus" data-tam="16"></i></button></span><button class="cta centro" aria-disabled="true">Escolha 1 sabor</button></div>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Antes de escolher · pílula “Obrigatório”</p>
+        <div class="vt" style="border-radius:1rem;overflow:hidden;border:1px solid var(--border);background:var(--vt-sup)">
+          <section class="grupo2"><div class="grupo2-cab"><div><h3>Tamanho do copo</h3><p>Escolha 1</p></div><span class="pilula obrig">Obrigatório</span></div></section>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Limite do item (Bacon até 3)</p>
+        <div class="vt" style="border-radius:1rem;padding:0 1rem;border:1px solid var(--border);background:var(--vt-sup)">
+          <div class="opc"><div class="cresce"><p class="nome">Bacon</p><p class="desc" style="color:var(--alerta)">máximo 3 por pizza</p></div><span class="preco">+ R$ 18,00</span><span class="qtd"><button><i data-ico="minus" data-tam="14"></i></button><output>3</output><button disabled title="Máximo 3"><i data-ico="plus" data-tam="14"></i></button></span></div>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Produto simples, em oferta</p>
+        <div class="vt" style="border-radius:1rem;overflow:hidden;border:1px solid var(--border);background:var(--vt-sup)">
+          <div style="padding:1rem 1.25rem"><p style="font-size:1.125rem;font-weight:800;margin:0">Refrigerante 2L</p><p class="t-micro mt1">Coca-Cola, Guaraná ou Fanta</p>
+            <div class="linha g2 mt2"><span class="v-preco oferta">R$ 12,00</span><span class="v-de">R$ 14,00</span><span class="v-selo" data-tom="ok">−14%</span></div></div>
+          <div class="acao-fixa" style="position:static"><span class="qtd grande"><button disabled><i data-ico="minus" data-tam="16"></i></button><output>1</output><button><i data-ico="plus" data-tam="16"></i></button></span><button class="cta"><span>Adicionar</span><span class="t">R$ 12,00</span></button></div>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Editando item da sacola</p>
+        <div class="vt" style="border-radius:1rem;overflow:hidden;border:1px solid var(--border)">
+          <div class="acao-fixa" style="position:static;border:0">
+            <button class="bt2" style="width:3.25rem;height:3.25rem;color:var(--erro)" title="Remover da sacola"><i data-ico="trash-2" data-tam="18"></i></button>
+            <span class="qtd grande"><button><i data-ico="minus" data-tam="16"></i></button><output>2</output><button><i data-ico="plus" data-tam="16"></i></button></span>
+            <button class="cta"><span>Salvar</span><span class="t">R$ 134,00</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Ordem dos grupos: <span class="mono">product_option_groups.position</span>; dos itens: <span class="mono">option_items.position</span> (também desempata o grátis).<br />
+      <strong>2.</strong> Observação do item: até 140 caracteres (a impressora da cozinha corta texto longo). Só aparece se o produto permite (<span class="mono">allows_notes</span>).<br />
+      <strong>3.</strong> Produto sem foto: a área da foto vira uma faixa de 7rem com ícone neutro, para o botão de fechar ter onde ficar.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

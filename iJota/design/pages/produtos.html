@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Produtos e categorias" data-estado="construido" data-rota="/cardapio/produtos" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Produtos e categorias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .cat { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); overflow: hidden; }
+  .cat-cab { display: flex; align-items: center; gap: .625rem; padding: .625rem .875rem; background: var(--muted); }
+  .pr { display: grid; grid-template-columns: 1.25rem 3rem minmax(0, 1fr) 9rem 9rem 6rem 2rem; gap: .75rem; align-items: center; padding: .5rem .875rem; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .pr:hover { background: var(--muted); }
+  .mini { width: 3rem; height: 3rem; border-radius: .5rem; background: linear-gradient(135deg, oklch(88% 0.06 70), oklch(78% 0.09 45)); }
+  .mini.vazia { background: var(--muted); display: grid; place-items: center; color: var(--muted-foreground); }
+  .alca { color: var(--muted-foreground); cursor: grab; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Produtos e categorias</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    O cardápio inteiro numa lista, <strong>na mesma ordem em que o cliente vê</strong>. Arrastar reordena
+    (<span class="mono">set_positions</span>), e a chave liga ou desliga na hora, sem abrir o produto: “acabou a calabresa” é uma decisão
+    de 2 segundos no meio do movimento.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="produtos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Produtos</h1>
+      <span class="t-micro">14 produtos · 3 categorias</span>
+      <span class="cresce"></span>
+      <a class="btn btn-sm btn-fantasma" href="cardapio.html"><i data-ico="external-link" data-tam="14"></i> Ver cardápio</a>
+      <button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Categoria</button>
+      <a class="btn btn-primario" href="produto-editar.html"><i data-ico="plus" data-tam="15"></i> Produto</a>
+    </div>
+    <div class="conteudo coluna g4">
+      <div class="linha g2">
+        <div class="busca" style="width:20rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Buscar produto" /></div>
+        <div class="segmentado"><button aria-pressed="true">Todos</button><button>No cardápio</button><button>Fora do cardápio</button><button>Em oferta</button></div>
+      </div>
+
+      <section class="cat">
+        <div class="cat-cab">
+          <i data-ico="grip-vertical" data-tam="16" class="alca"></i>
+          <p class="t-sub">Pizzas</p><span class="t-micro">5 produtos</span>
+          <span class="cresce"></span>
+          <label class="chk t-micro"><span class="chave" aria-checked="true"></span> Visível</label>
+          <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+        </div>
+        <div class="pr t-legenda" style="border-top:0;padding-block:.375rem;background:var(--muted)"><span></span><span></span><span>PRODUTO</span><span>PREÇO</span><span>COMPLEMENTOS</span><span>NO CARDÁPIO</span><span></span></div>
+        <a class="pr" href="produto-editar.html" style="color:inherit;text-decoration:none">
+          <i data-ico="grip-vertical" data-tam="15" class="alca"></i><span class="mini"></span>
+          <span><b>Pizza Grande (8 fatias)</b> <span class="selo" data-tom="moeda" title="Destaque">★ Destaque</span><br /><span class="t-micro">Monte sua pizza com até 2 sabores…</span></span>
+          <span class="num" style="text-align:left">a partir de 45,00</span>
+          <span class="t-micro">Sabores G, Borda, Adicionais</span>
+          <span class="chave" aria-checked="true"></span>
+          <i data-ico="chevron-right" data-tam="15"></i>
+        </a>
+        <div class="pr">
+          <i data-ico="grip-vertical" data-tam="15" class="alca"></i><span class="mini"></span>
+          <span><b>Calzone de calabresa com catupiry e cebola caramelizada no mel de engenho</b></span>
+          <span class="num" style="text-align:left">52,90</span>
+          <span class="t-micro">Adicionais</span>
+          <span class="chave" aria-checked="true"></span><i data-ico="chevron-right" data-tam="15"></i>
+        </div>
+        <div class="pr">
+          <i data-ico="grip-vertical" data-tam="15" class="alca"></i><span class="mini vazia"><i data-ico="image" data-tam="16"></i></span>
+          <span><b>Pizza Broto (4 fatias)</b><br /><span class="t-micro" style="color:var(--alerta)">sem foto</span></span>
+          <span class="num" style="text-align:left">a partir de 29,00</span>
+          <span class="t-micro">Sabores B, Borda</span>
+          <span class="chave" aria-checked="true"></span><i data-ico="chevron-right" data-tam="15"></i>
+        </div>
+        <!-- Fora do cardápio: esmaece a linha, mas continua aqui (não some para outra aba). -->
+        <div class="pr" style="opacity:.55">
+          <i data-ico="grip-vertical" data-tam="15" class="alca"></i><span class="mini"></span>
+          <span><b>Pizza de camarão especial</b><br /><span class="t-micro">fora do cardápio</span></span>
+          <span class="num" style="text-align:left">79,00</span>
+          <span class="t-micro">Borda</span>
+          <span class="chave" aria-checked="false"></span><i data-ico="chevron-right" data-tam="15"></i>
+        </div>
+      </section>
+
+      <section class="cat">
+        <div class="cat-cab">
+          <i data-ico="grip-vertical" data-tam="16" class="alca"></i>
+          <p class="t-sub">Bebidas</p><span class="t-micro">6 produtos</span>
+          <span class="cresce"></span>
+          <label class="chk t-micro"><span class="chave" aria-checked="true"></span> Visível</label>
+          <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+        </div>
+        <div class="pr">
+          <i data-ico="grip-vertical" data-tam="15" class="alca"></i><span class="mini" style="background:linear-gradient(160deg,oklch(45% 0.15 25),oklch(30% 0.1 20))"></span>
+          <span><b>Refrigerante 2L</b><br /><span class="t-micro">Coca-Cola, Guaraná ou Fanta</span></span>
+          <!-- Oferta vigente aparece no preço com a data de fim: ninguém esquece oferta ligada. -->
+          <span><span class="num" style="color:var(--ok)">12,00</span> <s class="t-micro">14,00</s><br /><span class="t-legenda">oferta até 23/11</span></span>
+          <span class="t-micro sutil">—</span>
+          <span class="chave" aria-checked="true"></span><i data-ico="chevron-right" data-tam="15"></i>
+        </div>
+        <div class="pr">
+          <i data-ico="grip-vertical" data-tam="15" class="alca"></i><span class="mini" style="background:linear-gradient(160deg,oklch(85% 0.15 85),oklch(72% 0.17 60))"></span>
+          <span><b>Suco natural 500ml</b></span>
+          <span class="num" style="text-align:left">9,00</span>
+          <span class="t-micro sutil">—</span>
+          <span class="chave" aria-checked="true"></span><i data-ico="chevron-right" data-tam="15"></i>
+        </div>
+      </section>
+
+      <section class="cat">
+        <div class="cat-cab">
+          <i data-ico="grip-vertical" data-tam="16" class="alca"></i>
+          <p class="t-sub">Almoço executivo</p>
+          <!-- Janela de exibição da categoria (visible_from/until): visível no cabeçalho. -->
+          <span class="selo" data-tom="info"><i data-ico="clock" data-tam="11"></i> só 11:00–15:00</span>
+          <span class="cresce"></span>
+          <label class="chk t-micro"><span class="chave" aria-checked="true"></span> Visível</label>
+          <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="ellipsis" data-tam="15"></i></button>
+        </div>
+        <div class="vazio" style="padding:1.25rem"><p class="t-corpo">Categoria sem produtos</p><p class="t-micro">Categoria vazia não aparece no cardápio.</p><a class="btn btn-sm btn-contorno mt2" href="produto-editar.html"><i data-ico="plus" data-tam="13"></i> Adicionar produto aqui</a></div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Diálogos e estados</h2>
+  <div class="mk-grade">
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Categoria</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Almoço executivo" /></label>
+        <label class="campo"><span class="campo-rotulo">Descrição</span><input class="entrada" value="Prato do dia com bebida" /></label>
+        <div class="campo"><span class="campo-rotulo">Quando aparece</span>
+          <div class="segmentado"><button>Sempre</button><button aria-pressed="true">Só num horário</button></div>
+          <div class="linha g2 mt1"><input class="entrada num" style="width:6rem" value="11:00" /><span class="t-micro">até</span><input class="entrada num" style="width:6rem" value="15:00" /></div>
+          <span class="campo-ajuda">Fora desse horário a categoria some do cardápio. A loja continua aberta.</span>
+        </div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Salvar</button></div>
+    </div>
+
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Excluir categoria “Bebidas”?</p></div>
+      <div class="dialogo-corpo">
+        <!-- products.category_id é ON DELETE RESTRICT: o banco recusa. A tela explica antes. -->
+        <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">A categoria tem 6 produtos</span><span class="aviso-texto">Mova os produtos para outra categoria ou exclua-os antes.</span></div></div>
+        <label class="campo mt3"><span class="campo-rotulo">Mover os 6 produtos para</span><button class="entrada linha entre">Escolha uma categoria <i data-ico="chevron-down" data-tam="14"></i></button></label>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo" disabled title="Escolha para onde mover os produtos">Mover e excluir</button></div>
+    </div>
+
+    <div class="cartao" style="width:26rem"><div class="vazio"><i data-ico="utensils" data-tam="24"></i><p class="t-corpo">Seu cardápio está vazio</p><p class="t-micro">Comece criando uma categoria (ex.: Pizzas) e depois os produtos.</p><button class="btn btn-primario mt2"><i data-ico="plus" data-tam="14"></i> Criar primeira categoria</button></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Arrastar produto para outra categoria muda <span class="mono">category_id</span> (update direto) e depois a ordem (<span class="mono">set_positions</span>).<br />
+      <strong>2.</strong> “Mover e excluir” são duas operações no front: um update em massa de <span class="mono">category_id</span> e depois o delete.<br />
+      <strong>3.</strong> O “a partir de” é o mesmo cálculo do cardápio (front).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

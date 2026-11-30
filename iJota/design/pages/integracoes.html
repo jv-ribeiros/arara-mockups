@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Hub de integrações" data-estado="construido" data-rota="/suplementos/integracoes" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Hub de integrações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* Cor de plataforma é identidade (o operador reconhece o iFood pelo vermelho antes de ler),
+     não tom de estado: estado continua só por data-tom. Mesmo vocabulário do quadro de pedidos. */
+  [data-plat="ifood"]   { --plat: #EA1D2C; --plat-txt: #fff; }
+  [data-plat="99food"]  { --plat: #FFC800; --plat-txt: #1a1a1a; }
+  [data-plat="keeta"]   { --plat: #FFD400; --plat-txt: #1a1a1a; }
+  [data-plat="aiqfome"] { --plat: #7A1FA2; --plat-txt: #fff; }
+  [data-plat="rappi"]   { --plat: #FF441F; --plat-txt: #fff; }
+  [data-plat="uairango"]{ --plat: #E85D04; --plat-txt: #fff; }
+  .plat-ic { width: 2.25rem; height: 2.25rem; border-radius: .625rem; display: grid; place-items: center; background: var(--plat); color: var(--plat-txt); font-weight: 800; font-size: .75rem; letter-spacing: -.02em; flex: none; }
+  .plat-ic.p { width: 1.25rem; height: 1.25rem; border-radius: .3125rem; font-size: .5625rem; }
+  .plat-selo { display: inline-flex; align-items: center; gap: .3125rem; padding: .125rem .4375rem .125rem .1875rem; border-radius: 99px; font-size: .6875rem; font-weight: 700; background: color-mix(in oklch, var(--plat) 12%, transparent); color: var(--foreground); border: 1px solid color-mix(in oklch, var(--plat) 35%, transparent); }
+  .plat-selo .plat-ic.p { width: 1rem; height: 1rem; font-size: .5rem; border-radius: 99px; }
+
+  .hub { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .lista-plat { display: flex; flex-direction: column; gap: .5rem; position: sticky; top: 4.5rem; }
+  .plat { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .75rem .875rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); text-decoration: none; color: inherit; }
+  .plat[aria-current="true"] { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 14%, transparent); }
+  .plat p { margin: 0; }
+  .plat .n { font-family: var(--fonte-mono); font-weight: 700; font-size: .9375rem; text-align: right; }
+  .plat.off { background: transparent; }
+  .plat.off .plat-ic { filter: grayscale(.85); opacity: .55; }
+
+  .faixa-kpi { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .kpi { padding: .875rem 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .kpi b { display: block; font-family: var(--fonte-mono); font-size: 1.375rem; font-weight: 700; letter-spacing: -.02em; }
+  .kpi span { font-size: .75rem; color: var(--muted-foreground); }
+
+  .bloco-cfg { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0; border-top: 1px solid var(--border); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+  .linha-cfg { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 1rem; padding: .875rem 0; border-top: 1px solid var(--border); align-items: center; }
+  .linha-cfg:first-child { border-top: 0; padding-top: 0; }
+  .linha-cfg p { margin: 0; }
+
+  .vinculo td .seta { color: var(--muted-foreground); }
+  .vinculo tr.falta td { background: var(--alerta-muted); }
+
+  /* Cartão do quadro (copiado de pages/pedidos.html para mostrar só o que muda). */
+  .ped { background: var(--card); border: 1px solid var(--border); border-radius: calc(var(--radius) * .85); padding: .75rem; display: flex; flex-direction: column; gap: .4375rem; box-shadow: var(--sombra-sm); width: 15rem; }
+  .ped.novo { border-color: var(--alerta); box-shadow: 0 0 0 3px var(--alerta-muted); }
+  .ped.cancelou { border-color: var(--erro); box-shadow: 0 0 0 3px var(--erro-muted); }
+  .ped p { margin: 0; }
+  .ped-num { font-family: var(--fonte-mono); font-weight: 600; font-size: .9375rem; }
+  .ped-tempo { margin-left: auto; font-size: .75rem; font-weight: 650; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+  .ped-itens { font-size: .75rem; color: var(--muted-foreground); }
+  .ped-pe { display: flex; align-items: center; justify-content: space-between; border-top: 1px dashed var(--border); padding-top: .4375rem; }
+  .ped .btn { width: 100%; height: 2.5rem; }
+  .prazo { height: .25rem; border-radius: 99px; background: var(--muted); overflow: hidden; }
+  .prazo i { display: block; height: 100%; background: var(--alerta); }
+  .cartoes { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; }
+
+  .passos { display: flex; flex-direction: column; gap: .75rem; counter-reset: p; }
+  .passos li { list-style: none; display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .625rem; font-size: .8125rem; }
+  .passos li::before { counter-increment: p; content: counter(p); width: 1.5rem; height: 1.5rem; border-radius: 99px; background: var(--muted); display: grid; place-items: center; font-size: .6875rem; font-weight: 700; }
+  .passos li.feito::before { content: "✓"; background: var(--ok); color: white; }
+  .passos { padding: 0; margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Suplementos · apps/manager</p>
+  <h1 class="t-display mt2">Hub de integrações</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Pedido do iFood, 99Food, Keeta, aiqfome, Rappi e UaiRango cai <strong>no mesmo quadro, na mesma cozinha e na mesma impressora</strong>
+    que o pedido do cardápio próprio. O operador para de vigiar seis tablets: aceita, prepara e despacha pela Deliverus, e a plataforma
+    fica sabendo sozinha. É um suplemento pago, ligado por loja pela Deliverus (preço a definir).
+  </p>
+</div>
+
+<!-- ═════════════ 1. Hub ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="suplementos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="suplementos.html" title="Voltar para Suplementos"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Integrações</h1>
+      <span class="cresce"></span>
+      <!-- Pausar tudo no pico ("forno lotado") é a ação mais usada do hub: fica no topo, não dentro de cada plataforma. -->
+      <button class="btn btn-sm btn-contorno"><i data-ico="pause" data-tam="13"></i> Pausar todas por…</button>
+    </div>
+    <div class="conteudo coluna g4">
+
+      <div class="faixa-kpi">
+        <div class="kpi"><b>47</b><span>pedidos das plataformas hoje · 61% do total</span></div>
+        <div class="kpi"><b>3.912,40</b><span>vendido nas plataformas (R$)</span></div>
+        <!-- Líquido é o que importa para o dono: comparar com o cardápio próprio é o argumento de venda do link próprio. -->
+        <div class="kpi"><b>3.104,85</b><span>líquido depois das comissões (R$)</span></div>
+        <div class="kpi"><b>2</b><span>itens sem vínculo · saem com o nome da plataforma</span></div>
+      </div>
+
+      <div class="hub">
+        <div class="lista-plat">
+          <a class="plat" data-plat="ifood" aria-current="true">
+            <span class="plat-ic">iF</span>
+            <div><p class="forte">iFood</p><p class="t-micro"><span class="ponto" style="--tom:var(--ok)"></span> Aberta · último pedido há 4 min</p></div>
+            <span class="n">31</span>
+          </a>
+          <a class="plat" data-plat="99food">
+            <span class="plat-ic">99</span>
+            <div><p class="forte">99Food</p><p class="t-micro"><span class="ponto" style="--tom:var(--alerta)"></span> Aberta · 2 itens sem vínculo</p></div>
+            <span class="n">11</span>
+          </a>
+          <a class="plat" data-plat="keeta">
+            <span class="plat-ic">K</span>
+            <div><p class="forte">Keeta</p><p class="t-micro" style="color:var(--erro)"><span class="ponto" style="--tom:var(--erro)"></span> Autorização expirou · não recebe pedido</p></div>
+            <span class="n">5</span>
+          </a>
+          <!-- UaiRango libera a integração pelo suporte deles: o estado "aguardando" evita o dono achar que travou aqui. -->
+          <a class="plat" data-plat="uairango">
+            <span class="plat-ic">UR</span>
+            <div><p class="forte">UaiRango</p><p class="t-micro"><span class="ponto" style="--tom:var(--info)"></span> Aguardando liberação do UaiRango</p></div>
+            <span class="n t-micro">—</span>
+          </a>
+          <a class="plat off" data-plat="aiqfome">
+            <span class="plat-ic">aiq</span>
+            <div><p class="forte">aiqfome</p><p class="t-micro">Não conectado</p></div>
+            <span class="btn btn-sm btn-contorno">Conectar</span>
+          </a>
+          <a class="plat off" data-plat="rappi">
+            <span class="plat-ic">R</span>
+            <div><p class="forte">Rappi</p><p class="t-micro">Não conectado</p></div>
+            <span class="btn btn-sm btn-contorno">Conectar</span>
+          </a>
+          <p class="t-micro" style="margin:.25rem .25rem 0">Usa outra plataforma? <a style="color:var(--primary)">Peça para a Deliverus integrar</a>.</p>
+        </div>
+
+        <!-- Detalhe da plataforma escolhida -->
+        <div class="cartao cartao-corpo" data-plat="ifood">
+          <div class="linha g3" style="align-items:center">
+            <span class="plat-ic" style="width:2.75rem;height:2.75rem">iF</span>
+            <div class="cresce"><p class="t-sub" style="margin:0">iFood · Pizzaria Demo Piumhi</p>
+              <p class="t-micro" style="margin:.125rem 0 0">Loja <span class="mono">4f2a…91c0</span> · conectada por Rafael (dono) em 14/10 · recebendo há 3 s</p></div>
+            <span class="selo" data-tom="ok"><span class="ponto"></span> Aberta no iFood</span>
+            <button class="btn btn-sm btn-contorno"><i data-ico="pause" data-tam="13"></i> Pausar</button>
+          </div>
+
+          <div class="abas-linha mt4">
+            <a aria-current="true">Funcionamento</a>
+            <a>Itens <span class="selo" data-tom="neutro">58</span></a>
+            <a>Pedidos de hoje</a>
+            <a>Conexão</a>
+          </div>
+
+          <section class="bloco-cfg" style="border-top:0">
+            <div><p class="t-sub">Abrir e fechar</p><p class="t-micro mt1">O horário é o da Deliverus (Entrega e horários). Abrir, fechar e pausar o cardápio próprio leva o iFood junto, sem entrar no portal deles.</p></div>
+            <div class="coluna">
+              <div class="linha-cfg">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte">Seguir o horário da loja</p><p class="t-micro">Abre às 18:00 e fecha à 01:00, igual ao cardápio.</p></div>
+                <span></span>
+              </div>
+              <div class="linha-cfg">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte">Pausar junto com o cardápio</p><p class="t-micro">“Pausar” no PDV pausa aqui também. Desligado, só o botão desta tela pausa o iFood.</p></div>
+                <span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Aceitar pedidos</p><p class="t-micro mt1">Pedido não confirmado a tempo é cancelado pelo próprio iFood, e isso derruba a nota da loja no app.</p></div>
+            <div class="coluna">
+              <div class="linha-cfg">
+                <span class="chave" role="switch" aria-checked="true"></span>
+                <div><p class="forte">Aceitar sozinho</p><p class="t-micro">Confirma no iFood assim que chega e manda para a cozinha (com impressão automática, já entra em preparo).</p></div>
+                <span></span>
+              </div>
+              <div class="linha-cfg">
+                <span></span>
+                <div><p class="forte">Tempo de preparo informado</p><p class="t-micro">Vai para o iFood calcular a previsão do cliente. Aumente no pico em vez de pausar.</p></div>
+                <div class="linha g2"><input class="entrada num" value="35" style="width:5rem" /><span class="t-micro">min</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Quem entrega</p><p class="t-micro mt1">Vem no pedido: cada um escolhe na hora, conforme o que o iFood ofereceu ao cliente.</p></div>
+            <div class="coluna g3">
+              <div class="duas">
+                <div class="cartao cartao-corpo coluna g1" style="background:var(--muted)">
+                  <p class="forte" style="margin:0"><i data-ico="bike" data-tam="14"></i> Entregador do iFood</p>
+                  <p class="t-micro" style="margin:0">“Pronto” chama o entregador do iFood. Não aparece em Entregadores nem soma taxa de entrega da loja.</p>
+                </div>
+                <div class="cartao cartao-corpo coluna g1">
+                  <p class="forte" style="margin:0"><i data-ico="navigation" data-tam="14"></i> Entrega própria</p>
+                  <p class="t-micro" style="margin:0">Entra na fila de Entregadores como qualquer entrega. A taxa paga pelo cliente no iFood vai para o relatório do entregador.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bloco-cfg">
+            <div><p class="t-sub">Itens</p><p class="t-micro mt1">O cardápio continua no portal do iFood. Cada item de lá aponta para um produto daqui: assim sai no setor certo da cozinha e entra nos relatórios como o mesmo produto.</p>
+              <p class="t-micro mt2">Vínculo automático pelo <b>código PDV</b> do item no iFood = código do produto na Deliverus.</p></div>
+            <div class="coluna g3">
+              <table class="tabela vinculo">
+                <thead><tr><th>No iFood</th><th></th><th>Na Deliverus</th><th>Setor</th><th class="num">Vendidos 30 d</th></tr></thead>
+                <tbody>
+                  <tr class="falta"><td>Pizza Calabresa Acebolada G (8 fatias)</td><td class="seta">→</td><td><select class="entrada" style="height:2rem"><option>Escolher produto…</option><option>Pizza Calabresa · Grande</option></select></td><td class="t-micro">—</td><td class="num">0</td></tr>
+                  <tr><td>Pizza Margherita G</td><td class="seta">→</td><td>Pizza Margherita · Grande <span class="t-micro">auto</span></td><td><span class="selo" data-tom="neutro">Forno</span></td><td class="num">214</td></tr>
+                  <tr><td>Borda recheada catupiry</td><td class="seta">→</td><td>Complemento · Borda Catupiry</td><td><span class="selo" data-tom="neutro">Forno</span></td><td class="num">96</td></tr>
+                  <tr><td>Coca-Cola 2L</td><td class="seta">→</td><td>Coca-Cola 2 L <span class="t-micro">auto</span></td><td><span class="selo" data-tom="neutro">Bar</span></td><td class="num">131</td></tr>
+                </tbody>
+              </table>
+              <!-- Item sem vínculo nunca trava o pedido: perder pedido no sábado é pior que comanda com nome feio. -->
+              <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo">
+                <span class="aviso-titulo">1 item do iFood ainda não aponta para nenhum produto</span>
+                <span class="aviso-texto">O pedido entra mesmo assim: o item sai na comanda com o nome do iFood, no setor padrão (Forno), e fica de fora de estoque e do ranking de produtos até ser vinculado.</span>
+              </div></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ═════════════ 2. Quadro de pedidos ═════════════ -->
+<div class="mk-secao">
+  <h2>No quadro de pedidos (PDV)</h2>
+  <p class="t-apoio mt2" style="max-width:56rem">O cartão é o mesmo do cardápio próprio; muda o selo da plataforma, o código que o entregador da plataforma vai pedir e o pagamento. O filtro do quadro ganha “Plataformas”.</p>
+  <div class="cartoes mt4">
+    <div class="ped novo" data-plat="ifood">
+      <div class="linha g2"><span class="ped-num">#1071</span><span class="plat-selo"><span class="plat-ic p">iF</span> iFood · 4821</span><span class="ped-tempo" style="color:var(--alerta)">há 1 min</span></div>
+      <p class="t-corpo forte truncar">Mariana S.</p>
+      <p class="ped-itens">1× Pizza Margherita G · 1× Coca-Cola 2 L</p>
+      <!-- Aceite manual: a barra mostra quanto falta para o iFood cancelar sozinho. -->
+      <div class="prazo" title="O iFood cancela sozinho em 5 min"><i style="width:38%"></i></div>
+      <div class="ped-pe"><span class="t-micro">Pago no app · Entrega iFood</span><b class="num">89,90</b></div>
+      <button class="btn btn-primario">Aceitar</button>
+    </div>
+    <div class="ped" data-plat="99food">
+      <div class="linha g2"><span class="ped-num">#1068</span><span class="plat-selo"><span class="plat-ic p">99</span> 99Food · 7730</span><span class="ped-tempo">12 min</span></div>
+      <p class="t-corpo forte truncar">Pedro Henrique Alves</p>
+      <p class="ped-itens">2× Pizza Calabresa Acebolada G (8 fatias) <span class="selo" data-tom="alerta" title="Item sem vínculo: sai com o nome da 99Food">sem vínculo</span></p>
+      <div class="ped-pe"><span class="t-micro">Dinheiro na entrega · troco p/ 100 · Entrega própria</span><b class="num">97,00</b></div>
+      <button class="btn btn-contorno">Pronto</button>
+    </div>
+    <!-- Cancelamento vindo da plataforma: pisca vermelho e toca som diferente, porque a cozinha pode estar fazendo. -->
+    <div class="ped cancelou" data-plat="ifood">
+      <div class="linha g2"><span class="ped-num">#1064</span><span class="plat-selo"><span class="plat-ic p">iF</span> iFood · 4790</span><span class="ped-tempo" style="color:var(--erro)">agora</span></div>
+      <p class="t-corpo forte truncar">Lucas Martins</p>
+      <p class="ped-itens" style="color:var(--erro)">Cancelado pelo cliente no iFood · já estava em preparo</p>
+      <div class="ped-pe"><span class="t-micro">Comanda de cancelamento impressa no Forno</span><b class="num">64,50</b></div>
+      <button class="btn btn-contorno">Entendi</button>
+    </div>
+  </div>
+
+  <h2 class="mt6">Cancelar um pedido de plataforma</h2>
+  <div class="dialogo mt3" style="width:30rem" data-plat="ifood">
+    <div class="dialogo-cab"><p class="t-titulo">Cancelar o #1071 no iFood?</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <p class="t-micro" style="margin:0">O iFood exige um motivo da lista dele e avisa o cliente. Cancelar pela loja conta contra a nota no app; o reembolso é do iFood.</p>
+      <label class="campo"><span class="campo-rotulo">Motivo<span class="obrigatorio">*</span></span>
+        <select class="entrada"><option>Escolher…</option><option>Item indisponível</option><option>Loja sem entregador</option><option>Endereço fora da área</option><option>Loja vai fechar / sobrecarregada</option><option>Problema no sistema</option></select></label>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo">Cancelar no iFood</button></div>
+  </div>
+</div>
+
+<!-- ═════════════ 3. Conectar ═════════════ -->
+<div class="mk-secao">
+  <h2>Conectar uma plataforma</h2>
+  <p class="t-apoio mt2" style="max-width:56rem">Cada plataforma autoriza de um jeito. A tela só mostra os passos daquela, com o que já foi feito marcado.</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem" class="mt4">
+    <div class="dialogo" style="width:auto" data-plat="ifood">
+      <div class="dialogo-cab linha g2"><span class="plat-ic p">iF</span><p class="t-titulo" style="margin:0">Conectar o iFood</p></div>
+      <div class="dialogo-corpo">
+        <!-- Construído: app centralizado do iFood. A loja autoriza o app Deliverus e cola o merchantId;
+             a Deliverus confere na hora (GET merchant) antes de ligar. -->
+        <ol class="passos">
+          <li><span>No <b>Portal do Parceiro iFood</b> › Apps › Aplicativos, autorize o app Deliverus.</span></li>
+          <li><span>Copie o ID da loja (Perfil › Dados da loja).</span></li>
+          <li><span>Cole aqui: <span class="mono forte">3f2a91c0-…</span> A Deliverus confere com o iFood e liga na hora.</span></li>
+        </ol>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-primario">Conectar</button></div>
+    </div>
+    <div class="dialogo" style="width:auto" data-plat="99food">
+      <div class="dialogo-cab linha g2"><span class="plat-ic p">99</span><p class="t-titulo" style="margin:0">Conectar a 99Food</p></div>
+      <div class="dialogo-corpo">
+        <ol class="passos">
+          <li class="feito"><span>A Deliverus gerou o link de autorização da sua loja.</span></li>
+          <li><span>Entre com a conta da loja na 99Food e permita a integração.</span></li>
+          <li><span>Pronto: a loja da 99Food fica ligada a esta loja.</span></li>
+        </ol>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-primario"><i data-ico="external-link" data-tam="14"></i> Autorizar na 99Food</button></div>
+    </div>
+    <div class="dialogo" style="width:auto" data-plat="uairango">
+      <div class="dialogo-cab linha g2"><span class="plat-ic p">UR</span><p class="t-titulo" style="margin:0">Conectar o UaiRango</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <ol class="passos">
+          <li class="feito"><span>No portal do UaiRango › Estabelecimento › Integrações, ligue “integração via API”.</span></li>
+          <li class="feito"><span>Cole aqui o código da loja: <span class="mono forte">88412</span></span></li>
+          <li><span>O suporte do UaiRango libera a Deliverus. Costuma levar 1 dia útil; avisamos quando chegar o primeiro pedido.</span></li>
+        </ol>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Fechar</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════ Estados ═════════════ -->
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem" class="mt3">
+    <div class="aviso" data-tom="erro"><i data-ico="link-2-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Keeta desconectada há 18 min</span><span class="aviso-texto">A autorização expirou e nenhum pedido da Keeta está chegando. A loja continua aberta lá: reconecte ou feche pela Keeta até resolver. O aviso fica no topo do PDV enquanto durar.</span></div><button class="btn btn-sm btn-contorno">Reconectar</button></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="cloud-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">iFood instável</span><span class="aviso-texto">O iFood não responde há 2 min. Pedidos novos chegam quando ele voltar; nada se perde. Se demorar, confira o tablet do iFood.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="store" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Fechada na 99Food, aberta aqui</span><span class="aviso-texto">Alguém fechou a loja pelo portal da 99Food às 19:42. Vale o último que mexeu; a Deliverus não reabre sozinha.</span></div><button class="btn btn-sm btn-contorno">Abrir na 99Food</button></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Quem mexe</span><span class="aviso-texto">Caixa aceita, prepara e cancela pedido de plataforma (com motivo). Pausar, vincular itens: gerente e dono. Conectar e desconectar plataforma: só o dono.</span></div></div>
+    <div class="aviso" data-tom="neutro" style="opacity:.7"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Suplemento não contratado</span><span class="aviso-texto">Em Suplementos o cartão mostra as plataformas e o preço, com “Falar com a Deliverus”. Esta tela não abre.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Como foi construído (2026-11-03): iFood com adaptador completo (app centralizado, polling 30 s); 99Food, Keeta, aiqfome, Rappi e UaiRango aparecem como “em homologação” até a Deliverus ter acesso à API de cada uma; o valor é o da plataforma; tablet desligável é configuração (seguir horário / pausar junto); preço a definir. Sem a barra de prazo do aceite manual: o prazo de cada plataforma muda e não vem no pedido. 2026-11-22: até a homologação, todas (iFood inclusive) aparecem como “Aguardando homologação do/da [plataforma]”, sem o botão de conectar.</span>
+    <span class="aviso-texto">
+      <strong>1. Credenciamento é da Deliverus, não do código.</strong> Cada plataforma exige que a Deliverus (CNPJ) seja cadastrada como integradora e passe na homologação delas: iFood (Developer Portal, homologação com CNPJ), 99Food (Portal de Gestão da API), Keeta (Open Platform), aiqfome (API V2 com ID Magalu), Rappi (Partners API, aprovação do parceiro) e UaiRango (liberação pelo suporte). Sem isso não há chave de teste. Proposta: começar pelo <b>iFood</b> e pela <b>99Food</b> (maior volume no interior), as outras depois, uma por vez.<br />
+      <strong>2. O valor do pedido é o da plataforma.</strong> Não passa pelo <span class="mono">build_quote</span>: itens, descontos, taxa de entrega e total vêm prontos e ficam gravados como vieram (em centavos). Comissão e taxas da plataforma, quando a API informa, ficam no pedido para o relatório “líquido”.<br />
+      <strong>3. Cardápio não é enviado na v1.</strong> Continua no portal de cada plataforma; o vínculo é pelo código PDV/código externo do item. Enviar cardápio e preço da Deliverus para as plataformas fica para depois (cada API tem regras diferentes de foto, complemento e preço).<br />
+      <strong>4. Pedido entra com <span class="mono">origin = 'marketplace'</span></strong> e uma coluna da plataforma + id e código curto externos. Mudança de etapa (aceito, pronto, saiu, concluído, cancelado) vai para a plataforma por uma fila, igual à de impressão: plataforma fora do ar nunca trava o PDV.<br />
+      <strong>5. Recebimento:</strong> Edge Function que busca os eventos (o iFood pede a cada 30 s; a Rappi no mínimo 45 s) ou recebe webhook onde houver. Sem servidor novo.<br />
+      <strong>6. Pergunta — preço:</strong> quanto custa o suplemento? Por plataforma conectada, pacote com todas, ou por pedido?<br />
+      <strong>7. Pergunta — tablet:</strong> a loja deve poder desligar o tablet/gestor da plataforma? Com aceite automático, o iFood passa a depender só da Deliverus estar aberta em algum PC/aparelho.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

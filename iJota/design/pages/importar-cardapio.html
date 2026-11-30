@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Importar cardápio" data-estado="construido" data-rota="/cardapio/produtos/importar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Importar cardápio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .fontes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .fonte { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: .875rem; display: flex; flex-direction: column; gap: .375rem; cursor: pointer; }
+  .fonte p { margin: 0; }
+  .fonte[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .fonte .ic { width: 2.25rem; height: 2.25rem; border-radius: .625rem; display: grid; place-items: center; background: var(--muted); color: var(--primary); }
+  .solta { border: 2px dashed var(--border); border-radius: var(--radius); padding: 1.25rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; text-align: center; color: var(--muted-foreground); }
+  .arquivos { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .arq { width: 7.5rem; border: 1px solid var(--border); border-radius: .625rem; overflow: hidden; background: var(--card); font-size: .6875rem; }
+  .arq .mini { height: 5.5rem; background: repeating-linear-gradient(0deg, var(--muted) 0 .5rem, var(--card) .5rem .75rem); display: grid; place-items: center; color: var(--muted-foreground); }
+  .arq p { margin: 0; padding: .375rem .5rem; display: flex; justify-content: space-between; gap: .25rem; }
+  .tres-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+
+  .revisao { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  .cats a { display: flex; justify-content: space-between; padding: .5rem .625rem; border-radius: .5rem; font-size: .8125rem; color: inherit; text-decoration: none; }
+  .cats a[aria-current="true"] { background: var(--muted); font-weight: 650; }
+  .cats a .cont-c { font-family: var(--fonte-mono); font-size: .75rem; color: var(--muted-foreground); }
+  .cats a .cont-c[data-tom] { color: var(--tom); font-weight: 700; }
+  .tabela input.entrada { height: 2rem; font-size: .8125rem; }
+  .tabela td.desc { color: var(--muted-foreground); font-size: .75rem; max-width: 18rem; }
+  .tabela tr.atencao td { background: var(--alerta-muted); }
+  .tabela tr.falta td { background: var(--erro-muted); }
+  .tabela tr.fora td { opacity: .5; }
+  .grupo-chip { display: inline-flex; gap: .25rem; align-items: center; font-size: .6875rem; padding: .125rem .375rem; border-radius: .375rem; background: var(--muted); margin: .125rem .125rem 0 0; }
+  .barra-acao { position: sticky; bottom: 0; display: flex; gap: .75rem; align-items: center; padding: .875rem 1.5rem; border-top: 1px solid var(--border); background: var(--card); }
+  .lendo { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: .75rem; align-items: center; padding: .625rem 0; }
+  .progresso-h { height: .375rem; border-radius: 99px; background: var(--muted); overflow: hidden; }
+  .progresso-h i { display: block; height: 100%; width: 62%; background: var(--primary); border-radius: 99px; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Cardápio · apps/manager</p>
+  <h1 class="t-display mt2">Importar cardápio</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Digitar 40 produtos com tamanhos e bordas é o que faz a loja desistir no primeiro dia. Aqui o dono traz o que já
+    tem (foto, PDF, texto do WhatsApp, link do iFood ou a nossa planilha), confere numa tabela e grava tudo de uma vez
+    (regras §17). Abre no cadastro (passo 3 de <a href="criar-loja.html">Criar minha loja</a>) e em Produtos →
+    “Importar cardápio”. Faz parte do plano e não gasta o limite da IA.
+  </p>
+</div>
+
+<!-- ═════════════ 1. De onde ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+<p class="t-micro forte" style="margin:0 0 .5rem">1. De onde vem o cardápio</p>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="produtos"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="produtos.html" title="Voltar para Produtos"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Importar cardápio</h1>
+    </div>
+    <div class="conteudo coluna g4" style="max-width:64rem">
+      <div class="fontes">
+        <div class="fonte" aria-pressed="true"><span class="ic"><i data-ico="camera" data-tam="18"></i></span><p class="forte">Foto ou PDF</p><p class="t-micro">Cardápio impresso, folheto, PDF. Até 10 arquivos.</p></div>
+        <div class="fonte"><span class="ic"><i data-ico="link" data-tam="18"></i></span><p class="forte">Link do iFood</p><p class="t-micro">Traz as fotos e os complementos da sua loja lá.</p></div>
+        <div class="fonte"><span class="ic"><i data-ico="clipboard-paste" data-tam="18"></i></span><p class="forte">Colar texto</p><p class="t-micro">O cardápio que você manda no WhatsApp ou no Instagram.</p></div>
+        <div class="fonte"><span class="ic"><i data-ico="file-spreadsheet" data-tam="18"></i></span><p class="forte">Planilha</p><p class="t-micro">Preencha o nosso modelo. Não usa IA.</p></div>
+      </div>
+
+      <section class="cartao"><div class="cartao-corpo coluna g4">
+        <div class="solta">
+          <i data-ico="upload" data-tam="24"></i>
+          <p class="t-corpo forte" style="margin:0;color:var(--foreground)">Arraste as fotos ou o PDF aqui</p>
+          <p class="t-micro" style="margin:0">No celular, toque para tirar a foto. Uma foto por página, de frente e com boa luz.</p>
+          <button class="btn btn-sm btn-contorno mt1">Escolher arquivos</button>
+        </div>
+        <div class="arquivos">
+          <div class="arq"><div class="mini"><i data-ico="image" data-tam="20"></i></div><p><span class="truncar">cardapio-frente.jpg</span><i data-ico="x" data-tam="12"></i></p></div>
+          <div class="arq"><div class="mini"><i data-ico="image" data-tam="20"></i></div><p><span class="truncar">cardapio-verso.jpg</span><i data-ico="x" data-tam="12"></i></p></div>
+          <div class="arq"><div class="mini"><i data-ico="file-text" data-tam="20"></i></div><p><span class="truncar">bebidas e sobremesas 2026.pdf</span><i data-ico="x" data-tam="12"></i></p></div>
+        </div>
+        <div class="linha entre">
+          <p class="t-micro" style="margin:0">3 arquivos · leva uns 30 segundos. Hoje você ainda pode fazer 4 leituras.</p>
+          <button class="btn btn-primario"><i data-ico="sparkles" data-tam="15"></i> Ler cardápio</button>
+        </div>
+      </div></section>
+
+      <!-- As outras três fontes, como ficam ao escolher cada uma. -->
+      <div class="tres-col">
+        <section class="cartao"><div class="cartao-corpo coluna g3">
+          <p class="t-micro forte" style="margin:0">Link do iFood</p>
+          <label class="campo"><span class="campo-rotulo">Link da sua loja no iFood</span><input class="entrada mono" style="font-size:.75rem" value="https://www.ifood.com.br/delivery/uberlandia-mg/casa-brasa-pizza--burger-santa-monica/7f3c…" /></label>
+          <label class="chk"><input type="checkbox" checked /> Confirmo que essa loja do iFood é minha</label>
+          <button class="btn btn-primario">Buscar cardápio</button>
+        </div></section>
+        <section class="cartao"><div class="cartao-corpo coluna g3">
+          <p class="t-micro forte" style="margin:0">Colar texto</p>
+          <textarea class="entrada" rows="6" style="height:auto;font-size:.75rem;line-height:1.45">🍕 PIZZAS (M / G / Família)
+Calabresa ....... 42 / 54,90 / 69,90
+Frango c/ catupiry 45 / 58 / 74
+Borda recheada +12
+🍔 BURGERS
+Smash duplo cheddar 36,90
+Turbine: bacon +6 / ovo +3</textarea>
+          <button class="btn btn-primario"><i data-ico="sparkles" data-tam="15"></i> Organizar</button>
+        </div></section>
+        <section class="cartao"><div class="cartao-corpo coluna g3">
+          <p class="t-micro forte" style="margin:0">Planilha</p>
+          <p class="t-micro" style="margin:0">Uma linha por produto. Colunas: Categoria, Produto, Descrição, Preço, Código PDV e, se tiver, Grupo, Opção e Preço da opção.</p>
+          <a class="btn btn-contorno"><i data-ico="download" data-tam="15"></i> Baixar modelo (.xlsx)</a>
+          <button class="btn btn-primario"><i data-ico="upload" data-tam="15"></i> Enviar planilha</button>
+        </div></section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ═════════════ 2. Lendo ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+<p class="t-micro forte" style="margin:0 0 .5rem">2. Lendo</p>
+<div class="tela-mk" style="padding:1.5rem;max-width:40rem">
+  <!-- Mostra o que já achou enquanto lê: 30 segundos de spinner parado parece travado. -->
+  <div class="coluna g3">
+    <p class="t-sub" style="margin:0">Lendo o seu cardápio…</p>
+    <div class="progresso-h"><i></i></div>
+    <p class="t-micro" style="margin:0">Página 2 de 3 · já achamos 5 categorias e 24 produtos</p>
+    <div class="lendo"><span class="esqueleto" style="height:1rem"></span><span class="esqueleto" style="height:1rem;width:70%"></span></div>
+    <div class="lendo"><span class="esqueleto" style="height:1rem"></span><span class="esqueleto" style="height:1rem;width:55%"></span></div>
+    <div class="lendo"><span class="esqueleto" style="height:1rem"></span><span class="esqueleto" style="height:1rem;width:62%"></span></div>
+    <p class="t-micro" style="margin:0">Pode sair desta tela: avisamos quando terminar.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═════════════ 3. Revisão ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+<p class="t-micro forte" style="margin:0 0 .5rem">3. Conferir antes de gravar</p>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="produtos"></nav>
+  <main class="principal" style="display:flex;flex-direction:column">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" title="Voltar e trocar os arquivos"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Conferir o cardápio</h1>
+      <span class="selo" data-tom="neutro">3 arquivos</span>
+      <span class="cresce"></span>
+      <span class="t-micro">Nada foi gravado ainda.</span>
+    </div>
+    <div class="conteudo coluna g4" style="flex:1">
+      <!-- Os números de cima são os filtros: tocar em "para conferir" mostra só o que precisa de olho. -->
+      <div class="linha g2 quebra">
+        <span class="chip"><b class="mono">7</b> categorias</span>
+        <span class="chip"><b class="mono">38</b> produtos</span>
+        <span class="chip"><b class="mono">4</b> grupos de complemento</span>
+        <span class="selo" data-tom="alerta">3 para conferir</span>
+        <span class="selo" data-tom="erro">1 sem preço</span>
+        <span class="selo" data-tom="info">2 já existem na loja</span>
+      </div>
+
+      <div class="revisao">
+        <div class="cartao cats" style="padding:.375rem">
+          <a aria-current="true" href="#">Pizzas salgadas <span class="cont-c" data-tom="alerta">12</span></a>
+          <a href="#">Pizzas doces <span class="cont-c">5</span></a>
+          <a href="#">Burgers <span class="cont-c" data-tom="erro">8</span></a>
+          <a href="#">Porções <span class="cont-c">4</span></a>
+          <a href="#">Combos <span class="cont-c">3</span></a>
+          <a href="#">Bebidas <span class="cont-c" data-tom="info">4</span></a>
+          <a href="#">Sobremesas <span class="cont-c">2</span></a>
+          <hr class="separador" style="margin:.375rem 0" />
+          <a href="#">Grupos de complemento <span class="cont-c">4</span></a>
+        </div>
+
+        <section class="cartao">
+          <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Pizzas salgadas</p><p class="t-micro" style="margin:.125rem 0 0">Os 3 tamanhos viraram o grupo “Tamanho” (obrigatório, escolhe 1). O preço do produto é o do menor tamanho.</p></div><button class="btn btn-sm btn-fantasma">Renomear categoria</button></div>
+          <table class="tabela">
+            <thead><tr><th style="width:2rem"><input type="checkbox" checked /></th><th>Produto</th><th>Descrição</th><th class="num">A partir de R$</th><th>Complementos</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" checked /></td><td><input class="entrada" value="Pizza Margherita" /></td><td class="desc">Molho de tomate, muçarela, tomate e manjericão</td><td class="num"><input class="entrada num" style="width:5.5rem" value="42,00" /></td><td><span class="grupo-chip">Tamanho · 3</span><span class="grupo-chip">Borda · 4</span></td><td></td></tr>
+              <!-- Já existe na loja (mesmo nome, sem acento e caixa, mesma categoria): padrão é pular. Importar nunca apaga. -->
+              <tr><td><input type="checkbox" checked /></td><td><input class="entrada" value="Pizza Calabresa Acebolada" /><p class="t-micro" style="margin:.25rem 0 0;color:var(--info)">Já existe · R$ 52,00 na loja</p></td><td class="desc">Calabresa fatiada, cebola roxa e azeitona</td><td class="num"><input class="entrada num" style="width:5.5rem" value="42,00" /></td><td><span class="grupo-chip">Tamanho · 3</span><span class="grupo-chip">Borda · 4</span></td>
+                <td><div class="segmentado"><button aria-pressed="true">Pular</button><button>Atualizar</button><button>Criar outro</button></div></td></tr>
+              <!-- A IA leu "Frango c/ catup." e não tem certeza: vem marcado, e a linha fica amarela até alguém mexer ou tocar "Está certo". -->
+              <tr class="atencao"><td><input type="checkbox" checked /></td><td><input class="entrada" value="Pizza Frango com Catupiry" /><p class="t-micro" style="margin:.25rem 0 0;color:var(--alerta)">Confira: no cardápio está “FRANGO C/ CATUP.”</p></td><td class="desc">(sem descrição no cardápio)</td><td class="num"><input class="entrada num" style="width:5.5rem" value="45,00" /></td><td><span class="grupo-chip">Tamanho · 3</span><span class="grupo-chip">Borda · 4</span></td><td><button class="btn btn-sm btn-fantasma">Está certo</button></td></tr>
+              <tr class="atencao"><td><input type="checkbox" checked /></td><td><input class="entrada" value="Pizza Quatro Queijos" /><p class="t-micro" style="margin:.25rem 0 0;color:var(--alerta)">Confira: o preço da Família ficou ilegível na foto</p></td><td class="desc">Muçarela, provolone, parmesão e gorgonzola</td><td class="num"><input class="entrada num" style="width:5.5rem" value="46,00" /></td><td><span class="grupo-chip" style="background:var(--alerta-muted)">Tamanho · 2 de 3</span><span class="grupo-chip">Borda · 4</span></td><td><button class="btn btn-sm btn-fantasma">Abrir</button></td></tr>
+              <!-- Sem preço não grava (§17): fica de fora até alguém digitar, e o botão de baixo conta isso. -->
+              <tr class="falta"><td><input type="checkbox" /></td><td><input class="entrada" value="Pizza do Chef (sabor da semana)" /><p class="t-micro" style="margin:.25rem 0 0;color:var(--erro)">Preço não lido: digite para importar</p></td><td class="desc">(sem descrição no cardápio)</td><td class="num"><input class="entrada num" style="width:5.5rem;border-color:var(--erro)" value="" placeholder="0,00" /></td><td></td><td></td></tr>
+              <tr><td><input type="checkbox" checked /></td><td><input class="entrada" value="Pizza Portuguesa" /></td><td class="desc">Presunto, ovos, cebola, ervilha e azeitona</td><td class="num"><input class="entrada num" style="width:5.5rem" value="44,00" /></td><td><span class="grupo-chip">Tamanho · 3</span><span class="grupo-chip">Borda · 4</span></td><td></td></tr>
+            </tbody>
+          </table>
+          <p class="t-micro" style="padding:.75rem 1rem;margin:0">+ 6 pizzas salgadas sem nada para conferir</p>
+        </section>
+      </div>
+
+      <section class="cartao">
+        <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Grupos de complemento</p><p class="t-micro" style="margin:.125rem 0 0">Criados uma vez e usados por vários produtos, como no resto do cardápio.</p></div></div>
+        <table class="tabela">
+          <thead><tr><th>Grupo</th><th>Regra</th><th>Opções</th><th>Usado em</th></tr></thead>
+          <tbody>
+            <tr><td class="forte">Tamanho</td><td>obrigatório · escolhe 1</td><td class="t-micro">Média (+R$ 0) · Grande (+R$ 12,90) · Família (+R$ 27,90)</td><td>17 pizzas</td></tr>
+            <tr><td class="forte">Borda</td><td>opcional · até 1</td><td class="t-micro">Catupiry +12 · Cheddar +12 · Chocolate +14 · Sem borda</td><td>17 pizzas</td></tr>
+            <tr><td class="forte">Turbine seu burger</td><td>opcional · até 5</td><td class="t-micro">Bacon +6 · Ovo +3 · Cheddar extra +4 · Hambúrguer extra +12 · Cebola caramelizada +4</td><td>8 burgers</td></tr>
+            <tr><td class="forte">Ponto da carne</td><td>obrigatório · escolhe 1</td><td class="t-micro">Mal passado · Ao ponto · Bem passado</td><td>8 burgers</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+    <div class="barra-acao">
+      <span class="t-micro cresce">36 produtos serão criados e 2 pulados. <b style="color:var(--erro)">1 sem preço fica de fora.</b> Os produtos entram ativos.</span>
+      <button class="btn btn-fantasma">Descartar</button>
+      <button class="btn btn-primario">Importar 36 produtos</button>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ═════════════ 4. Resultado ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+<p class="t-micro forte" style="margin:0 0 .5rem">4. Importado</p>
+<div class="tela-mk" style="padding:1.5rem;max-width:40rem">
+  <div class="coluna g3">
+    <p class="t-titulo" style="margin:0"><i data-ico="circle-check" data-tam="20" style="color:var(--ok)"></i> Cardápio importado</p>
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+      <div class="cartao kpi"><span class="kpi-rotulo">Criados</span><span class="kpi-valor">36</span></div>
+      <div class="cartao kpi"><span class="kpi-rotulo">Pulados</span><span class="kpi-valor">2</span><span class="kpi-apoio">já existiam</span></div>
+      <div class="cartao kpi"><span class="kpi-rotulo">De fora</span><span class="kpi-valor">1</span><span class="kpi-apoio">sem preço</span></div>
+    </div>
+    <!-- Foto é o que mais pesa no Consultor (§14). Aproveita o momento: o dono acabou de ver o cardápio pronto e sem foto. -->
+    <div class="aviso" data-tom="info"><i data-ico="image" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">36 produtos estão sem foto</span><span class="aviso-texto">Produto sem foto vende menos. A IA cria uma foto ilustrativa por crédito; você tem 10 de cortesia no teste.</span></div></div>
+    <div class="linha g2"><a class="btn btn-contorno cresce" href="produtos.html">Ver os produtos</a><a class="btn btn-primario cresce" href="ia.html"><i data-ico="sparkles" data-tam="15"></i> Gerar 10 fotos com IA</a></div>
+  </div>
+</div>
+</div>
+
+<!-- ═════════════ Estados ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="t-sub">Estados</p>
+  <div class="tres-col mt3">
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Não conseguimos ler o cardápio do iFood</span><span class="aviso-texto">O link pode estar errado ou o iFood mudou a página. Envie foto ou PDF do cardápio, que funciona sempre.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">A foto 2 ficou ilegível</span><span class="aviso-texto">Lemos as outras. Tire de novo, de frente e sem reflexo, e toque em “Ler de novo” só nela.</span></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="file-spreadsheet" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">3 linhas da planilha com problema</span><span class="aviso-texto">Linha 14: preço “cinquenta”. Linha 22: sem categoria. Linha 31: sem nome. As outras 41 estão prontas para conferir.</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="timer" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Você já fez 5 leituras hoje</span><span class="aviso-texto">Amanhã libera de novo. Planilha e iFood não têm esse limite.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Não achamos nenhum produto</span><span class="aviso-texto">A imagem parece não ser um cardápio. Confira os arquivos ou cole o texto.</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Só dono ou gerente importa cardápio</span><span class="aviso-texto">O botão aparece esmaecido para a equipe, com esse motivo.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:2rem 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Foto, PDF e texto usam o modelo de texto do OpenRouter que já está configurado (Gemini 2.5 Flash lê imagem e PDF). Custo estimado: centavos por cardápio, gravado em <span class="mono">ai_usage</span>.<br />
+      <strong>2.</strong> A leitura roda na Edge Function <span class="mono">ia</span> (ação nova <span class="mono">importar</span>) e o rascunho fica em <span class="mono">menu_imports</span> até gravar ou descartar (some em 7 dias).<br />
+      <strong>3.</strong> Link do iFood: lê a mesma fonte que a página pública da loja usa. Não é API oficial; se o iFood mudar, quebra, e a tela manda para foto ou PDF.<br />
+      <strong>4.</strong> Tamanhos viram grupo “Tamanho” com acréscimo sobre o menor preço (Média +0, Grande +12,90…). Combo vira produto simples com a descrição do que vem; montar combo com escolha fica para a loja.<br />
+      <strong>5.</strong> Os produtos entram ativos. A loja nova ainda não recebe pedido sem horário, então não há risco de vender antes de conferir.<br />
+      <strong>6.</strong> Gravar é uma função SQL (<span class="mono">import_menu</span>) numa transação: tudo ou nada.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

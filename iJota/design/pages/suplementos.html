@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Suplementos" data-estado="construido" data-rota="/suplementos" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Suplementos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .grade-sup { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .sup { display: flex; flex-direction: column; gap: .625rem; padding: 1.125rem; }
+  .sup .ic { width: 2.5rem; height: 2.5rem; border-radius: .625rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); border: 1px solid var(--tom-border); }
+  .sup .pe { margin-top: auto; display: flex; gap: .5rem; align-items: center; }
+  .sup.breve { opacity: .6; }
+  .eventos { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .375rem 1rem; font-size: .8125rem; }
+  .eventos span:nth-child(odd) { color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Suplementos</h1>
+  <p class="t-apoio mt2" style="max-width:58rem">
+    Tudo que se liga à parte do núcleo (cardápio, PDV, gestão) mora num menu só: WhatsApp, pixel, o agente de impressão e o que vier.
+    Cada um é um cartão com o estado dele. O que precisa de tela própria (WhatsApp) abre a tela; o que é só um campo (pixel) se configura aqui mesmo.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="suplementos"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Suplementos</h1></div>
+    <div class="conteudo coluna" style="gap:1.5rem">
+      <div class="grade-sup">
+        <!-- Loja no Pro (regras §16.2): o que é do Max diz em qual plano está e leva o dono para Assinatura.
+             No Max, o cartão do WhatsApp mostra "Conectado · (37) 99812-0000" e os botões de sempre. -->
+        <div class="cartao sup" data-tom="ok">
+          <span class="ic"><i data-ico="message-circle" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">WhatsApp</p><p class="t-micro mt1">Atendimento com robô, avisos automáticos do pedido e a conversa ao lado do pedido.</p></div>
+          <span class="selo" data-tom="neutro" style="align-self:flex-start"><i data-ico="lock" data-tam="11"></i> No Max</span>
+          <div class="pe"><a class="btn btn-sm btn-contorno" href="assinatura.html">Ver planos</a></div>
+        </div>
+
+        <!-- Apps do garçom e do entregador (Pro e Max). -->
+        <div class="cartao sup" data-tom="info">
+          <span class="ic"><i data-ico="bike" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Apps do garçom e do entregador</p><p class="t-micro mt1">O garçom lança no celular, por pessoa; o entregador vê a rota, o valor a cobrar e o troco.</p></div>
+          <span class="selo" data-tom="ok" style="align-self:flex-start"><span class="ponto"></span> No seu plano</span>
+          <div class="pe"><a class="btn btn-sm btn-contorno" href="salao-config.html">Celular do garçom</a><a class="btn btn-sm btn-fantasma" href="entregadores.html">Entregadores</a></div>
+        </div>
+
+        <!-- Gestão (Max): outro app, mesmo login. -->
+        <div class="cartao sup" data-tom="alerta">
+          <span class="ic"><i data-ico="package" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Gestão: estoque, financeiro e NF-e</p><p class="t-micro mt1">Ficha técnica, compras, contas a pagar e a receber, fluxo de caixa e NF-e de compra e venda.</p></div>
+          <span class="selo" data-tom="neutro" style="align-self:flex-start"><i data-ico="lock" data-tam="11"></i> No Max</span>
+          <div class="pe"><a class="btn btn-sm btn-contorno" href="assinatura.html">Ver planos</a></div>
+        </div>
+
+        <!-- Marketing e tráfego (marketing.html): todas as tags num suplemento só, com o relatório por campanha. -->
+        <div class="cartao sup" data-tom="info">
+          <span class="ic"><i data-ico="bar-chart" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Marketing e tráfego</p><p class="t-micro mt1">Meta Pixel, Google Analytics, Google Ads, TikTok e Tag Manager no cardápio, e quantos pedidos cada campanha trouxe.</p></div>
+          <span class="selo" data-tom="ok" style="align-self:flex-start"><span class="ponto"></span> Meta + GA4 + Google Ads</span>
+          <div class="pe"><a class="btn btn-sm btn-contorno" href="marketing.html">Abrir</a></div>
+        </div>
+
+        <div class="cartao sup" data-tom="roxo">
+          <span class="ic"><i data-ico="printer" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Deliverus Print</p><p class="t-micro mt1">Programa para o PC da loja: imprime sozinho na cozinha, no bar e no caixa, por USB ou rede.</p></div>
+          <span class="selo" data-tom="ok" style="align-self:flex-start"><span class="ponto"></span> 1 PC conectado</span>
+          <div class="pe"><button class="btn btn-sm btn-contorno"><i data-ico="download" data-tam="14"></i> Baixar para Windows</button><a class="btn btn-sm btn-fantasma" href="configuracoes.html">Impressão</a></div>
+        </div>
+
+        <!-- Hub de integrações (proposta 2026-11-03, pages/integracoes.html): o estado mostra o pior problema primeiro. -->
+        <div class="cartao sup" data-tom="erro">
+          <span class="ic"><i data-ico="shopping-bag" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Integrações</p><p class="t-micro mt1">iFood, 99Food, Keeta, aiqfome, Rappi e UaiRango no mesmo quadro, na mesma cozinha e na mesma impressora.</p></div>
+          <span class="selo" data-tom="neutro" style="align-self:flex-start"><i data-ico="lock" data-tam="11"></i> No Max</span>
+          <div class="pe"><a class="btn btn-sm btn-contorno" href="assinatura.html">Ver planos</a></div>
+        </div>
+        <!-- NFC-e (proposta 2026-10-28): o estado mostra o que importa no dia, rejeitadas primeiro. -->
+        <div class="cartao sup" data-tom="moeda">
+          <span class="ic"><i data-ico="receipt" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Nota fiscal (NFC-e)</p><p class="t-micro mt1">Cupom fiscal emitido sozinho quando a venda é paga: balcão, mesa e delivery. XMLs vão para o contador todo mês.</p></div>
+          <span class="selo" data-tom="erro" style="align-self:flex-start"><span class="ponto"></span> 1 rejeitada · 86 autorizadas hoje</span>
+          <div class="pe"><a class="btn btn-sm btn-primario" href="nfce.html">Notas fiscais</a><a class="btn btn-sm btn-fantasma" href="nfce-config.html">Configurar</a></div>
+        </div>
+        <div class="cartao sup breve" data-tom="neutro">
+          <span class="ic"><i data-ico="credit-card" data-tam="20"></i></span>
+          <div><p class="t-sub" style="margin:0">Pix e cartão online</p><p class="t-micro mt1">Pagamento no checkout do cardápio, com baixa automática.</p></div>
+          <span class="selo" data-tom="neutro" style="align-self:flex-start">Em breve</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Suplemento é ligado por loja (<span class="mono">store_addons</span>: loja, suplemento, ativo, config). Quem liga é a Deliverus, não o dono, enquanto não houver cobrança no sistema.<br />
+      <strong>2.</strong> Pixel, GA4 e as outras tags saíram daqui para o suplemento Marketing e tráfego (<a href="marketing.html">marketing.html</a>).<br />
+      <strong>3.</strong> O Deliverus Print continua configurado em Configurações › Impressão; aqui só aparece o estado e o download.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

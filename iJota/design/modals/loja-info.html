@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Informações da loja" data-estado="construido" data-rota="/:slug?info" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Informações da loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .sec2 { padding: 1.125rem 1.25rem; }
+  .sec2 + .sec2 { border-top: 1px solid var(--vt-linha); }
+  .sec2 h3 { font-size: .75rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 .75rem; }
+  .hr2 { display: flex; justify-content: space-between; font-size: .875rem; padding: .3125rem 0; font-variant-numeric: tabular-nums; }
+  .hr2.hoje { font-weight: 750; }
+  .hr2.fechado span:last-child { color: var(--muted-foreground); }
+  .zona2 { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; }
+  .zona2 + .zona2 { border-top: 1px solid var(--vt-linha); }
+  .zona2 b { font-size: .875rem; }
+  .zona2 p { font-size: .75rem; color: var(--muted-foreground); margin: .125rem 0 0; }
+  .zona2 .dir { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chip { display: inline-flex; align-items: center; gap: .375rem; height: 2.125rem; padding: 0 .75rem; border-radius: .625rem; background: var(--vt-cinza); font-size: .8125rem; font-weight: 600; }
+  .chip em { font-style: normal; font-size: .6875rem; font-weight: 750; }
+  .ctx { width: 21rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Informações da loja</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Abre pelo “i” da capa ou por “Horários e taxas”. Responde às perguntas que viram mensagem no WhatsApp:
+    <strong>até que horas, entrega no meu bairro, quanto custa, aceita cartão</strong>. Tudo do mesmo <span class="mono">get_menu</span>.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · folha sobre o cardápio</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt fundo-folha" style="background:oklch(15% 0.01 270 / .5)">
+        <div class="folha2">
+          <div class="alca"></div>
+          <div class="linha g3" style="padding:1rem 1.25rem .5rem">
+            <div class="loja-logo" style="margin:0;width:3.25rem;height:3.25rem;border-radius:.875rem;font-size:1rem;box-shadow:none">PD</div>
+            <div class="cresce"><p style="font-size:1.125rem;font-weight:800;margin:0;letter-spacing:-.02em">Pizzaria Demo</p><span class="estado" data-tom="ok">Aberta até 23:30</span></div>
+            <button class="fecha"><i data-ico="x" data-tam="16"></i></button>
+          </div>
+
+          <!-- Contato no topo: é o que a pessoa procura quando abre a folha com pressa. -->
+          <div class="linha g2" style="padding:.5rem 1.25rem 1rem">
+            <a class="bt2 loja cresce"><i data-ico="message-circle" data-tam="16"></i> WhatsApp</a>
+            <a class="bt2 cresce"><i data-ico="phone" data-tam="16"></i> Ligar</a>
+            <a class="bt2" style="width:2.75rem;padding:0" title="Abrir no mapa"><i data-ico="map-pin" data-tam="16"></i></a>
+          </div>
+
+          <div class="sec2">
+            <h3>Entrega</h3>
+            <div class="busca2" style="margin:0"><i data-ico="search" data-tam="16"></i><input value="água" placeholder="Seu bairro entra em qual taxa?" /></div>
+            <div class="zona2 mt2"><div><b>Água Vermelha</b><p>mínimo R$ 30,00</p></div><div class="dir"><b>R$ 8,00</b><p>40–60 min</p></div></div>
+            <details class="mt1"><summary class="link2" style="cursor:pointer;list-style:none">Ver todas as taxas <i data-ico="chevron-down" data-tam="14"></i></summary>
+              <div class="zona2"><div><b>Centro</b><p>Centro, Rosário, São Luiz, Vila Didi · mín. R$ 25,00</p></div><div class="dir"><b>R$ 5,00</b><p>30–45 min</p></div></div>
+              <div class="zona2"><div><b>Bairros próximos</b><p>Quinzinho, Jardim Europa, Água Vermelha +5 · mín. R$ 30,00</p></div><div class="dir"><b>R$ 8,00</b><p>40–60 min</p></div></div>
+              <div class="zona2"><div><b>Demais bairros</b><p>Qualquer outro bairro · mín. R$ 40,00</p></div><div class="dir"><b>R$ 12,00</b><p>50–70 min</p></div></div>
+            </details>
+            <p class="t-micro mt2 linha g1"><i data-ico="store" data-tam="13"></i> Retirada no balcão: pronto em 20–40 min, sem taxa.</p>
+          </div>
+
+          <div class="sec2">
+            <h3>Horários</h3>
+            <div class="hr2"><span>Domingo</span><span>11:00–14:30 · 18:00–23:30</span></div>
+            <div class="hr2 fechado"><span>Segunda</span><span>Fechado</span></div>
+            <div class="hr2 hoje"><span>Terça · hoje</span><span>18:00–23:30</span></div>
+            <div class="hr2"><span>Quarta</span><span>18:00–23:30</span></div>
+            <div class="hr2"><span>Quinta</span><span>18:00–23:30</span></div>
+            <div class="hr2"><span>Sexta</span><span>18:00–02:00</span></div>
+            <div class="hr2"><span>Sábado</span><span>18:00–02:00</span></div>
+          </div>
+
+          <div class="sec2">
+            <h3>Pagamento na entrega</h3>
+            <div class="chips"><span class="chip">Pix <em style="color:var(--ok)">−5%</em></span><span class="chip">Dinheiro</span><span class="chip">Débito</span><span class="chip">Crédito <em style="color:var(--alerta)">+3%</em></span><span class="chip">VR / VA</span></div>
+          </div>
+
+          <div class="sec2">
+            <h3>Endereço</h3>
+            <p style="margin:0;font-weight:600">Rua Barão de Piumhi, 210 · Centro</p>
+            <p class="t-micro">Formiga/MG · @pizzariademo</p>
+            <p class="t-micro mt4" style="text-align:center">feito com Deliverus</p>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="coluna g3 ctx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <p class="t-micro forte" style="margin:0">Variações</p>
+      <div class="vt" style="border-radius:1rem;padding:1rem;border:1px solid var(--border);background:var(--vt-sup)"><span class="estado" data-tom="neutro">Fechada · abre amanhã às 18:00</span><p class="t-micro mt2">Segunda inteira aparece como “Fechado”; o próximo horário vem de <span class="mono">next_open_at</span>.</p></div>
+      <div class="vt" style="border-radius:1rem;padding:1rem;border:1px solid var(--border);background:var(--vt-sup)"><span class="estado" data-tom="alerta">Pausada · volta às 21:30</span><p class="t-micro mt2">Pausa manual. Não explicamos o motivo.</p></div>
+      <div class="aviso2" data-tom="neutro"><i data-ico="map-pin" data-tam="18"></i><div><b>Bairro fora da lista</b><p>“Jardim Primavera” entra em Demais bairros, R$ 12,00. Sem zona padrão: “Ainda não entregamos lá. Você pode retirar.”</p></div></div>
+      <div class="aviso2" data-tom="neutro"><i data-ico="store" data-tam="18"></i><div><b>Loja só com retirada</b><p>A seção Entrega vira “Só retirada no balcão” e o endereço sobe para o topo.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> <span class="mono">get_menu</span> devolve <span class="mono">hours</span>, <span class="mono">zones</span>, <span class="mono">payments</span> e, em <span class="mono">store</span>, endereço, WhatsApp e redes.<br />
+      <strong>2.</strong> Busca de bairro ignora acento e maiúsculas. O mapa abre o Google Maps com o endereço em texto.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

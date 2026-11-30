@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Impressões térmicas" data-estado="construido" data-rota="(impressão)" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Impressões térmicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* Papel de 80mm = 48 colunas na fonte A da ESC/POS. O mockup usa 48ch de monoespaçada:
+     o que cabe aqui cabe na impressora, e quebra de linha aqui é quebra de linha lá. */
+  .papel { width: calc(48ch + 1.75rem); background: #fff; color: #111; font: 500 .75rem/1.45 var(--fonte-mono); padding: 1rem .875rem 1.5rem; box-shadow: var(--sombra-lg); position: relative;
+           -webkit-mask: linear-gradient(#000 0 0) top/100% calc(100% - .5rem) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom/.75rem .5rem repeat-x; }
+  .papel.p58 { width: calc(32ch + 1.75rem); }
+  .papel .c { text-align: center; }
+  .papel .r { display: flex; justify-content: space-between; gap: 1ch; }
+  .papel .r > :first-child { min-width: 0; }
+  .papel .i1 { padding-left: 2ch; }
+  .papel .i2 { padding-left: 4ch; }
+  .papel b, .papel .n { font-weight: 800; }
+  /* Fonte dupla (GS ! 0x11): 24 colunas. Só para o que se lê de longe. */
+  .papel .x2 { font-size: 2em; line-height: 1.15; font-weight: 800; }
+  /* Altura dupla (GS ! 0x01): mesma largura, o dobro de altura. Bom para item na cozinha. */
+  .papel .alto { font-size: 1.5em; line-height: 1.2; font-weight: 800; letter-spacing: -.06em; }
+  /* Reverso (GS B 1): faixa preta. O v1 usava em "Valor Cobrado". */
+  .papel .inv { background: #111; color: #fff; padding: 0 .5ch; }
+  .papel hr { border: 0; border-top: 1px dashed #888; margin: .5rem 0; }
+  .papel hr.duplo { border-top: 3px double #111; }
+  .papel .qr { width: 6.5rem; height: 6.5rem; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0/.8125rem .8125rem; flex: none; }
+  .papel .corte { margin: .875rem -.875rem .5rem; border-top: 1px dashed #111; position: relative; }
+  .papel .corte::before { content: "✂"; position: absolute; left: .25rem; top: -.75rem; font-size: .875rem; }
+  .papel .ass { margin-top: 2rem; border-top: 1px solid #111; text-align: center; font-size: .6875rem; }
+  .doc { display: flex; flex-direction: column; gap: .5rem; }
+  .doc-cab { max-width: calc(48ch + 1.75rem); }
+  .doc-cab .t-micro { margin-top: .125rem; }
+  .matriz td, .matriz th { white-space: nowrap; }
+  .matriz td.ok::before { content: "●"; color: var(--ok); margin-right: .375rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Padrões · impressão térmica · apps/manager</p>
+  <h1 class="t-display mt2">Impressões térmicas</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Tudo o que sai em papel, em 80mm (48 colunas). O modelo do pedido parte do <strong>Deliverus v1</strong> (<span class="mono">legacy/…/printOrder.jsx</span>):
+    cabeçalho com CNPJ, faixa ENTREGA/RETIRADA, complementos agrupados, bloco TOTAIS, “Valor cobrado” em faixa preta, horários com QR e “impresso pela Deliverus”.
+    Princípio para cada via: <strong>a comanda de produção não tem preço</strong> e tem letra grande, <strong>a do entregador tem endereço e quanto cobrar</strong>,
+    e <strong>a do cliente tem tudo</strong>. Cada impressora recebe só o que é dela.
+  </p>
+</div>
+
+<!-- ===================================================== ROTEAMENTO -->
+<div class="mk-secao">
+  <h2>Onde cada coisa imprime</h2>
+  <p class="t-micro" style="max-width:56rem">Configurações → Impressão. Cada setor de produção escolhe <b>tela</b>, <b>impressora</b> ou <b>as duas</b>: a cozinha pode ter a TV e a impressora ao mesmo tempo, porque o pizzaiolo prende a comanda na pizza.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.25rem" class="mt3">
+    <div class="cartao"><div class="cartao-corpo">
+      <div class="linha entre"><p class="t-sub">Impressoras</p><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="13"></i> Impressora</button></div>
+      <table class="tabela mt2">
+        <thead><tr><th>Nome</th><th>Modelo · ligação</th><th>Papel</th><th>Estado</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><b>Caixa 1</b></td><td class="t-micro">Elgin i9 · USB no PC CAIXA-01</td><td>80mm</td><td><span class="selo" data-tom="ok"><span class="ponto"></span> pronta</span></td><td><button class="btn btn-sm btn-fantasma">Teste</button></td></tr>
+          <tr><td><b>Cozinha</b></td><td class="t-micro">Epson TM-T20X · rede 192.168.0.51</td><td>80mm</td><td><span class="selo" data-tom="ok"><span class="ponto"></span> pronta</span></td><td><button class="btn btn-sm btn-fantasma">Teste</button></td></tr>
+          <!-- Impressora com problema mostra o motivo e a fila parada. Ninguém descobre pela pizza que não saiu. -->
+          <tr><td><b>Bar</b></td><td class="t-micro">Bematech MP-4200 · USB no PC CAIXA-01</td><td>80mm</td><td><span class="selo" data-tom="erro"><span class="ponto"></span> sem papel · 2 na fila</span></td><td><button class="btn btn-sm btn-fantasma">Teste</button></td></tr>
+        </tbody>
+      </table>
+      <p class="t-micro mt2"><i data-ico="monitor" data-tam="12"></i> Agente <b>Deliverus Print</b> 1.0 no CAIXA-01 · conectado há 3h12 · <a>baixar para outro PC</a></p>
+    </div></div>
+
+    <div class="cartao"><div class="cartao-corpo">
+      <p class="t-sub">Documentos</p>
+      <table class="tabela matriz mt2">
+        <thead><tr><th>Documento</th><th>Quando</th><th>Onde</th><th class="num">Vias</th></tr></thead>
+        <tbody>
+          <tr><td>Pedido completo</td><td class="t-micro">ao aceitar</td><td class="ok">Caixa 1</td><td class="num">1</td></tr>
+          <tr><td>Via do entregador</td><td class="t-micro">ao despachar</td><td class="ok">Caixa 1</td><td class="num">1</td></tr>
+          <tr><td>Produção · Cozinha</td><td class="t-micro">aceitar / enviar rodada</td><td class="ok">Cozinha + TV</td><td class="num">1</td></tr>
+          <tr><td>Produção · Bar</td><td class="t-micro">aceitar / enviar rodada</td><td class="ok">Bar</td><td class="num">1</td></tr>
+          <tr><td>Cancelar / acréscimo</td><td class="t-micro">na hora</td><td class="ok">setor do item</td><td class="num">1</td></tr>
+          <tr><td>Pré-conta e recibo</td><td class="t-micro">a pedido</td><td class="ok">terminal</td><td class="num">1</td></tr>
+          <tr><td>Venda rápida (senha)</td><td class="t-micro">ao receber</td><td class="ok">terminal</td><td class="num">1</td></tr>
+          <tr><td>Caixa X, Z, sangria</td><td class="t-micro">ao registrar</td><td class="ok">terminal</td><td class="num">2</td></tr>
+        </tbody>
+      </table>
+      <p class="t-micro mt2">“Terminal” = a impressora ligada ao aparelho que fez a ação. Pelo celular do garçom, a pré-conta vai para a impressora do Caixa 1.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===================================================== DELIVERY -->
+<div class="mk-secao">
+  <h2>Pedido do cardápio e do balcão</h2>
+  <div class="mk-grade">
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Pedido completo</p><p class="t-micro">Via da loja, que vai junto na sacola. É o modelo do v1, com previsão, origem e moedas.</p></div>
+      <div class="papel">
+        <div class="c"><b>PIZZARIA DEMO</b><br />CNPJ 12.345.678/0001-90<br />R. Barão de Piumhi, 210 · Formiga/MG<br />(37) 3322-1100</div>
+        <hr />
+        <div class="c x2">PEDIDO #1058</div>
+        <div class="c">Cardápio · 26/10/26 20:31</div>
+        <div class="c">Previsão: 21:01 a 21:16</div>
+        <hr />
+        <div class="c x2 inv">ENTREGA</div>
+        <hr />
+        <div>Cliente: <span class="alto">MARIANA COUTO</span></div>
+        <div>Tel: (37) 99812-4471 · 12º pedido</div>
+        <div class="mt1"><b>R. Barão de Piumhi, 455, ap 302</b></div>
+        <div><b>CENTRO</b> · Ref: portão azul</div>
+        <hr />
+        <div class="r"><span>QTD ITEM</span><span>VALOR</span></div>
+        <hr />
+        <div class="r"><span><b>1 x Pizza Grande (8 fatias)</b></span><span>61,00</span></div>
+        <div class="i1">Sabores (2)</div>
+        <div class="i2 r"><span>1/2 Calabresa</span><span></span></div>
+        <div class="i2 r"><span>1/2 Portuguesa</span><span>52,00</span></div>
+        <div class="i1">Borda</div>
+        <div class="i2 r"><span>Catupiry</span><span>9,00</span></div>
+        <div class="i1"><b>OBS: METADE SEM CEBOLA</b></div>
+        <div class="r mt1"><span><b>1 x Pizza doce de brigadeiro</b></span><span>38,00</span></div>
+        <div class="i1">Tamanho: Broto</div>
+        <div class="r mt1"><span><b>1 x Refrigerante 2L</b></span><span>12,00</span></div>
+        <hr />
+        <div class="c"><b>TOTAIS</b></div>
+        <hr />
+        <div class="r"><span>Total de produtos</span><span>111,00</span></div>
+        <div class="r"><span>Taxa de entrega (Centro)</span><span>5,00</span></div>
+        <div class="r"><span>Pix -5%</span><span>-5,80</span></div>
+        <hr />
+        <div class="r inv"><b>VALOR COBRADO</b><span class="x2" style="font-size:1.5em">R$ 110,20</span></div>
+        <hr />
+        <div class="r"><span>Pagamento</span><span><b>PIX</b> · conferir</span></div>
+        <div class="r"><span>Moedas</span><span>+10 · saldo 44</span></div>
+        <hr />
+        <div class="r" style="align-items:flex-start">
+          <div style="font-size:.625rem;line-height:1.35">Horários<br />Ter a Qui 18:00-00:00<br />Sex e Sáb 18:00-01:00<br />Dom 18:00-23:30<br />Seg fechado<br /><br />Acompanhe e peça de<br />novo pelo QR</div>
+          <div class="qr"></div>
+        </div>
+        <hr />
+        <div class="c" style="font-size:.6875rem">Não é documento fiscal<br />Impresso pela Deliverus · 26/10/2026 20:32:05<br />Rafaela · Caixa 1</div>
+        <div class="corte"></div>
+        <!-- Cuponzinho de volta: opcional por loja, ligado a um cupom real de Cupons. Destaca no picote. -->
+        <div class="c"><b>VOLTE E GANHE 10%</b></div>
+        <div class="c x2" style="letter-spacing:.1em">VOLTA10</div>
+        <div class="c" style="font-size:.6875rem">No cardápio, em pedidos acima de R$ 50,00<br />Válido até 09/11/2026 · 1 uso por cliente</div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Via do entregador</p><p class="t-micro">Sai ao despachar. Endereço grande, quanto cobrar e quanto troco levar. Sem itens com preço.</p></div>
+      <div class="papel">
+        <div class="r"><b>PIZZARIA DEMO</b><span>20:12</span></div>
+        <hr />
+        <div class="r"><span class="x2">#1056</span><span class="x2 inv">CARLOS</span></div>
+        <hr />
+        <div class="alto">BRUNO FERREIRA</div>
+        <div>(37) 99104-2287</div>
+        <div class="alto mt1">R. Joaquim Bernardes, 88</div>
+        <div class="alto">QUINZINHO</div>
+        <div>Ref: casa amarela, depois da padaria</div>
+        <hr />
+        <div>2 itens · 1 sacola</div>
+        <hr class="duplo" />
+        <div class="r"><b>COBRAR EM DINHEIRO</b><span class="alto">112,00</span></div>
+        <div class="r"><span>Cliente paga com</span><span>150,00</span></div>
+        <div class="r inv"><b>LEVAR DE TROCO</b><span class="alto">38,00</span></div>
+        <hr />
+        <div class="r" style="align-items:center"><span style="font-size:.6875rem">Abrir no mapa →<br />Previsão até 20:45</span><div class="qr" style="width:5rem;height:5rem"></div></div>
+      </div>
+      <p class="mk-legenda">Pago no Pix ou cartão do cardápio: a faixa vira “<b>JÁ PAGO · NÃO COBRAR</b>”, o erro mais caro de entregador.</p>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Venda rápida · senha</p><p class="t-micro">Balcão “paga e leva”. A senha grande é para chamar o cliente, e o bar recebe a mesma senha.</p></div>
+      <div class="papel">
+        <div class="c"><b>PIZZARIA DEMO</b><br />CNPJ 12.345.678/0001-90</div>
+        <hr />
+        <div class="c">SUA SENHA</div>
+        <div class="c" style="font-size:3.5em;font-weight:800;line-height:1">47</div>
+        <div class="c">Chamaremos no balcão</div>
+        <hr />
+        <div class="r"><span>2 x Chopp 300ml</span><span>19,80</span></div>
+        <div class="r"><span>1 x Água sem gás 500ml</span><span>4,00</span></div>
+        <hr />
+        <div class="r"><b>TOTAL</b><b>23,80</b></div>
+        <div class="r"><span>Débito</span><span>23,80</span></div>
+        <hr />
+        <div class="c" style="font-size:.6875rem">Pedido #1064 · 26/10/26 20:49<br />Não é documento fiscal · Deliverus</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== PRODUÇÃO -->
+<div class="mk-secao">
+  <h2>Produção por setor</h2>
+  <p class="t-micro" style="max-width:56rem">Uma comanda por setor, com só os itens daquele setor. Item em altura dupla para ler de longe, sem preço, e observação em faixa preta. O cabeçalho diz de onde veio (mesa, comanda, entrega, retirada) e quem pediu.</p>
+  <div class="mk-grade mt3">
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Cozinha · mesa</p><p class="t-micro">Rodada 2 da mesa 7. Vai para a impressora Cozinha e para a TV.</p></div>
+      <div class="papel">
+        <div class="c inv"><b>COZINHA</b></div>
+        <div class="r mt1"><span class="x2">MESA 7</span><span style="text-align:right">Rodada 2<br />20:21</span></div>
+        <div>Diego · 4 pessoas</div>
+        <hr class="duplo" />
+        <div class="alto">1 PIZZA GRANDE</div>
+        <div class="i1">1/2 CALABRESA</div>
+        <div class="i1">1/2 PORTUGUESA</div>
+        <div class="i1">BORDA CATUPIRY</div>
+        <div class="i1"><span class="inv">METADE SEM CEBOLA</span> · P2</div>
+        <hr />
+        <div class="alto">1 PIZZA BROTO</div>
+        <div class="i1">MUSSARELA</div>
+        <hr class="duplo" />
+        <div class="r" style="font-size:.6875rem"><span>2 itens · 2 de 4 da rodada</span><span>20:21:04</span></div>
+      </div>
+      <p class="mk-legenda">“2 de 4 da rodada”: os outros 2 foram para o Bar. A cozinha sabe que a mesa pediu bebida junto.</p>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Cozinha · entrega</p><p class="t-micro">Mesmo formato. Mostra a hora de saída, que é o prazo da cozinha.</p></div>
+      <div class="papel">
+        <div class="c inv"><b>COZINHA</b></div>
+        <div class="r mt1"><span class="x2">#1058</span><span class="x2">ENTREGA</span></div>
+        <div class="r"><span>Mariana C. · Centro</span><span><b>SAIR 21:01</b></span></div>
+        <hr class="duplo" />
+        <div class="alto">1 PIZZA GRANDE</div>
+        <div class="i1">1/2 CALABRESA</div>
+        <div class="i1">1/2 PORTUGUESA</div>
+        <div class="i1">BORDA CATUPIRY</div>
+        <div class="i1"><span class="inv">METADE SEM CEBOLA</span></div>
+        <hr />
+        <div class="alto">1 PIZZA DOCE BRIGADEIRO</div>
+        <div class="i1">BROTO</div>
+        <hr class="duplo" />
+        <div class="r" style="font-size:.6875rem"><span>2 itens · +1 sem preparo</span><span>20:32:06</span></div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Bar</p><p class="t-micro">Bebida com lugar: o garçom sabe para quem é sem perguntar.</p></div>
+      <div class="papel">
+        <div class="c inv"><b>BAR</b></div>
+        <div class="r mt1"><span class="x2">MESA 7</span><span style="text-align:right">Rodada 1<br />20:02</span></div>
+        <div>Diego</div>
+        <hr class="duplo" />
+        <div class="alto">2 CHOPP 300ML</div>
+        <hr />
+        <div class="alto">1 SUCO NATURAL 500ML</div>
+        <div class="i1">LARANJA · SEM AÇÚCAR · P4</div>
+        <hr class="duplo" />
+        <div class="r" style="font-size:.6875rem"><span>2 itens</span><span>20:02:11</span></div>
+      </div>
+      <p class="mk-legenda mt3"><b>58mm</b> (32 colunas): mesmo conteúdo, com nomes longos quebrando em duas linhas.</p>
+      <div class="papel p58">
+        <div class="c inv"><b>BAR</b></div>
+        <div class="r mt1"><span class="x2">SENHA 47</span></div>
+        <div>Balcão · Rafaela</div>
+        <hr class="duplo" />
+        <div class="alto">2 CHOPP 300ML</div>
+        <hr class="duplo" />
+        <div class="r" style="font-size:.6875rem"><span>1 item</span><span>20:49:02</span></div>
+      </div>
+    </div>
+
+    <div class="coluna g6">
+      <div class="doc">
+        <div class="doc-cab"><p class="t-sub">Cancelamento</p><p class="t-micro">Para a pizza não ir ao forno. Mesmo setor do item, na hora.</p></div>
+        <div class="papel">
+          <div class="c x2 inv">CANCELAR</div>
+          <div class="r mt1"><span class="x2">MESA 7</span><span style="text-align:right">COZINHA<br />20:24</span></div>
+          <hr class="duplo" />
+          <div class="alto" style="text-decoration:line-through">1 CALZONE CALABRESA</div>
+          <div class="i1">da rodada 2 (20:21)</div>
+          <hr />
+          <div>Motivo: pediu errado</div>
+          <div>Autorizado: João Vitor</div>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="doc-cab"><p class="t-sub">Acréscimo</p><p class="t-micro">Pedido de entrega editado depois de aceito. Só o que mudou.</p></div>
+        <div class="papel">
+          <div class="c inv"><b>BAR · ACRÉSCIMO</b></div>
+          <div class="r mt1"><span class="x2">#1044</span><span class="x2">ENTREGA</span></div>
+          <div>Mariana C. · junto com o pedido</div>
+          <hr class="duplo" />
+          <div class="alto">+ 1 SUCO NATURAL 500ML</div>
+          <div class="i1">MARACUJÁ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== SALÃO -->
+<div class="mk-secao">
+  <h2>Mesa e comanda</h2>
+  <div class="mk-grade">
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Pré-conta</p><p class="t-micro">Para o cliente conferir. Põe a mesa em “pediu conta” no mapa.</p></div>
+      <div class="papel">
+        <div class="c"><b>PIZZARIA DEMO</b><br />R. Barão de Piumhi, 210 · Formiga/MG</div>
+        <hr />
+        <div class="c x2">MESA 7</div>
+        <div class="c">PRÉ-CONTA · 26/10/26 20:41</div>
+        <div class="c">Garçom Diego · 4 pessoas · desde 19:58</div>
+        <hr />
+        <div class="r"><span>QTD ITEM</span><span>VALOR</span></div>
+        <hr />
+        <div class="r"><span>2 x Chopp 300ml</span><span>19,80</span></div>
+        <div class="r"><span>1 x Suco natural 500ml</span><span>9,00</span></div>
+        <div class="r"><span>1 x Batata frita cheddar e bacon</span><span>32,00</span></div>
+        <div class="r"><span>1 x Pizza Grande</span><span>61,00</span></div>
+        <div class="i1">Calabresa / Portuguesa · Borda Catupiry</div>
+        <div class="r"><span>1 x Pizza Broto</span><span>29,00</span></div>
+        <div class="i1">Mussarela</div>
+        <div class="r"><span>2 x Chopp 300ml</span><span>19,80</span></div>
+        <hr />
+        <div class="r"><span>Consumo</span><span>170,60</span></div>
+        <div class="r"><span>Serviço 10% (opcional)</span><span>17,06</span></div>
+        <div class="r"><span>Já pago (Pix)</span><span>-40,00</span></div>
+        <div class="r inv"><b>FALTA PAGAR</b><span class="alto">147,66</span></div>
+        <hr />
+        <div class="r"><span>Por pessoa (÷4)</span><span>36,92</span></div>
+        <div class="r"><span>Sem serviço, por pessoa</span><span>32,65</span></div>
+        <hr />
+        <div class="r" style="align-items:center"><span style="font-size:.6875rem">Pague com Pix pelo QR<br />e mostre ao garçom</span><div class="qr" style="width:5rem;height:5rem"></div></div>
+        <hr />
+        <div class="c" style="font-size:.6875rem">Não é documento fiscal · Deliverus</div>
+      </div>
+    </div>
+
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Recibo da conta</p><p class="t-micro">Depois de fechar. Cada pagamento com forma, ajuste e troco.</p></div>
+      <div class="papel">
+        <div class="c"><b>PIZZARIA DEMO</b><br />CNPJ 12.345.678/0001-90</div>
+        <hr />
+        <div class="c x2">MESA 7</div>
+        <div class="c">RECIBO · 19:58 a 21:00</div>
+        <div class="c">Garçom Diego · 4 pessoas</div>
+        <hr />
+        <div class="r"><span>Consumo · 10 itens</span><span>214,40</span></div>
+        <div class="r"><span>Serviço 10%</span><span>21,44</span></div>
+        <div class="r"><b>TOTAL DA CONTA</b><b>235,84</b></div>
+        <hr />
+        <div class="c"><b>PAGAMENTOS</b></div>
+        <hr />
+        <div class="r"><span>Pix · P4 · 20:30</span><span>40,00</span></div>
+        <div class="i1 r"><span>-5% · cobrado</span><span>38,00</span></div>
+        <div class="r"><span>Dinheiro · P2 · 20:58</span><span>66,33</span></div>
+        <div class="i1 r"><span>recebido 100,00 · troco</span><span>33,67</span></div>
+        <div class="r"><span>Pix · P1 · 20:59</span><span>48,84</span></div>
+        <div class="i1 r"><span>-5% · cobrado</span><span>46,40</span></div>
+        <div class="r"><span>Débito · P3 · 21:00</span><span>66,33</span></div>
+        <hr />
+        <div class="r inv"><b>TOTAL COBRADO</b><span class="alto">217,06</span></div>
+        <hr />
+        <div class="c" style="font-size:.6875rem">Obrigado! Volte sempre.<br />Não é documento fiscal · Deliverus · Rafaela</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================== CAIXA -->
+<div class="mk-secao">
+  <h2>Caixa</h2>
+  <div class="mk-grade">
+    <div class="doc">
+      <div class="doc-cab"><p class="t-sub">Fechamento (Z)</p><p class="t-micro">Sai em 2 vias: uma fica com o caixa e a outra vai no envelope.</p></div>
+      <div class="papel">
+        <div class="c"><b>PIZZARIA DEMO</b></div>
+        <div class="c x2">FECHAMENTO</div>
+        <div class="c">CAIXA 1 · Z nº 0214</div>
+        <hr />
+        <div class="r"><span>Aberto</span><span>26/10 17:52 Rafaela</span></div>
+        <div class="r"><span>Fechado</span><span>26/10 23:12 Rafaela</span></div>
+        <hr />
+        <div class="r"><span>FORMA        QTD  ABATIDO</span><span>COBRADO</span></div>
+        <hr />
+        <div class="r"><span>Dinheiro      14   842,50</span><span>842,50</span></div>
+        <div class="r"><span>Pix -5%       21 1.301,47</span><span>1.236,40</span></div>
+        <div class="r"><span>Débito         9   688,90</span><span>688,90</span></div>
+        <div class="r"><span>Crédito +3%   11 1.072,14</span><span>1.104,30</span></div>
+        <div class="r"><span>Vale-refeição  3   214,00</span><span>214,00</span></div>
+        <div class="r"><b>TOTAL         58 4.119,01</b><b>4.086,10</b></div>
+        <hr />
+        <div class="c"><b>GAVETA</b></div>
+        <div class="r"><span>Fundo de troco</span><span>200,00</span></div>
+        <div class="r"><span>Vendas em dinheiro</span><span>+842,50</span></div>
+        <div class="r"><span>Suprimentos (2)</span><span>+136,00</span></div>
+        <div class="r"><span>Sangrias (1)</span><span>-500,00</span></div>
+        <div class="r"><b>Esperado</b><b>678,50</b></div>
+        <div class="r"><b>Contado</b><b>676,00</b></div>
+        <div class="r inv"><b>DIFERENÇA</b><b>-2,50</b></div>
+        <div style="font-size:.6875rem">“Troco dado a mais na mesa 4, provavelmente”</div>
+        <hr />
+        <div class="r"><span>Deixado para o próximo</span><span>200,00</span></div>
+        <div class="r"><span>Sangria final (envelope)</span><span>476,00</span></div>
+        <hr />
+        <div class="c"><b>SERVIÇO</b></div>
+        <div class="r"><span>Diego</span><span>118,20</span></div>
+        <div class="r"><span>Bianca</span><span>92,60</span></div>
+        <div class="r"><span>Tiago</span><span>75,60</span></div>
+        <hr />
+        <div class="r"><span>Origem: Salão</span><span>2.512,30</span></div>
+        <div class="r"><span>        Balcão</span><span>618,40</span></div>
+        <div class="r"><span>        Delivery na loja</span><span>955,40</span></div>
+        <div class="r"><span>Descontos (4)</span><span>-61,20</span></div>
+        <div class="r"><span>Cancelados (2)</span><span>116,90</span></div>
+        <div class="r"><span>Contas que seguem abertas</span><span>0</span></div>
+        <div class="ass">Rafaela · operadora</div>
+        <div class="ass">Conferido por</div>
+      </div>
+    </div>
+
+    <div class="coluna g6">
+      <div class="doc">
+        <div class="doc-cab"><p class="t-sub">Sangria</p><p class="t-micro">Comprovante com 2 assinaturas. A 2ª via vai com o dinheiro.</p></div>
+        <div class="papel">
+          <div class="c"><b>PIZZARIA DEMO</b> · CAIXA 1</div>
+          <div class="c x2">SANGRIA</div>
+          <hr />
+          <div class="r"><span>26/10/26</span><span>20:15</span></div>
+          <div class="r inv"><b>VALOR</b><span class="alto">500,00</span></div>
+          <div>Motivo: excesso na gaveta</div>
+          <div class="r"><span>Gaveta antes</span><span>1.092,50</span></div>
+          <div class="r"><span>Gaveta depois</span><span>592,50</span></div>
+          <div class="ass">Rafaela · retirou</div>
+          <div class="ass">João Vitor · autorizou (PIN)</div>
+        </div>
+      </div>
+      <div class="doc">
+        <div class="doc-cab"><p class="t-sub">Acerto do entregador</p></div>
+        <div class="papel">
+          <div class="c"><b>ACERTO · CARLOS</b></div>
+          <div class="c">26/10/26 19:48 · Caixa 1</div>
+          <hr />
+          <div class="r"><span>#1043  18:22</span><span>23,50</span></div>
+          <div class="r"><span>#1047  18:51</span><span>18,90</span></div>
+          <div class="r"><span>#1052  19:14</span><span>31,60</span></div>
+          <div class="r"><span>#1055  19:30</span><span>12,00</span></div>
+          <hr />
+          <div class="r inv"><b>ENTREGOU NO CAIXA</b><span class="alto">86,00</span></div>
+          <div class="ass">Carlos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados da impressão</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="erro"><i data-ico="printer" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Bar sem papel · 2 comandas na fila</span><span class="aviso-texto">Faixa no topo do PDV e da TV da cozinha. As comandas saem na ordem quando trocar o papel. “Mandar para Caixa 1” desvia a fila.</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Agente desconectado</span><span class="aviso-texto">Os trabalhos ficam guardados no servidor e saem quando o agente voltar. Os que tiverem mais de 15 min pedem confirmação, para não sair pizza de um pedido já entregue.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="refresh-cw" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Reimpressão</span><span class="aviso-texto">Sai com a faixa “2ª VIA · 20:40” no topo, para a cozinha não fazer de novo.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Impressão silenciosa e por setor exige um <b>agente local</b>: o navegador sozinho abre o diálogo e só imprime na impressora padrão. O <b>Deliverus Print</b> é um app pequeno para Windows que fica no PC da loja, escuta a tabela <span class="mono">print_jobs</span> por Realtime e manda ESC/POS por USB ou rede. Assim o celular do garçom imprime na cozinha sem estar ligado nela.<br />
+      <strong>2.</strong> Tabelas novas: <span class="mono">printers</span> (nome, ligação, largura 80/58, agente), <span class="mono">print_routes</span> (documento → impressora, vias, por setor) e <span class="mono">print_jobs</span> (documento, payload, impressora, status queued/printing/done/failed, tentativas, erro). O payload é uma foto dos <b>dados</b> do papel no momento da impressão (<span class="mono">print_payload</span>); o layout deste arquivo mora no pacote <span class="mono">@bandeja/print</span>, usado pelo agente (ESC/POS) e pelo PDV (HTML). Reimprimir usa a mesma foto.<br />
+      <strong>3.</strong> Sem agente, o PDV imprime pelo navegador (<span class="mono">window.print</span> numa folha de 80mm), uma via só, como o v1 fazia.<br />
+      <strong>4.</strong> O cuponzinho de volta é opcional (Cupons → “imprimir no pedido”) e usa um cupom real, com as regras dele. Sem cupom marcado, não sai o picote.<br />
+      <strong>5.</strong> Nada aqui é documento fiscal. NFC-e e SAT estão fora da v1 (<span class="mono">regras §8.11</span>), e todo papel diz isso.<br />
+      <strong>6.</strong> Logo da loja em bitmap no topo: fora da v1. Lento em várias térmicas e sai borrado. O nome em negrito resolve.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

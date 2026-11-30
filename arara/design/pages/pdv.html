@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Venda" data-estado="revisao" data-rota="/pdv" data-app="painel" data-indice="../index.html" />
+<title>Arara · PDV · Venda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .leitor { display: flex; align-items: center; gap: .75rem; height: 3.5rem; padding: 0 1rem; border: 2px solid var(--primary); border-radius: .875rem; background: var(--card); box-shadow: 0 0 0 4px color-mix(in oklch, var(--primary) 14%, transparent); }
+  .leitor input { border: 0; outline: 0; flex: 1; font: inherit; font-size: 1rem; background: transparent; color: inherit; }
+  .toque.prod { padding: .5rem; gap: .375rem; min-height: 0; }
+  .toque.prod .foto { width: 100%; }
+  .toque.prod[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+  /* Escolha de variante abre embaixo do produto tocado, não num modal: a vendedora continua vendo a grade e o carrinho. */
+  .escolha { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); padding: 1rem; display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: 1rem; align-items: start; }
+  .tam small { display: block; font-size: .625rem; font-weight: 600; color: var(--muted-foreground); line-height: 1; margin-top: .125rem; }
+  .tam { flex-direction: column; height: 3.25rem; display: inline-flex; justify-content: center; }
+  .tam[aria-pressed="true"] small { color: inherit; opacity: .7; }
+  .lc { grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; }
+  .lc + .lc { border-top: 1px solid var(--border); }
+  .cli { display: flex; gap: .625rem; align-items: center; }
+  kbd { font-family: var(--fonte-mono); font-size: .625rem; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: .25rem; padding: 0 .25rem; color: var(--muted-foreground); background: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">PDV · apps/painel · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Venda no balcão</h1>
+  <p class="t-apoio mt2">
+    O PDV do Deliverus sem salão e sem cozinha. A venda de loja de roupa tem três jeitos de achar a peça, e os três estão na mesma tela:
+    <strong>bipar a etiqueta</strong> (vai direto pro carrinho, porque cada etiqueta é de um tamanho e uma cor), <strong>buscar pelo nome ou referência</strong>, ou
+    <strong>tocar na grade</strong> das mais vendidas. Ao buscar ou tocar, a escolha de cor e tamanho abre logo abaixo, mostrando quantas peças tem de cada uma.
+    O total é sempre calculado no servidor (<span class="mono">quote_sale</span>), como no Deliverus.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="venda" data-operador="BI"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 26rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem;display:flex;flex-direction:column;gap:1rem">
+      <!-- Foco sempre aqui: o leitor de código de barras é um teclado. Depois de qualquer clique, o foco volta. -->
+      <label class="leitor">
+        <i data-ico="scan-barcode" data-tam="22"></i>
+        <input value="vestido linho" aria-label="Bipe a etiqueta ou busque pelo nome ou referência" />
+        <span class="t-micro">Bipe a etiqueta ou busque · <kbd>F2</kbd></span>
+      </label>
+
+      <div class="cat-abas">
+        <button aria-pressed="true">Resultado da busca · 3</button><button>Mais vendidas</button><button>Vestidos</button><button>Calças</button><button>Blusas</button><button>Calçados</button><button>Acessórios</button>
+      </div>
+
+      <div class="grade-toque">
+        <button class="toque prod" aria-pressed="true">
+          <span class="foto" style="--amostra:#D9C7A7"></span>
+          <span class="n duas-linhas">Vestido Midi Linho Alça Fina</span>
+          <span class="linha entre"><span class="p">289,90</span><span class="linha g1"><span class="amostra" style="--amostra:#D9C7A7;width:.625rem;height:.625rem"></span><span class="amostra" style="--amostra:#1F1D1C;width:.625rem;height:.625rem"></span><span class="amostra" style="--amostra:#B5573A;width:.625rem;height:.625rem"></span></span></span>
+        </button>
+        <button class="toque prod">
+          <span class="foto" style="--amostra:#6B6B3A"></span>
+          <span class="n duas-linhas">Vestido Curto Linho Botões</span>
+          <span class="linha entre"><span class="p">249,90</span><span class="linha g1"><span class="amostra" style="--amostra:#6B6B3A;width:.625rem;height:.625rem"></span><span class="amostra" style="--amostra:#F2EDE3;width:.625rem;height:.625rem"></span></span></span>
+        </button>
+        <!-- Esgotado em tudo: esmaece e diz o porquê, não some da busca (a vendedora pode oferecer encomenda). -->
+        <button class="toque prod off" title="Sem peça em nenhuma cor ou tamanho">
+          <span class="foto" style="--amostra:#1F2A44"><span class="selo" data-tom="erro">Esgotado</span></span>
+          <span class="n duas-linhas">Vestido Longo Linho Fenda Lateral</span>
+          <span class="linha entre"><span class="p">329,90</span><span class="amostra" style="--amostra:#1F2A44;width:.625rem;height:.625rem"></span></span>
+        </button>
+      </div>
+
+      <section class="escolha">
+        <span class="foto" style="--amostra:#D9C7A7"></span>
+        <div class="coluna g3">
+          <div>
+            <p class="t-sub">Vestido Midi Linho Alça Fina</p>
+            <p class="sku">Ref. LUM-VE-0142 · 289,90</p>
+          </div>
+          <div class="coluna g2">
+            <span class="campo-rotulo">Cor · <span class="sutil">Areia</span></span>
+            <div class="cores">
+              <button class="cor-bt" aria-pressed="true" title="Areia"><span style="--amostra:#D9C7A7"></span></button>
+              <button class="cor-bt" title="Preto"><span style="--amostra:#1F1D1C"></span></button>
+              <button class="cor-bt" title="Terracota"><span style="--amostra:#B5573A"></span></button>
+            </div>
+          </div>
+          <div class="coluna g2">
+            <span class="campo-rotulo">Tamanho · peças nesta loja</span>
+            <!-- O número embaixo do tamanho é o estoque DESTA loja. Outra loja da rede vai no title (consulta, não venda). -->
+            <div class="tams">
+              <button class="tam esgotado" title="Zerado aqui · 2 no Ateliê Lume Lourdes">PP<small>0</small></button>
+              <button class="tam">P<small>3</small></button>
+              <button class="tam" aria-pressed="true">M<small>1</small></button>
+              <button class="tam">G<small>4</small></button>
+              <button class="tam">GG<small>2</small></button>
+            </div>
+          </div>
+        </div>
+        <div class="coluna g2" style="align-items:flex-end">
+          <button class="btn btn-lg btn-primario"><i data-ico="plus" data-tam="16"></i> Adicionar M</button>
+          <span class="t-micro">ou <kbd>Enter</kbd></span>
+          <button class="btn btn-sm btn-fantasma"><i data-ico="store" data-tam="14"></i> Ver nas outras lojas</button>
+        </div>
+      </section>
+
+      <p class="t-micro">Atalhos: <kbd>F2</kbd> buscar · <kbd>F4</kbd> cliente · <kbd>F6</kbd> desconto · <kbd>F8</kbd> vale-troca · <kbd>F10</kbd> receber</p>
+    </main>
+
+    <aside class="pdv-painel">
+      <div class="pdv-rola" style="flex:1">
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Vendedora · recebe a comissão</p>
+          <div class="segmentado" style="width:100%"><button aria-pressed="true" style="flex:1">Bianca</button><button style="flex:1">Letícia</button><button style="flex:1">Camila</button></div>
+        </div>
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Cliente</p>
+          <div class="cli">
+            <span class="avatar">AL</span>
+            <div class="cresce">
+              <p class="forte">Ana Luiza Prado</p>
+              <p class="t-micro">(31) 98812-4471 · veste M, calça 38</p>
+            </div>
+            <button class="btn btn-sm btn-fantasma btn-icone" title="Trocar cliente"><i data-ico="x" data-tam="14"></i></button>
+          </div>
+          <div class="linha g2 mt2 quebra">
+            <span class="selo" data-tom="moeda"><i data-ico="coins" data-tam="12"></i> Cashback 18,40</span>
+            <span class="selo" data-tom="ok"><i data-ico="book-open" data-tam="12"></i> Crediário · livre 940,00</span>
+            <span class="selo" data-tom="info"><i data-ico="ticket" data-tam="12"></i> Vale-troca 79,90</span>
+          </div>
+        </div>
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Peças · 3</p>
+          <div class="lc">
+            <span class="foto mini" style="--amostra:#1F1D1C"></span>
+            <div class="cresce">
+              <p class="n forte truncar">Calça Wide Leg Alfaiataria</p>
+              <span class="variante"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto · 38</span>
+            </div>
+            <span class="v">239,90</span>
+          </div>
+          <div class="lc">
+            <span class="foto mini" style="--amostra:#F2EDE3"></span>
+            <div class="cresce">
+              <p class="n forte truncar">Blusa Tricô Canelado Gola Alta</p>
+              <span class="variante"><span class="amostra" style="--amostra:#F2EDE3"></span> Off-white · M</span>
+              <!-- Desconto de linha mostra quem deu: passou de 10% exige PIN da gerente. -->
+              <p class="t-micro" style="color:var(--ok)">−10% · Bianca</p>
+            </div>
+            <span class="v"><span class="riscado t-micro">159,90</span><br />143,91</span>
+          </div>
+          <div class="lc">
+            <span class="foto mini" style="--amostra:#A8672F"></span>
+            <div class="cresce">
+              <p class="n forte truncar">Sandália Rasteira Tiras Trançadas</p>
+              <span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 37</span>
+              <!-- Bipou peça que o sistema diz não ter: vende (a peça está na mão) e registra divergência para o inventário. -->
+              <p class="t-micro" style="color:var(--alerta)"><i data-ico="triangle-alert" data-tam="11"></i> Sistema dizia 0 nesta loja · vai para divergências</p>
+            </div>
+            <span class="v">129,90</span>
+          </div>
+        </div>
+      </div>
+      <div class="totais">
+        <div class="tl"><span class="n">Subtotal · 3 peças</span><span class="v">529,70</span></div>
+        <div class="tl" style="color:var(--ok)"><span class="n">Descontos</span><span class="v">−15,99</span></div>
+        <div class="tl grande"><span class="n">Total</span><span class="v">513,71</span></div>
+      </div>
+      <div class="acoes">
+        <button class="acao"><i data-ico="percent" data-tam="16"></i> Desconto</button>
+        <button class="acao"><i data-ico="ticket" data-tam="16"></i> Vale-troca</button>
+        <button class="acao" title="Levar as peças para provar em casa"><i data-ico="briefcase" data-tam="16"></i> Condicional</button>
+        <button class="acao"><i data-ico="pause" data-tam="16"></i> Segurar</button>
+      </div>
+      <div style="padding:0 1rem 1rem">
+        <a class="btn btn-xl btn-primario" style="width:100%" href="../modals/pagamento.html">Receber 513,71 <kbd style="background:transparent;color:inherit;border-color:currentColor;opacity:.7">F10</kbd></a>
+      </div>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca">
+  <h2>Decisões</h2>
+  <div class="coluna g2 t-corpo" style="max-width:60rem">
+    <p><strong>Etiqueta = uma variante.</strong> O código de barras é do SKU (cor + tamanho), nunca do produto. Por isso bipar não abre escolha: o item já entra certo.</p>
+    <p><strong>Vendedora antes do cliente.</strong> Em loja de roupa a comissão é por venda, e quem atende escolhe o próprio nome. Fica no topo do painel e vale para a venda inteira.</p>
+    <p><strong>Peça sem saldo vende.</strong> Se bipou, a peça existe. Bloquear a venda por causa de um erro de estoque faz a cliente ir embora. O PDV vende e manda a linha para a lista de divergências do inventário.</p>
+    <p><strong>Condicional sai daqui.</strong> O mesmo carrinho vira uma mala condicional, sem precisar passar as peças de novo (ver <a href="condicional.html">Condicional</a>).</p>
+  </div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Toda peça tem um EAN próprio. Peça sem EAN da confecção recebe um código interno gerado na etiqueta (<a href="etiquetas.html">Etiquetas</a>).</li>
+      <li>Desconto de linha até 10% a vendedora dá sozinha. Acima disso, pede o PIN da gerente (mesmo fluxo de PIN do Deliverus).</li>
+      <li>O estoque das outras lojas da rede aparece só para consulta. Transferir peça entre lojas fica fora da v1.</li>
+      <li>Vendedora padrão: quem fez login no terminal. Trocar é um toque.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

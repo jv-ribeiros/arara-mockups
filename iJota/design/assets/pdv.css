@@ -1,0 +1,145 @@
+/* PDV · terminal de salão, balcão e caixa (apps/manager, rotas /pdv/*).
+   Tela cheia, sem a lateral do painel: é usado em pé, no toque, com o salão cheio.
+   Regras: alvo de toque >= 44px, número sempre .num, estado da mesa só por tom (data-tom). */
+
+.pdv { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 52rem; background: var(--background); overflow: hidden; }
+
+/* barra superior: modos à esquerda, caixa e operador à direita */
+.pdv-barra { display: flex; align-items: center; gap: .75rem; padding: 0 .75rem; height: 3.5rem; background: oklch(22% 0.02 270); color: oklch(96% 0 0); }
+.pdv-barra .marca-bandeja { padding: 0; color: inherit; font-size: 1rem; }
+.pdv-modos { display: flex; gap: .25rem; height: 100%; align-items: center; }
+.pdv-modos a { display: inline-flex; align-items: center; gap: .5rem; height: 2.5rem; padding: 0 .875rem; border-radius: .625rem; font-size: .875rem; font-weight: 600; color: oklch(80% 0.01 270); text-decoration: none; }
+.pdv-modos a:hover { background: oklch(30% 0.02 270); color: white; }
+.pdv-modos a[aria-current="page"] { background: white; color: oklch(22% 0.02 270); }
+.pdv-modos .cont { min-width: 1.25rem; height: 1.25rem; padding: 0 .3rem; border-radius: 99px; background: var(--alerta); color: white; font-size: .6875rem; display: grid; place-items: center; font-variant-numeric: tabular-nums; }
+.pdv-chip { display: inline-flex; align-items: center; gap: .5rem; height: 2.25rem; padding: 0 .75rem; border-radius: 99px; background: oklch(30% 0.02 270); font-size: .8125rem; color: inherit; text-decoration: none; white-space: nowrap; }
+.pdv-chip .ponto { background: var(--tom, var(--ok)); }
+/* Barra escura: o avatar não usa o --muted do tema claro (as iniciais brancas sumiam no círculo claro). */
+.pdv-chip .avatar { width: 1.625rem; height: 1.625rem; font-size: .625rem; background: oklch(100% 0 0 / .16); color: inherit; }
+.pdv-relogio { font-family: var(--fonte-mono); font-size: .9375rem; font-weight: 600; }
+
+/* corpo em colunas */
+.pdv-corpo { display: grid; min-height: 0; }
+.pdv-painel { background: var(--card); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+/* Painel rola quando não cabe: nada encolhe (o botão "Lançar" achatava em tela baixa). */
+.pdv-painel > * { flex-shrink: 0; }
+.pdv-rola { overflow: auto; min-height: 0; }
+.pdv-sec { padding: .875rem 1rem; border-bottom: 1px solid var(--border); }
+.pdv-sec-titulo { font-size: .6875rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 .5rem; }
+
+/* MAPA DE MESAS ----------------------------------------------------------- */
+.area-titulo { display: flex; align-items: center; gap: .5rem; margin: 0 0 .625rem; font-weight: 700; }
+/* Sem posição: a grade preenche a largura (cartões de ~10rem). Com posição (coluna/linha da gestão): --cols fixas. */
+.mapa { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: .625rem; }
+.mapa.posicionado { grid-template-columns: repeat(var(--cols, 6), minmax(9rem, 1fr)); }
+.mesa { position: relative; display: flex; flex-direction: column; gap: .3125rem; min-height: 7.5rem; padding: .75rem .875rem .625rem; border-radius: .875rem; background: var(--card); border: 1.5px solid var(--border); text-decoration: none; color: inherit; cursor: pointer; text-align: left; font: inherit; transition: box-shadow .12s, opacity .12s; }
+.mesa:hover { box-shadow: var(--sombra-lg); }
+/* Estado = tom: faixa de 4px no topo (acompanha o arredondado) + fundo tingido + palavra do estado. */
+.mesa[data-tom] { border-color: var(--tom-border); background: color-mix(in oklch, var(--tom-muted) 55%, var(--card)); box-shadow: inset 0 4px 0 var(--tom); }
+.mesa[data-tom]:hover { box-shadow: inset 0 4px 0 var(--tom), var(--sombra-lg); }
+.mesa.livre { border-style: dashed; background: transparent; color: var(--muted-foreground); }
+.mesa-num { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--foreground); }
+.mesa.livre .mesa-num { color: var(--muted-foreground); }
+.mesa-topo { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.mesa-estado { font-size: .6875rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--tom); white-space: nowrap; }
+.mesa-meta { font-size: .75rem; color: var(--muted-foreground); display: flex; gap: .375rem; align-items: center; min-width: 0; }
+.mesa-pe { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: .375rem; }
+.mesa-total { font-family: var(--fonte-mono); font-weight: 700; font-size: 1rem; color: var(--foreground); }
+.mesa > .mesa-total { margin-top: auto; }
+.mesa-total.vazio { font-family: inherit; font-weight: 500; font-size: .75rem; color: var(--muted-foreground); }
+.mesa-chips { display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; }
+.mesa-chip { display: inline-flex; align-items: center; gap: .25rem; height: 1.375rem; padding: 0 .4375rem; border-radius: 99px; font-size: .6875rem; font-weight: 700; white-space: nowrap; background: var(--tom-muted); color: var(--tom); border: 1px solid var(--tom-border); }
+.mesa-abrir { margin-top: auto; display: inline-flex; align-items: center; gap: .25rem; font-size: .75rem; font-weight: 650; }
+.mesa.livre:hover { border-color: var(--primary); color: var(--primary); }
+.mesa.livre:hover .mesa-num { color: var(--primary); }
+.mesa-flag { position: absolute; top: -.5rem; right: -.375rem; }
+.mesa[aria-selected="true"] { outline: 3px solid var(--primary); outline-offset: 2px; }
+.mesa.apagada { opacity: .3; }
+
+/* filtro por estado com contagem (substitui a legenda: mostra as cores e já filtra) */
+.filtro-mesas { display: flex; gap: .375rem; flex-wrap: wrap; }
+.filtro-mesas button { display: inline-flex; align-items: center; gap: .4375rem; height: 2.5rem; padding: 0 .8125rem; border-radius: 99px; border: 1px solid var(--border); background: var(--card); font: inherit; font-size: .8125rem; font-weight: 600; color: inherit; cursor: pointer; }
+.filtro-mesas button b { font-family: var(--fonte-mono); font-size: .75rem; color: var(--muted-foreground); }
+.filtro-mesas button[aria-pressed="true"] { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.filtro-mesas button[aria-pressed="true"] b { color: inherit; opacity: .75; }
+.filtro-mesas i.q { width: .75rem; height: .75rem; border-radius: .25rem; background: var(--tom-muted); border: 1.5px solid var(--tom); display: inline-block; }
+.filtro-mesas i.q.livre { border-style: dashed; background: transparent; border-color: var(--muted-foreground); }
+
+/* lista de comandas (cartões) */
+.comandas { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .5rem; }
+.comanda { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; height: 4.5rem; border-radius: .75rem; border: 1.5px solid var(--border); background: var(--card); font-size: .6875rem; color: var(--muted-foreground); }
+.comanda b { font-size: 1.125rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+.comanda[data-tom] { border-color: var(--tom-border); background: var(--tom-muted); }
+
+/* legenda de estados */
+.legenda-mesas { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .75rem; color: var(--muted-foreground); }
+.legenda-mesas span { display: inline-flex; align-items: center; gap: .375rem; }
+.legenda-mesas i.q { width: .75rem; height: .75rem; border-radius: .25rem; background: var(--tom-muted); border: 1.5px solid var(--tom); display: inline-block; }
+
+/* CATÁLOGO DE TOQUE -------------------------------------------------------- */
+.cat-abas { display: flex; gap: .375rem; overflow-x: auto; padding-bottom: .25rem; }
+.cat-abas button { flex: none; height: 2.75rem; padding: 0 1rem; border-radius: .75rem; border: 1px solid var(--border); background: var(--card); font-weight: 600; font-size: .875rem; cursor: pointer; }
+.cat-abas button[aria-pressed="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.grade-toque { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.toque { position: relative; display: flex; flex-direction: column; gap: .25rem; min-height: 5.25rem; padding: .625rem .75rem; text-align: left; border-radius: .875rem; border: 1px solid var(--border); background: var(--card); cursor: pointer; }
+.toque:hover { border-color: var(--primary); }
+.toque:active { transform: scale(.98); }
+.toque .n { font-weight: 650; font-size: .875rem; line-height: 1.25; }
+.toque .p { margin-top: auto; font-family: var(--fonte-mono); font-size: .8125rem; color: var(--muted-foreground); }
+.toque .cod { position: absolute; top: .5rem; right: .5rem; font-family: var(--fonte-mono); font-size: .625rem; color: var(--muted-foreground); }
+.toque .qtd { position: absolute; top: -.375rem; right: -.375rem; min-width: 1.5rem; height: 1.5rem; padding: 0 .375rem; border-radius: 99px; background: var(--primary); color: var(--primary-foreground); font-size: .75rem; font-weight: 700; display: grid; place-items: center; }
+.toque.off { opacity: .45; cursor: not-allowed; }
+.toque .setor { font-size: .625rem; font-weight: 650; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .04em; }
+
+/* CONTA (lado direito) ----------------------------------------------------- */
+.rodada { padding: .5rem 1rem .75rem; }
+.rodada + .rodada { border-top: 1px solid var(--border); }
+.rodada-cab { display: flex; align-items: center; gap: .5rem; margin: .25rem 0 .375rem; font-size: .75rem; color: var(--muted-foreground); font-weight: 600; }
+.rodada.rascunho { background: color-mix(in oklch, var(--primary) 5%, var(--card)); }
+.lc { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .5rem; align-items: start; padding: .375rem 0; font-size: .875rem; }
+.lc .q { font-family: var(--fonte-mono); font-weight: 700; }
+.lc .d { font-size: .75rem; color: var(--muted-foreground); }
+.lc .v { font-family: var(--fonte-mono); font-weight: 600; text-align: right; }
+.lc.cancelado { color: var(--muted-foreground); }
+.lc.cancelado .n, .lc.cancelado .v { text-decoration: line-through; }
+.lugar { display: inline-grid; place-items: center; min-width: 1.5rem; height: 1.125rem; padding: 0 .25rem; border-radius: .25rem; background: var(--muted); font-size: .625rem; font-weight: 700; color: var(--muted-foreground); }
+.prod-status { display: inline-flex; align-items: center; gap: .25rem; font-size: .6875rem; font-weight: 600; color: var(--tom); }
+.prod-status .ponto { background: var(--tom); }
+
+.totais { padding: .75rem 1rem; border-top: 1px solid var(--border); background: var(--card); }
+.tl { display: flex; justify-content: space-between; align-items: center; font-size: .875rem; padding: .125rem 0; }
+.tl .v { font-family: var(--fonte-mono); font-weight: 600; }
+.tl.grande { font-size: 1.125rem; font-weight: 800; padding-top: .5rem; margin-top: .25rem; border-top: 1px dashed var(--border); }
+.tl.grande .v { font-size: 1.375rem; }
+.tl.risco .n, .tl.risco .v { text-decoration: line-through; color: var(--muted-foreground); }
+
+/* barra de ações da conta: grandes, iguais, com rótulo */
+.acoes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .375rem; padding: .625rem 1rem; border-top: 1px solid var(--border); }
+.acao { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; height: 3.5rem; border-radius: .75rem; border: 1px solid var(--border); background: var(--card); font-size: .6875rem; font-weight: 600; cursor: pointer; color: inherit; }
+.acao:hover { background: var(--muted); }
+.acao:disabled { opacity: .45; cursor: not-allowed; }
+.acao.perigo { color: var(--destructive); }
+.btn-xl { height: 3.5rem; font-size: 1rem; border-radius: .875rem; }
+
+/* TECLADO NUMÉRICO --------------------------------------------------------- */
+.teclado { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; }
+.teclado button { height: 3.5rem; border-radius: .75rem; border: 1px solid var(--border); background: var(--card); font-family: var(--fonte-mono); font-size: 1.25rem; font-weight: 600; cursor: pointer; }
+.teclado button:active { background: var(--muted); }
+.visor { font-family: var(--fonte-mono); font-size: 2.25rem; font-weight: 700; text-align: right; padding: .5rem .75rem; border-radius: .75rem; background: var(--muted); letter-spacing: -.02em; }
+.visor small { font-size: .875rem; color: var(--muted-foreground); margin-right: .5rem; }
+
+/* formas de pagamento grandes */
+.formas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .375rem; }
+.forma { display: flex; align-items: center; gap: .625rem; height: 3.5rem; padding: 0 .875rem; border-radius: .75rem; border: 1.5px solid var(--border); background: var(--card); font-weight: 650; font-size: .875rem; cursor: pointer; }
+.forma[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--card)); }
+.forma .aj { margin-left: auto; font-size: .6875rem; font-weight: 700; }
+
+/* PIN de autorização */
+.pin { display: flex; gap: .5rem; justify-content: center; }
+.pin span { width: 3rem; height: 3.5rem; border-radius: .75rem; border: 1.5px solid var(--border); display: grid; place-items: center; font-size: 1.5rem; }
+.pin span.cheio::after { content: ""; width: .75rem; height: .75rem; border-radius: 99px; background: var(--foreground); }
+.pin span.atual { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 25%, transparent); }
+
+/* sobreposição de diálogo sobre o PDV, no mockup */
+.pdv-sobre { position: absolute; inset: 0; background: oklch(15% 0.02 270 / .5); display: grid; place-items: center; z-index: 5; }
+.pdv-moldura { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--sombra-lg); }

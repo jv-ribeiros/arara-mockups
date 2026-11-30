@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Consultora" data-estado="revisao" data-rota="/consultora" data-app="painel" data-indice="../index.html" />
+<title>Arara · Consultora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .sinais { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .sinal { padding: .875rem 1rem; display: flex; flex-direction: column; gap: .25rem; box-shadow: inset 0 3px 0 var(--tom); }
+  .diag { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 1rem; padding: 1rem 1.125rem; align-items: start; }
+  .diag + .diag { border-top: 1px solid var(--border); }
+  .diag .ic { width: 2.5rem; height: 2.5rem; border-radius: .75rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); }
+  .diag .fotos { display: flex; gap: .25rem; margin-top: .5rem; }
+  .diag .fotos .foto { width: 2.25rem; border-radius: .3125rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Consultora</h1>
+  <p class="t-apoio mt2">
+    A Consultora do Deliverus (§23: sinais vitais, diagnósticos, WhatsApp do dono) com os diagnósticos do varejo de moda. O motor é o mesmo. Mudam as perguntas:
+    <strong>a grade está furada?</strong> <strong>quanto dinheiro está parado em peça que não gira?</strong> <strong>estou comprando o tamanho errado?</strong>
+    Cada diagnóstico vem com o que fazer e um botão que já leva para a ação.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="consultor" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Consultora</h1><span class="t-micro">atualizado às 06:00 · resumo vai no seu WhatsApp toda segunda</span></div>
+    <div class="conteudo coluna g4">
+      <div class="sinais">
+        <div class="cartao sinal" data-tom="ok"><span class="kpi-rotulo">Venda vs meta</span><span class="kpi-valor">91%</span><span class="kpi-apoio">no dia 28 de 30</span></div>
+        <div class="cartao sinal" data-tom="alerta"><span class="kpi-rotulo">Grade completa</span><span class="kpi-valor">72%</span><span class="kpi-apoio">das peças à venda têm todos os tamanhos</span></div>
+        <div class="cartao sinal" data-tom="erro"><span class="kpi-rotulo">Estoque parado</span><span class="kpi-valor">18.240,00</span><span class="kpi-apoio">em custo · sem venda há 90+ dias</span></div>
+        <div class="cartao sinal" data-tom="ok"><span class="kpi-rotulo">Cobertura</span><span class="kpi-valor">74 dias</span><span class="kpi-apoio">de estoque no ritmo atual</span></div>
+      </div>
+
+      <section class="cartao">
+        <div class="cartao-cab"><p class="t-sub">O que fazer esta semana</p><span class="t-micro">4 diagnósticos</span></div>
+        <div class="diag" data-tom="erro">
+          <span class="ic"><i data-ico="ruler" data-tam="18"></i></span>
+          <div>
+            <p class="forte">A Calça Wide Leg (sua mais vendida) acaba em ~15 dias e já não tem 46 nem Caramelo 40</p>
+            <p class="t-micro mt1">Vendeu 48 em novembro. No ritmo, o Preto 38 zera dia 09/12, antes do Natal. Última compra: Confecções Serra Azul, prazo de 12 dias.</p>
+            <div class="fotos"><span class="foto" style="--amostra:#1F1D1C"></span><span class="foto" style="--amostra:#F2EDE3"></span><span class="foto" style="--amostra:#A8672F"></span></div>
+          </div>
+          <a class="btn btn-sm btn-primario" href="compras.html">Montar pedido de reposição</a>
+        </div>
+        <div class="diag" data-tom="alerta">
+          <span class="ic"><i data-ico="hourglass" data-tam="18"></i></span>
+          <div>
+            <p class="forte">21 peças paradas há mais de 90 dias somam 18.240,00 em custo</p>
+            <p class="t-micro mt1">Quase tudo é Inverno 25, e o inverno acabou. Liquidar a 40% agora ainda deixa margem de 22% e libera dinheiro para o Verão.</p>
+            <div class="fotos"><span class="foto" style="--amostra:#6E1F2E"></span><span class="foto" style="--amostra:#1F2A44"></span><span class="foto" style="--amostra:#8DA4C0"></span><span class="foto" style="--amostra:#6B6B3A"></span></div>
+          </div>
+          <a class="btn btn-sm btn-contorno" href="promocoes.html">Criar liquidação</a>
+        </div>
+        <div class="diag" data-tom="info">
+          <span class="ic"><i data-ico="bar-chart" data-tam="18"></i></span>
+          <div>
+            <p class="forte">Você compra pouco G/40 em calças</p>
+            <p class="t-micro mt1">G/40 é 30% do que vende e só 18% do que comprou. Nas 6 calças da coleção, faltou 40 antes de faltar qualquer outro tamanho.</p>
+          </div>
+          <a class="btn btn-sm btn-contorno" href="relatorios.html">Ver tamanhos</a>
+        </div>
+        <div class="diag" data-tom="neutro">
+          <span class="ic"><i data-ico="undo-2" data-tam="18"></i></span>
+          <div>
+            <p class="forte">Camila tem 18% de troca, o dobro da loja</p>
+            <p class="t-micro mt1">12 das 15 trocas foram “não serviu”. Vale revisar com ela o guia de medidas e oferecer o provador antes de fechar.</p>
+          </div>
+          <a class="btn btn-sm btn-contorno" href="vendedores.html">Ver vendedoras</a>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Prazo de reposição por fornecedor vem do histórico de pedidos de compra (pedido → nota recebida).</li>
+      <li>Diagnósticos rodam na edge function <span class="mono">consultor</span> do Deliverus, com sinais novos para moda. O texto é gerado pela IA a partir dos números, que vêm do SQL e nunca da IA.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

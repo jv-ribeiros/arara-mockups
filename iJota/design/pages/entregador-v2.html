@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="App do entregador v2" data-estado="construido" data-rota="/entregador/[link]" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · App do entregador v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* Escuro e enorme: noite, moto, luva, sol na tela de dia, uma mão. Tudo que importa cabe no polegar. */
+  :root { --e-fundo: #0e0b12; --e-sup: #1b1622; --e-sup2: #262030; --e-linha: #332b3e; --e-texto: #f6f3f8; --e-apoio: #a59cb0;
+          --e-laranja: #FB4300; --e-din: #facc15; --e-ok: #22c55e; --e-erro: #f43f5e; --e-info: #60a5fa; }
+  .fones { display: grid; grid-template-columns: repeat(3, 22rem); gap: 2rem; justify-content: center; }
+  .fone { width: 22rem; height: 46rem; border-radius: 2.5rem; background: #000; padding: .625rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  .tela { width: 100%; height: 100%; border-radius: 2rem; overflow: hidden; position: relative; background: var(--e-fundo); color: var(--e-texto); display: flex; flex-direction: column; }
+  .leg { max-width: 22rem; margin: .875rem auto 0; font-size: .8125rem; color: var(--muted-foreground); line-height: 1.45; }
+  .leg b { color: var(--foreground); }
+  .st { display: flex; justify-content: space-between; padding: .5rem 1.25rem 0; font-size: .6875rem; font-weight: 700; opacity: .8; }
+  .e-topo { display: flex; align-items: center; gap: .625rem; padding: .625rem 1rem; }
+  .e-topo .lg { width: 2.25rem; height: 2.25rem; border-radius: .75rem; background: #C2410C; display: grid; place-items: center; font-weight: 900; font-size: .75rem; }
+  .e-topo b { display: block; font-size: .9375rem; } .e-topo span { font-size: .6875rem; color: var(--e-apoio); }
+  .disp { margin-left: auto; display: flex; align-items: center; gap: .375rem; height: 2.25rem; padding: 0 .75rem; border-radius: 99px; background: color-mix(in oklch, var(--e-ok) 18%, transparent); color: var(--e-ok); font-size: .75rem; font-weight: 800; }
+  .disp i { width: .5rem; height: .5rem; border-radius: 99px; background: var(--e-ok); box-shadow: 0 0 0 4px color-mix(in oklch, var(--e-ok) 30%, transparent); }
+  .corpo { flex: 1; overflow: hidden; padding: 0 .875rem; display: flex; flex-direction: column; gap: .625rem; }
+
+  /* Faixa do dia: o dinheiro em mãos em amarelo, sempre à vista */
+  .dia { display: grid; grid-template-columns: repeat(3, 1fr); gap: .375rem; }
+  .dia div { background: var(--e-sup); border-radius: .875rem; padding: .5rem .625rem; }
+  .dia b { display: block; font-family: var(--fonte-mono); font-size: 1.0625rem; font-weight: 800; }
+  .dia span { font-size: .625rem; color: var(--e-apoio); }
+  .dia .din b { color: var(--e-din); }
+
+  /* Entrega atual: o cartão herói */
+  .heroi { background: var(--e-sup); border-radius: 1.5rem; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; border: 1px solid var(--e-linha); }
+  .heroi .rot { display: flex; align-items: center; gap: .5rem; font-size: .6875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--e-laranja); }
+  .heroi .rot .pt { font-family: var(--fonte-mono); background: var(--e-laranja); color: white; border-radius: .375rem; padding: 0 .375rem; }
+  .heroi h2 { font-size: 1.625rem; font-weight: 900; letter-spacing: -.035em; line-height: 1.1; margin: 0; }
+  .heroi .compl { font-size: .875rem; color: var(--e-apoio); margin-top: -.375rem; }
+  .cobrar { border-radius: 1rem; padding: .75rem .875rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: center; }
+  .cobrar.din { background: color-mix(in oklch, var(--e-din) 16%, var(--e-sup)); border: 1.5px solid color-mix(in oklch, var(--e-din) 55%, transparent); }
+  .cobrar.pago { background: color-mix(in oklch, var(--e-ok) 14%, var(--e-sup)); border: 1.5px solid color-mix(in oklch, var(--e-ok) 45%, transparent); }
+  .cobrar.cartao { background: var(--e-sup2); border: 1.5px solid var(--e-linha); }
+  .cobrar b { display: block; font-size: .9375rem; } .cobrar span { font-size: .75rem; color: var(--e-apoio); }
+  .cobrar .v { font-family: var(--fonte-mono); font-size: 1.375rem; font-weight: 800; }
+  .cobrar.din .v { color: var(--e-din); } .cobrar.pago .v { color: var(--e-ok); font-size: 1rem; }
+  .bts { display: grid; grid-template-columns: 3.5rem 3.5rem minmax(0, 1fr); gap: .5rem; }
+  .bq { height: 3.5rem; border-radius: 1rem; border: 0; background: var(--e-sup2); color: var(--e-texto); display: grid; place-items: center; font: inherit; }
+  .bq.nav { background: var(--e-laranja); color: white; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+  .bq.ok { background: var(--e-ok); color: #052e16; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: .5rem; }
+  .tag { font-size: .625rem; font-weight: 800; padding: .125rem .375rem; border-radius: .375rem; background: var(--e-sup2); color: var(--e-apoio); }
+  .tag.ifood { background: #EA1D2C; color: white; }
+
+  .prox-t { font-size: .6875rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--e-apoio); display: flex; justify-content: space-between; margin-top: .25rem; }
+  .prox-t a { color: var(--e-laranja); text-transform: none; letter-spacing: 0; }
+  .prox { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; background: var(--e-sup); border-radius: 1rem; padding: .625rem .75rem; }
+  .prox .n { width: 1.75rem; height: 1.75rem; border-radius: .5rem; background: var(--e-sup2); display: grid; place-items: center; font-family: var(--fonte-mono); font-weight: 800; font-size: .75rem; }
+  .prox b { display: block; font-size: .875rem; } .prox span { font-size: .6875rem; color: var(--e-apoio); }
+  .prox .v { font-family: var(--fonte-mono); font-size: .8125rem; font-weight: 800; text-align: right; }
+  .prox .v.din { color: var(--e-din); } .prox .v.ok { color: var(--e-ok); font-size: .6875rem; }
+
+  .tab { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--e-sup); border-top: 1px solid var(--e-linha); padding: .375rem .25rem .75rem; }
+  .tab a { display: flex; flex-direction: column; align-items: center; gap: .125rem; font-size: .625rem; font-weight: 700; color: var(--e-apoio); position: relative; }
+  .tab a[aria-current] { color: var(--e-texto); }
+  .tab .ct { position: absolute; top: -.125rem; left: 58%; min-width: 1rem; height: 1rem; border-radius: 99px; background: var(--e-laranja); color: white; font-size: .5625rem; display: grid; place-items: center; padding: 0 .25rem; }
+
+  /* Na porta */
+  .cab2 { display: flex; align-items: center; gap: .5rem; padding: .5rem .75rem; }
+  .cab2 b { font-size: 1rem; } .cab2 span { font-size: .6875rem; color: var(--e-apoio); display: block; }
+  .bloco { background: var(--e-sup); border-radius: 1.125rem; padding: .75rem .875rem; }
+  .bloco h3 { font-size: .625rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--e-apoio); margin: 0 0 .5rem; }
+  .chk { display: flex; align-items: center; gap: .625rem; padding: .375rem 0; font-size: .875rem; }
+  .chk .cx { width: 1.375rem; height: 1.375rem; border-radius: .375rem; border: 2px solid var(--e-linha); display: grid; place-items: center; flex: none; }
+  .chk .cx.on { background: var(--e-ok); border-color: var(--e-ok); color: #052e16; }
+  .formas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .375rem; }
+  .formas button { height: 3.25rem; border-radius: .875rem; border: 1.5px solid var(--e-linha); background: var(--e-sup2); color: var(--e-texto); font: inherit; font-size: .75rem; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; }
+  .formas button[aria-pressed="true"] { border-color: var(--e-din); background: color-mix(in oklch, var(--e-din) 16%, var(--e-sup2)); color: var(--e-din); }
+  .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .375rem; margin-top: .5rem; }
+  .notas button { height: 2.75rem; border-radius: .75rem; border: 1.5px solid var(--e-linha); background: var(--e-sup2); color: var(--e-texto); font-family: var(--fonte-mono); font-weight: 800; }
+  .notas button[aria-pressed="true"] { border-color: var(--e-din); color: var(--e-din); }
+  .troco { display: flex; justify-content: space-between; align-items: baseline; margin-top: .625rem; padding-top: .625rem; border-top: 1px dashed var(--e-linha); }
+  .troco span { font-size: .8125rem; color: var(--e-apoio); }
+  .troco b { font-family: var(--fonte-mono); font-size: 1.75rem; font-weight: 800; color: var(--e-din); }
+  /* Deslizar para confirmar: na moto, toque sem querer conclui pedido errado. */
+  .deslizar { margin: .5rem .875rem .875rem; height: 4rem; padding-left: 3.75rem; border-radius: 99px; background: color-mix(in oklch, var(--e-ok) 20%, var(--e-sup)); position: relative; display: grid; place-items: center; font-weight: 900; color: var(--e-ok); font-size: .9375rem; }
+  .deslizar .bola { position: absolute; left: .375rem; top: .375rem; width: 3.25rem; height: 3.25rem; border-radius: 99px; background: var(--e-ok); color: #052e16; display: grid; place-items: center; }
+
+  /* Prontos na loja */
+  .pronto { background: var(--e-sup); border-radius: 1.125rem; padding: .75rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; border: 1px solid var(--e-linha); }
+  .pronto b { display: block; font-size: .9375rem; } .pronto span { font-size: .6875rem; color: var(--e-apoio); }
+  .pronto .eu { height: 3rem; padding: 0 1rem; border-radius: .875rem; border: 0; background: var(--e-laranja); color: white; font: inherit; font-weight: 900; }
+  .pronto.junto { border-color: color-mix(in oklch, var(--e-laranja) 60%, transparent); }
+
+  /* Ganhos */
+  .grande { background: linear-gradient(160deg, #2a1d10, #1b1622); border: 1px solid color-mix(in oklch, var(--e-din) 35%, transparent); border-radius: 1.5rem; padding: 1rem; }
+  .grande span { font-size: .75rem; color: var(--e-apoio); }
+  .grande .v { font-family: var(--fonte-mono); font-size: 2.25rem; font-weight: 800; letter-spacing: -.04em; color: var(--e-din); line-height: 1.1; }
+  .barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: .375rem; align-items: end; height: 6rem; margin-top: .5rem; }
+  .barras div { background: var(--e-sup2); border-radius: .375rem .375rem .125rem .125rem; position: relative; }
+  .barras div.hoje { background: var(--e-laranja); }
+  .barras-l { display: grid; grid-template-columns: repeat(7, 1fr); gap: .375rem; font-size: .5625rem; color: var(--e-apoio); text-align: center; margin-top: .25rem; }
+  .lin { display: flex; justify-content: space-between; padding: .4375rem 0; font-size: .8125rem; border-top: 1px solid var(--e-linha); }
+  .lin:first-of-type { border-top: 0; }
+  .lin b { font-family: var(--fonte-mono); }
+
+  .motivo { height: 3.25rem; border-radius: 1rem; border: 1.5px solid var(--e-linha); background: var(--e-sup2); color: var(--e-texto); font: inherit; font-weight: 700; font-size: .875rem; text-align: left; padding: 0 1rem; display: flex; align-items: center; gap: .625rem; }
+  .motivo[aria-pressed="true"] { border-color: var(--e-erro); color: var(--e-erro); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">apps/manager · celular do entregador · link próprio</p>
+  <h1 class="t-display mt2">App do entregador · v2</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    A v1 era uma lista de paradas. A v2 é feita para a moto: <strong>uma entrega por vez em destaque</strong>, endereço gigante, o que cobrar em amarelo,
+    “Navegar” do tamanho do polegar, troco calculado na porta e deslizar para confirmar (toque sem querer na moto conclui o pedido errado).
+    Quando a loja deixa, ele mesmo pega os pedidos prontos no balcão. E vê quanto ganhou no dia e na semana.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none">
+  <div class="fones">
+
+    <!-- 1. Agora -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="st"><span>21:14</span><span>●●● 4G · 62%</span></div>
+        <div class="e-topo"><span class="lg">CB</span><div><b>Rafael</b><span>Casa Brasa · entregas</span></div><span class="disp"><i></i> Disponível</span></div>
+        <div class="corpo">
+          <div class="dia"><div><b>9</b><span>entregues</span></div><div><b>72,00</b><span>suas taxas R$</span></div><div class="din"><b>186,40</b><span>dinheiro em mãos</span></div></div>
+
+          <!-- A parada da vez: tudo para fazer a entrega sem abrir mais nada. -->
+          <div class="heroi">
+            <div class="rot"><span class="pt">1</span> Entregando agora · #1142 <span class="tag">saiu há 9 min</span></div>
+            <div><h2>Rua Pernambuco, 1180</h2><p class="compl" style="margin:.25rem 0 0">ap 702 · Funcionários · portaria 24 h</p></div>
+            <div class="cobrar din"><i data-ico="banknote" data-tam="22"></i><div><b>Cobrar em dinheiro</b><span>troco p/ 100,00 · levar 27,10</span></div><span class="v">72,90</span></div>
+            <p style="margin:0;font-size:.8125rem;color:var(--e-apoio)"><i data-ico="message-circle" data-tam="13"></i> “Interfone não funciona, liga quando chegar.” · Mariana C.</p>
+            <div class="bts"><button class="bq" title="Ligar"><i data-ico="phone" data-tam="20"></i></button><button class="bq" title="WhatsApp"><i data-ico="message-circle" data-tam="20"></i></button><button class="bq nav"><i data-ico="navigation" data-tam="20"></i> Navegar</button></div>
+          </div>
+
+          <div class="prox-t"><span>Depois · 2</span><a>Rota com todas</a></div>
+          <div class="prox"><span class="n">2</span><div><b>Av. do Contorno, 6061</b><span>Savassi · #1144 · <span class="tag ifood">iFood</span></span></div><span class="v ok">PAGO</span></div>
+          <div class="prox"><span class="n">3</span><div><b>Rua Alagoas, 412</b><span>Funcionários · #1145</span></div><span class="v">cartão<br />58,00</span></div>
+        </div>
+        <nav class="tab"><a aria-current="page"><i data-ico="navigation" data-tam="20"></i>Agora<span class="ct">3</span></a><a><i data-ico="package" data-tam="20"></i>Prontos<span class="ct">2</span></a><a><i data-ico="wallet" data-tam="20"></i>Ganhos</a><a><i data-ico="history" data-tam="20"></i>Hoje</a></nav>
+      </div></div>
+      <p class="leg"><b>Agora.</b> Uma entrega em destaque, na ordem da rota. “Navegar” abre o Waze ou o Google Maps (o que ele escolheu da primeira vez). Dinheiro em mãos sempre à vista.</p>
+    </div>
+
+    <!-- 2. Na porta -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="st"><span>21:22</span><span>●●● 4G · 60%</span></div>
+        <div class="cab2"><button class="bq" style="width:2.75rem;height:2.75rem;background:transparent"><i data-ico="arrow-left" data-tam="20"></i></button><div><b>Na porta · #1142</b><span>Mariana C. · Rua Pernambuco, 1180 · ap 702</span></div></div>
+        <div class="corpo">
+          <!-- "Cheguei" avisa o cliente no WhatsApp (com o suplemento): menos tempo parado no portão. -->
+          <div class="bloco" style="display:flex;align-items:center;gap:.625rem"><i data-ico="bell" data-tam="18"></i><div style="flex:1"><b style="font-size:.875rem">Cliente avisado no WhatsApp</b><br /><span style="font-size:.6875rem;color:var(--e-apoio)">“Seu pedido chegou! O entregador está na portaria.”</span></div></div>
+          <div class="bloco"><h3>Conferir</h3>
+            <div class="chk"><span class="cx on"><i data-ico="check" data-tam="14"></i></span>1× Pizza grande · calabresa / frango</div>
+            <div class="chk"><span class="cx on"><i data-ico="check" data-tam="14"></i></span>1× Coca-Cola 2 L</div>
+            <div class="chk"><span class="cx"></span>1× Brownie com sorvete <span class="tag" style="margin-left:auto">bolsa térmica</span></div>
+          </div>
+          <div class="bloco"><h3>Como pagou?</h3>
+            <div class="formas"><button aria-pressed="true"><i data-ico="banknote" data-tam="18"></i>Dinheiro</button><button><i data-ico="credit-card" data-tam="18"></i>Cartão</button><button><i data-ico="qr-code" data-tam="18"></i>Pix</button></div>
+            <!-- Troco calculado: a conta de cabeça na porta, à noite, é onde mais some dinheiro. -->
+            <div class="notas"><button>72,90</button><button>80</button><button aria-pressed="true">100</button><button>150</button></div>
+            <div class="troco"><span>Recebeu 100,00 · devolver</span><b>27,10</b></div>
+          </div>
+        </div>
+        <div class="deslizar"><span class="bola"><i data-ico="arrow-right" data-tam="22"></i></span> Deslize: entreguei e recebi 72,90</div>
+      </div></div>
+      <p class="leg"><b>Na porta.</b> Conferir os itens (o que vai na bolsa térmica aparece marcado), forma de pagamento e troco calculado pelas notas. Deslizar conclui; o cliente vê “Entregue”.</p>
+    </div>
+
+    <!-- 3. Prontos na loja -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="st"><span>21:05</span><span>●●● 4G · 64%</span></div>
+        <div class="e-topo"><span class="lg">CB</span><div><b>Prontos na loja</b><span>3 esperando entregador · você está na loja</span></div></div>
+        <div class="corpo">
+          <!-- Só aparece se a loja ligar "entregador pega pedido". Sugere juntar entregas do mesmo caminho. -->
+          <div class="bloco" style="border:1px solid color-mix(in oklch, var(--e-laranja) 50%, transparent)">
+            <h3 style="color:var(--e-laranja)">Mesmo caminho · leve as 2</h3>
+            <div class="pronto junto" style="background:var(--e-sup2)"><div><b>Funcionários + Savassi</b><span>#1142 e #1144 · 1,4 km entre elas · pronto há 4 min</span></div><button class="eu">Levo as 2</button></div>
+          </div>
+          <div class="pronto"><div><b>Rua Pernambuco, 1180</b><span>#1142 · Funcionários · dinheiro 72,90 · pronto há 4 min</span></div><button class="eu">Eu levo</button></div>
+          <div class="pronto"><div><b>Av. do Contorno, 6061</b><span>#1144 · Savassi · <span class="tag ifood">iFood</span> pago · pronto há 2 min</span></div><button class="eu">Eu levo</button></div>
+          <div class="pronto" style="opacity:.55"><div><b>Rua Rio de Janeiro, 2210</b><span>#1146 · Lourdes · ainda no forno · ~6 min</span></div><span class="tag">no forno</span></div>
+          <p style="font-size:.75rem;color:var(--e-apoio);text-align:center;margin:.25rem 0 0">Quem pegar primeiro leva. A loja vê na hora e o pedido sai com o seu nome.</p>
+        </div>
+        <nav class="tab"><a><i data-ico="navigation" data-tam="20"></i>Agora</a><a aria-current="page"><i data-ico="package" data-tam="20"></i>Prontos<span class="ct">2</span></a><a><i data-ico="wallet" data-tam="20"></i>Ganhos</a><a><i data-ico="history" data-tam="20"></i>Hoje</a></nav>
+      </div></div>
+      <p class="leg"><b>Prontos.</b> Com a opção ligada pela loja, o entregador pega os pedidos prontos sozinho, e o app sugere levar juntos os do mesmo caminho. Sem a opção, a aba some e a loja despacha como hoje.</p>
+    </div>
+  </div>
+
+  <div class="fones mt6">
+    <!-- 4. Ganhos -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="st"><span>23:48</span><span>●●● 4G · 31%</span></div>
+        <div class="e-topo"><div><b>Ganhos</b><span>suas taxas de entrega</span></div><div class="segmentado" style="margin-left:auto;background:var(--e-sup)"><button aria-pressed="true" style="background:var(--e-sup2);color:var(--e-texto)">Hoje</button><button style="color:var(--e-apoio)">Semana</button></div></div>
+        <div class="corpo">
+          <div class="grande"><span>Taxas de hoje</span><div class="v">R$ 112,00</div><span>14 entregas · média 8,00 · melhor hora 20h–21h</span>
+            <div class="barras"><div style="height:40%"></div><div style="height:55%"></div><div style="height:35%"></div><div style="height:62%"></div><div style="height:88%"></div><div style="height:100%"></div><div class="hoje" style="height:76%"></div></div>
+            <div class="barras-l"><span>qui</span><span>sex</span><span>sáb</span><span>dom</span><span>ter</span><span>qua</span><span>hoje</span></div></div>
+          <!-- Acerto do dinheiro separado dos ganhos: ele devolve o dinheiro dos clientes e recebe as taxas, são contas diferentes. -->
+          <div class="bloco"><h3>Acerto com a loja</h3>
+            <div class="lin"><span>Dinheiro recebido de clientes</span><b>186,40</b></div>
+            <div class="lin"><span>Troco que levou da loja</span><b>−50,00</b></div>
+            <div class="lin" style="font-weight:800"><span>Devolver no caixa</span><b style="color:var(--e-din)">136,40</b></div>
+            <div class="lin"><span>Taxas para receber</span><b style="color:var(--e-ok)">112,00</b></div>
+          </div>
+          <p style="font-size:.75rem;color:var(--e-apoio);text-align:center;margin:0">O caixa registra o acerto no PDV. Depois disso, zera aqui e vai para o histórico.</p>
+        </div>
+        <nav class="tab"><a><i data-ico="navigation" data-tam="20"></i>Agora</a><a><i data-ico="package" data-tam="20"></i>Prontos</a><a aria-current="page"><i data-ico="wallet" data-tam="20"></i>Ganhos</a><a><i data-ico="history" data-tam="20"></i>Hoje</a></nav>
+      </div></div>
+      <p class="leg"><b>Ganhos.</b> Taxas do dia e da semana, com gráfico, e o acerto do dinheiro separado: o que devolver e o que receber.</p>
+    </div>
+
+    <!-- 5. Hoje -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="st"><span>23:48</span><span>●●● 4G · 31%</span></div>
+        <div class="e-topo"><div><b>Hoje</b><span>14 entregas · 2 atrasadas</span></div></div>
+        <div class="corpo">
+          <div class="prox"><span class="n" style="background:color-mix(in oklch, var(--e-ok) 25%, var(--e-sup2));color:var(--e-ok)">✓</span><div><b>Rua Pernambuco, 1180</b><span>#1142 · 21:24 · em 24 min</span></div><span class="v din">72,90<br /><span style="font-size:.625rem;color:var(--e-apoio)">dinheiro</span></span></div>
+          <div class="prox"><span class="n" style="background:color-mix(in oklch, var(--e-ok) 25%, var(--e-sup2));color:var(--e-ok)">✓</span><div><b>Av. do Contorno, 6061</b><span>#1144 · 21:31 · em 21 min</span></div><span class="v ok">iFood<br />pago</span></div>
+          <div class="prox"><span class="n" style="background:color-mix(in oklch, var(--e-erro) 25%, var(--e-sup2));color:var(--e-erro)">!</span><div><b>Rua Grão Pará, 77</b><span>#1131 · 20:58 · em 52 min · <span style="color:var(--e-erro)">atrasou 7 min</span></span></div><span class="v">Pix<br />64,00</span></div>
+          <div class="prox"><span class="n" style="background:color-mix(in oklch, var(--e-ok) 25%, var(--e-sup2));color:var(--e-ok)">✓</span><div><b>Rua Paraíba, 1503</b><span>#1127 · 20:41 · em 28 min</span></div><span class="v">cartão<br />91,80</span></div>
+          <div class="prox"><span class="n" style="background:var(--e-sup2)">↺</span><div><b>Rua Cláudio Manoel, 9</b><span>#1120 · voltou: cliente não atendeu</span></div><span class="v" style="color:var(--e-apoio)">—</span></div>
+        </div>
+        <nav class="tab"><a><i data-ico="navigation" data-tam="20"></i>Agora</a><a><i data-ico="package" data-tam="20"></i>Prontos</a><a><i data-ico="wallet" data-tam="20"></i>Ganhos</a><a aria-current="page"><i data-ico="history" data-tam="20"></i>Hoje</a></nav>
+      </div></div>
+      <p class="leg"><b>Hoje.</b> Cada entrega com a hora, quanto levou e como foi paga. Atraso e devolução aparecem marcados (é o que a loja vai perguntar).</p>
+    </div>
+
+    <!-- 6. Não consegui entregar -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="st"><span>21:40</span><span>●●● 4G · 55%</span></div>
+        <div class="cab2"><button class="bq" style="width:2.75rem;height:2.75rem;background:transparent"><i data-ico="arrow-left" data-tam="20"></i></button><div><b>Não consegui entregar</b><span>#1145 · Rua Alagoas, 412</span></div></div>
+        <div class="corpo">
+          <!-- Antes de desistir: ligar e mandar WhatsApp a um toque, com a contagem de tentativas para a loja ver. -->
+          <div class="bloco"><h3>Tentou falar com o cliente?</h3>
+            <div class="bts" style="grid-template-columns:1fr 1fr"><button class="bq" style="font-weight:800;display:flex;gap:.5rem;align-items:center;justify-content:center"><i data-ico="phone" data-tam="18"></i> Ligar · 2×</button><button class="bq" style="font-weight:800;display:flex;gap:.5rem;align-items:center;justify-content:center"><i data-ico="message-circle" data-tam="18"></i> WhatsApp</button></div>
+          </div>
+          <div class="bloco coluna g2"><h3>O que aconteceu?</h3>
+            <button class="motivo" aria-pressed="true"><i data-ico="phone" data-tam="16"></i> Cliente não atende</button>
+            <button class="motivo"><i data-ico="map-pin" data-tam="16"></i> Endereço não encontrado</button>
+            <button class="motivo"><i data-ico="x" data-tam="16"></i> Cliente recusou o pedido</button>
+            <button class="motivo"><i data-ico="pencil" data-tam="16"></i> Outro motivo…</button>
+          </div>
+        </div>
+        <div style="padding:.5rem .875rem .875rem"><button class="bq" style="width:100%;height:3.5rem;background:var(--e-erro);color:white;font-weight:900;font-size:1rem">Avisar a loja e voltar</button>
+          <p style="font-size:.6875rem;color:var(--e-apoio);text-align:center;margin:.5rem 0 0">O pedido volta para a loja, que liga para o cliente ou despacha de novo.</p></div>
+      </div></div>
+      <p class="leg"><b>Problema.</b> Ligar e WhatsApp antes de desistir (as tentativas vão junto para a loja), motivo em um toque.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem sinal</span><span class="aviso-texto">Entrega deslizada fica guardada e sobe com a hora real quando o sinal volta. Faixa no topo mostra quantas faltam.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="bell" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Pedido novo</span><span class="aviso-texto">Vibra e toca com o app instalado, mesmo com a tela apagada: “#1146 é seu · Lourdes”.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="pause" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Disponível / Pausa</span><span class="aviso-texto">Em pausa, não aparece para a loja na escolha do entregador e não vê os prontos. Volta com um toque.</span></div></div>
+  </div>
+  <div class="aviso mt6" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">O que precisa de banco novo</span>
+    <span class="aviso-texto">
+      <strong>1. Disponível/pausa:</strong> campo no entregador; a escolha do entregador no PDV mostra os disponíveis primeiro.<br />
+      <strong>2. Prontos na loja:</strong> opção da loja “entregador pega pedido”; função que dá o pedido pronto a quem pegar primeiro (trava para dois não pegarem o mesmo). “Mesmo caminho” agrupa por zona/bairro, sem mapa pago.<br />
+      <strong>3. Cheguei:</strong> evento no pedido; com o WhatsApp ligado, manda o aviso ao cliente.<br />
+      <strong>4. Troco que levou:</strong> campo no despacho (opcional) para o acerto fechar certo; hoje o acerto só soma o dinheiro recebido.<br />
+      <strong>5. Ganhos da semana:</strong> soma das taxas dos pedidos dele por dia (já existe nos pedidos).<br />
+      <strong>6. Navegar:</strong> links do Waze e do Google Maps com o endereço, sem mapa dentro do app (mapa embutido é serviço pago).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

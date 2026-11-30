@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Pedidos online · separar e enviar" data-estado="revisao" data-rota="/pedidos" data-app="painel" data-indice="../index.html" />
+<title>Arara · Pedidos online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .quadro { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; align-items: start; }
+  .col { background: var(--muted); border-radius: var(--radius); padding: .5rem; display: flex; flex-direction: column; gap: .5rem; min-height: 30rem; }
+  .col-cab { display: flex; align-items: center; gap: .5rem; padding: .25rem .375rem; font-weight: 700; font-size: .8125rem; }
+  .ped { background: var(--card); border: 1px solid var(--border); border-radius: .75rem; padding: .625rem .75rem; display: flex; flex-direction: column; gap: .5rem; box-shadow: inset 3px 0 0 var(--tom); }
+  .ped .fotos { display: flex; gap: .25rem; }
+  .ped .foto { width: 2rem; border-radius: .3125rem; }
+  .prazo { font-size: .6875rem; font-weight: 700; color: var(--tom); }
+  .check { display: grid; grid-template-columns: 1.25rem 2.5rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); }
+  .caixa-sel { width: 1.25rem; height: 1.25rem; border-radius: .375rem; border: 1.5px solid var(--border); display: grid; place-items: center; }
+  .caixa-sel.on { background: var(--ok); border-color: var(--ok); color: white; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Pedidos online · separar e enviar</h1>
+  <p class="t-apoio mt2">
+    O quadro de pedidos do Deliverus, trocando cozinha por <strong>estoque e despacho</strong>. Entra tudo que não foi vendido no balcão: loja online,
+    Mercado Livre, Shopee, Instagram e WhatsApp, cada um com o selo do canal. A coluna que precisa de ação é <strong>Pagos</strong>: alguém tem que separar.
+    O prazo no cartão é o do <strong>canal</strong> (o Mercado Livre penaliza quem despacha atrasado), não um tempo genérico.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="pedidos" data-area="vendas"></nav>
+  <main class="principal" style="display:grid;grid-template-columns:minmax(0,1fr) 21rem">
+    <div>
+      <div class="topo">
+        <h1 class="t-titulo">Pedidos online</h1>
+        <span class="t-micro">hoje · 23 · 6.418,20</span>
+        <span class="cresce"></span>
+        <div class="segmentado"><button aria-pressed="true">Todos os canais</button><button>Loja</button><button>Marketplaces</button><button>WhatsApp</button></div>
+        <button class="btn btn-sm btn-contorno"><i data-ico="printer" data-tam="14"></i> Etiquetas de envio · 5</button>
+      </div>
+      <div class="conteudo">
+        <div class="quadro">
+          <section class="col">
+            <div class="col-cab" data-status="pago"><span class="ponto"></span> Pagos · separar <span class="cresce"></span><span class="selo" data-status="pago">4</span></div>
+            <article class="ped" data-status="pago">
+              <div class="linha entre"><span class="plat-selo" data-plat="ml"><span class="plat-ic p">ML</span> Mercado Livre</span><span class="prazo" data-tom="erro">despachar até 16:00</span></div>
+              <p class="forte">#ML-2000 4417 · Carla T.</p>
+              <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#1F1D1C"></span></div><span class="num">239,90</span></div>
+              <p class="t-micro">1 peça · Mercado Envios Flex</p>
+            </article>
+            <article class="ped" data-status="pago" style="outline:2px solid var(--primary)">
+              <div class="linha entre"><span class="plat-selo" data-plat="loja"><span class="plat-ic p">A</span> Loja online</span><span class="prazo" data-tom="alerta">hoje</span></div>
+              <p class="forte">#1.318 · Mariana Guimarães</p>
+              <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#D9C7A7"></span><span class="foto" style="--amostra:#F2EDE3"></span><span class="foto" style="--amostra:#A8672F"></span></div><span class="num">579,70</span></div>
+              <p class="t-micro">3 peças · Sedex · Contagem/MG</p>
+            </article>
+            <article class="ped" data-status="pago">
+              <div class="linha entre"><span class="plat-selo" data-plat="whatsapp"><span class="plat-ic p">W</span> WhatsApp</span><span class="prazo" data-tom="info">retirar amanhã</span></div>
+              <p class="forte">#1.320 · Sofia Andrade</p>
+              <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#6E1F2E"></span></div><span class="num">159,90</span></div>
+              <p class="t-micro">1 peça · retirada na loja · vendido pela IA</p>
+            </article>
+            <article class="ped" data-status="pago">
+              <div class="linha entre"><span class="plat-selo" data-plat="shopee"><span class="plat-ic p">S</span> Shopee</span><span class="prazo" data-tom="alerta">até amanhã 12:00</span></div>
+              <p class="forte">#SHP-25112 · lucas.m</p>
+              <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#F2EDE3"></span><span class="foto" style="--amostra:#F2EDE3"></span></div><span class="num">179,80</span></div>
+              <p class="t-micro">2 peças · Shopee Xpress</p>
+            </article>
+          </section>
+          <section class="col">
+            <div class="col-cab" data-status="separando"><span class="ponto"></span> Separando <span class="cresce"></span><span class="selo" data-status="separando">2</span></div>
+            <article class="ped" data-status="separando">
+              <div class="linha entre"><span class="plat-selo" data-plat="instagram"><span class="plat-ic p">IG</span> Instagram</span><span class="t-micro">Letícia</span></div>
+              <p class="forte">#1.316 · Gabriela Fonseca</p>
+              <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#B5573A"></span><span class="foto" style="--amostra:#1F1D1C"></span></div><span class="num">379,80</span></div>
+              <p class="t-micro">1 de 2 peças separada</p>
+            </article>
+            <!-- Falta peça: a separação achou zero na prateleira. O cartão avisa e oferece as saídas, não trava calado. -->
+            <article class="ped" data-tom="erro" style="box-shadow:inset 3px 0 0 var(--erro)">
+              <div class="linha entre"><span class="plat-selo" data-plat="loja"><span class="plat-ic p">A</span> Loja online</span><span class="t-micro">Bianca</span></div>
+              <p class="forte">#1.314 · Helena Prates</p>
+              <p class="t-micro" style="color:var(--erro)"><i data-ico="triangle-alert" data-tam="11"></i> Body Canelado Preto P não achado na prateleira</p>
+              <div class="linha g1 quebra"><button class="btn btn-sm btn-contorno">Oferecer outra cor</button><button class="btn btn-sm btn-fantasma">Cancelar item</button></div>
+            </article>
+          </section>
+          <section class="col">
+            <div class="col-cab" data-status="pronto"><span class="ponto"></span> Embalado <span class="cresce"></span><span class="selo" data-status="pronto">5</span></div>
+            <article class="ped" data-status="pronto">
+              <div class="linha entre"><span class="plat-selo" data-plat="ml"><span class="plat-ic p">ML</span> Mercado Livre</span><span class="t-micro">coleta 17:30</span></div>
+              <p class="forte">#ML-2000 4402 · Rodrigo P.</p>
+              <p class="t-micro">Etiqueta impressa · aguardando coleta</p>
+            </article>
+            <article class="ped" data-status="pronto">
+              <div class="linha entre"><span class="plat-selo" data-plat="loja"><span class="plat-ic p">A</span> Loja online</span><span class="t-micro">Correios</span></div>
+              <p class="forte">#1.311 · Isabela Rocha</p>
+              <p class="t-micro">PAC · levar à agência</p>
+            </article>
+          </section>
+          <section class="col">
+            <div class="col-cab" data-status="enviado"><span class="ponto"></span> Enviados hoje <span class="cresce"></span><span class="selo" data-status="enviado">12</span></div>
+            <article class="ped" data-status="enviado">
+              <div class="linha entre"><span class="plat-selo" data-plat="loja"><span class="plat-ic p">A</span> Loja online</span><span class="sku">QB 4418 2201 9BR</span></div>
+              <p class="forte">#1.305 · Tatiane Vilela</p>
+              <p class="t-micro">Sedex · rastreio enviado no WhatsApp</p>
+            </article>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <aside class="gaveta" style="width:auto;box-shadow:none;min-width:0">
+      <div class="gaveta-cab">
+        <div class="linha entre"><p class="t-sub">#1.318 · separar</p><span class="selo" data-status="pago">Pago · Pix</span></div>
+        <p class="t-micro mt1">Mariana Guimarães · Contagem/MG · Sedex até 03/12</p>
+      </div>
+      <div class="gaveta-corpo">
+        <div>
+          <p class="secao-titulo">Bipe cada peça para conferir</p>
+          <!-- Conferência pelo leitor: bipar a etiqueta errada (cor ou tamanho trocado) avisa na hora. É o erro nº 1 de e-commerce de moda. -->
+          <div class="check">
+            <span class="caixa-sel on"><i data-ico="check" data-tam="12"></i></span><span class="foto mini" style="--amostra:#D9C7A7"></span>
+            <div><p class="forte truncar">Vestido Midi Linho Alça Fina</p><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · P</span></div>
+            <span class="sku">A2 · prat. 3</span>
+          </div>
+          <div class="check">
+            <span class="caixa-sel"></span><span class="foto mini" style="--amostra:#F2EDE3"></span>
+            <div><p class="forte truncar">Blusa Tricô Canelado Gola Alta</p><span class="variante"><span class="amostra" style="--amostra:#F2EDE3"></span> Off-white · P</span></div>
+            <span class="sku">B1 · prat. 1</span>
+          </div>
+          <div class="check">
+            <span class="caixa-sel"></span><span class="foto mini" style="--amostra:#A8672F"></span>
+            <div><p class="forte truncar">Sandália Rasteira Tiras Trançadas</p><span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 36</span></div>
+            <span class="sku">Estoque · cx 12</span>
+          </div>
+        </div>
+        <div class="aviso" data-tom="erro">
+          <i data-ico="circle-x" data-tam="16"></i>
+          <div class="aviso-corpo"><span class="aviso-titulo">Bipou Off-white · M, o pedido é P</span><span class="aviso-texto">Troque a peça e bipe de novo.</span></div>
+        </div>
+        <dl class="par">
+          <dt>Embalagem</dt><dd>Caixa M (30×20×10) · 1,2 kg</dd>
+          <dt>Frete</dt><dd>Sedex · Melhor Envio · 28,40 pago pela cliente</dd>
+          <dt>Recado</dt><dd>“É presente, pode tirar o preço?”</dd>
+        </dl>
+      </div>
+      <div class="gaveta-pe">
+        <button class="btn btn-primario cresce" disabled title="Faltam 2 peças para conferir">Embalado · imprimir etiqueta</button>
+      </div>
+    </aside>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Pedido entra no quadro só depois de pago. Aguardando pagamento (Pix gerado, boleto) fica num filtro à parte e não reserva estoque por mais de 30 min.</li>
+      <li>Endereço na prateleira (A2 · prat. 3) é opcional no cadastro da variante. Sem ele, mostra “Loja”.</li>
+      <li>Etiqueta de envio: Melhor Envio para loja própria/WhatsApp; nos marketplaces a etiqueta vem da API do canal.</li>
+      <li>NF-e sai ao marcar Embalado (venda a distância exige NF-e, não NFC-e).</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

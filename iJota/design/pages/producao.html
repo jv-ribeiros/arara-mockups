@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Produção (KDS)" data-estado="construido" data-rota="/pdv/producao" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Produção</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  /* Cada terminal escolhe o tema (sistema, escuro ou claro). Escuro rende melhor na parede da cozinha com luz forte,
+     claro rende melhor em tablet de bar e em loja clara. As cores do KDS só vêm destas variáveis (espelho do app). */
+  .kds {
+    --kds-fundo: oklch(18% 0.015 270); --kds-texto: oklch(96% 0 0); --kds-cartao: oklch(24% 0.015 270);
+    --kds-linha: oklch(32% 0.015 270); --kds-borda: oklch(34% 0.015 270); --kds-sec: oklch(32% 0.015 270);
+    --kds-sutil: oklch(72% 0.01 270); --kds-op: oklch(82% 0.01 270); --kds-obs: oklch(85% 0.15 85); --kds-sombra: none;
+    background: var(--kds-fundo); color: var(--kds-texto);
+  }
+  .kds[data-tema="claro"] {
+    --kds-fundo: var(--muted); --kds-texto: var(--foreground); --kds-cartao: var(--card);
+    --kds-linha: var(--border); --kds-borda: var(--border); --kds-sec: var(--muted);
+    --kds-sutil: var(--muted-foreground); --kds-op: color-mix(in oklch, var(--foreground) 72%, transparent); --kds-obs: oklch(52% 0.16 55); --kds-sombra: var(--sombra-sm);
+  }
+  .kds .t-micro { color: var(--kds-sutil); }
+  .kds-filtros { display: flex; gap: .5rem; align-items: center; padding: .75rem 1.25rem; border-bottom: 1px solid var(--kds-linha); }
+  .kds-filtros button { height: 2.75rem; padding: 0 1rem; border-radius: .75rem; border: 1px solid var(--kds-borda); background: transparent; color: inherit; font-weight: 650; font-size: .9375rem; display: inline-flex; gap: .5rem; align-items: center; cursor: pointer; }
+  .kds-filtros button[aria-pressed="true"] { background: var(--kds-texto); color: var(--kds-fundo); border-color: var(--kds-texto); }
+  .kds-filtros .c { font-family: var(--fonte-mono); font-size: .8125rem; opacity: .7; }
+  .kds-tema { display: inline-flex; border: 1px solid var(--kds-borda); border-radius: .75rem; padding: .1875rem; gap: .125rem; }
+  .kds-filtros .kds-tema button { height: 2.25rem; width: 2.5rem; padding: 0; justify-content: center; border: 0; border-radius: .5625rem; }
+  .tickets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .875rem; padding: 1rem 1.25rem; align-items: start; }
+  .tk { background: var(--kds-cartao); border-radius: .875rem; overflow: hidden; border-top: .375rem solid var(--tom, oklch(50% 0 0)); box-shadow: var(--kds-sombra); }
+  .tk-cab { padding: .625rem .875rem; display: flex; align-items: baseline; gap: .5rem; border-bottom: 1px solid var(--kds-linha); }
+  .tk-cab b { font-size: 1.375rem; font-weight: 800; letter-spacing: -.01em; }
+  .tk-tempo { margin-left: auto; font-family: var(--fonte-mono); font-weight: 700; font-size: 1.125rem; }
+  .tk-tempo[data-tom] { color: var(--tom); }
+  .tk-it { padding: .5rem .875rem; display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .25rem .5rem; font-size: 1rem; cursor: pointer; }
+  .tk-it + .tk-it { border-top: 1px dashed var(--kds-linha); }
+  .tk-it .q { font-family: var(--fonte-mono); font-weight: 800; font-size: 1.125rem; }
+  .tk-it .n { font-weight: 700; }
+  .tk-it .op { grid-column: 2; font-size: .875rem; color: var(--kds-op); line-height: 1.35; }
+  .tk-it .obs { grid-column: 2; font-size: .875rem; font-weight: 700; color: var(--kds-obs); }
+  .tk-it.feito { opacity: .45; }
+  .tk-it.feito .n { text-decoration: line-through; }
+  .tk-it.cancel { background: oklch(40% 0.14 25 / .35); }
+  .tk-it.cancel .n { text-decoration: line-through; }
+  .tk-pe { padding: .625rem .875rem; display: flex; gap: .5rem; }
+  .tk-pe button { flex: 1; height: 3.25rem; border-radius: .75rem; border: 0; font-weight: 750; font-size: 1rem; cursor: pointer; display: inline-flex; gap: .375rem; align-items: center; justify-content: center; }
+  .tk-pe .pronto { background: var(--ok); color: white; }
+  .tk-pe .comecar { background: var(--kds-texto); color: var(--kds-fundo); }
+  .tk-pe .sec { flex: 0 0 3.25rem; background: var(--kds-sec); color: inherit; }
+  .tk.atrasado { box-shadow: 0 0 0 2px var(--erro); }
+  .tk .origem { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--tom); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela da cozinha e do bar</p>
+  <h1 class="t-display mt2">PDV · Produção (KDS)</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    Uma tela por setor (cozinha, bar), com os pedidos de <strong>todas as origens</strong> numa fila só: salão, balcão e delivery.
+    O mais antigo fica à esquerda. O tempo muda de cor aos 10 e aos 20 minutos. Tocar num item marca o item, e “Pronto” marca a comanda inteira.
+    Cancelamento chega em vermelho e não some sozinho: alguém precisa confirmar que viu, para a pizza não ir ao forno.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="producao" data-operador="RA"></header>
+
+  <div class="kds pdv-rola" style="display:flex;flex-direction:column">
+    <div class="kds-filtros">
+      <button aria-pressed="true"><i data-ico="chef-hat" data-tam="16"></i> Cozinha <span class="c">5</span></button>
+      <button><i data-ico="wine" data-tam="16"></i> Bar <span class="c">2</span></button>
+      <button>Todos <span class="c">7</span></button>
+      <span class="cresce"></span>
+      <span class="t-micro">Média de preparo hoje <b class="num" style="color:var(--kds-texto)">14 min</b></span>
+      <button title="Trazer de volta a última comanda marcada pronta"><i data-ico="undo-2" data-tam="16"></i> Voltar última</button>
+      <button title="Mostrar só os prontos aguardando retirada"><i data-ico="hand" data-tam="16"></i> Passe <span class="c">2</span></button>
+      <!-- Tema por terminal (fica salvo no aparelho). Sistema segue o claro/escuro do tablet ou da TV. -->
+      <span class="kds-tema"><button title="Tema do sistema"><i data-ico="monitor" data-tam="16"></i></button><button aria-pressed="true" title="Escuro"><i data-ico="moon" data-tam="16"></i></button><button title="Claro"><i data-ico="sun" data-tam="16"></i></button></span>
+    </div>
+
+    <div class="tickets">
+      <!-- Cancelamento: primeiro da fila, vermelho, exige "Vi". -->
+      <article class="tk" data-tom="erro">
+        <div class="tk-cab"><span class="origem">Cancelado</span><b>Mesa 7</b><span class="tk-tempo">20:24</span></div>
+        <div class="tk-it cancel"><span class="q">1</span><span class="n">Calzone de calabresa</span><span class="op">Motivo: pediu errado</span></div>
+        <div class="tk-pe"><button class="comecar"><i data-ico="check" data-tam="16"></i> Vi, não fazer</button></div>
+      </article>
+
+      <article class="tk atrasado" data-tom="info">
+        <div class="tk-cab"><span class="origem">Salão</span><b>Mesa 5</b><span class="t-micro">Diego · R2</span><span class="tk-tempo" data-tom="erro">23:10</span></div>
+        <div class="tk-it feito"><span class="q">1</span><span class="n">Pizza Broto (4 fatias)</span><span class="op">Frango com catupiry</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Pizza Grande (8 fatias)</span><span class="op">Margherita / Quatro queijos<br />Borda Cheddar</span><span class="obs">SEM CEBOLA</span></div>
+        <div class="tk-it"><span class="q">2</span><span class="n">Batata frita com cheddar e bacon</span></div>
+        <div class="tk-pe"><button class="sec" title="Reimprimir"><i data-ico="printer" data-tam="18"></i></button><button class="pronto"><i data-ico="check" data-tam="18"></i> Pronto</button></div>
+      </article>
+
+      <article class="tk" data-tom="roxo">
+        <div class="tk-cab"><span class="origem">Delivery</span><b>#1058</b><span class="t-micro">Mariana C.</span><span class="tk-tempo" data-tom="alerta">14:32</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Pizza Grande (8 fatias)</span><span class="op">Calabresa / Portuguesa<br />Borda Catupiry</span><span class="obs">metade sem cebola</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Pizza doce de brigadeiro</span><span class="op">Broto</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="pronto"><i data-ico="check" data-tam="18"></i> Pronto</button></div>
+      </article>
+
+      <article class="tk" data-tom="info">
+        <div class="tk-cab"><span class="origem">Salão</span><b>Mesa 7</b><span class="t-micro">Diego · R2</span><span class="tk-tempo" data-tom="alerta">12:05</span></div>
+        <div class="tk-it feito"><span class="q">1</span><span class="n">Pizza Grande (8 fatias)</span><span class="op">Calabresa / Portuguesa · Borda Catupiry</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Pizza Broto (4 fatias)</span><span class="op">Mussarela</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="pronto"><i data-ico="check" data-tam="18"></i> Pronto</button></div>
+      </article>
+
+      <!-- Balcão retirada: o cliente está esperando na loja, então leva o nome. -->
+      <article class="tk" data-tom="moeda">
+        <div class="tk-cab"><span class="origem">Balcão · retirada</span><b>#1061</b><span class="t-micro">Paulo</span><span class="tk-tempo" data-tom="ok">06:40</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Calzone de calabresa com catupiry e cebola caramelizada</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="pronto"><i data-ico="check" data-tam="18"></i> Pronto</button></div>
+      </article>
+
+      <!-- Ainda não começado: o botão é "Começar", que vira preparo e libera o "Pronto". Opcional por loja. -->
+      <article class="tk" data-tom="info">
+        <div class="tk-cab"><span class="origem">Salão</span><b>Mesa 20</b><span class="t-micro">Bianca · R3</span><span class="tk-tempo" data-tom="ok">01:15</span></div>
+        <div class="tk-it"><span class="q">2</span><span class="n">Petit gâteau</span><span class="obs">UM SEM SORVETE</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="comecar"><i data-ico="flame" data-tam="18"></i> Começar</button></div>
+      </article>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Tema claro</h2>
+  <p class="t-micro" style="max-width:52rem">Mesma tela com o tema claro, ou com “Sistema” num aparelho em modo claro. Os tons de origem e de tempo são os mesmos. Só fundo, cartão e texto mudam.</p>
+  <div class="pdv-moldura mt3"><div class="kds" data-tema="claro" style="display:flex;flex-direction:column">
+    <div class="kds-filtros">
+      <button aria-pressed="true"><i data-ico="chef-hat" data-tam="16"></i> Cozinha <span class="c">5</span></button>
+      <button><i data-ico="wine" data-tam="16"></i> Bar <span class="c">2</span></button>
+      <button>Todos <span class="c">7</span></button>
+      <span class="cresce"></span>
+      <span class="kds-tema"><button title="Tema do sistema"><i data-ico="monitor" data-tam="16"></i></button><button title="Escuro"><i data-ico="moon" data-tam="16"></i></button><button aria-pressed="true" title="Claro"><i data-ico="sun" data-tam="16"></i></button></span>
+    </div>
+    <div class="tickets">
+      <article class="tk atrasado" data-tom="info">
+        <div class="tk-cab"><span class="origem">Salão</span><b>Mesa 5</b><span class="t-micro">Diego · R2</span><span class="tk-tempo" data-tom="erro">23:10</span></div>
+        <div class="tk-it feito"><span class="q">1</span><span class="n">Pizza Broto (4 fatias)</span><span class="op">Frango com catupiry</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Pizza Grande (8 fatias)</span><span class="op">Margherita / Quatro queijos<br />Borda Cheddar</span><span class="obs">SEM CEBOLA</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="pronto"><i data-ico="check" data-tam="18"></i> Pronto</button></div>
+      </article>
+      <article class="tk" data-tom="roxo">
+        <div class="tk-cab"><span class="origem">Delivery</span><b>#1058</b><span class="t-micro">Mariana C.</span><span class="tk-tempo" data-tom="alerta">14:32</span></div>
+        <div class="tk-it"><span class="q">1</span><span class="n">Pizza Grande (8 fatias)</span><span class="op">Calabresa / Portuguesa<br />Borda Catupiry</span><span class="obs">metade sem cebola</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="pronto"><i data-ico="check" data-tam="18"></i> Pronto</button></div>
+      </article>
+      <article class="tk" data-tom="info">
+        <div class="tk-cab"><span class="origem">Salão</span><b>Mesa 20</b><span class="t-micro">Bianca · R3</span><span class="tk-tempo" data-tom="ok">01:15</span></div>
+        <div class="tk-it"><span class="q">2</span><span class="n">Petit gâteau</span><span class="obs">UM SEM SORVETE</span></div>
+        <div class="tk-pe"><button class="sec"><i data-ico="printer" data-tam="18"></i></button><button class="comecar"><i data-ico="flame" data-tam="18"></i> Começar</button></div>
+      </article>
+    </div>
+  </div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Detalhes</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <div class="cartao"><div class="cartao-corpo">
+      <p class="t-titulo">Cores do tempo</p>
+      <p class="t-micro mt2">Contado desde o envio da rodada (salão) ou desde o aceite (delivery e balcão).</p>
+      <div class="coluna g2 mt3">
+        <span class="prod-status" data-tom="ok"><span class="ponto"></span> até 10 min</span>
+        <span class="prod-status" data-tom="alerta"><span class="ponto"></span> 10 a 20 min</span>
+        <span class="prod-status" data-tom="erro"><span class="ponto"></span> passou de 20 min · a comanda ganha contorno vermelho</span>
+      </div>
+      <p class="t-micro mt3">Limites por setor em Salão e PDV → Setores (o bar costuma usar 5 e 10).</p>
+    </div></div>
+    <div class="cartao"><div class="cartao-corpo">
+      <p class="t-titulo">O que acontece ao marcar pronto</p>
+      <ul class="t-micro mt2" style="padding-left:1rem;line-height:1.6">
+        <li><b>Salão:</b> a mesa ganha a etiqueta “1 pronto” no mapa, e o garçom recebe aviso no celular.</li>
+        <li><b>Delivery:</b> o pedido vai para “Pronto” no quadro de pedidos, onde se atribui o entregador.</li>
+        <li><b>Balcão retirada:</b> idem, e o cliente recebe o WhatsApp “pode vir buscar”, se a loja ligou isso.</li>
+        <li>Pedido com itens em dois setores fica pronto quando o último setor marcar.</li>
+      </ul>
+    </div></div>
+    <div class="coluna g3">
+      <div class="aviso" data-tom="info"><i data-ico="printer" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Tela, impressora ou as duas</span><span class="aviso-texto">Cada setor escolhe. Com as duas, a comanda sai no papel (<a href="../patterns/impressoes.html">modelo</a>) e aparece aqui ao mesmo tempo, e o cancelamento também sai nas duas. Só com impressora, o status fica “enviado” até o garçom marcar servido.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Conexão perdida há 40 s</span><span class="aviso-texto">Faixa no topo da tela. As comandas na tela continuam, e as novas chegam ao reconectar. Toca um alarme se passar de 2 min.</span></div></div>
+      <div class="cartao"><div class="vazio"><i data-ico="chef-hat" data-tam="24"></i><p class="t-corpo">Nada na fila da cozinha</p><p class="t-micro">Comandas novas aparecem aqui com um aviso sonoro.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Status por item em <span class="mono">order_items.production_status</span> (<span class="mono">queued → preparing → ready → served</span>, mais <span class="mono">cancelled</span>), com <span class="mono">sent_at</span>, <span class="mono">ready_at</span> e <span class="mono">production_sector_id</span> copiado da categoria no envio.<br />
+      <strong>2.</strong> Delivery e balcão também passam pelo KDS: o aceite do pedido cria os itens como <span class="mono">queued</span>. O status do pedido (<span class="mono">preparing</span>/<span class="mono">ready</span>) passa a ser derivado dos itens quando a loja usa KDS. Sem KDS, tudo funciona como hoje.<br />
+      <strong>3.</strong> “Começar” é opcional (<span class="mono">production_sectors.requires_start</span>). Desligado, a comanda nasce em preparo.<br />
+      <strong>4.</strong> O KDS abre logado como membro da loja, com um modo “tela fixa” que não expira a sessão e não mostra valores.<br />
+      <strong>5.</strong> Os tempos alimentam <span class="mono">report_stage_times</span> por setor.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

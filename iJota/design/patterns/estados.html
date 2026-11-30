@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estados transversais" data-estado="aprovado" data-rota="—" data-app="ambos" data-indice="../index.html" />
+<title>Deliverus · Estados transversais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .grade3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+  .regra { font-size: .8125rem; color: var(--muted-foreground); margin-top: .5rem; }
+  .regra b { color: var(--foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Padrões · os dois apps</p>
+  <h1 class="t-display mt2">Estados transversais</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Os cinco estados que toda tela precisa prever, decididos <strong>uma vez</strong>. As telas apontam para cá em vez de redesenhar.
+    Cada exemplo traz a regra que o componente tem de cumprir.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>1. Vazio</h2>
+  <div class="grade3">
+    <div><div class="cartao"><div class="vazio"><i data-ico="utensils" data-tam="24"></i><p class="t-corpo">Nenhum produto ainda</p><p class="t-micro">Produtos aparecem no cardápio assim que você cria.</p><button class="btn btn-primario btn-sm mt2"><i data-ico="plus" data-tam="14"></i> Criar produto</button></div></div>
+      <p class="regra"><b>Não há nada:</b> ícone + o que é + a ação que resolve. Sem ilustração grande.</p></div>
+    <div><div class="cartao"><div class="vazio"><i data-ico="search" data-tam="24"></i><p class="t-corpo">Nada com “calabreza”</p><p class="t-micro">Confira a grafia ou limpe os filtros.</p><button class="btn btn-contorno btn-sm mt2">Limpar filtros</button></div></div>
+      <p class="regra"><b>O filtro não achou:</b> repete o termo buscado e oferece limpar. Nunca o mesmo texto do vazio real.</p></div>
+    <div><div class="cartao"><div class="vazio"><i data-ico="receipt" data-tam="24"></i><p class="t-corpo">Sem pedidos hoje</p><p class="t-micro">Os novos aparecem aqui sozinhos, com som.</p></div></div>
+      <p class="regra"><b>Vazio que espera:</b> sem botão. Diz o que vai acontecer.</p></div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>2. Carregando</h2>
+  <div class="grade3">
+    <div><div class="cartao"><div class="cartao-corpo coluna g2">
+      <div class="linha g3"><div class="esqueleto" style="width:3rem;height:3rem;border-radius:.5rem"></div><div class="cresce coluna g2"><div class="esqueleto" style="height:.875rem;width:70%"></div><div class="esqueleto" style="height:.75rem;width:40%"></div></div></div>
+      <div class="linha g3"><div class="esqueleto" style="width:3rem;height:3rem;border-radius:.5rem"></div><div class="cresce coluna g2"><div class="esqueleto" style="height:.875rem;width:55%"></div><div class="esqueleto" style="height:.75rem;width:30%"></div></div></div>
+    </div></div>
+      <p class="regra"><b>Forma conhecida → esqueleto</b> com o formato real da linha. Spinner centralizado só quando não se sabe a forma.</p></div>
+    <div><div class="cartao"><div class="cartao-corpo coluna g2"><button class="btn btn-primario" disabled><span class="esqueleto" style="width:1rem;height:1rem;border-radius:99px;background:currentColor;opacity:.4"></span> Salvando…</button><button class="btn btn-contorno btn-sm" disabled>Cancelar</button></div></div>
+      <p class="regra"><b>Ação em andamento:</b> o botão diz o verbo no gerúndio e trava, para não haver duplo clique. O resto da tela continua usável.</p></div>
+    <div><div class="cartao"><div class="cartao-corpo"><p class="t-micro">Atualizando…</p><div class="barra-h mt2"><i style="--v:60"></i></div></div></div>
+      <p class="regra"><b>Recarregar dado que já existe:</b> mantém o dado antigo na tela e mostra um indicador discreto. Não volta para o esqueleto.</p></div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>3. Erro</h2>
+  <div class="grade3">
+    <div><div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Não deu para carregar os pedidos</span><span class="aviso-texto">Verifique a internet. Tentamos de novo em 10 s.</span><div class="mt2"><button class="btn btn-sm btn-contorno">Tentar agora</button></div></div></div>
+      <p class="regra"><b>Erro de rede:</b> o que falhou + o que fazer + nova tentativa automática quando faz sentido.</p></div>
+    <div><label class="campo"><span class="campo-rotulo">Preço</span><div class="entrada-prefixo"><span>R$</span><input class="entrada" value="-5" aria-invalid="true" /></div><span class="campo-erro">O preço não pode ser negativo.</span></label>
+      <p class="regra"><b>Erro de campo:</b> embaixo do campo, ao sair dele, e não só no envio. Frase que diz o certo.</p></div>
+    <div><div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Algo deu errado do nosso lado</span><span class="aviso-texto">Já fomos avisados. Código <span class="mono">E-7F3A</span> para o suporte.</span></div></div>
+      <p class="regra"><b>Erro inesperado:</b> nunca stack trace. Um código curto que o suporte acha no log.</p></div>
+  </div>
+  <div class="cartao mt4"><div class="cartao-corpo">
+    <p class="t-sub">Tradução dos códigos do servidor</p>
+    <!-- Um mapa só, em packages/shared, usado pelos dois apps. Nenhum código cru chega na tela. -->
+    <table class="tabela mt2">
+      <thead><tr><th>Código</th><th>Cliente lê</th><th>Painel lê</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">store_closed</td><td>A loja fechou. Abre às 18:00.</td><td>Loja fechada para o cardápio (balcão liberado).</td></tr>
+        <tr><td class="mono">zone_not_served</td><td>Ainda não entregamos nesse bairro.</td><td>Bairro fora das zonas. Digite a taxa.</td></tr>
+        <tr><td class="mono">coupon_invalid · expired</td><td>Esse cupom venceu.</td><td>Cupom vencido.</td></tr>
+        <tr><td class="mono">coupon_invalid · min_order</td><td>Esse cupom vale a partir de R$ 70,00. Faltam R$ 12,00.</td><td>Pedido abaixo do mínimo do cupom.</td></tr>
+        <tr><td class="mono">reward_unavailable · rank</td><td>Essa recompensa é a partir de Prata.</td><td>—</td></tr>
+        <tr><td class="mono">unavailable</td><td>Refrigerante 2L acabou. Tiramos da sacola.</td><td>Produto fora do cardápio.</td></tr>
+        <tr><td class="mono">driver_required</td><td>—</td><td>Escolha o entregador para despachar.</td></tr>
+        <tr><td class="mono">user_not_found</td><td>—</td><td>Essa pessoa ainda não tem conta na Deliverus.</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>4. Sem permissão</h2>
+  <div class="grade3">
+    <div><div class="cartao"><div class="cartao-corpo"><a class="nav" style="opacity:.5;display:flex;gap:.5rem;align-items:center" title="Só dono ou gerente"><i data-ico="bar-chart" data-tam="16"></i> Relatórios <i data-ico="crown" data-tam="12"></i></a></div></div>
+      <p class="regra"><b>Item restrito esmaece</b> com o motivo no hover, e não some. A pessoa sabe que existe e a quem pedir.</p></div>
+    <div><div class="cartao"><div class="vazio"><i data-ico="crown" data-tam="24"></i><p class="t-corpo">Só dono ou gerente</p><p class="t-micro">Você entrou como atendente. Peça ao João Vitor se precisar disto.</p></div></div>
+      <p class="regra"><b>Página restrita</b> acessada por link: explica o papel atual e quem pode.</p></div>
+    <div><div class="cartao somente-leitura"><div class="cartao-corpo"><label class="campo"><span class="campo-rotulo">Preço</span><input class="entrada" value="45,00" /></label></div></div>
+      <p class="regra"><b>Campo só leitura</b> (<span class="mono">.somente-leitura</span>): mostra o valor e esmaece, sem esconder.</p></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <h2>5. Bloqueado por regra</h2>
+  <div class="grade3">
+    <div><button class="btn btn-primario" disabled title="Escolha o entregador">Despachar</button><p class="t-micro mt1">Escolha o entregador</p>
+      <p class="regra"><b>Botão desabilitado diz o motivo</b>, no texto ao lado ou no próprio rótulo. Desabilitar em silêncio é proibido.</p></div>
+    <div><div class="aviso" data-tom="alerta"><i data-ico="pause" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Loja pausada até 21:30</span><span class="aviso-texto">O cardápio não aceita pedidos. <a>Retomar agora</a></span></div></div>
+      <p class="regra"><b>Estado da loja</b>: faixa no topo, sempre com a saída.</p></div>
+    <div><div class="dialogo" style="width:auto"><div class="dialogo-corpo" style="padding-top:1rem"><p class="forte">Excluir “Pizza Grande”?</p><p class="t-micro mt1">Sai do cardápio. 612 pedidos antigos continuam com o nome.</p><label class="campo mt2"><span class="campo-rotulo">Digite “Pizza Grande”</span><input class="entrada" /></label></div><div class="dialogo-pe"><button class="btn btn-contorno btn-sm">Voltar</button><button class="btn btn-destrutivo btn-sm" disabled>Excluir</button></div></div>
+      <p class="regra"><b>Destrutivo:</b> confirmação escrita com o nome, dizendo o que sai e o que fica.</p></div>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

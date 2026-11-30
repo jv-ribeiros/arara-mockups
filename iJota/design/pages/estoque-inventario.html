@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · inventário, CMV teórico × real e relatórios" data-estado="aprovado" data-rota="/estoque/inventario · /estoque/relatorios" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Estoque · inventário e CMV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .fone { width: 20rem; height: 40rem; border-radius: 2.25rem; background: #0b0b0f; padding: .5rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+  .fone .tela { width: 100%; height: 100%; border-radius: 1.875rem; overflow: hidden; background: var(--background); display: flex; flex-direction: column; }
+  .fone .cab { padding: 1rem 1rem .5rem; } .fone .cab h3 { margin: 0; font-size: 1.125rem; font-weight: 800; }
+  .fone .corpo { flex: 1; padding: 0 1rem 1rem; display: flex; flex-direction: column; gap: .625rem; overflow: hidden; }
+  .item-cont { border: 1.5px solid var(--border); border-radius: .875rem; padding: .625rem .75rem; background: var(--card); }
+  .item-cont.feito { border-color: var(--ok); background: color-mix(in oklch, var(--ok) 5%, var(--card)); }
+  .item-cont.atual { border-color: var(--primary); }
+  .item-cont small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .cmv-faixa { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .625rem; }
+  .cmv-faixa div { padding: .75rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--border); display: flex; flex-direction: column; gap: .125rem; }
+  .cmv-faixa span { font-size: .6875rem; color: var(--muted-foreground); font-weight: 700; }
+  .cmv-faixa b { font-family: var(--fonte-mono); font-size: 1.0625rem; }
+  .abc { display: flex; height: 1.75rem; border-radius: .5rem; overflow: hidden; font-size: .6875rem; font-weight: 800; color: white; }
+  .abc div { display: grid; place-items: center; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §21.6–21.7 · 4 de 4</p>
+  <h1 class="t-display mt2">Estoque · inventário, CMV teórico × real e relatórios</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    A contagem é <strong>cega</strong> (quem conta não vê o esperado), por local, com várias pessoas ao mesmo tempo — na <strong>web</strong> (tela tátil com leitor) e, como complemento, no celular. O resultado vira o
+    <strong>CMV real</strong>, comparado com o <strong>CMV teórico</strong> das fichas vendidas: a diferença, por insumo, é o dinheiro que sumiu.
+    <a href="estoque.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= Contagem na web (principal) ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Contar · web (computador, tablet ou monitor touch, com leitor)</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Contagem curva A · Câmara fria</h1><span class="t-micro">12 de 18 · Paulo e Ana contando</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">Pausar</button><button class="btn btn-sm btn-primario" disabled title="Faltam 6 insumos">Terminar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="barra-h" style="--p:67;--c:var(--ok);height:.625rem"><i></i></div>
+      <!-- Bipar abre o insumo direto; dá para contar fora de ordem. Contagem cega: o esperado não aparece. -->
+      <div style="display:flex;align-items:center;gap:.75rem;height:4rem;padding:0 1.125rem;border-radius:1rem;border:2px solid var(--primary);background:color-mix(in oklch, var(--primary) 4%, var(--card));font-size:1.125rem">
+        <i data-ico="scan-barcode" data-tam="22"></i><span class="t-apoio">Bipe o insumo, a embalagem ou a etiqueta do lote…</span></div>
+      <div class="g2">
+        <div class="cartao"><div class="cartao-corpo coluna g3">
+          <p class="t-micro" style="margin:0">Contando agora</p>
+          <p style="font-size:1.5rem;font-weight:800;margin:0;letter-spacing:-.02em">Bacon em cubos</p>
+          <div class="linha g3">
+            <div style="display:grid;grid-template-columns:3.5rem 1fr 3.5rem;height:3.5rem;border:1.5px solid var(--border);border-radius:.875rem;overflow:hidden;width:16rem"><button style="border:0;background:var(--muted);font-size:1.5rem;font-weight:800">−</button><output style="display:grid;place-items:center;font-family:var(--fonte-mono);font-weight:700;font-size:1.25rem">2 pacotes</output><button style="border:0;background:var(--muted);font-size:1.5rem;font-weight:800">+</button></div>
+            <span class="t-micro">pacote 1 kg</span>
+          </div>
+          <div class="linha g3">
+            <input class="entrada num" style="height:3.5rem;font-size:1.25rem;width:16rem;text-align:center" value="800" /><span class="t-micro">g de pacote aberto</span>
+          </div>
+          <p class="t-micro" style="margin:0">Total: <b>2.800 g</b></p>
+          <button class="btn btn-primario btn-lg" style="height:3.5rem">Confirmar e próximo</button>
+        </div></div>
+        <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Lista</p><span class="t-micro">toque para contar · ✓ já contado</span></div>
+          <table class="tab-fin"><tbody>
+            <tr class="apagado"><td>✓ Mussarela peça</td><td class="num">17,85 kg</td><td class="t-micro">Paulo</td></tr>
+            <tr class="apagado"><td>✓ Calabresa</td><td class="num">4,05 kg</td><td class="t-micro">Paulo</td></tr>
+            <tr style="background:color-mix(in oklch, var(--primary) 6%, transparent)"><td><b>Bacon em cubos</b></td><td class="num">…</td><td class="t-micro">você</td></tr>
+            <tr><td>Presunto</td><td class="num">—</td><td class="t-micro">Ana contando</td></tr>
+            <tr><td>Provolone</td><td class="num">—</td><td></td></tr>
+            <tr><td class="t-micro" colspan="3">+ 4 insumos</td></tr>
+          </tbody></table></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Contagem no celular (complemento) ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Contar · no celular (complemento: a mesma contagem, pela câmera)</h2>
+  <div class="linha mt3" style="gap:2rem;align-items:flex-start;flex-wrap:wrap">
+    <div class="fone"><div class="tela">
+      <div class="cab"><p class="t-micro" style="margin:0">Contagem curva A · Câmara fria</p><h3>12 de 18 contados</h3><div class="barra-h mt2" style="--p:67;--c:var(--ok)"><i></i></div></div>
+      <div class="corpo">
+        <div class="item-cont feito"><b>Mussarela peça</b><small>contado 17,85 kg · Paulo</small></div>
+        <div class="item-cont feito"><b>Calabresa</b><small>contado 4,05 kg · Paulo</small></div>
+        <!-- Contagem cega: o campo não mostra o esperado. Pode contar em unidade de compra e o sistema converte. -->
+        <div class="item-cont atual"><b>Bacon em cubos</b><small>conte em: pacote 1 kg ou g</small>
+          <div class="linha g2 mt2"><input class="entrada num" style="text-align:center;font-size:1.25rem" value="2" /><select class="entrada" style="width:6rem"><option>pacotes</option><option>g</option></select></div>
+          <div class="linha g2 mt1"><input class="entrada num" style="text-align:center" value="800" /><select class="entrada" style="width:6rem"><option>g (aberto)</option></select></div>
+          <small class="mt1">= 2.800 g</small></div>
+        <div class="item-cont"><b>Presunto</b><small>Ana está contando</small></div>
+        <div class="item-cont"><b>Provolone</b></div>
+        <button class="btn btn-primario btn-lg" style="margin-top:auto">Próximo</button>
+      </div>
+    </div></div>
+    <div class="coluna g3" style="max-width:26rem">
+      <div class="aviso" data-tom="info"><i data-ico="smartphone" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Várias pessoas, um inventário</span><span class="aviso-texto">Paulo conta a câmara fria e Ana o depósito, ao mesmo tempo. Insumo em dois locais soma.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Cega de verdade</span><span class="aviso-texto">Quem conta não vê o esperado nem a diferença. Só quem fecha a contagem (gerente) vê.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="clock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Venda durante a contagem</span><span class="aviso-texto">O esperado é o saldo na hora em que cada item foi contado: dá para contar com a casa aberta.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Resultado ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Fechar a contagem</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Contagem curva A · 09/11</h1><span class="cresce"></span><button class="btn btn-sm btn-contorno">Recontar diferenças</button><button class="btn btn-sm btn-primario">Ajustar estoque · −53,54</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Insumos</a><a>Fichas técnicas</a><a>Operação</a><a>Compras</a><a>Fiscal</a><a aria-current="page">Inventário</a><a>Relatórios</a><a>Configurar</a></nav>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Insumo</th><th>Contou</th><th class="num">Esperado</th><th class="num">Contado</th><th class="num">Diferença</th><th class="num">R$</th><th>Motivo do ajuste</th></tr></thead>
+          <tbody>
+            <tr class="alerta"><td><b>Mussarela peça</b></td><td class="t-micro">Paulo</td><td class="num">18,40 kg</td><td class="num">17,85 kg</td><td class="num neg">−0,55 kg (−3,0%)</td><td class="num neg">−17,55</td><td><select class="entrada" style="height:1.875rem"><option>Porção acima da ficha</option></select></td></tr>
+            <tr><td><b>Calabresa</b></td><td class="t-micro">Paulo</td><td class="num">4,20 kg</td><td class="num">4,05 kg</td><td class="num neg">−0,15 kg</td><td class="num neg">−3,68</td><td><select class="entrada" style="height:1.875rem"><option>Diferença de contagem</option></select></td></tr>
+            <tr class="alerta"><td><b>Bacon em cubos</b></td><td class="t-micro">Paulo</td><td class="num">3,10 kg</td><td class="num">2,80 kg</td><td class="num neg">−0,30 kg (−9,7%)</td><td class="num neg">−10,20</td><td><select class="entrada" style="height:1.875rem"><option>Escolha…</option></select></td></tr>
+            <tr><td><b>Presunto</b></td><td class="t-micro">Ana</td><td class="num">5,60 kg</td><td class="num">5,70 kg</td><td class="num pos">+0,10 kg</td><td class="num pos">+2,89</td><td><select class="entrada" style="height:1.875rem"><option>Diferença de contagem</option></select></td></tr>
+            <tr class="erro"><td><b>Chopp Brahma · barril 50 L</b></td><td class="t-micro">Ana</td><td class="num">38,0 L</td><td class="num">35,5 L</td><td class="num neg">−2,5 L (−6,6%)</td><td class="num neg">−25,00</td><td><select class="entrada" style="height:1.875rem"><option>Escolha…</option><option>Espuma/limpeza da chopeira</option><option>Desvio</option></select></td></tr>
+            <tr class="apagado"><td colspan="7">+ 13 insumos sem diferença</td></tr>
+            <tr class="total"><td colspan="5">Ajuste da contagem</td><td class="num neg">−53,54</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="t-micro" style="margin:0">Diferença acima de 5% pede recontar antes de ajustar. O ajuste entra como movimento “contagem” e, no Financeiro, no CMV do mês.</p>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= CMV teórico × real ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>CMV teórico × real · outubro</h2>
+  <div class="cmv-faixa mt3">
+    <div><span>Estoque inicial · 01/10</span><b>14.780,00</b></div>
+    <div><span>+ Compras</span><b>18.640,00</b></div>
+    <div><span>− Estoque final · 31/10</span><b>14.083,00</b></div>
+    <div><span>= CMV real</span><b class="ale">19.337,00 · 33,1%</b></div>
+    <div><span>CMV teórico (fichas)</span><b>18.636,00 · 31,9%</b></div>
+    <div style="border-color:var(--erro)"><span>Diferença</span><b class="neg">701,00 · 1,2%</b></div>
+  </div>
+  <div class="g2 mt4">
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Por insumo · maiores diferenças</p><span class="t-micro">real − teórico</span></div>
+      <table class="tab-fin">
+        <thead><tr><th>Insumo</th><th class="num">Teórico</th><th class="num">Real</th><th class="num">Perdas lançadas</th><th class="num">Sem explicação</th><th class="num">R$</th></tr></thead>
+        <tbody>
+          <tr><td><b>Mussarela peça</b></td><td class="num">62,1 kg</td><td class="num">72,2 kg</td><td class="num">1,7 kg</td><td class="num neg">8,4 kg</td><td class="num neg">−267,96</td></tr>
+          <tr><td><b>Calabresa</b></td><td class="num">26,8 kg</td><td class="num">32,3 kg</td><td class="num">0,4 kg</td><td class="num neg">5,1 kg</td><td class="num neg">−124,95</td></tr>
+          <tr><td><b>Chopp (barril)</b></td><td class="num">412 L</td><td class="num">423,2 L</td><td class="num">—</td><td class="num neg">11,2 L</td><td class="num neg">−112,00</td></tr>
+          <tr><td><b>Bacon em cubos</b></td><td class="num">9,8 kg</td><td class="num">12,7 kg</td><td class="num">—</td><td class="num neg">2,9 kg</td><td class="num neg">−98,60</td></tr>
+          <tr><td class="t-micro" colspan="5">22 outros insumos</td><td class="num neg">−97,49</td></tr>
+          <tr class="total"><td colspan="5">Diferença do mês</td><td class="num neg">−701,00</td></tr>
+        </tbody>
+      </table></div>
+    <div class="coluna g3">
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Mussarela: 280 g por dia além da ficha</span><span class="aviso-texto">Em 268 pizzas de calabresa, são ~30 g a mais por pizza. Uma balança na bancada da montagem e a ficha impressa resolvem quase tudo.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Chopp: 2,6% de perda</span><span class="aviso-texto">Até 3% é espuma e limpeza da chopeira. Acima disso, vale olhar a regulagem e quem tira.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">A DRE usa sempre o CMV do estoque. Outubro teve contagem completa, então fecha com o real (33,1%); mês sem contagem completa usa o consumo registrado (fichas + perdas + ajustes).</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Relatórios ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Relatórios</h2>
+  <div class="g2 mt3">
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Curva ABC · valor consumido em outubro</p></div>
+      <div class="cartao-corpo coluna g3" style="padding-top:0">
+        <div class="abc"><div style="width:80%;background:var(--primary)">A · 18 insumos · 80%</div><div style="width:15%;background:color-mix(in oklch, var(--primary) 60%, white)">B · 15%</div><div style="width:5%;background:color-mix(in oklch, var(--primary) 30%, white)">C</div></div>
+        <table class="tab-fin"><tbody>
+          <tr><td>Chopp Brahma</td><td class="num">4.232,00</td><td class="num">21,9%</td><td class="num">A</td></tr>
+          <tr><td>Mussarela peça</td><td class="num">2.303,18</td><td class="num">11,9%</td><td class="num">A</td></tr>
+          <tr><td>Calabresa</td><td class="num">791,35</td><td class="num">4,1%</td><td class="num">A</td></tr>
+          <tr><td>Farinha de trigo</td><td class="num">576,72</td><td class="num">3,0%</td><td class="num">A</td></tr>
+        </tbody></table>
+        <p class="t-micro" style="margin:0">Curva A: contar toda semana · B: a cada 15 dias · C: no fim do mês.</p>
+      </div></div>
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Preço dos insumos · 90 dias</p></div>
+      <table class="tab-fin">
+        <thead><tr><th>Insumo</th><th class="num">Ago</th><th class="num">Nov</th><th class="num">Variação</th><th class="num">Fichas afetadas</th></tr></thead>
+        <tbody>
+          <tr><td>Parmesão ralado</td><td class="num">64,00</td><td class="num">72,00</td><td class="num neg">+12,5%</td><td class="num">5</td></tr>
+          <tr><td>Mussarela peça</td><td class="num">29,50</td><td class="num">31,90</td><td class="num neg">+8,1%</td><td class="num">21</td></tr>
+          <tr><td>Tomate italiano</td><td class="num">6,80</td><td class="num">7,90</td><td class="num neg">+16,2%</td><td class="num">9</td></tr>
+          <tr><td>Manjericão (maço)</td><td class="num">3,50</td><td class="num">3,20</td><td class="num pos">−8,6%</td><td class="num">4</td></tr>
+        </tbody>
+      </table></div>
+  </div>
+  <div class="g3 mt4">
+    <div class="cartao"><div class="cartao-corpo"><p class="t-sub" style="margin:0">Posição do estoque</p><p class="t-micro" style="margin:.25rem 0 0">Quantidade e valor por local, numa data. Exporta xlsx.</p></div></div>
+    <div class="cartao"><div class="cartao-corpo"><p class="t-sub" style="margin:0">Giro e cobertura</p><p class="t-micro" style="margin:.25rem 0 0">Quantas vezes o estoque girou e quantos dias dura cada insumo. Mostra o que está parado (12 sem movimento há 30 dias, R$ 486).</p></div></div>
+    <div class="cartao"><div class="cartao-corpo"><p class="t-sub" style="margin:0">Perdas</p><p class="t-micro" style="margin:.25rem 0 0">Por motivo, por insumo e por pessoa, com o custo. Compara com o mês anterior.</p></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tabelas: <span class="mono">stock_counts</span> (escopo: local, categoria, curva; status aberta/fechada; quem fechou) e <span class="mono">stock_count_lines</span> (insumo, local, contado, esperado no momento da contagem, quem contou).<br />
+      <strong>2.</strong> CMV teórico = soma do custo das fichas no dia de cada venda (fica gravado no movimento da venda). CMV real = inicial + entradas − final, só nos meses com contagem completa (todos os insumos ativos).<br />
+      <strong>3.</strong> “Sem explicação” = diferença − perdas lançadas. Motivos do ajuste: diferença de contagem, porção acima da ficha, perda não lançada, desvio, outro.<br />
+      <strong>4.</strong> Estoque inicial na primeira vez: uma contagem completa de abertura (assistente na ativação do módulo).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

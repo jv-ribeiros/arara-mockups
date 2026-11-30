@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Loja online · sacola e checkout" data-estado="revisao" data-rota="/:slug/sacola" data-app="loja" data-indice="../index.html" />
+<title>Arara · Sacola e checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<link rel="stylesheet" href="../assets/loja.css" />
+<style>
+  .it { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: .75rem; padding: 1rem; border-bottom: 1px solid var(--border); }
+  .it .foto { width: 4.5rem; border-radius: .25rem; }
+  .opc { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .75rem; border: 1.5px solid var(--border); border-radius: .5rem; font-size: .8125rem; }
+  .opc[aria-checked="true"] { border-color: var(--foreground); }
+  .radio { width: 1.125rem; height: 1.125rem; border-radius: 99px; border: 1.5px solid var(--border); }
+  .opc[aria-checked="true"] .radio { border: 5px solid var(--foreground); }
+  .tl { display: flex; justify-content: space-between; font-size: .8125rem; padding: .1875rem 0; font-variant-numeric: tabular-nums; }
+  .tl.g { font-size: 1rem; font-weight: 750; padding-top: .5rem; border-top: 1px solid var(--border); margin-top: .25rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Loja online · apps/loja</p>
+  <h1 class="t-display mt2">Loja online · sacola e checkout</h1>
+  <p class="t-apoio mt2">
+    O checkout do Deliverus com <strong>frete por CEP</strong> no lugar de taxa por bairro. A sacola deixa <strong>trocar o tamanho sem sair dela</strong>
+    (é o ajuste mais comum) e avisa quando uma peça acabou enquanto estava ali. Pagamento: Pix com desconto, cartão em até 6x, e o cashback da cliente.
+    O servidor recalcula tudo (<span class="mono">place_order</span>), como no Deliverus.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="mk-grade">
+  <div>
+    <div class="mk-celular" style="--loja:#2F2A26"><div class="mk-tela lj">
+      <header class="lj-topo"><a class="lj-ic" href="loja-produto.html" style="color:inherit"><i data-ico="chevron-left" data-tam="20"></i></a><span class="forte cresce">Sacola · 3 peças</span></header>
+      <div class="it">
+        <span class="foto" style="--amostra:#D9C7A7"></span>
+        <div class="coluna g1">
+          <div class="linha entre"><span class="forte">Vestido Midi Linho Alça Fina</span><i data-ico="x" data-tam="16" class="sutil"></i></div>
+          <div class="linha g2"><span class="amostra" style="--amostra:#D9C7A7;width:.75rem;height:.75rem"></span><span class="t-micro">Areia</span><select class="entrada" style="height:1.75rem;width:4.5rem;font-size:.75rem"><option>M</option><option>P</option><option>G</option></select></div>
+          <div class="linha entre mt1"><div class="passo" style="--passo-cor:var(--foreground)"><button disabled>−</button><output>1</output><button disabled title="Última no M">+</button></div><span class="lj-preco">289,90</span></div>
+        </div>
+      </div>
+      <div class="it">
+        <span class="foto" style="--amostra:#1F1D1C"></span>
+        <div class="coluna g1">
+          <div class="linha entre"><span class="forte">Body Canelado Decote V</span><i data-ico="x" data-tam="16" class="sutil"></i></div>
+          <div class="linha g2"><span class="amostra" style="--amostra:#1F1D1C;width:.75rem;height:.75rem"></span><span class="t-micro">Preto · M</span></div>
+          <div class="linha entre mt1"><div class="passo" style="--passo-cor:var(--foreground)"><button>−</button><output>2</output><button>+</button></div><span class="lj-preco">179,80</span></div>
+          <p class="t-micro" style="color:var(--ok)">Leve 3, pague 2: adicione mais 1 body e ele sai grátis</p>
+        </div>
+      </div>
+      <!-- Acabou enquanto estava na sacola: não some calado. Fica riscado, fora do total, com a saída. -->
+      <div class="it" style="background:var(--muted)">
+        <span class="foto" style="--amostra:#8DA4C0;opacity:.5"></span>
+        <div class="coluna g1">
+          <span class="forte riscado">Jaqueta Jeans Oversized</span>
+          <span class="t-micro">Jeans claro · M</span>
+          <p class="t-micro" style="color:var(--erro)">Acabou o M agora há pouco. Não está no total.</p>
+          <div class="linha g2"><a class="t-micro" style="text-decoration:underline">Ver o G</a><a class="t-micro" style="text-decoration:underline">Avise-me</a></div>
+        </div>
+      </div>
+      <div class="lj-sec coluna g2">
+        <div class="linha g2"><input class="entrada" placeholder="Cupom" /><button class="lj-btn contorno" style="width:auto;height:2.25rem;padding:0 1rem">Aplicar</button></div>
+      </div>
+      <div class="lj-sec">
+        <div class="tl"><span>Subtotal</span><span>469,70</span></div>
+        <div class="tl"><span>Frete</span><span class="sutil">calcula no próximo passo</span></div>
+        <div class="tl g"><span>Total</span><span>469,70</span></div>
+        <p class="t-micro mt1">Frete grátis no Sudeste liberado (acima de 399,00) ✓</p>
+      </div>
+      <div class="lj-fixo"><button class="lj-btn">Continuar</button></div>
+    </div></div>
+    <p class="mk-legenda">Sacola: troca de tamanho na linha, aviso de promoção ativável, peça esgotada riscada com saída.</p>
+  </div>
+
+  <div>
+    <div class="mk-celular" style="--loja:#2F2A26"><div class="mk-tela lj">
+      <header class="lj-topo"><span class="lj-ic"><i data-ico="chevron-left" data-tam="20"></i></span><span class="forte cresce">Entrega e pagamento</span><span class="t-micro">2 de 2</span></header>
+      <div class="lj-sec coluna g2">
+        <p class="forte">Como receber</p>
+        <div class="opc" aria-checked="true"><span class="radio"></span><span><b>PAC</b> · grátis<br /><span class="t-micro">chega até 04/12 · Contagem/MG</span></span><span class="lj-preco">0,00</span></div>
+        <div class="opc"><span class="radio"></span><span><b>Sedex</b><br /><span class="t-micro">chega amanhã</span></span><span class="lj-preco">28,40</span></div>
+        <div class="opc"><span class="radio"></span><span><b>Retirar na loja Savassi</b><br /><span class="t-micro">hoje a partir das 17:30</span></span><span class="lj-preco">0,00</span></div>
+        <p class="t-micro">Rua Itaú, 412 · ap 302 · Eldorado, Contagem · 32041-220 <a style="text-decoration:underline">trocar</a></p>
+      </div>
+      <div class="lj-sec coluna g2">
+        <p class="forte">Pagamento</p>
+        <div class="opc" aria-checked="true"><span class="radio"></span><span><b>Pix</b> · 5% off<br /><span class="t-micro">aprovação na hora</span></span><span class="lj-preco">446,22</span></div>
+        <div class="opc"><span class="radio"></span><span><b>Cartão</b><br /><span class="t-micro">até 6x sem juros</span></span><span class="lj-preco">469,70</span></div>
+        <label class="chk mt1"><span class="chave" aria-checked="false"></span> Usar cashback · 18,40</label>
+      </div>
+      <div class="lj-sec">
+        <div class="tl"><span>Peças</span><span>469,70</span></div>
+        <div class="tl"><span>Frete PAC</span><span>0,00</span></div>
+        <div class="tl" style="color:var(--ok)"><span>Pix 5%</span><span>−23,48</span></div>
+        <div class="tl g"><span>Total</span><span>446,22</span></div>
+      </div>
+      <div class="lj-fixo"><button class="lj-btn">Pagar com Pix · 446,22</button><p class="t-micro" style="text-align:center">As peças ficam reservadas por 30 minutos enquanto o Pix não cai.</p></div>
+    </div></div>
+    <p class="mk-legenda">Checkout: frete cotado pelo CEP (Melhor Envio), retirada se a loja tem as peças, Pix com ajuste da forma de pagamento.</p>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Frete grátis acima de 399,00 no Sudeste pelo serviço mais barato (configurado em Entrega e frete).</li>
+      <li>Sacola não reserva estoque; reserva começa ao gerar o Pix ou autorizar o cartão (30 min).</li>
+      <li>Login para comprar: Google ou WhatsApp (código), igual ao Deliverus. Convidada pode comprar com CPF e telefone.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

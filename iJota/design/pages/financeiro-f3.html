@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · F3: fiado e convênio, folha e entregadores" data-estado="aprovado" data-rota="/financeiro/fiado · /financeiro/folha · /financeiro/entregadores · PDV › pagamento" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Financeiro · F3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .sel { position: relative; } .sel .entrada { padding-right: 2rem; }
+  .sel::after { content: "▾"; position: absolute; right: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .75rem; }
+  .pag { display: flex; align-items: center; gap: .5rem; padding: .5rem .875rem; border-top: 1px solid var(--border); font-size: .75rem; color: var(--muted-foreground); }
+  .pag .cresce { flex: 1; }
+  .lote { display: flex; align-items: center; gap: .75rem; padding: .625rem .875rem; border-radius: var(--radius); background: var(--foreground); color: var(--background); font-size: .8125rem; }
+  .lote .btn { background: var(--background); color: var(--foreground); }
+  .zs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .zs div { border: 1px solid var(--border); border-radius: var(--radius); padding: .625rem .75rem; background: var(--card); font-size: .75rem; color: var(--muted-foreground); }
+  .zs b { display: block; font-family: var(--fonte-mono); font-size: 1rem; margin-top: .125rem; color: var(--foreground); }
+  .mini { width: 6rem; height: 1.875rem; }
+  .doc { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .doc-cab { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; padding: 1rem; border-bottom: 1px solid var(--border); }
+  .msg { padding: .75rem; background: var(--muted); border-radius: var(--radius); font-size: .8125rem; line-height: 1.5; }
+  .pdv { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); padding: 1rem; display: flex; flex-direction: column; gap: .75rem; }
+  .formas { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .formas button { height: 3rem; border-radius: .75rem; border: 1px solid var(--border); background: var(--background); font-weight: 600; }
+  .formas button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 8%, transparent); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · apps/gestao (e o PDV, apps/manager) · regras §20.4, §20.5 · plano F3</p>
+  <h1 class="t-display mt2">Financeiro · F3: a receber e equipe</h1>
+  <p class="t-apoio mt2" style="max-width:66rem">
+    Atualiza a parte de fiado de <a href="financeiro-receber.html">financeiro-receber.html</a> e a de equipe de <a href="financeiro-pagar.html">financeiro-pagar.html</a>
+    (aprovados em 09/11) aos padrões da Gestão. <strong>Fiado e convênio</strong> nascem no PDV (“pagar depois”, com o cliente) e fecham em fatura;
+    a <strong>folha</strong> sai da ficha do funcionário e gera as contas do mês; o <strong>acerto dos entregadores</strong> sai das entregas da semana.
+    “Outra receita” já entrou na F2.
+  </p>
+</div>
+
+<!-- ======================= PDV: pagar depois ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · PDV: pagar depois (fiado)</h2>
+<p class="t-apoio">A loja cria no painel uma forma de pagamento do tipo <b>Fiado</b>. No pagamento da conta ou do balcão, escolher Fiado pede o cliente.</p>
+<div class="g2i mt3">
+  <div class="pdv">
+    <div class="linha g2"><b>Pagamento · Mesa 12</b><span class="cresce"></span><span class="mono">R$ 186,00</span></div>
+    <div class="formas"><button>Dinheiro</button><button>Pix</button><button>Débito</button><button>Crédito</button><button>Vale-refeição</button><button aria-pressed="true">Fiado</button></div>
+    <label class="campo"><span class="campo-rotulo">Cliente do fiado</span><div class="sel"><input class="entrada" value="31 · Clínica Sorriso" /></div></label>
+    <label class="campo"><span class="campo-rotulo">Quem autorizou (convênio)</span><div class="sel"><input class="entrada" value="Dra. Paula · autorizada" /></div></label>
+    <div class="aviso" data-tom="neutro"><div class="aviso-corpo"><span class="aviso-texto">Limite R$ 1.500,00 · em aberto R$ 598,00 · depois desta R$ 784,00. Fatura fecha dia 30, vence dia 5.</span></div></div>
+    <div class="linha g2"><span class="cresce"></span><button class="btn btn-contorno">Voltar</button><button class="btn btn-primario">Lançar no fiado</button></div>
+  </div>
+  <div class="coluna g3">
+    <div class="aviso" data-tom="erro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Bloqueia: fatura atrasada ou passou do limite</span><span class="aviso-texto">O PDV mostra o motivo e pede o PIN do gerente para liberar só esta venda (fica no histórico de quem liberou).</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="user" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Quem pode comprar fiado</span><span class="aviso-texto">Pessoa com a especialização Cliente e “fiado liberado” (Cadastros › Pessoas). Convênio de empresa lista os autorizados; pessoa física compra para ela mesma.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="receipt" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">O que acontece</span><span class="aviso-texto">A conta fecha como paga no PDV (o caixa não espera esse dinheiro). No Financeiro, a venda entra no aberto do cliente e vai para a fatura do período. Estornar o pagamento no PDV tira da fatura enquanto ela não fechou.</span></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================= Fiado e convênio ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>2 · Fiado e convênio</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Fiado e convênio</h1><span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Cliente ou empresa</button></div>
+    <div class="conteudo coluna g4">
+      <div class="kpis" style="--n:4">
+        <div class="cartao kpi"><span class="r">Em aberto</span><span class="v">R$ 3.912,00</span><span class="a">3 clientes · 2 faturas abertas</span></div>
+        <div class="cartao kpi"><span class="r">Atrasado</span><span class="v neg">R$ 412,00</span><span class="a">1 fatura · fiado bloqueado no PDV</span></div>
+        <div class="cartao kpi"><span class="r">Fecha este mês</span><span class="v">R$ 3.500,00</span><span class="a">faturas do dia 30</span></div>
+        <div class="cartao kpi"><span class="r">Recebido no mês</span><span class="v pos">R$ 2.180,00</span><span class="a">4 faturas</span></div>
+      </div>
+      <div class="linha g2"><div class="segmentado"><button aria-pressed="true">Clientes</button><button>Faturas</button></div><span class="cresce"></span>
+        <div class="sel"><input class="entrada" style="height:2.25rem;width:14rem" placeholder="Cliente: código ou nome" /></div></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Cliente</th><th>Fecha · vence</th><th class="num">Limite</th><th class="num">Fatura aberta</th><th class="num">A fechar</th><th>Situação</th><th></th></tr></thead>
+          <tbody>
+            <tr class="erro"><td><b>31 · Clínica Sorriso</b><small>convênio · 8 autorizados</small></td><td>dia 30 · vence dia 5</td><td class="num">1.500,00</td><td class="num">412,00</td><td class="num">186,00</td><td><span class="st" data-tom="erro">atrasada 4 dias</span><small>novo fiado bloqueado</small></td><td><button class="btn btn-sm btn-primario">Cobrar</button></td></tr>
+            <tr><td><b>32 · Escritório Contábil Rocha</b><small>convênio · desconto 5% na fatura</small></td><td>dia 30 · vence dia 10</td><td class="num">3.000,00</td><td class="num">—</td><td class="num">2.884,00</td><td><span class="st" data-tom="alerta">96% do limite</span></td><td><button class="btn btn-sm btn-contorno">Extrato</button></td></tr>
+            <tr><td><b>40 · Seu Antônio</b><small>fiado pessoa física</small></td><td>quando quiser</td><td class="num">300,00</td><td class="num">—</td><td class="num">430,00</td><td><span class="st" data-tom="alerta">passou do limite</span><small>liberado pelo gerente 1x</small></td><td><button class="btn btn-sm btn-contorno">Fechar fatura</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="t-micro" style="margin:0">A fatura fecha sozinha no dia combinado (as vendas do período) e vira conta a receber do cliente. “Quando quiser” fecha à mão. Pagamento parcial abate a fatura mais antiga.</p>
+    </div>
+  </main>
+</div></div>
+
+<div class="g2i mt4">
+  <div class="doc">
+    <div class="doc-cab">
+      <div><span class="t-micro">Fatura</span><b class="mono" style="display:block">Nº 0007</b></div>
+      <div><span class="t-micro">Cliente</span><b style="display:block">Clínica Sorriso</b></div>
+      <div><span class="t-micro">Período</span><b style="display:block">01–31/10</b></div>
+      <div><span class="t-micro">Vence</span><b style="display:block" class="neg">05/11 · atrasada</b></div>
+    </div>
+    <table class="tab-fin">
+      <thead><tr><th>Dia</th><th>Pedido</th><th>Quem</th><th class="num">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>02/10</td><td>#1842 · Mesa 4</td><td>Dra. Paula</td><td class="num">38,00</td></tr>
+        <tr><td>03/10</td><td>#1871 · Balcão</td><td>Marcos (recepção)</td><td class="num">16,50</td></tr>
+        <tr><td>…</td><td colspan="2" class="t-micro">mais 24 pedidos</td><td class="num"></td></tr>
+        <tr class="total"><td colspan="3">26 pedidos</td><td class="num">412,00</td></tr>
+      </tbody>
+    </table>
+    <div class="pag"><span>Recebido —</span><span class="cresce"></span><button class="btn btn-sm btn-contorno">PDF</button><button class="btn btn-sm btn-contorno">Receber</button><button class="btn btn-sm btn-primario">Cobrar</button></div>
+  </div>
+  <div class="dialogo" style="width:100%">
+    <div class="dialogo-cab"><p class="t-titulo">Cobrar · Clínica Sorriso</p><p class="t-micro">Fatura 0007 · 26 pedidos · R$ 412,00 · venceu 05/11</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="msg">
+        Olá, Clínica Sorriso! Segue a fatura de outubro da Pizzaria Demo: <b>R$ 412,00</b> (26 pedidos), vencida em 05/11.<br />
+        Pix copia e cola: <span class="mono">00020126580014BR.GOV.BCB.PIX0136…5204000053039865406412.00…6304A1B2</span>
+      </div>
+      <label class="campo"><span class="campo-rotulo">WhatsApp do cliente</span><input class="entrada" value="(31) 3333-4444" /></label>
+      <p class="t-micro" style="margin:0">O Pix copia e cola é gerado pelo Deliverus com a chave Pix da loja (Configurar). Não precisa de banco nem de serviço pago; a confirmação de que caiu é você marcar “Receber” (ou a conciliação do banco, na F4). O extrato vai em PDF.</p>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-fantasma">Copiar</button><button class="btn btn-fantasma">PDF do extrato</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario"><i data-ico="message-circle" data-tam="14"></i> Abrir no WhatsApp</button></div>
+  </div>
+</div>
+
+<div class="cartao mt4" style="max-width:44rem"><div class="cartao-cab"><p class="t-sub">Cadastros › Pessoas · aba Fiado</p></div>
+  <div class="cartao-corpo coluna g3">
+    <label class="chk"><span class="chave" aria-checked="true"></span> Fiado liberado</label>
+    <div class="linha g3 quebra">
+      <label class="campo"><span class="campo-rotulo">Tipo</span><div class="segmentado"><button>Pessoa física</button><button aria-pressed="true">Convênio de empresa</button></div></label>
+      <label class="campo"><span class="campo-rotulo">Limite</span><input class="entrada num" style="width:8rem" value="1.500,00" /></label>
+      <label class="campo"><span class="campo-rotulo">Fecha dia</span><input class="entrada num" style="width:4rem" value="30" /></label>
+      <label class="campo"><span class="campo-rotulo">Vence dia</span><input class="entrada num" style="width:4rem" value="5" /></label>
+      <label class="campo"><span class="campo-rotulo">Desconto na fatura</span><input class="entrada num" style="width:5rem" value="0" /> %</label>
+    </div>
+    <label class="campo"><span class="campo-rotulo">Autorizados (convênio)</span><div class="linha g2 quebra"><span class="chip">Dra. Paula</span><span class="chip">Marcos (recepção)</span><span class="chip">+ 6</span><input class="entrada" style="width:12rem;height:1.875rem" placeholder="Nome e adicionar…" /></div></label>
+  </div></div>
+</div>
+
+<!-- ======================= Folha ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · Funcionários e folha</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Folha</h1><span class="cresce"></span><input class="entrada" type="month" style="width:auto;height:2.25rem" value="2026-11" />
+      <button class="btn btn-sm btn-contorno"><i data-ico="wallet" data-tam="14"></i> Adiantamento</button></div>
+    <div class="conteudo coluna g4">
+      <div class="kpis" style="--n:4">
+        <div class="cartao kpi"><span class="r">Custo do mês</span><span class="v">R$ 13.880,89</span><span class="a">com encargos e provisões (estimativa)</span></div>
+        <div class="cartao kpi"><span class="r">A pagar</span><span class="v">R$ 10.240,00</span><span class="a">dia 20 R$ 4.700,00 · dia 5 R$ 5.540,00</span></div>
+        <div class="cartao kpi"><span class="r">Adiantamentos</span><span class="v neg">R$ 800,00</span><span class="a">descontam na próxima folha</span></div>
+        <div class="cartao kpi"><span class="r">Provisão 13º e férias</span><span class="v">R$ 2.088,89</span><span class="a">acumulado no ano R$ 20.888,90</span></div>
+      </div>
+      <div class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Folha de novembro</p><span class="t-micro">quinzenal · dia 20 (40%) e dia 5 do mês seguinte</span></div>
+        <table class="tab-fin">
+          <thead><tr><th>Funcionário</th><th>Função · centro</th><th class="num">Salário</th><th class="num">VT + VR</th><th class="num">Adiant.</th><th class="num">Líquido a pagar</th><th class="num">Encargos est.</th><th class="num">13º/férias prov.</th><th class="num">Custo do mês</th></tr></thead>
+          <tbody>
+            <tr><td><b>12 · Rafaela Souza</b></td><td>Caixa · Balcão</td><td class="num">2.100,00</td><td class="num">420,00</td><td class="num neg">−300,00</td><td class="num">2.220,00</td><td class="num">168,00</td><td class="num">466,67</td><td class="num">3.154,67</td></tr>
+            <tr><td><b>13 · Diego Alves</b></td><td>Garçom · Salão</td><td class="num">1.800,00</td><td class="num">380,00</td><td class="num">—</td><td class="num">2.180,00</td><td class="num">144,00</td><td class="num">400,00</td><td class="num">2.724,00</td></tr>
+            <tr><td><b>14 · Paulo Mendes</b></td><td>Pizzaiolo · pelo faturamento</td><td class="num">3.200,00</td><td class="num">420,00</td><td class="num neg">−500,00</td><td class="num">3.120,00</td><td class="num">256,00</td><td class="num">711,11</td><td class="num">4.587,11</td></tr>
+            <tr><td><b>15 · Ana Lima</b></td><td>Cozinha · pelo faturamento</td><td class="num">2.300,00</td><td class="num">420,00</td><td class="num">—</td><td class="num">2.720,00</td><td class="num">184,00</td><td class="num">511,11</td><td class="num">3.415,11</td></tr>
+            <tr class="total"><td colspan="2">4 funcionários</td><td class="num">9.400,00</td><td class="num">1.640,00</td><td class="num neg">−800,00</td><td class="num">10.240,00</td><td class="num">752,00</td><td class="num">2.088,89</td><td class="num">13.880,89</td></tr>
+          </tbody>
+        </table>
+        <div class="linha g2" style="padding:.75rem 1rem"><span class="t-micro cresce">Gerar a folha cria as contas a pagar (salário e VT/VR de cada um, pelos dias de pagamento, já sem os adiantamentos) na categoria e no centro de cada funcionário. Encargos e provisões não viram conta: entram só na DRE (F5). Mês já gerado fica marcado.</span><button class="btn btn-sm btn-primario">Gerar folha (8 contas)</button></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+<div class="g2i mt4">
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Ficha do funcionário · Cadastros › Pessoas · aba Funcionário</p></div>
+    <div class="cartao-corpo coluna g3">
+      <div class="linha g3 quebra">
+        <label class="campo"><span class="campo-rotulo">Função</span><input class="entrada" style="width:10rem" value="Caixa" /></label>
+        <label class="campo"><span class="campo-rotulo">Centro de custo</span><div class="sel"><input class="entrada" style="width:12rem" value="4 · Balcão" /></div></label>
+        <label class="campo"><span class="campo-rotulo">Admissão</span><input class="entrada" type="date" value="2025-03-10" /></label>
+      </div>
+      <div class="linha g3 quebra">
+        <label class="campo"><span class="campo-rotulo">Salário</span><input class="entrada num" style="width:8rem" value="2.100,00" /></label>
+        <label class="campo"><span class="campo-rotulo">Pagamento</span><div class="segmentado"><button>Mensal (5º dia útil)</button><button aria-pressed="true">Quinzenal (20 e 5)</button></div></label>
+        <label class="campo"><span class="campo-rotulo">VT por dia</span><input class="entrada num" style="width:6rem" value="10,00" /></label>
+        <label class="campo"><span class="campo-rotulo">VR por mês</span><input class="entrada num" style="width:6rem" value="200,00" /></label>
+      </div>
+      <label class="campo"><span class="campo-rotulo">Membro da equipe no PDV (opcional)</span><div class="sel"><input class="entrada" style="width:16rem" value="Rafaela · caixa" /></div><span class="campo-ajuda">Liga o login do PDV à pessoa (é o mesmo vínculo do serviço dos garçons).</span></label>
+    </div></div>
+  <div class="dialogo" style="width:100%">
+    <div class="dialogo-cab"><p class="t-titulo">Adiantamento</p><p class="t-micro">Sai agora e desconta na próxima folha</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <label class="campo"><span class="campo-rotulo">Funcionário</span><div class="sel"><input class="entrada" value="14 · Paulo Mendes" /></div></label>
+      <div class="linha g3"><label class="campo"><span class="campo-rotulo">Valor</span><input class="entrada num" style="width:8rem" value="500,00" /></label>
+        <label class="campo"><span class="campo-rotulo">Data</span><input class="entrada" type="date" value="2026-11-12" /></label>
+        <label class="campo cresce"><span class="campo-rotulo">Saiu de</span><div class="sel"><input class="entrada" value="2 · Cofre" /></div></label></div>
+      <p class="t-micro" style="margin:0">Vira conta paga (Pessoal › Salários) e aparece na coluna Adiant. da folha do mês.</p>
+    </div>
+    <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Lançar</button></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================= Entregadores ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>4 · Acerto dos entregadores</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Entregadores</h1><span class="cresce"></span><button class="btn btn-sm btn-fantasma">‹</button><b>03–09/11</b><button class="btn btn-sm btn-fantasma">›</button></div>
+    <div class="conteudo coluna g4">
+      <div class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Semana de 03 a 09/11</p><span class="t-micro">diária R$ 40,00 por dia com entrega + por entrega pela zona</span></div>
+        <table class="tab-fin">
+          <thead><tr><th>Entregador</th><th>Pessoa (para pagar)</th><th class="num">Dias</th><th class="num">Entregas</th><th class="num">Diárias</th><th class="num">Por entrega</th><th class="num">Já pegou</th><th class="num">Pagar</th></tr></thead>
+          <tbody>
+            <tr><td><b>Carlos</b></td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="21 · Carlos Silva" /></div></td><td class="num">6</td><td class="num">71</td><td class="num">240,00</td><td class="num">426,00</td><td class="num neg">−120,00</td><td class="num">546,00</td></tr>
+            <tr><td><b>Joaquim</b></td><td><div class="sel"><input class="entrada" style="height:1.875rem" value="22 · Joaquim Reis" /></div></td><td class="num">5</td><td class="num">54</td><td class="num">200,00</td><td class="num">324,00</td><td class="num">—</td><td class="num">524,00</td></tr>
+            <tr><td><b>Rodrigo</b></td><td><div class="sel"><input class="entrada" style="height:1.875rem" placeholder="Ligar a uma pessoa" /></div></td><td class="num">2</td><td class="num">17</td><td class="num">80,00</td><td class="num">102,00</td><td class="num neg">−40,00</td><td class="num">142,00</td></tr>
+            <tr class="total"><td colspan="4">3 entregadores · 142 entregas</td><td class="num">520,00</td><td class="num">852,00</td><td class="num neg">−160,00</td><td class="num">1.212,00</td></tr>
+          </tbody>
+        </table>
+        <div class="linha g2" style="padding:.75rem 1rem"><span class="t-micro cresce">Fechar a semana cria uma conta a pagar por entregador (Despesas variáveis › Entregadores, centro Delivery próprio). Semana fechada fica marcada e não gera de novo.</span><button class="btn btn-sm btn-primario">Fechar semana (3 contas)</button></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+<div class="g2i mt4">
+  <div class="cartao"><div class="cartao-cab"><p class="t-sub">Configurar · Entregadores</p></div>
+    <div class="cartao-corpo coluna g3">
+      <div class="linha g3 quebra">
+        <label class="campo"><span class="campo-rotulo">Diária</span><input class="entrada num" style="width:7rem" value="40,00" /><span class="campo-ajuda">por dia com pelo menos uma entrega</span></label>
+        <label class="campo"><span class="campo-rotulo">Por entrega</span><div class="segmentado"><button>Valor fixo</button><button aria-pressed="true">Pela zona</button></div></label>
+        <label class="campo"><span class="campo-rotulo">Fixo</span><input class="entrada num" style="width:6rem" value="6,00" /></label>
+      </div>
+      <table class="tab-fin"><thead><tr><th>Zona de entrega</th><th class="num">Taxa cobrada</th><th class="num">Entregador recebe</th></tr></thead><tbody>
+        <tr><td>Centro</td><td class="num">5,00</td><td class="num"><input class="entrada num mini" value="5,00" /></td></tr>
+        <tr><td>Bairros próximos</td><td class="num">8,00</td><td class="num"><input class="entrada num mini" value="6,00" /></td></tr>
+        <tr><td>Até 8 km</td><td class="num">12,00</td><td class="num"><input class="entrada num mini" value="8,00" /></td></tr>
+      </tbody></table>
+      <div class="linha g3 quebra"><label class="campo"><span class="campo-rotulo">Semana fecha</span><div class="segmentado"><button aria-pressed="true">Domingo</button><button>Sábado</button></div></label>
+        <label class="campo"><span class="campo-rotulo">Paga</span><input class="entrada num" style="width:4rem" value="1" /> dia depois</label></div>
+    </div></div>
+  <div class="coluna g3">
+    <div class="aviso" data-tom="info"><i data-ico="bike" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">De onde vem</span><span class="aviso-texto">Entregas concluídas da semana com entregador (o mesmo do PDV e do app do entregador). Pedido cancelado depois de sair conta como entrega.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="wallet" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">“Já pegou”</span><span class="aviso-texto">O que ele ficou do dinheiro das entregas no acerto do caixa (esperado − entregue, quando a justificativa diz que foi pagamento), e os vales lançados para ele na semana.</span></div></div>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Para revisar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Lateral do Financeiro: Dia a dia ganha <b>Fiado</b>; nova seção <b>Equipe</b> com Folha, Serviço (sai do Dia a dia) e Entregadores. Fiado e Funcionário viram abas em Cadastros › Pessoas.<br />
+      <strong>2.</strong> O PDV muda: nova forma de pagamento do tipo <b>Fiado</b> (painel → Formas de pagamento), que pede o cliente e confere limite e atraso; liberar fora da regra pede o PIN do gerente. É a única mudança fora da Gestão nesta etapa.<br />
+      <strong>3.</strong> Cobrança <b>sem serviço pago</b>: o Pix copia e cola é gerado pelo Deliverus com a chave Pix da loja (padrão do Banco Central, sem confirmação automática); “Abrir no WhatsApp” abre a conversa com a mensagem pronta (wa.me), sem API de envio. O extrato vai em PDF. Link público do extrato no cardápio fica para depois.<br />
+      <strong>4.</strong> Folha: encargos (padrão 8% FGTS no Simples, configurável) e provisão de 13º e férias (2/9 do salário por mês) são estimativa para a DRE; a folha oficial continua com o contador. Quinzenal paga 40% no dia 20 (configurável).<br />
+      <strong>5.</strong> Entregador é o cadastro do PDV; para virar conta a pagar ele é ligado uma vez a uma Pessoa (especialização Entregador), como o garçom.<br />
+      <strong>6.</strong> “Já pegou”: só conta o que tiver registro (diferença do acerto marcada como pagamento ao entregador e vales lançados); o resto continua como diferença de caixa.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

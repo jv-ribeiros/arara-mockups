@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estados transversais" data-estado="revisao" data-rota="padrão" data-app="todos" data-indice="../index.html" />
+<title>Arara · Estados transversais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .caso { width: 22rem; }
+  .caso .cartao { min-height: 12rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Padrões · todas as telas</p>
+  <h1 class="t-display mt2">Estados transversais</h1>
+  <p class="t-apoio mt2">
+    Os mesmos cinco estados do Deliverus (<a href="../../../iJota/design/patterns/estados.html">patterns/estados.html ↗</a>), com exemplos do varejo de moda.
+    Toda tela nova aponta para cá em vez de redesenhar: vazio diferente de filtro sem resultado, esqueleto em vez de spinner, erro com o próximo passo,
+    restrito esmaece com o motivo e regra de bloqueio dizendo qual regra.
+  </p>
+</div>
+
+<div class="mk-secao mk-cabeca">
+  <h2>Os cinco</h2>
+  <div class="mk-grade">
+    <div class="caso">
+      <div class="cartao vazio"><i data-ico="briefcase" data-tam="28"></i><p class="t-corpo">Nenhuma mala fora</p><p class="t-micro">Monte a primeira no PDV: passe as peças e toque em Condicional.</p></div>
+      <p class="mk-legenda"><b>Vazio de verdade</b>: diz o que é e como começar.</p>
+    </div>
+    <div class="caso">
+      <div class="cartao vazio"><i data-ico="search" data-tam="28"></i><p class="t-corpo">Nenhuma peça com G em Vestidos</p><p class="t-micro">Há 4 vestidos em GG.</p><button class="btn btn-sm btn-contorno mt2">Tirar o filtro de tamanho</button></div>
+      <p class="mk-legenda"><b>Filtro sem resultado</b>: diz qual filtro e oferece tirar.</p>
+    </div>
+    <div class="caso">
+      <div class="cartao cartao-corpo coluna g3">
+        <div class="linha g3"><span class="esqueleto" style="width:3rem;height:4rem"></span><div class="coluna g2 cresce"><span class="esqueleto" style="height:.875rem;width:70%"></span><span class="esqueleto" style="height:.75rem;width:40%"></span></div></div>
+        <div class="linha g1"><span class="esqueleto" style="height:2.25rem;width:3rem"></span><span class="esqueleto" style="height:2.25rem;width:3rem"></span><span class="esqueleto" style="height:2.25rem;width:3rem"></span><span class="esqueleto" style="height:2.25rem;width:3rem"></span><span class="esqueleto" style="height:2.25rem;width:3rem"></span></div>
+      </div>
+      <p class="mk-legenda"><b>Carregando</b>: esqueleto com a forma da grade.</p>
+    </div>
+    <div class="caso">
+      <div class="cartao cartao-corpo coluna g3">
+        <div class="aviso" data-tom="erro"><i data-ico="cloud-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">O Mercado Livre não recebeu o estoque novo</span><span class="aviso-texto">12 variantes estão com saldo antigo lá desde 14:20. A conta pediu para entrar de novo.</span></div></div>
+        <div class="linha g2"><button class="btn btn-sm btn-primario">Reconectar o ML</button><button class="btn btn-sm btn-contorno">Pausar anúncios</button></div>
+      </div>
+      <p class="mk-legenda"><b>Erro</b>: o que aconteceu, o risco (vender peça que não tem) e o que fazer.</p>
+    </div>
+    <div class="caso">
+      <div class="cartao cartao-corpo coluna g2">
+        <p class="t-sub">Preço</p>
+        <div class="somente-leitura coluna g2"><label class="campo"><span class="campo-rotulo">Custo · última NF</span><input class="entrada" value="•••••" /></label></div>
+        <p class="t-micro"><i data-ico="lock" data-tam="11"></i> Custo e margem são vistos só por dona e gerente.</p>
+      </div>
+      <p class="mk-legenda"><b>Sem permissão</b>: esmaece e diz quem pode. Não some.</p>
+    </div>
+    <div class="caso">
+      <div class="cartao cartao-corpo coluna g3">
+        <div class="aviso" data-tom="alerta"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Inventário em andamento no setor Calçados</span><span class="aviso-texto">Ajuste manual de saldo travado até a Camila terminar a contagem. Venda continua normal.</span></div></div>
+        <button class="btn btn-sm btn-contorno" disabled title="Inventário em andamento neste setor">Ajustar saldo</button>
+      </div>
+      <p class="mk-legenda"><b>Bloqueado por regra</b>: diz qual regra, até quando e o que continua funcionando.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <h2>Vocabulário de tons deste segmento</h2>
+  <div class="coluna g2 t-corpo">
+    <p><span class="selo" data-tom="erro">zerado</span> <span class="selo" data-tom="alerta">abaixo do mínimo · última</span> <span class="selo" data-tom="info">em condicional · no prazo</span> <span class="selo" data-tom="ok">em dia</span> <span class="selo" data-tom="moeda">cashback · top cliente</span> <span class="selo" data-tom="roxo">IA atendendo</span> <span class="selo" data-tom="neutro">encerrado</span></p>
+    <p><span class="selo" data-status="aguardando">aguardando</span> <span class="selo" data-status="pago">pago · separar</span> <span class="selo" data-status="separando">separando</span> <span class="selo" data-status="pronto">embalado</span> <span class="selo" data-status="enviado">enviado</span> <span class="selo" data-status="entregue">entregue</span> <span class="selo" data-status="cancelado">cancelado</span></p>
+    <p class="t-micro">Cor de produto (<span class="amostra" style="--amostra:#D9C7A7;width:.75rem;height:.75rem"></span> Areia) é dado do cadastro e nunca é usada como tom.</p>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

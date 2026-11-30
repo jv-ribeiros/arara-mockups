@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Entrar no painel" data-estado="construido" data-rota="/entrar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Entrar no painel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .tela-login { min-height: 40rem; display: grid; place-items: center; background: var(--muted); padding: 2rem; }
+  .caixa { width: 24rem; }
+  .loja-op { display: flex; align-items: center; gap: .75rem; padding: .75rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); text-decoration: none; color: inherit; }
+  .loja-op:hover { border-color: var(--primary); }
+  .tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Entrar no painel</h1>
+  <p class="t-apoio mt2">
+    Equipe entra com e-mail e senha (Supabase Auth). Quem participa de mais de uma loja escolhe a loja (<span class="mono">my_stores</span>),
+    e quem só tem uma cai direto no quadro de pedidos. Criar loja nova não fica aqui: na v1 é a Deliverus que cria, pelo seed.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <div class="tres">
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">1. Entrar</p>
+      <div class="tela-mk tela-login" style="min-height:32rem"><div class="caixa cartao"><div class="cartao-corpo coluna g4" style="padding:1.75rem">
+        <div class="marca-bandeja" style="justify-content:center"><b><svg viewBox="80 160 432 368" width="70%" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg></b> Deliverus <span class="t-micro">painel</span></div>
+        <label class="campo"><span class="campo-rotulo">E-mail</span><input class="entrada" value="dono@pizzariademo.com.br" /></label>
+        <label class="campo"><span class="linha entre"><span class="campo-rotulo">Senha</span><a class="t-micro" href="#">Esqueci a senha</a></span><input class="entrada" type="password" value="••••••••••" /></label>
+        <button class="btn btn-primario btn-lg">Entrar</button>
+        <p class="t-micro" style="text-align:center">É cliente? Peça pelo cardápio da loja.</p>
+      </div></div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">2. Escolher loja (só se tiver mais de uma)</p>
+      <div class="tela-mk tela-login" style="min-height:32rem"><div class="caixa coluna g3">
+        <p class="t-titulo">Olá, João Vitor</p><p class="t-micro">Em qual loja você vai trabalhar?</p>
+        <!-- Status ao vivo de cada loja: o dono vê de cara qual está aberta e com pedido parado. -->
+        <a class="loja-op" href="pedidos.html"><span class="mini-logo" style="background:#E4572E">PD</span><span class="cresce"><b>Pizzaria Demo</b><br /><span class="t-micro">Dono · <span style="color:var(--ok)">● aberta</span> · 2 pedidos novos</span></span><i data-ico="chevron-right" data-tam="16"></i></a>
+        <a class="loja-op"><span class="mini-logo" style="background:#2E7D5B">EB</span><span class="cresce"><b>Esfiharia do Bairro com nome bem comprido</b><br /><span class="t-micro">Gerente · <span class="sutil">● fechada · abre 18:00</span></span></span><i data-ico="chevron-right" data-tam="16"></i></a>
+        <a class="loja-op" style="opacity:.55" title="Loja desativada pelo dono"><span class="mini-logo" style="background:#6B5CA5">CS</span><span class="cresce"><b>Confeitaria Sabor</b><br /><span class="t-micro">Atendente · desativada</span></span></a>
+        <button class="btn btn-fantasma btn-sm mt2"><i data-ico="log-out" data-tam="14"></i> Sair</button>
+      </div></div>
+    </div>
+    <div class="coluna g3">
+      <p class="t-micro forte" style="margin:0">Estados</p>
+      <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">E-mail ou senha incorretos</span><span class="aviso-texto">Confira e tente de novo. Depois de 5 tentativas, aguarde 1 minuto.</span></div></div>
+      <div class="cartao"><div class="vazio"><i data-ico="store" data-tam="24"></i><p class="t-corpo">Você ainda não está em nenhuma loja</p><p class="t-micro">Peça ao dono da loja para adicionar <b>marcos.gerente@exemplo.com</b> em Configurações → Equipe.</p><button class="btn btn-sm btn-contorno mt2">Sair</button></div></div>
+      <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Link de recuperação enviado</span><span class="aviso-texto">Veja seu e-mail. O link vale por 1 hora.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Sem conexão. O painel precisa de internet para receber pedidos.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> O cadastro de conta da equipe é aberto (signup do Supabase com e-mail), porque <span class="mono">add_store_member</span> exige o usuário já existente. Sem loja, a pessoa cai no estado “nenhuma loja”.<br />
+      <strong>2.</strong> Criar loja pelo painel (onboarding) fica fora da v1. A Pizzaria Demo e as próximas lojas são criadas por SQL/seed.<br />
+      <strong>3.</strong> A última loja escolhida fica no <span class="mono">localStorage</span>, e na próxima vez entra direto.<br />
+      <strong>4.</strong> “2 pedidos novos” e “aberta” por loja exigem <span class="mono">my_stores</span> devolver <span class="mono">store_status</span> e a contagem de pending. Ajuste pequeno na migration 11.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

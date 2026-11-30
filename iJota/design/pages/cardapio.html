@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Cardápio da loja" data-estado="construido" data-rota="/:slug" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Cardápio da loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .desk { width: 1200px; border-radius: 1rem; overflow: hidden; box-shadow: var(--sombra-lg); border: 1px solid var(--border); }
+  .desk .capa2 { height: 14rem; }
+  .desk-grade { display: grid; grid-template-columns: 1fr 23rem; gap: 2rem; padding: 0 2rem 2rem; }
+  .desk .loja-card { margin: -4rem 0 0; display: flex; gap: 1.25rem; align-items: flex-end; padding: 1.25rem 1.5rem; }
+  .desk .loja-logo { width: 5.5rem; height: 5.5rem; border-radius: 1.25rem; margin-top: -3.5rem; font-size: 1.5rem; }
+  .desk .fatos { margin: 0; border: 0; padding: 0; width: 22rem; }
+  .desk .lista-dupla { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .desk .item2 { border: 1px solid var(--vt-linha); border-radius: 1rem; margin-bottom: .75rem; background: var(--vt-sup); }
+  .desk .item2 + .item2::before { display: none; }
+  .lateral { position: sticky; top: 1rem; margin-top: 1.5rem; background: var(--vt-sup); border: 1px solid var(--vt-linha); border-radius: 1.25rem; padding: 1.25rem; align-self: start; }
+  .estado-cx { width: 390px; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Cardápio da loja</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Refeito do zero. A comida aparece, a moldura some: fundo claro e neutro, foto grande, uma cor só da loja
+    (botão principal, aba ativa, seleção). Em 2 segundos o cliente responde <strong>está aberta, quanto demora,
+    quanto custa a entrega</strong> pelos três números do cartão da loja. Tudo vem de <span class="mono">get_menu(slug)</span>.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · aberta, cliente logado, 2 itens na sacola</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt">
+
+        <!-- Capa com escurecido no topo só para os botões aparecerem sobre qualquer foto. -->
+        <div class="capa2 ft">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" />
+          <div class="acoes">
+            <button class="bt-flut" title="Informações da loja"><i data-ico="info" data-tam="18"></i></button>
+            <span class="cresce"></span>
+            <button class="bt-flut" title="Buscar"><i data-ico="search" data-tam="18"></i></button>
+            <button class="bt-flut" title="Minha conta"><i data-ico="user" data-tam="18"></i></button>
+          </div>
+        </div>
+
+        <!-- Cartão da loja sobre a capa: identidade + os três números. O "até quando" no estado evita
+             pedido às 23:29 que a cozinha não quer mais. -->
+        <div class="loja-card">
+          <div class="linha g3" style="align-items:flex-start">
+            <div class="loja-logo">PD</div>
+            <div class="cresce" style="padding-top:.125rem">
+              <h1 class="loja-nome">Pizzaria Demo</h1>
+              <p class="loja-sub">Pizza de forno a lenha · Centro, Formiga</p>
+            </div>
+          </div>
+          <div class="linha entre mt3">
+            <span class="estado" data-tom="ok">Aberta até 23:30</span>
+            <a class="link2">Horários e taxas <i data-ico="chevron-right" data-tam="14"></i></a>
+          </div>
+          <div class="fatos">
+            <div class="fato"><b>30–45 min</b><span>entrega</span></div>
+            <div class="fato"><b>R$ 5,00</b><span>taxa a partir de</span></div>
+            <div class="fato"><b>R$ 25,00</b><span>pedido mínimo</span></div>
+          </div>
+        </div>
+
+        <!-- Moedas: só logado e com fidelidade ligada. Mostra o que falta, não só o saldo. -->
+        <div class="faixa" data-tom="moeda">
+          <span class="ic"><i data-ico="coins" data-tam="18"></i></span>
+          <div class="cresce"><b>34 moedas · Bronze</b><small>Faltam 16 para Prata e 1,2× mais moedas</small></div>
+          <i data-ico="chevron-right" data-tam="16"></i>
+        </div>
+
+        <!-- App da loja (2026-11-22): instala com o nome, a logo e a cor da loja e abre direto no cardápio.
+             Android e computador: "Instalar" chama o navegador. iPhone não tem esse aviso: "Como instalar" mostra
+             o caminho pelo Compartilhar. Some depois de instalar ou ao fechar (lembrado por loja). -->
+        <div class="faixa" data-tom="neutro">
+          <span class="ic"><i data-ico="smartphone" data-tam="18"></i></span>
+          <div class="cresce"><b>Instale o app da Fratelli Pizzas</b><small>Abre direto no cardápio, sem procurar o link.</small></div>
+          <button class="bt2 sm loja">Instalar</button>
+          <button class="bt-x" aria-label="Agora não"><i data-ico="x" data-tam="16"></i></button>
+        </div>
+
+        <!-- Banners de Ofertas e banners (2026-11-22): antes da busca, onde o cliente ainda está olhando a loja.
+             Troca sozinho a cada 5 s e para quando o cliente arrasta. Sem banner no ar, a faixa some. -->
+        <div class="banners2">
+          <button class="ban2"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200&q=70&auto=format&fit=crop" alt="Terça em dobro" onerror="this.remove()" /></button>
+          <button class="ban2"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=70&auto=format&fit=crop" alt="Calzone da semana" onerror="this.remove()" /></button>
+        </div>
+        <div class="ban2-pontos" aria-hidden="true"><i aria-current="true"></i><i></i></div>
+
+        <!-- Busca e abas grudam juntas no topo. A aba ativa acompanha a rolagem. -->
+        <div class="barra-cat">
+          <div class="busca2"><i data-ico="search" data-tam="17"></i><input placeholder="Buscar no cardápio" /></div>
+          <nav class="abas2">
+            <a class="aba2" aria-current="true">Destaques</a><a class="aba2">Pizzas</a><a class="aba2">Calzones</a><a class="aba2">Bebidas</a><a class="aba2">Sobremesas</a>
+          </nav>
+        </div>
+
+        <div class="secao-cat"><h2>Destaques</h2><span>mais pedidos da semana</span></div>
+        <div class="destaques2">
+          <button class="dest">
+            <div class="ft"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="flame" data-tam="22"></i></div>
+            <p class="nome">Pizza Grande (8 fatias)</p><span class="v-apartir">a partir de </span><span class="v-preco">R$ 45,00</span>
+          </button>
+          <button class="dest">
+            <div class="ft"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="flame" data-tam="22"></i></div>
+            <p class="nome">Calzone de calabresa</p><span class="v-preco">R$ 52,90</span>
+          </button>
+          <button class="dest">
+            <div class="ft"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="gift" data-tam="22"></i></div>
+            <p class="nome">Petit gâteau</p><span class="v-preco oferta">R$ 16,90</span> <span class="v-de">19,90</span>
+          </button>
+        </div>
+
+        <div class="secao-cat"><h2>Pizzas</h2><span>4 opções</span></div>
+        <!-- "a partir de" + menor combinação que cumpre os obrigatórios. "R$ 0,00" era a reclamação nº 1. -->
+        <button class="item2">
+          <div class="cresce">
+            <p class="nome">Pizza Grande (8 fatias)</p>
+            <p class="desc duas-linhas">Monte com até 2 sabores. Cobramos pelo sabor mais caro, nunca pela média.</p>
+            <div class="rodape"><span class="v-apartir">a partir de</span><span class="v-preco">R$ 45,00</span></div>
+          </div>
+          <div class="ft"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="flame" data-tam="22"></i></div>
+          <span class="qtd-na-sacola">1</span>
+        </button>
+        <button class="item2">
+          <div class="cresce">
+            <p class="nome">Pizza Broto (4 fatias)</p>
+            <p class="desc duas-linhas">1 sabor. Ideal para uma pessoa.</p>
+            <div class="rodape"><span class="v-apartir">a partir de</span><span class="v-preco">R$ 29,00</span></div>
+          </div>
+          <div class="ft"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="flame" data-tam="22"></i></div>
+          <span class="add"><i data-ico="plus" data-tam="16"></i></span>
+        </button>
+        <!-- Nome longo e sem foto: o texto ocupa a largura, nada de espaço vazio reservado. -->
+        <button class="item2">
+          <div class="cresce">
+            <p class="nome">Pizza de calabresa artesanal com catupiry original e cebola caramelizada no mel de engenho</p>
+            <p class="desc duas-linhas">Massa de fermentação natural de 48 h, molho de tomate italiano, calabresa defumada da casa e catupiry. Serve até 3 pessoas.</p>
+            <div class="rodape"><span class="v-preco">R$ 72,90</span><span class="v-selo" data-tom="loja">Novo</span></div>
+          </div>
+        </button>
+
+        <div class="secao-cat"><h2>Bebidas</h2><span>6 opções</span></div>
+        <button class="item2">
+          <div class="cresce">
+            <p class="nome">Refrigerante 2L</p>
+            <p class="desc">Coca-Cola, Guaraná Antarctica ou Fanta Laranja</p>
+            <!-- Oferta em verde (é economia), preço cheio riscado ao lado, e o selo diz quanto. -->
+            <div class="rodape"><span class="v-preco oferta">R$ 12,00</span><span class="v-de">R$ 14,00</span><span class="v-selo" data-tom="ok">−14%</span></div>
+          </div>
+          <div class="ft"><img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="package" data-tam="22"></i></div>
+          <span class="qtd-na-sacola">1</span>
+        </button>
+
+        <p class="t-micro" style="text-align:center;padding:1.5rem 1rem 1rem">Rua Barão de Piumhi, 210 · Centro · Formiga/MG<br />feito com Deliverus</p>
+
+        <!-- Sacola: total da prévia; o checkout confirma com o servidor. -->
+        <div class="sacola2"><a><span class="n">2</span> Ver sacola <span class="t">R$ 79,00</span></a></div>
+      </div></div>
+      <p class="mk-legenda">Role dentro do celular. O número no canto da foto é quantos daquele item já estão na sacola.</p>
+    </div>
+
+    <!-- ===== Estados ===== -->
+    <div class="coluna g4 estado-cx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Fechada · navega e monta a sacola, não envia</p>
+        <!-- Fechada não bloqueia: bloquear perdia quem só queria ver o preço. -->
+        <div class="vt" style="border-radius:1rem;padding:.25rem 0 .875rem;border:1px solid var(--border)">
+          <div class="faixa" data-tom="neutro" style="margin-top:.625rem">
+            <span class="ic"><i data-ico="clock" data-tam="18"></i></span>
+            <div class="cresce"><b>Fechada agora · abre hoje às 18:00</b><small>Você pode montar a sacola. O envio libera quando abrir.</small></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Pausada pela loja</p>
+        <div class="vt" style="border-radius:1rem;padding:.875rem 1rem;border:1px solid var(--border)">
+          <span class="estado" data-tom="alerta">Pausada · volta às 20:15</span>
+          <p class="t-micro mt1">Nunca dizemos o motivo da pausa.</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Busca sem resultado</p>
+        <div class="vt" style="border-radius:1rem;padding:1.5rem 1rem;border:1px solid var(--border);text-align:center">
+          <i data-ico="search" data-tam="24"></i>
+          <p class="forte mt2" style="margin:0">Nada com “lasanha”</p>
+          <p class="t-micro mt1">Procuramos no nome e na descrição.</p>
+          <button class="bt2 sm mt3">Limpar busca</button>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Carregando · esqueleto com a forma da tela</p>
+        <div class="vt" style="border-radius:1rem;overflow:hidden;border:1px solid var(--border)">
+          <div class="esq" style="height:6rem;border-radius:0"></div>
+          <div style="margin:-2rem 1rem 0;background:var(--vt-sup);border-radius:1.25rem;padding:1rem;box-shadow:var(--vt-sombra)" class="coluna g2">
+            <div class="esq" style="width:55%;height:1.125rem"></div><div class="esq" style="width:40%;height:.75rem"></div>
+            <div class="esq mt2" style="height:2.25rem"></div>
+          </div>
+          <div class="linha g3" style="padding:1rem"><div class="cresce coluna g2"><div class="esq" style="height:.9rem;width:70%"></div><div class="esq" style="height:.75rem"></div></div><div class="esq" style="width:5rem;height:5rem;border-radius:.875rem"></div></div>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Link errado ou loja desativada</p>
+        <div class="vt" style="border-radius:1rem;padding:1.75rem 1rem;border:1px solid var(--border);text-align:center">
+          <i data-ico="store" data-tam="28"></i>
+          <p class="forte mt2" style="margin:0">Não encontramos esta loja</p>
+          <p class="t-micro mt1">Confira o link com o estabelecimento.</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Sem conexão</p>
+        <div class="aviso2" data-tom="erro"><i data-ico="wifi-off" data-tam="18"></i><div><b>Sem conexão</b><p>Não carregamos o cardápio. Sua sacola continua salva neste aparelho.</p><button class="bt2 sm mt2">Tentar de novo</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Desktop ===== -->
+<div class="mk-secao" style="max-width:none">
+  <h2 style="max-width:80rem;margin-inline:auto">Computador · ≥ 1024px · sacola sempre visível à direita</h2>
+  <div style="overflow-x:auto;padding-bottom:2rem">
+    <div class="desk vt" style="--loja:#D9381E;--loja-foreground:#fff;margin-inline:auto">
+      <div class="capa2 ft"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div>
+      <div class="desk-grade">
+        <div>
+          <div class="loja-card">
+            <div class="loja-logo">PD</div>
+            <div class="cresce">
+              <h1 class="loja-nome" style="font-size:1.625rem">Pizzaria Demo</h1>
+              <p class="loja-sub">Pizza de forno a lenha · Centro, Formiga · <span class="estado" data-tom="ok">Aberta até 23:30</span></p>
+            </div>
+            <div class="fatos"><div class="fato"><b>30–45 min</b><span>entrega</span></div><div class="fato"><b>R$ 5,00</b><span>taxa a partir de</span></div><div class="fato"><b>R$ 25,00</b><span>mínimo</span></div></div>
+          </div>
+          <div class="barra-cat" style="margin:0 -1rem">
+            <nav class="abas2"><a class="aba2" aria-current="true">Pizzas</a><a class="aba2">Calzones</a><a class="aba2">Bebidas</a><a class="aba2">Sobremesas</a></nav>
+          </div>
+          <div class="secao-cat" style="padding-inline:0"><h2>Pizzas</h2><span>4 opções</span></div>
+          <div class="lista-dupla">
+            <button class="item2"><div class="cresce"><p class="nome">Pizza Grande (8 fatias)</p><p class="desc duas-linhas">Monte com até 2 sabores. Cobramos pelo sabor mais caro.</p><div class="rodape"><span class="v-apartir">a partir de</span><span class="v-preco">R$ 45,00</span></div></div><div class="ft"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div></button>
+            <button class="item2"><div class="cresce"><p class="nome">Pizza Broto (4 fatias)</p><p class="desc duas-linhas">1 sabor. Ideal para uma pessoa.</p><div class="rodape"><span class="v-apartir">a partir de</span><span class="v-preco">R$ 29,00</span></div></div><div class="ft"><img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div></button>
+            <button class="item2"><div class="cresce"><p class="nome">Calzone de calabresa</p><p class="desc duas-linhas">Massa fechada, calabresa, catupiry e cebola caramelizada. Serve 2.</p><div class="rodape"><span class="v-preco">R$ 52,90</span></div></div><div class="ft"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=300&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /></div></button>
+            <button class="item2"><div class="cresce"><p class="nome">Refrigerante 2L</p><p class="desc">Coca-Cola, Guaraná ou Fanta</p><div class="rodape"><span class="v-preco oferta">R$ 12,00</span><span class="v-de">R$ 14,00</span><span class="v-selo" data-tom="ok">−14%</span></div></div></button>
+          </div>
+        </div>
+        <aside class="lateral">
+          <h2 style="font-size:1.0625rem;font-weight:800;margin:0">Sua sacola</h2>
+          <div class="linha-sacola mt2"><div class="cresce"><p class="nome">1× Pizza Grande</p><p class="opts">Calabresa, Portuguesa · Borda catupiry · Bacon, Milho</p><a class="link2 mt1">Editar</a></div><span class="v-preco">R$ 67,00</span></div>
+          <div class="linha-sacola"><div class="cresce"><p class="nome">1× Refrigerante 2L</p></div><span class="v-preco">R$ 12,00</span></div>
+          <div class="resumo2 mt2"><div class="l"><span>Subtotal</span><span>R$ 79,00</span></div><div class="l"><span>Entrega</span><span style="color:var(--muted-foreground)">no endereço</span></div></div>
+          <a class="cta mt4" style="width:100%"><span>Continuar</span><span class="t">R$ 79,00</span></a>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> “Taxa a partir de” e “pedido mínimo” saem de <span class="mono">zones[]</span> (menor taxa e menor mínimo); “30–45 min” é a faixa das zonas. Loja só com retirada troca o primeiro número por “Retirada 20–40 min” e some a taxa.<br />
+      <strong>2.</strong> “Mais pedidos da semana” é o texto fixo dos produtos marcados como destaque (<span class="mono">featured</span>); não há contagem de vendas no cardápio.<br />
+      <strong>3.</strong> Fotos de exemplo; no app vêm de <span class="mono">store-media/&lt;loja&gt;/…</span>. Sem foto, o item não reserva espaço e o destaque mostra um ícone neutro.<br />
+      <strong>4.</strong> O número sobre a foto (itens na sacola) é contado no aparelho, a partir da sacola local.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

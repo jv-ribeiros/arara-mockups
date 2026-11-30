@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="App do garçom v2" data-estado="construido" data-rota="/garcom" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · App do garçom v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  /* Celular de mockup */
+  .fones { display: grid; grid-template-columns: repeat(3, 22rem); gap: 2rem; justify-content: center; }
+  .fone { width: 22rem; height: 46rem; border-radius: 2.5rem; background: #0b0b0f; padding: .625rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+  .tela { width: 100%; height: 100%; border-radius: 2rem; overflow: hidden; position: relative; background: var(--g-fundo); color: var(--foreground); display: flex; flex-direction: column; }
+  .leg { max-width: 22rem; margin: .875rem auto 0; font-size: .8125rem; color: var(--muted-foreground); line-height: 1.45; }
+  .leg b { color: var(--foreground); }
+
+  /* Tokens do app (claro, contraste alto: salão tem luz ruim e pressa) */
+  :root { --g-fundo: #f4f2f5; --g-sup: #ffffff; --g-escuro: #1b0f22; --g-linha: #e7e2ea;
+          --st-pronto: #16a34a; --st-conta: #7c3aed; --st-espera: #d97706; --st-nova: #2563eb; --st-ok: #64748b; }
+
+  .barra-st { display: flex; justify-content: space-between; padding: .5rem 1.25rem 0; font-size: .6875rem; font-weight: 700; }
+  .cab { padding: .5rem 1rem .75rem; display: flex; align-items: center; gap: .625rem; }
+  .cab .av { width: 2.25rem; height: 2.25rem; border-radius: 99px; background: var(--g-escuro); color: white; display: grid; place-items: center; font-weight: 800; font-size: .75rem; }
+  .cab h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+  .cab p { margin: 0; font-size: .75rem; color: var(--muted-foreground); }
+  .rola { flex: 1; overflow: hidden; padding: 0 .875rem; }
+
+  /* Fila "Agora": o que o garçom tem de fazer, na ordem da urgência */
+  .agora { display: flex; flex-direction: column; gap: .5rem; }
+  .ag-cartao { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; background: var(--g-sup); border-radius: 1.125rem; padding: .75rem; border-left: .3125rem solid var(--c); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .ag-cartao .ic { width: 2.75rem; height: 2.75rem; border-radius: .875rem; display: grid; place-items: center; background: color-mix(in oklch, var(--c) 14%, white); color: var(--c); }
+  .ag-cartao b { display: block; font-size: .9375rem; letter-spacing: -.01em; }
+  .ag-cartao span { font-size: .75rem; color: var(--muted-foreground); }
+  .ag-cartao .bt { height: 2.5rem; padding: 0 .875rem; border-radius: .75rem; border: 0; background: var(--c); color: white; font: inherit; font-weight: 750; font-size: .8125rem; }
+  .sec { display: flex; align-items: baseline; justify-content: space-between; margin: 1rem .125rem .5rem; }
+  .sec h2 { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); margin: 0; }
+  .sec a { font-size: .75rem; font-weight: 700; color: var(--primary); }
+
+  .mesas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .ms { background: var(--g-sup); border-radius: 1rem; padding: .625rem .625rem .5rem; display: flex; flex-direction: column; gap: .125rem; position: relative; border: 2px solid transparent; min-height: 5.25rem; }
+  .ms .n { font-family: var(--fonte-mono); font-weight: 800; font-size: 1.5rem; letter-spacing: -.04em; line-height: 1; }
+  .ms .t { font-size: .6875rem; color: var(--muted-foreground); }
+  .ms .v { font-family: var(--fonte-mono); font-size: .75rem; font-weight: 700; margin-top: auto; }
+  .ms .pin { position: absolute; top: .5rem; right: .5rem; width: .625rem; height: .625rem; border-radius: 99px; background: var(--c); box-shadow: 0 0 0 3px color-mix(in oklch, var(--c) 25%, transparent); }
+  .ms[data-c] { border-color: color-mix(in oklch, var(--c) 45%, transparent); }
+  .ms.livre { background: transparent; border: 1.5px dashed var(--g-linha); }
+
+  .tab { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--g-sup); border-top: 1px solid var(--g-linha); padding: .375rem .25rem .75rem; }
+  .tab a { display: flex; flex-direction: column; align-items: center; gap: .125rem; font-size: .625rem; font-weight: 700; color: var(--muted-foreground); position: relative; }
+  .tab a[aria-current] { color: var(--g-escuro); }
+  .tab .ct { position: absolute; top: -.125rem; left: 58%; min-width: 1rem; height: 1rem; border-radius: 99px; background: var(--erro); color: white; font-size: .5625rem; display: grid; place-items: center; padding: 0 .25rem; }
+  .fab { position: absolute; right: 1rem; bottom: 4.75rem; height: 3.25rem; padding: 0 1.125rem; border-radius: 99px; border: 0; background: var(--g-escuro); color: white; font: inherit; font-weight: 800; display: flex; align-items: center; gap: .5rem; box-shadow: 0 12px 24px -12px rgba(27,15,34,.7); }
+
+  /* Mapa do salão */
+  .zonas { display: flex; gap: .375rem; margin-bottom: .75rem; }
+  .zonas button { border: 0; background: var(--g-sup); border-radius: 99px; padding: .375rem .75rem; font: inherit; font-size: .75rem; font-weight: 700; color: var(--muted-foreground); }
+  .zonas button[aria-pressed="true"] { background: var(--g-escuro); color: white; }
+  .salao { position: relative; height: 22rem; background: var(--g-sup); border-radius: 1.25rem; background-image: radial-gradient(var(--g-linha) 1px, transparent 1px); background-size: 1rem 1rem; }
+  .mm { position: absolute; display: grid; place-items: center; text-align: center; font-family: var(--fonte-mono); font-weight: 800; font-size: 1rem; background: var(--g-fundo); border: 2px solid var(--g-linha); color: var(--muted-foreground); }
+  .mm small { display: block; font-family: Inter, sans-serif; font-size: .5625rem; font-weight: 700; }
+  .mm[data-c] { background: color-mix(in oklch, var(--c) 14%, white); border-color: var(--c); color: var(--g-escuro); }
+  .mm.redonda { border-radius: 99px; } .mm.quad { border-radius: .75rem; }
+  .legenda { display: flex; flex-wrap: wrap; gap: .375rem .75rem; margin-top: .625rem; font-size: .6875rem; color: var(--muted-foreground); }
+  .legenda i { display: inline-block; width: .5rem; height: .5rem; border-radius: 99px; background: var(--c); margin-right: .25rem; }
+  .folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--g-sup); border-radius: 1.5rem 1.5rem 0 0; padding: .5rem 1rem 1rem; box-shadow: 0 -20px 40px -20px rgba(0,0,0,.35); }
+  .folha .alca { width: 2.25rem; height: .3125rem; border-radius: 99px; background: var(--g-linha); margin: 0 auto .75rem; }
+  .grade-acoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .grade-acoes button { height: 4.25rem; border-radius: 1rem; border: 1px solid var(--g-linha); background: var(--g-fundo); font: inherit; font-size: .6875rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; color: var(--foreground); }
+  .grade-acoes button.prim { background: var(--g-escuro); color: white; border-color: var(--g-escuro); }
+
+  /* Lançar */
+  .busca { display: flex; align-items: center; gap: .5rem; background: var(--g-sup); border-radius: .875rem; padding: 0 .75rem; height: 2.75rem; color: var(--muted-foreground); font-size: .875rem; }
+  .lugares { display: flex; gap: .375rem; margin: .625rem 0; overflow: hidden; }
+  .lugares button { flex: none; height: 2.125rem; min-width: 2.75rem; padding: 0 .625rem; border-radius: .625rem; border: 1.5px solid var(--g-linha); background: var(--g-sup); font: inherit; font-size: .75rem; font-weight: 800; }
+  .lugares button[aria-pressed="true"] { background: var(--g-escuro); border-color: var(--g-escuro); color: white; }
+  .repete { display: flex; gap: .375rem; overflow: hidden; margin-bottom: .75rem; }
+  .repete button { flex: none; border: 1px dashed var(--g-linha); background: transparent; border-radius: .75rem; padding: .375rem .625rem; font: inherit; font-size: .6875rem; font-weight: 700; text-align: left; }
+  .repete b { display: block; font-size: .75rem; }
+  .prod { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; align-items: center; background: var(--g-sup); border-radius: .875rem; padding: .625rem .75rem; margin-bottom: .375rem; }
+  .prod b { font-size: .875rem; display: block; }
+  .prod span { font-size: .6875rem; color: var(--muted-foreground); }
+  .prod .q { width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: var(--g-escuro); color: white; font-family: var(--fonte-mono); font-weight: 800; display: grid; place-items: center; }
+  .prod .mais { width: 2.25rem; height: 2.25rem; border-radius: .625rem; border: 1.5px solid var(--g-linha); display: grid; place-items: center; }
+  .pe-envio { background: var(--g-escuro); color: white; margin: 0 .625rem .625rem; border-radius: 1.25rem; padding: .625rem .625rem .625rem 1rem; display: flex; align-items: center; gap: .75rem; }
+  .pe-envio b { font-size: .9375rem; } .pe-envio span { font-size: .6875rem; opacity: .7; display: block; }
+  .pe-envio button { margin-left: auto; height: 2.75rem; padding: 0 1rem; border-radius: .875rem; border: 0; background: #FB4300; color: white; font: inherit; font-weight: 800; }
+
+  /* Folha do produto (complementos) */
+  .opc { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .375rem; }
+  .opc button { border: 1.5px solid var(--g-linha); background: var(--g-sup); border-radius: .75rem; padding: .5rem .625rem; font: inherit; font-size: .75rem; font-weight: 700; }
+  .opc button[aria-pressed="true"] { border-color: var(--g-escuro); background: var(--g-escuro); color: white; }
+  .opc button small { display: block; font-weight: 500; opacity: .7; font-size: .625rem; }
+  .gr-t { font-size: .75rem; font-weight: 800; margin: .75rem 0 0; display: flex; justify-content: space-between; }
+  .gr-t span { font-weight: 600; color: var(--muted-foreground); }
+
+  /* Conferir e enviar */
+  .pessoa { background: var(--g-sup); border-radius: 1rem; padding: .625rem .75rem; margin-bottom: .5rem; }
+  .pessoa h3 { font-size: .6875rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 .25rem; }
+  .li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .5rem; align-items: center; padding: .375rem 0; border-top: 1px solid var(--g-linha); font-size: .8125rem; }
+  .li:first-of-type { border-top: 0; }
+  .li .q { font-family: var(--fonte-mono); font-weight: 800; }
+  .li small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .segura { font-size: .625rem; font-weight: 800; padding: .25rem .5rem; border-radius: .5rem; border: 1.5px solid var(--g-linha); background: var(--g-fundo); color: var(--muted-foreground); }
+  .segura[aria-pressed="true"] { background: var(--st-espera); border-color: var(--st-espera); color: white; }
+  .setores { display: flex; gap: .375rem; margin: .25rem 0 .75rem; }
+  .setores span { font-size: .6875rem; font-weight: 700; background: var(--g-sup); border-radius: .5rem; padding: .25rem .5rem; }
+
+  /* Conta */
+  .kpi-mesa { display: grid; grid-template-columns: repeat(3, 1fr); gap: .375rem; margin-bottom: .625rem; }
+  .kpi-mesa div { background: var(--g-sup); border-radius: .875rem; padding: .5rem .625rem; }
+  .kpi-mesa b { display: block; font-family: var(--fonte-mono); font-size: 1rem; }
+  .kpi-mesa span { font-size: .625rem; color: var(--muted-foreground); }
+  .it { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; padding: .5rem 0; border-top: 1px solid var(--g-linha); font-size: .8125rem; align-items: center; }
+  .it .st { display: inline-flex; align-items: center; gap: .25rem; font-size: .625rem; font-weight: 800; color: var(--c); }
+  .it .st::before { content: ""; width: .4375rem; height: .4375rem; border-radius: 99px; background: var(--c); }
+  .it .v { font-family: var(--fonte-mono); font-size: .75rem; }
+  .barra-acoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .375rem; padding: .5rem .625rem .75rem; background: var(--g-sup); border-top: 1px solid var(--g-linha); }
+  .barra-acoes button { height: 3.25rem; border-radius: .875rem; border: 1px solid var(--g-linha); background: var(--g-fundo); font: inherit; font-size: .625rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; }
+  .barra-acoes button.prim { background: var(--g-escuro); color: white; border-color: var(--g-escuro); }
+
+  /* Turno */
+  .turno { background: var(--g-escuro); color: white; border-radius: 1.25rem; padding: 1rem; }
+  .turno .grande { font-family: var(--fonte-mono); font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+  .turno .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; margin-top: .75rem; }
+  .turno .tres div { background: rgba(255,255,255,.08); border-radius: .75rem; padding: .5rem; }
+  .turno .tres b { display: block; font-family: var(--fonte-mono); }
+  .turno .tres span { font-size: .625rem; opacity: .7; }
+  .aviso-g { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; background: var(--g-sup); border-radius: .875rem; padding: .625rem .75rem; margin-bottom: .375rem; font-size: .8125rem; }
+  .aviso-g .ic { width: 2rem; height: 2rem; border-radius: .625rem; display: grid; place-items: center; background: color-mix(in oklch, var(--c) 14%, white); color: var(--c); }
+  .aviso-g small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">PDV · apps/manager · celular do garçom</p>
+  <h1 class="t-display mt2">App do garçom · v2</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    A v1 era uma lista de mesas: o garçom tinha de lembrar quem estava esperando o quê. A v2 <strong>diz o que fazer agora</strong>,
+    na ordem da urgência (prato pronto esfriando, mesa pedindo a conta, mesa esquecida, mesa que acabou de sentar), mostra o salão como ele é
+    e deixa lançar um pedido completo, com sabores e borda, em poucos toques, por pessoa e segurando o prato principal até a hora certa.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none">
+  <div class="fones">
+
+    <!-- 1. Agora -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:41</span><span>●●● 5G</span></div>
+        <div class="cab"><span class="av">DI</span><div class="cresce"><h1>Agora</h1><p>Diego · 6 mesas suas · salão cheio</p></div><i data-ico="bell" data-tam="20"></i></div>
+        <div class="rola">
+          <!-- Ordem fixa por urgência: pronto (esfria) > pediu conta (cliente quer ir) > esquecida (reclama) > nova (espera cardápio). -->
+          <div class="agora">
+            <div class="ag-cartao" style="--c:var(--st-pronto)"><span class="ic"><i data-ico="chef-hat" data-tam="20"></i></span>
+              <div><b>Mesa 7 · 2 itens prontos</b><span>Pizza grande, Calabresa · no passe há 2 min</span></div><button class="bt">Servi</button></div>
+            <div class="ag-cartao" style="--c:var(--st-conta)"><span class="ic"><i data-ico="receipt" data-tam="20"></i></span>
+              <div><b>Mesa 12 pediu a conta</b><span>R$ 214,30 · 4 pessoas · pré-conta já saiu</span></div><button class="bt">Levar</button></div>
+            <div class="ag-cartao" style="--c:var(--st-espera)"><span class="ic"><i data-ico="timer" data-tam="20"></i></span>
+              <div><b>Mesa 4 sem atenção há 22 min</b><span>Última rodada 20:19 · bebidas acabando?</span></div><button class="bt">Ir</button></div>
+            <div class="ag-cartao" style="--c:var(--st-nova)"><span class="ic"><i data-ico="users" data-tam="20"></i></span>
+              <div><b>Mesa 9 acabou de sentar</b><span>Aberta pela recepção · 2 pessoas</span></div><button class="bt">Atender</button></div>
+          </div>
+
+          <div class="sec"><h2>Minhas mesas</h2><a>Ver salão</a></div>
+          <div class="mesas">
+            <div class="ms" data-c style="--c:var(--st-pronto)"><span class="pin"></span><span class="n">7</span><span class="t">4 pes. · 49 min</span><span class="v">187,66</span></div>
+            <div class="ms" data-c style="--c:var(--st-conta)"><span class="pin"></span><span class="n">12</span><span class="t">4 pes. · 1h12</span><span class="v">214,30</span></div>
+            <div class="ms" data-c style="--c:var(--st-espera)"><span class="pin"></span><span class="n">4</span><span class="t">3 pes. · 38 min</span><span class="v">96,40</span></div>
+            <div class="ms" data-c style="--c:var(--st-nova)"><span class="pin"></span><span class="n">9</span><span class="t">2 pes. · agora</span><span class="v" style="color:var(--muted-foreground)">—</span></div>
+            <div class="ms"><span class="n">5</span><span class="t">6 pes. · 25 min</span><span class="v">246,10</span></div>
+            <div class="ms"><span class="n">C·18</span><span class="t">comanda · 10 min</span><span class="v">42,00</span></div>
+          </div>
+        </div>
+        <button class="fab"><i data-ico="plus" data-tam="18"></i> Abrir mesa</button>
+        <nav class="tab"><a aria-current="page"><i data-ico="zap" data-tam="20"></i>Agora<span class="ct">4</span></a><a><i data-ico="layout-grid" data-tam="20"></i>Salão</a><a><i data-ico="bell" data-tam="20"></i>Avisos</a><a><i data-ico="user" data-tam="20"></i>Turno</a></nav>
+      </div></div>
+      <p class="leg"><b>Agora.</b> Cada cartão tem um botão só, a próxima ação. “Servi” tira o cartão e marca os itens como servidos; “Ir” abre a conta da mesa. Some sozinho quando resolvido em outro aparelho.</p>
+    </div>
+
+    <!-- 2. Salão -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:41</span><span>●●● 5G</span></div>
+        <div class="cab"><div class="cresce"><h1>Salão</h1><p>14 de 22 mesas ocupadas · 41 pessoas</p></div><div class="segmentado"><button aria-pressed="true">Todas</button><button>Minhas</button></div></div>
+        <div class="rola">
+          <div class="zonas"><button aria-pressed="true">Salão</button><button>Varanda</button><button>Comandas</button></div>
+          <!-- O mapa usa a posição real cadastrada (grid_col/grid_row): o garçom acha a mesa pelo lugar, não pelo número. -->
+          <div class="salao">
+            <div class="mm quad" style="left:1rem;top:1rem;width:3.75rem;height:3.75rem;--c:var(--st-ok)" data-c>1<small>Bia</small></div>
+            <div class="mm quad" style="left:5.5rem;top:1rem;width:3.75rem;height:3.75rem">2<small>livre</small></div>
+            <div class="mm quad" style="left:10rem;top:1rem;width:3.75rem;height:3.75rem;--c:var(--st-ok)" data-c>3<small>Tiago</small></div>
+            <div class="mm redonda" style="left:15rem;top:1rem;width:3.5rem;height:3.5rem;--c:var(--st-espera)" data-c>4<small>22 min</small></div>
+            <div class="mm quad" style="left:1rem;top:6.5rem;width:8.25rem;height:3.75rem;--c:var(--st-ok)" data-c>5<small>6 pes.</small></div>
+            <div class="mm redonda" style="left:10.25rem;top:6.5rem;width:3.5rem;height:3.5rem">6<small>livre</small></div>
+            <div class="mm quad" style="left:15rem;top:6.5rem;width:3.75rem;height:3.75rem;--c:var(--st-pronto)" data-c>7<small>pronto</small></div>
+            <div class="mm quad" style="left:1rem;top:12rem;width:3.75rem;height:3.75rem">8<small>livre</small></div>
+            <div class="mm quad" style="left:5.5rem;top:12rem;width:3.75rem;height:3.75rem;--c:var(--st-nova)" data-c>9<small>nova</small></div>
+            <div class="mm quad" style="left:10rem;top:12rem;width:3.75rem;height:3.75rem">10<small>livre</small></div>
+            <div class="mm quad" style="left:15rem;top:12rem;width:3.75rem;height:3.75rem;--c:var(--st-conta)" data-c>12<small>conta</small></div>
+          </div>
+          <div class="legenda"><span><i style="--c:var(--st-pronto)"></i>prato pronto</span><span><i style="--c:var(--st-conta)"></i>pediu conta</span><span><i style="--c:var(--st-espera)"></i>sem atenção</span><span><i style="--c:var(--st-nova)"></i>acabou de sentar</span><span><i style="--c:var(--st-ok)"></i>ocupada</span></div>
+        </div>
+        <!-- Tocar na mesa abre as ações dela por baixo: o mapa continua visível. -->
+        <div class="folha">
+          <div class="alca"></div>
+          <div class="linha entre" style="margin-bottom:.75rem"><div><p class="t-sub" style="margin:0">Mesa 4 · Diego</p><p class="t-micro" style="margin:0">3 pessoas · 38 min · R$ 96,40 · última rodada 20:19</p></div></div>
+          <div class="grade-acoes">
+            <button class="prim"><i data-ico="plus" data-tam="18"></i>Lançar</button>
+            <button><i data-ico="receipt" data-tam="18"></i>Conta</button>
+            <button><i data-ico="printer" data-tam="18"></i>Pré-conta</button>
+            <button><i data-ico="arrow-right" data-tam="18"></i>Trocar mesa</button>
+            <button><i data-ico="layers" data-tam="18"></i>Juntar</button>
+            <button><i data-ico="user" data-tam="18"></i>Passar a outro</button>
+          </div>
+        </div>
+      </div></div>
+      <p class="leg"><b>Salão.</b> O mapa real, com a cor do que cada mesa precisa. Mesa livre abre na hora com o número de pessoas. As ações de trocar, juntar e passar a outro garçom ficam a um toque, sem ir ao caixa.</p>
+    </div>
+
+    <!-- 3. Lançar -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:42</span><span>●●● 5G</span></div>
+        <div class="cab"><button class="btn btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="18"></i></button><div class="cresce"><h1>Mesa 4</h1><p>lançando · 3 pessoas</p></div></div>
+        <div class="rola">
+          <div class="busca"><i data-ico="search" data-tam="16"></i> Buscar ou digitar código (ex.: CAL)</div>
+          <!-- Pessoa escolhida vale para os próximos toques: a conta dividida sai certa sem o garçom pensar nisso. -->
+          <div class="lugares"><button>Mesa</button><button>P1</button><button aria-pressed="true">P2</button><button>P3</button><button>+</button></div>
+          <!-- "De novo": bebida acaba antes da comida. Repetir a rodada de bebidas é o pedido mais comum do salão. -->
+          <div class="repete">
+            <button><b>Mais uma rodada</b>2× Chopp, 1× Guaraná</button>
+            <button><b>De novo</b>Batata com cheddar</button>
+          </div>
+          <div class="cat-abas" style="overflow:hidden;flex-wrap:nowrap;margin-bottom:.5rem"><button aria-pressed="true">Mais pedidos</button><button>Pizzas</button><button>Burgers</button><button>Bebidas</button></div>
+          <div class="prod"><div><b>Pizza grande · 2 sabores</b><span>a partir de 57,90 · Forno</span></div><span class="mais"><i data-ico="plus" data-tam="16"></i></span></div>
+          <div class="prod"><div><b>Chopp Brahma 300 ml</b><span>9,90 · Bar</span></div><span class="q">2</span></div>
+          <div class="prod"><div><b>Brasa Clássico</b><span>29,90 · Chapa · ponto da carne</span></div><span class="mais"><i data-ico="plus" data-tam="16"></i></span></div>
+          <div class="prod"><div><b>Guaraná lata</b><span>6,50 · Bar</span></div><span class="q">1</span></div>
+          <div class="prod" style="opacity:.45"><div><b>Isca de frango</b><span>acabou hoje</span></div><span class="t-micro">—</span></div>
+        </div>
+        <div class="pe-envio"><div><b>4 itens · R$ 103,60</b><span>P2: 2 · Mesa: 2</span></div><button>Conferir</button></div>
+      </div></div>
+      <p class="leg"><b>Lançar.</b> Toque soma 1; produto com escolha abre a folha (abaixo). Busca pelo nome ou pelo código do produto. Item esgotado aparece apagado, não some.</p>
+    </div>
+  </div>
+
+  <div class="fones mt6">
+    <!-- 4. Folha do produto -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:42</span><span>●●● 5G</span></div>
+        <div class="rola" style="padding-top:1rem;filter:blur(1.5px);opacity:.35">
+          <div class="prod"><div><b>Pizza grande · 2 sabores</b></div></div><div class="prod"><div><b>Chopp Brahma</b></div></div>
+        </div>
+        <!-- Complementos numa folha só, com chips grandes: o garçom decide de pé, com a outra mão no bloco. -->
+        <div class="folha" style="top:5rem;overflow:hidden">
+          <div class="alca"></div>
+          <div class="linha entre"><p class="t-sub" style="margin:0">Pizza grande · 2 sabores</p><span class="mono forte">R$ 66,90</span></div>
+          <p class="gr-t">Sabores <span>até 2 · cobra o mais caro</span></p>
+          <div class="opc"><button aria-pressed="true">Calabresa<small>½</small></button><button aria-pressed="true">Frango c/ catupiry<small>½</small></button><button>Mussarela</button><button>Portuguesa</button><button>Marguerita</button><button>Carne seca<small>+ 9,00</small></button></div>
+          <p class="gr-t">Borda <span>opcional</span></p>
+          <div class="opc"><button aria-pressed="true">Catupiry<small>+ 9,00</small></button><button>Cheddar<small>+ 9,00</small></button><button>Sem borda</button></div>
+          <p class="gr-t">Recado para a cozinha</p>
+          <div class="opc"><button>Sem cebola</button><button aria-pressed="true">Bem assada</button><button>Cortar em 12</button><button>Sem azeitona</button><button>✎ Escrever</button></div>
+          <div class="linha g2 mt4">
+            <div class="segmentado" style="height:3rem;align-items:center"><button>−</button><button aria-pressed="true" style="font-family:var(--fonte-mono)">1</button><button>+</button></div>
+            <button class="btn btn-primario cresce" style="height:3rem">Adicionar para P2 · 66,90</button>
+          </div>
+        </div>
+      </div></div>
+      <p class="leg"><b>Escolhas.</b> Sabores, borda e recado em chips; as observações mais usadas da loja aparecem prontas. O botão diz para quem é o item.</p>
+    </div>
+
+    <!-- 5. Conferir e enviar -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:43</span><span>●●● 5G</span></div>
+        <div class="cab"><button class="btn btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="18"></i></button><div class="cresce"><h1>Conferir</h1><p>Mesa 4 · rodada 3</p></div></div>
+        <div class="rola">
+          <!-- Mostra para onde vai cada coisa: o garçom sabe que a bebida sai no bar em 2 min e a pizza no forno em 20. -->
+          <div class="setores"><span>🔥 Forno · 1</span><span>🍔 Chapa · 1</span><span>🍺 Bar · 3</span></div>
+          <div class="pessoa"><h3>P2</h3>
+            <div class="li"><span class="q">1×</span><span>Pizza grande · Calabresa / Frango<small>borda catupiry · bem assada</small></span><button class="segura" aria-pressed="true">Segurar</button></div>
+            <div class="li"><span class="q">1×</span><span>Brasa Clássico<small>ao ponto</small></span><button class="segura" aria-pressed="true">Segurar</button></div>
+          </div>
+          <div class="pessoa"><h3>Mesa (dividir)</h3>
+            <div class="li"><span class="q">2×</span><span>Chopp Brahma 300 ml</span><button class="segura">Segurar</button></div>
+            <div class="li"><span class="q">1×</span><span>Guaraná lata</span><button class="segura">Segurar</button></div>
+          </div>
+          <!-- Segurar = curso: a bebida vai agora, o prato principal espera o "Pode mandar" do garçom. -->
+          <div class="aviso" data-tom="alerta" style="margin-top:.5rem"><i data-ico="pause" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto"><b>2 itens segurados.</b> Saem só quando você tocar em “Pode mandar” na conta da mesa (ou depois de 25 min, se esquecer).</span></div></div>
+        </div>
+        <div class="pe-envio"><div><b>Mandar 3 agora</b><span>2 segurados · R$ 103,60</span></div><button><i data-ico="send" data-tam="15"></i> Enviar</button></div>
+      </div></div>
+      <p class="leg"><b>Conferir.</b> Agrupado por pessoa, com o setor de cada item. “Segurar” deixa o principal esperando a entrada terminar, sem o garçom ter de voltar ao caixa.</p>
+    </div>
+
+    <!-- 6. Conta da mesa -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:58</span><span>●●● 5G</span></div>
+        <div class="cab"><button class="btn btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="18"></i></button><div class="cresce"><h1>Mesa 4</h1><p>Diego · 3 pessoas · 54 min</p></div><div class="segmentado"><button aria-pressed="true">Itens</button><button>Pessoas</button></div></div>
+        <div class="rola">
+          <div class="kpi-mesa"><div><b>142,30</b><span>consumo + 10%</span></div><div><b>0,00</b><span>pago</span></div><div><b>47,43</b><span>por pessoa</span></div></div>
+          <div class="aviso" data-tom="alerta" style="margin-bottom:.5rem"><i data-ico="pause" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">2 itens segurados</span><span class="aviso-texto">Pizza grande e Brasa Clássico</span></div><button class="btn btn-sm btn-primario">Pode mandar</button></div>
+          <p class="t-micro forte" style="margin:.5rem 0 0">Rodada 3 · 20:43</p>
+          <div class="it"><span>2× Chopp Brahma 300 ml<br /><span class="st" style="--c:var(--st-pronto)">pronto no bar</span></span><button class="btn btn-sm btn-contorno">Servi</button></div>
+          <div class="it"><span>1× Guaraná lata<br /><span class="st" style="--c:var(--st-ok)">servido</span></span><span class="v">6,50</span></div>
+          <p class="t-micro forte" style="margin:.75rem 0 0">Rodada 2 · 20:19</p>
+          <div class="it"><span>1× Batata com cheddar · P1<br /><span class="st" style="--c:#7c3aed">no fogo · 14 min</span></span><span class="v">34,90</span></div>
+          <div class="it"><span>3× Chopp Brahma 300 ml<br /><span class="st" style="--c:var(--st-ok)">servido</span></span><span class="v">29,70</span></div>
+          <p class="t-micro" style="margin:.75rem 0 0">Rodada 1 · 20:04 · 4 itens servidos</p>
+        </div>
+        <div class="barra-acoes">
+          <button><i data-ico="printer" data-tam="16"></i>Pré-conta</button>
+          <button><i data-ico="users" data-tam="16"></i>Dividir</button>
+          <button><i data-ico="x" data-tam="16"></i>Cancelar item</button>
+          <button class="prim"><i data-ico="plus" data-tam="16"></i>Lançar</button>
+        </div>
+      </div></div>
+      <p class="leg"><b>Conta.</b> Cada item com o andamento ao vivo (no fogo há quanto tempo, pronto, servido). “Pessoas” mostra quanto cada um consumiu, para dividir na mesa. Cancelar item enviado pede o PIN do gerente, como hoje.</p>
+    </div>
+  </div>
+
+  <div class="fones mt6" style="grid-template-columns:repeat(2, 22rem)">
+    <!-- 7. Avisos -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>21:05</span><span>●●● 5G</span></div>
+        <div class="cab"><div class="cresce"><h1>Avisos</h1><p>vibra e toca mesmo com a tela apagada (app instalado)</p></div></div>
+        <div class="rola">
+          <div class="aviso-g" style="--c:var(--st-pronto)"><span class="ic"><i data-ico="chef-hat" data-tam="16"></i></span><span>Mesa 7 · Pizza grande pronta<small>agora · forno</small></span><button class="btn btn-sm btn-contorno">Servi</button></div>
+          <div class="aviso-g" style="--c:var(--st-conta)"><span class="ic"><i data-ico="receipt" data-tam="16"></i></span><span>Mesa 12 pediu a conta no caixa<small>há 3 min</small></span><span></span></div>
+          <div class="aviso-g" style="--c:var(--st-nova)"><span class="ic"><i data-ico="user" data-tam="16"></i></span><span>Bianca passou a mesa 3 para você<small>há 8 min</small></span><span></span></div>
+          <div class="aviso-g" style="--c:var(--erro)"><span class="ic"><i data-ico="x" data-tam="16"></i></span><span>Cozinha: acabou a isca de frango<small>há 15 min · item apagado no lançar</small></span><span></span></div>
+          <div class="aviso-g" style="--c:var(--st-espera)"><span class="ic"><i data-ico="pause" data-tam="16"></i></span><span>Mesa 4: itens segurados há 20 min<small>saem sozinhos em 5 min</small></span><button class="btn btn-sm btn-contorno">Mandar</button></div>
+        </div>
+        <nav class="tab"><a><i data-ico="zap" data-tam="20"></i>Agora</a><a><i data-ico="layout-grid" data-tam="20"></i>Salão</a><a aria-current="page"><i data-ico="bell" data-tam="20"></i>Avisos</a><a><i data-ico="user" data-tam="20"></i>Turno</a></nav>
+      </div></div>
+      <p class="leg"><b>Avisos.</b> Prato pronto, conta pedida, mesa passada para ele, item que acabou e segurado esquecido.</p>
+    </div>
+
+    <!-- 8. Turno -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>23:40</span><span>●●● 5G</span></div>
+        <div class="cab"><span class="av">DI</span><div class="cresce"><h1>Meu turno</h1><p>desde 18:02 · 5h38</p></div></div>
+        <div class="rola">
+          <!-- Serviço só aparece se a loja ligar "garçom vê o serviço" (salao-config). Motivação sem expor o caixa. -->
+          <div class="turno"><span style="font-size:.75rem;opacity:.7">Vendido nas suas mesas</span><div class="grande">R$ 2.418,60</div>
+            <div class="tres"><div><b>14</b><span>mesas</span></div><div><b>172,76</b><span>ticket/mesa</span></div><div><b>241,86</b><span>seu serviço</span></div></div></div>
+          <div class="sec"><h2>Mais vendidos por você</h2></div>
+          <div class="aviso-g" style="--c:var(--primary)"><span class="ic mono" style="font-weight:800">1</span><span>Chopp Brahma 300 ml<small>38 vendidos</small></span><span></span></div>
+          <div class="aviso-g" style="--c:var(--primary)"><span class="ic mono" style="font-weight:800">2</span><span>Pizza grande · 2 sabores<small>11 vendidas</small></span><span></span></div>
+          <div class="aviso-g" style="--c:var(--primary)"><span class="ic mono" style="font-weight:800">3</span><span>Batata com cheddar<small>9 vendidas</small></span><span></span></div>
+          <button class="btn btn-contorno mt4" style="width:100%;height:3rem"><i data-ico="log-out" data-tam="16"></i> Encerrar turno (trocar de garçom)</button>
+        </div>
+        <nav class="tab"><a><i data-ico="zap" data-tam="20"></i>Agora</a><a><i data-ico="layout-grid" data-tam="20"></i>Salão</a><a><i data-ico="bell" data-tam="20"></i>Avisos</a><a aria-current="page"><i data-ico="user" data-tam="20"></i>Turno</a></nav>
+      </div></div>
+      <p class="leg"><b>Turno.</b> Quanto vendeu, quantas mesas e o que mais saiu. O serviço só aparece se a loja permitir.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="alerta"><i data-ico="wifi-off" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem sinal</span><span class="aviso-texto">Faixa no topo “2 rodadas aguardando sinal”. Enviar guarda no aparelho e manda quando voltar. Nunca some pedido.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">O que o garçom não faz</span><span class="aviso-texto">Receber pagamento, dar desconto e cancelar item enviado (pede PIN do gerente). Igual à v1.</span></div></div>
+    <div class="aviso" data-tom="info"><i data-ico="smartphone" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Feito para uma mão</span><span class="aviso-texto">Tudo que importa na metade de baixo da tela, botões de 44 px ou mais, sem precisar de teclado para o pedido comum.</span></div></div>
+  </div>
+  <div class="aviso mt6" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">O que precisa de banco novo</span>
+    <span class="aviso-texto">
+      <strong>1. Segurar item:</strong> enviar só parte do rascunho (hoje “Enviar” manda tudo do garçom). Função nova que recebe os itens; segurado fica como rascunho com hora de soltar automático (padrão 25 min, configurável).<br />
+      <strong>2. Fila “Agora”:</strong> sai do que já existe (itens prontos, conta “closing”, <span class="mono">last_activity_at</span>, mesa aberta há menos de 3 min sem item). Limite de “sem atenção” configurável no salão (padrão 15 min).<br />
+      <strong>3. Mapa:</strong> usa <span class="mono">grid_col/grid_row</span> e as áreas já cadastradas; formato (quadrada/redonda/comprida) é campo novo opcional na mesa.<br />
+      <strong>4. Recados prontos:</strong> as observações mais usadas na loja nos últimos 30 dias, por categoria, viram chips.<br />
+      <strong>5. Trocar, juntar e passar mesa</strong> já existem no PDV; aqui só ganham o atalho.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

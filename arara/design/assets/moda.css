@@ -1,0 +1,84 @@
+/* Peças de varejo de moda usadas em 2+ telas (painel, PDV, Gestão e loja online).
+   Regra de corte do design-first: uma tela só → fica no <style> da tela. */
+
+/* Link para tela herdada do Deliverus, na lateral. */
+.nav .herdado { margin-left: auto; font-size: .6875rem; color: var(--muted-foreground); }
+
+/* --- Foto do produto -------------------------------------------------------
+   Placeholder até haver foto real: a cor da variante (--amostra) com um véu de tecido.
+   Proporção 3:4, que é a da foto de moda (modelo em pé). Quadrado corta a peça. */
+.foto {
+  display: block;
+  aspect-ratio: 3 / 4; border-radius: calc(var(--radius) * .75); position: relative; overflow: hidden;
+  background:
+    linear-gradient(160deg, oklch(100% 0 0 / .28), transparent 45%, oklch(0% 0 0 / .14)),
+    repeating-linear-gradient(115deg, oklch(100% 0 0 / .05) 0 2px, transparent 2px 6px),
+    var(--amostra, oklch(86% 0.02 70));
+  flex: none;
+}
+.foto.mini { width: 2.5rem; border-radius: .375rem; }
+.foto.p { width: 3.25rem; }
+.foto.m { width: 5rem; }
+.foto.vazia { background: var(--muted); display: grid; place-items: center; color: var(--muted-foreground); }
+.foto > .selo { position: absolute; top: .5rem; left: .5rem; }
+
+/* --- Variante ---------------------------------------------------------------
+   "Areia · M" sempre nessa ordem: cor, depois tamanho. É a ordem em que a cliente escolhe na loja. */
+.variante { display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; color: var(--muted-foreground); }
+.variante .amostra { width: .75rem; height: .75rem; }
+.sku { font-family: var(--fonte-mono); font-size: .6875rem; color: var(--muted-foreground); }
+
+/* --- Grade (tamanho × cor) -------------------------------------------------
+   Linhas = cores, colunas = tamanhos. É como a confecção manda o pedido e como o lojista pensa.
+   Célula com tom: alerta = abaixo do mínimo, erro = zerado. Célula .fora = combinação que não existe
+   (a peça não é feita naquele tamanho/cor), diferente de zerado. */
+.grade { border-collapse: separate; border-spacing: 0; font-size: .8125rem; }
+.grade th { font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); padding: .375rem .5rem; text-align: center; white-space: nowrap; }
+.grade th.cor { text-align: left; color: var(--foreground); font-size: .8125rem; font-weight: 600; }
+.grade td { padding: .25rem; text-align: center; }
+.grade .cel {
+  min-width: 3rem; height: 2.25rem; display: grid; place-items: center; border-radius: .5rem;
+  font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; font-weight: 600;
+  border: 1px solid var(--tom-border, var(--border)); background: var(--tom-muted, var(--card)); color: var(--tom, var(--foreground));
+}
+.grade input.cel { width: 3.25rem; text-align: center; font: inherit; font-family: var(--fonte-mono); }
+.grade .cel.fora { border-style: dashed; background: transparent; color: var(--muted-foreground); font-family: var(--fonte); font-weight: 400; }
+.grade td.tot, .grade th.tot { font-family: var(--fonte-mono); font-weight: 700; color: var(--foreground); padding-left: .75rem; text-align: right; }
+
+/* --- Escolha de tamanho e cor (PDV, loja online) --------------------------- */
+.tams { display: flex; flex-wrap: wrap; gap: .375rem; }
+.tam {
+  min-width: 2.75rem; height: 2.75rem; padding: 0 .625rem; border-radius: .625rem; border: 1.5px solid var(--border);
+  background: var(--card); font-weight: 650; font-size: .8125rem; display: inline-grid; place-items: center; cursor: pointer; position: relative;
+}
+.tam[aria-pressed="true"] { border-color: var(--foreground); background: var(--foreground); color: var(--card); }
+/* Esgotado esmaece e risca, não some: a cliente precisa ver que existe e pedir "avise-me". */
+.tam.esgotado { color: var(--muted-foreground); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--muted) 6px 7px); text-decoration: line-through; }
+.tam .ult { position: absolute; bottom: -.4rem; left: 50%; transform: translateX(-50%); font-size: .5625rem; font-weight: 750; padding: 0 .25rem; border-radius: 99px; background: var(--alerta); color: white; text-decoration: none; white-space: nowrap; }
+.cores { display: flex; gap: .5rem; flex-wrap: wrap; }
+.cor-bt { width: 2.25rem; height: 2.25rem; border-radius: 99px; border: 2px solid transparent; padding: 2px; background: none; cursor: pointer; }
+.cor-bt > span { display: block; width: 100%; height: 100%; border-radius: 99px; background: var(--amostra); border: 1px solid color-mix(in oklch, var(--foreground) 15%, transparent); }
+.cor-bt[aria-pressed="true"] { border-color: var(--foreground); }
+
+/* --- Seção "Assumido enquanto não houver resposta" (todo mockup tem) ------- */
+.mk-assumido { border: 1px dashed var(--alerta-border); background: color-mix(in oklch, var(--alerta-muted) 50%, transparent); border-radius: var(--radius); padding: 1rem 1.25rem; font-size: .8125rem; }
+.mk-assumido h2 { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--alerta); margin: 0 0 .5rem; }
+.mk-assumido ul { margin: 0; padding-left: 1.125rem; display: flex; flex-direction: column; gap: .25rem; }
+.mk-cabeca { max-width: none; padding: 0 2rem; }
+.mk-cabeca .t-apoio { max-width: 60rem; }
+.mk-palco { max-width: none; padding: 0 2rem 2rem; }
+
+/* PDV mais baixo que o do Deliverus: o terminal de loja de roupa costuma ser notebook. */
+.pdv { height: 46rem; }
+.pdv-moldura { border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; box-shadow: var(--sombra-lg); }
+
+/* Coluna que rola no PDV: nada encolhe (as abas de categoria achatavam). */
+.pdv-rola > * { flex-shrink: 0; }
+.grade-toque { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+/* Notas abaixo do palco alinhadas com o cabeçalho. */
+.mk-secao .coluna > p { margin: 0; }
+/* Barra escura: o avatar não usa o --muted do tema claro (iniciais brancas sumiam no círculo claro). Mesmo ajuste do .pdv-chip. */
+.gs-chip .avatar { background: oklch(100% 0 0 / .16); color: inherit; }
+.segmentado > button { white-space: nowrap; }
+/* Parágrafo solto dentro das telas não herda a margem do navegador: o espaçamento vem de .g*, .mt* e dos blocos. */
+.tela-mk p, .pdv-moldura p, .mk-celular p, .desk p, .fundo p, .cartao p, .dialogo p { margin: 0; }

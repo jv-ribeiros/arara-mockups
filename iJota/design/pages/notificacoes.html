@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Notificações (padrão)" data-estado="construido" data-rota="todas" data-app="manager · gestao · web" data-indice="../index.html" />
+<title>Deliverus · Notificações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  /* ============ Notificação (nt-) ============ */
+  .nt { position: relative; width: 22.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: start;
+        padding: .875rem .875rem .875rem 1rem; border-radius: .875rem; background: var(--card); color: var(--foreground);
+        border: 1px solid var(--border); box-shadow: 0 10px 30px rgb(0 0 0 / .12), 0 2px 6px rgb(0 0 0 / .06); overflow: hidden; font-size: .8125rem; }
+  /* Faixa à esquerda no tom do tipo: o olho bate na cor antes de ler. */
+  .nt::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--tom, var(--border)); }
+  .nt-ic { width: 2rem; height: 2rem; border-radius: 99px; display: grid; place-items: center; background: var(--tom-muted, var(--muted)); color: var(--tom, var(--foreground)); flex: none; }
+  .nt-corpo { min-width: 0; display: flex; flex-direction: column; gap: .125rem; padding-top: .0625rem; }
+  .nt-tit { font-weight: 700; font-size: .875rem; line-height: 1.3; }
+  .nt-desc { color: var(--muted-foreground); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .nt-meta { font-size: .6875rem; color: var(--muted-foreground); display: flex; gap: .375rem; align-items: center; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
+  .nt-acoes { display: flex; gap: .5rem; margin-top: .5rem; }
+  .nt-btn { height: 1.875rem; padding: 0 .75rem; border-radius: .5rem; font: inherit; font-size: .75rem; font-weight: 700; border: 1px solid var(--border); background: var(--card); color: var(--foreground); cursor: pointer; display: inline-flex; align-items: center; gap: .3125rem; }
+  .nt-btn.pri { background: var(--tom, var(--primary)); border-color: transparent; color: #fff; }
+  .nt-x { width: 1.5rem; height: 1.5rem; border-radius: .375rem; border: 0; background: none; color: var(--muted-foreground); display: grid; place-items: center; cursor: pointer; margin: -.25rem -.25rem 0 0; }
+  .nt-x:hover { background: var(--muted); color: var(--foreground); }
+  /* Tempo que falta: barra fina embaixo (some ao parar o mouse em cima: o tempo pausa). */
+  .nt-tempo { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in oklch, var(--tom, var(--border)) 25%, transparent); }
+  .nt-tempo i { display: block; height: 100%; width: 62%; background: var(--tom, var(--border)); opacity: .6; }
+  .nt-av { width: 2.25rem; height: 2.25rem; border-radius: 99px; display: grid; place-items: center; font-weight: 700; font-size: .75rem; flex: none; }
+  .nt-gira { animation: nt-gira 1s linear infinite; }
+  @keyframes nt-gira { to { transform: rotate(360deg); } }
+  .nt[data-tipo="carregando"] { --tom: var(--info); }
+
+  /* Vitrine */
+  .grade-nt { display: grid; grid-template-columns: repeat(2, max-content); gap: 1.25rem 2rem; align-items: start; }
+  .rotulo-nt { font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 .5rem; }
+  .pilha { display: flex; flex-direction: column; gap: .5rem; }
+  .tabela-nt { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+  .tabela-nt th, .tabela-nt td { text-align: left; padding: .5rem .625rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .tabela-nt th { font-size: .6875rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted-foreground); }
+  .antes-depois { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: start; }
+  .antigo { width: 20rem; padding: .875rem 1rem; border-radius: .75rem; background: #fff; border: 1px solid #e5e5e5; box-shadow: 0 4px 12px rgb(0 0 0 / .08); display: grid; grid-template-columns: auto 1fr; gap: .75rem; font-size: .8125rem; }
+
+  /* Onde aparece */
+  .tela-min { position: relative; height: 15rem; border-radius: .75rem; overflow: hidden; border: 1px solid var(--border); background: var(--background); }
+  .tela-min .barra { height: 2.25rem; background: oklch(22% 0.02 270); }
+  .tela-min .lat { position: absolute; left: 0; top: 0; bottom: 0; width: 3.5rem; background: var(--card); border-right: 1px solid var(--border); }
+  .tela-min .canto { position: absolute; right: .75rem; bottom: .75rem; display: flex; flex-direction: column; gap: .375rem; transform: scale(.62); transform-origin: bottom right; }
+  .tela-min .baixo { position: absolute; left: 50%; bottom: .75rem; transform: translateX(-50%) scale(.62); transform-origin: bottom center; }
+  .cel { width: 15rem; height: 26rem; border-radius: 1.75rem; border: 8px solid #111; background: var(--background); position: relative; overflow: hidden; }
+  .cel .nt { position: absolute; left: .5rem; right: .5rem; bottom: .5rem; width: auto; transform: none; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Padrão · todos os apps (painel, PDV, Gestão, cardápio)</p>
+  <h1 class="t-display mt2">Notificações</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    Um jeito só de avisar em todo o Deliverus. Hoje cada tela chama o aviso de um jeito, com as cores prontas da
+    biblioteca, no topo e no meio, por cima da barra do PDV. O padrão: <strong>canto de baixo à direita</strong>
+    (no celular, embaixo e na largura toda), cartão branco com a <strong>faixa e o ícone no tom do tipo</strong>,
+    título curto, uma linha de detalhe e no máximo duas ações.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Tipos</h2>
+  <div class="grade-nt">
+    <div>
+      <p class="rotulo-nt">Sucesso · some em 3 s</p>
+      <div class="nt" data-tom="ok"><span class="nt-ic"><i data-ico="circle-check" data-tam="17"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Produto salvo</span><span class="nt-desc">Pizza Calabresa já aparece no cardápio.</span></div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button><span class="nt-tempo"><i></i></span></div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Erro · fica até fechar</p>
+      <div class="nt" data-tom="erro"><span class="nt-ic"><i data-ico="circle-alert" data-tam="17"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Não deu para imprimir</span><span class="nt-desc">A impressora da cozinha não respondeu. Confira se está ligada.</span>
+          <div class="nt-acoes"><button class="nt-btn pri"><i data-ico="rotate-ccw" data-tam="13"></i> Tentar de novo</button></div></div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button></div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Aviso · some em 6 s</p>
+      <div class="nt" data-tom="alerta"><span class="nt-ic"><i data-ico="triangle-alert" data-tam="17"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Caixa fechado</span><span class="nt-desc">O pedido foi lançado, mas só dá para receber com o caixa aberto.</span>
+          <div class="nt-acoes"><button class="nt-btn">Abrir o caixa</button></div></div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button><span class="nt-tempo"><i></i></span></div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Informação · some em 4 s</p>
+      <div class="nt" data-tom="info"><span class="nt-ic"><i data-ico="info" data-tam="17"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Cardápio importado</span><span class="nt-desc">32 produtos entraram como rascunho. Revise antes de publicar.</span></div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button><span class="nt-tempo"><i></i></span></div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Carregando → vira sucesso ou erro no mesmo lugar</p>
+      <div class="nt" data-tipo="carregando" data-tom="info"><span class="nt-ic"><i data-ico="loader" data-tam="17" class="nt-gira"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Emitindo a nota fiscal…</span><span class="nt-desc">Pedido #1058 · pode continuar usando o sistema.</span></div></div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Desfazer · some em 6 s</p>
+      <div class="nt" data-tom="neutro"><span class="nt-ic"><i data-ico="check" data-tam="17"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Mesa 7 transferida para a 12</span>
+          <div class="nt-acoes"><button class="nt-btn"><i data-ico="undo-2" data-tam="13"></i> Desfazer</button></div></div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button><span class="nt-tempo"><i></i></span></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>Avisos de operação (chegou algo)</h2>
+  <p class="t-apoio" style="max-width:60rem;margin:0 0 1.25rem">Quando chega alguma coisa de fora: mensagem de cliente, pedido novo, entregador na porta. Mesmo cartão, com a origem no topo, quem mandou e o que fazer. Fica 8 s e para o tempo com o mouse em cima; vários juntos viram “+2 mensagens”.</p>
+  <div class="grade-nt">
+    <div>
+      <p class="rotulo-nt">WhatsApp</p>
+      <div class="nt" data-tom="ok">
+        <span class="nt-av" style="background:#dde8fb;color:#2b56a8">JR</span>
+        <div class="nt-corpo">
+          <span class="nt-meta"><i data-ico="message-circle" data-tam="11"></i> WhatsApp · agora</span>
+          <span class="nt-tit">João V. Ribeiro</span>
+          <span class="nt-desc">Não entendi, manda de novo o link do cardápio por favor</span>
+          <div class="nt-acoes"><button class="nt-btn pri">Responder</button><button class="nt-btn">Depois</button></div>
+        </div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button><span class="nt-tempo"><i></i></span>
+      </div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Pedido novo (cardápio, iFood)</p>
+      <div class="nt" data-tom="alerta">
+        <span class="nt-ic"><i data-ico="receipt" data-tam="17"></i></span>
+        <div class="nt-corpo">
+          <span class="nt-meta"><i data-ico="bell" data-tam="11"></i> Pedido novo · agora</span>
+          <span class="nt-tit">#1062 · Mariana Couto · R$ 116,00</span>
+          <span class="nt-desc">Entrega · Centro · 2 itens · dinheiro, troco para R$ 150</span>
+          <div class="nt-acoes"><button class="nt-btn pri">Aceitar</button><button class="nt-btn">Ver pedido</button></div>
+        </div>
+        <button class="nt-x"><i data-ico="x" data-tam="14"></i></button>
+      </div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Vários de uma vez</p>
+      <div class="pilha">
+        <div class="nt" data-tom="ok">
+          <span class="nt-av" style="background:#dcefe2;color:#256c3e">#</span>
+          <div class="nt-corpo"><span class="nt-meta"><i data-ico="message-circle" data-tam="11"></i> WhatsApp · agora</span><span class="nt-tit">(37) 99104-2287</span><span class="nt-desc">Vcs entregam no Jardim América?</span>
+            <div class="nt-acoes"><button class="nt-btn pri">Responder</button></div></div>
+          <button class="nt-x"><i data-ico="x" data-tam="14"></i></button></div>
+        <div class="nt" data-tom="ok" style="padding-block:.5rem"><span class="nt-ic" style="width:1.5rem;height:1.5rem"><i data-ico="message-circle" data-tam="13"></i></span>
+          <div class="nt-corpo" style="flex-direction:row;align-items:center;gap:.5rem"><span class="nt-tit" style="font-size:.8125rem">+2 mensagens esperando</span></div>
+          <button class="nt-btn" style="height:1.625rem">Abrir <i data-ico="chevron-right" data-tam="12"></i></button></div>
+      </div>
+    </div>
+    <div>
+      <p class="rotulo-nt">Sem internet (fixo até voltar)</p>
+      <div class="nt" data-tom="erro"><span class="nt-ic"><i data-ico="wifi-off" data-tam="17"></i></span>
+        <div class="nt-corpo"><span class="nt-tit">Sem internet</span><span class="nt-desc">O que você lançar fica guardado e sai quando a conexão voltar.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao">
+  <h2>Onde aparece</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start;max-width:52rem">
+    <div><p class="rotulo-nt">Painel e Gestão · canto de baixo à direita</p>
+      <div class="tela-min"><div class="lat"></div><div class="canto">
+        <div class="nt" data-tom="ok"><span class="nt-ic"><i data-ico="circle-check" data-tam="17"></i></span><div class="nt-corpo"><span class="nt-tit">Produto salvo</span></div><button class="nt-x"><i data-ico="x" data-tam="14"></i></button></div>
+      </div></div></div>
+    <div><p class="rotulo-nt">PDV · embaixo à direita, nunca em cima da barra</p>
+      <div class="tela-min"><div class="barra"></div><div class="canto">
+        <div class="nt" data-tom="ok"><span class="nt-av" style="background:#dde8fb;color:#2b56a8">JR</span><div class="nt-corpo"><span class="nt-meta">WhatsApp · agora</span><span class="nt-tit">João V. Ribeiro</span><div class="nt-acoes"><button class="nt-btn pri">Responder</button></div></div><button class="nt-x"><i data-ico="x" data-tam="14"></i></button></div>
+      </div></div></div>
+  </div>
+  <p class="t-micro mt2">O cardápio do cliente (celular) fica como está por enquanto.</p>
+</div>
+
+<div class="mk-secao">
+  <h2>Como escrever</h2>
+  <table class="tabela-nt">
+    <thead><tr><th>Regra</th><th>Assim</th><th>Não assim</th></tr></thead>
+    <tbody>
+      <tr><td>Título diz o que aconteceu, em até 5 palavras</td><td>Produto salvo</td><td>Sucesso! A operação foi concluída com êxito</td></tr>
+      <tr><td>Erro diz o que fazer, não o código</td><td>A impressora não respondeu. Confira se está ligada.</td><td>Erro 500: ECONNREFUSED</td></tr>
+      <tr><td>Sem “!” e sem emoji no título</td><td>Pedido aceito</td><td>Pedido aceito! 🎉</td></tr>
+      <tr><td>No máximo duas ações; a principal no tom do tipo</td><td>[Tentar de novo]</td><td>[OK] [Cancelar] [Detalhes] [Ajuda]</td></tr>
+      <tr><td>Até 3 na tela; os outros esperam (operação junta em “+2”)</td><td>3 cartões e “+2 mensagens”</td><td>8 cartões empilhados</td></tr>
+      <tr><td>Nada importante só na notificação</td><td>Erro de nota fiscal também fica marcado no pedido</td><td>Só o aviso, que some</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Decisões para aprovar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Posição: canto de baixo à direita no painel, PDV e Gestão. O cardápio do celular não muda agora.<br />
+      <strong>2.</strong> Cartão branco com faixa e ícone no tom do tipo (sucesso, erro, aviso, informação, carregando, neutro). Tempos: 3 s, até fechar, 6 s, 4 s; avisos de operação 8 s; o tempo para com o mouse em cima.<br />
+      <strong>3.</strong> Avisos de operação (WhatsApp, pedido novo) com origem no topo, quem mandou, prévia em até 2 linhas e até 2 ações.<br />
+      <strong>4.</strong> No código: o visual no <span class="mono">@deliverus/ui</span> (CSS do painel e da Gestão) e uma função só em cada um (<span class="mono">notificar.sucesso / erro / aviso / info / carregando / operacao</span>); as chamadas de hoje passam para ela.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

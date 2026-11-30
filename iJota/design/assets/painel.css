@@ -1,0 +1,124 @@
+/* Peças do painel (apps/manager) usadas em 2+ telas: shell, tabela, gaveta. */
+
+/* Barra escura com o seletor de área (gestao-shell.html): a mesma no painel de vendas e na Gestão. */
+:root { --gs-topo: #17131c; --gs-topo-fg: #f4f2f6; }
+.gs-topo { display: flex; align-items: center; gap: .75rem; padding: 0 1rem; background: var(--gs-topo); color: var(--gs-topo-fg); position: relative; z-index: 20; }
+.gs-marca { display: flex; align-items: center; gap: .5rem; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.gs-marca small { font-weight: 600; opacity: .55; font-size: .875rem; }
+.gs-marca svg { width: 22px; }
+.gs-cresce { flex: 1; }
+.gs-chip { display: flex; align-items: center; gap: .375rem; height: 2.125rem; padding: 0 .625rem; border-radius: .625rem; background: rgba(255,255,255,.08); font-size: .8125rem; font-weight: 600; color: var(--gs-topo-fg); white-space: nowrap; border: 0; text-decoration: none; }
+button.gs-chip:hover, a.gs-chip:hover { background: rgba(255,255,255,.14); }
+.gs-chip .n { min-width: 1.125rem; height: 1.125rem; padding: 0 .25rem; border-radius: 99px; background: var(--alerta); color: white; font-size: .625rem; font-weight: 700; display: grid; place-items: center; }
+
+/* Seletor de área (e de loja): dropdown, porque as áreas vão crescer. */
+.gs-area { position: relative; margin-left: .5rem; }
+.gs-area > button { display: flex; align-items: center; gap: .5rem; height: 2.125rem; padding: 0 .625rem 0 .75rem; border: 0; border-radius: .625rem; background: rgba(255,255,255,.12); color: var(--gs-topo-fg); font-size: .8125rem; font-weight: 700; }
+.gs-area > button[aria-expanded="true"] { background: var(--gs-topo-fg); color: var(--gs-topo); }
+.gs-menu { position: absolute; top: calc(100% + .375rem); left: 0; z-index: 30; width: 17rem; padding: .375rem; border-radius: .75rem; background: var(--card); color: var(--foreground); border: 1px solid var(--border); box-shadow: var(--sombra-lg); display: flex; flex-direction: column; gap: .125rem; }
+.gs-menu.dir { left: auto; right: 0; }
+.gs-menu[hidden] { display: none; }
+.gs-menu > a, .gs-menu > button { display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; align-items: center; gap: .625rem; padding: .5rem; border-radius: .5rem; border: 0; background: transparent; text-align: left; color: inherit; text-decoration: none; }
+.gs-menu > a:hover, .gs-menu > button:hover:not(:disabled) { background: var(--muted); }
+.gs-menu > [aria-current] { background: color-mix(in oklch, var(--primary) 9%, transparent); }
+.gs-menu > :disabled, .gs-menu > [aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.gs-menu .ic { width: 2rem; height: 2rem; border-radius: .5rem; display: grid; place-items: center; background: var(--muted); }
+.gs-menu > [aria-current] .ic { background: var(--primary); color: var(--primary-foreground); }
+.gs-menu strong { display: block; font-size: .8125rem; }
+.gs-menu small { display: block; font-size: .6875rem; color: var(--muted-foreground); }
+.gs-menu .selo { font-size: .625rem; }
+.gs-menu .rod { border-top: 1px solid var(--border); margin-top: .25rem; padding: .5rem .5rem .25rem; font-size: .6875rem; color: var(--muted-foreground); display: flex; justify-content: space-between; }
+.gs-menu kbd { font-family: var(--fonte-mono); font-size: .625rem; border: 1px solid var(--border); border-radius: .25rem; padding: 0 .3125rem; }
+@media (max-width: 900px) { .gs-esconde { display: none; } }
+
+/* Painel de vendas: o esqueleto da Gestão (barra escura em cima, lateral clara em seções), com a rolagem da página. */
+.shell { display: grid; grid-template-columns: 14rem minmax(0, 1fr); min-height: 100vh; }
+.lateral { border-right: 1px solid var(--border); background: var(--card); display: flex; flex-direction: column; padding: .75rem .5rem; gap: .125rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.shell:has(> .gs-topo) { grid-template-rows: 3.25rem minmax(0, 1fr); }
+.shell > .gs-topo { grid-column: 1 / -1; position: sticky; top: 0; }
+.shell:has(> .gs-topo) .lateral { top: 3.25rem; height: calc(100vh - 3.25rem); }
+.shell:has(> .gs-topo) .topo { top: 3.25rem; }
+.marca-bandeja { display: flex; align-items: center; gap: .5rem; padding: .25rem .5rem .75rem; font-weight: 800; letter-spacing: -.03em; font-size: 1.0625rem; }
+.marca-bandeja b { width: 1.75rem; height: 1.75rem; display: grid; place-items: center; flex: none; }
+.marca-bandeja b svg { width: 100%; height: auto; }
+.troca-loja { display: flex; align-items: center; gap: .625rem; padding: .5rem; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: .5rem; }
+.troca-loja .mini-logo { width: 1.75rem; height: 1.75rem; border-radius: .5rem; display: grid; place-items: center; color: white; font-size: .6875rem; font-weight: 800; flex: none; }
+.nav-sec { font-size: .625rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); padding: .75rem .625rem .25rem; margin: 0; }
+.nav { display: flex; align-items: center; gap: .5rem; padding: .4375rem .625rem; border-radius: .5rem; color: var(--foreground); font-size: .8125rem; text-decoration: none; }
+.nav:hover { background: var(--muted); }
+.nav[aria-current="page"] { background: color-mix(in oklch, var(--primary) 9%, transparent); color: var(--primary); font-weight: 700; }
+.nav .cont { margin-left: auto; background: var(--alerta); color: white; font-size: .6875rem; font-weight: 700; border-radius: 99px; padding: 0 .4375rem; line-height: 1.25rem; }
+.lateral .pe { margin-top: auto; border-top: 1px solid var(--border); padding-top: .5rem; display: flex; flex-direction: column; gap: .125rem; }
+.lateral-pe { margin-top: auto; border-top: 1px solid var(--border); padding-top: .75rem; display: flex; align-items: center; gap: .5rem; }
+.avatar { width: 2rem; height: 2rem; border-radius: 99px; background: var(--muted); display: grid; place-items: center; font-size: .6875rem; font-weight: 700; flex: none; }
+
+.principal { min-width: 0; }
+.topo { display: flex; align-items: center; gap: .75rem; padding: .875rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--card); position: sticky; top: 0; z-index: 4; }
+.conteudo { padding: 1.25rem 1.5rem 3rem; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.kpi { padding: .75rem 1rem; display: flex; flex-direction: column; gap: .125rem; }
+.kpi-rotulo { font-size: .6875rem; font-weight: 650; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+.kpi-valor { font-size: 1.375rem; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.kpi-apoio { font-size: .75rem; color: var(--muted-foreground); }
+
+.tabela { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+.tabela th { text-align: left; font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; padding: .5rem .75rem; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.tabela td { padding: .625rem .75rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.tabela th.num, .tabela td.num { text-align: right; }
+
+/* gaveta lateral (detalhe sem perder o quadro de vista) */
+.gaveta { width: 34rem; background: var(--card); border-left: 1px solid var(--border); box-shadow: var(--sombra-lg); display: flex; flex-direction: column; }
+.gaveta-cab { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); }
+.gaveta-corpo { padding: 1rem 1.25rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 1.25rem; }
+.gaveta-pe { padding: .875rem 1.25rem; border-top: 1px solid var(--border); display: flex; gap: .5rem; align-items: center; }
+
+.dialogo { width: 28rem; background: var(--card); border-radius: calc(var(--radius) * 1.25); border: 1px solid var(--border); box-shadow: var(--sombra-lg); }
+.dialogo-cab { padding: 1.125rem 1.25rem .5rem; }
+.dialogo-corpo { padding: .5rem 1.25rem 1rem; }
+.dialogo-pe { padding: .875rem 1.25rem; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: .5rem; }
+
+.secao-titulo { font-size: .6875rem; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 .5rem; }
+.par { display: grid; grid-template-columns: 7rem 1fr; gap: .25rem .75rem; font-size: .8125rem; }
+.par dt { color: var(--muted-foreground); }
+.par dd { margin: 0; }
+
+/* abas sublinhadas (seções de uma mesma tela) */
+.abas-linha { display: flex; gap: 1.25rem; border-bottom: 1px solid var(--border); }
+.abas-linha > a { padding: .625rem 0; font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; gap: .375rem; align-items: center; }
+.abas-linha > a[aria-current="true"] { color: var(--foreground); border-color: var(--primary); }
+
+/* Plataformas (iFood, 99Food…): cor é identidade, não tom de estado (pages/integracoes.html). */
+[data-plat="ifood"]    { --plat: #EA1D2C; --plat-txt: #fff; }
+[data-plat="99food"]   { --plat: #FFC800; --plat-txt: #1a1a1a; }
+[data-plat="keeta"]    { --plat: #FFD400; --plat-txt: #1a1a1a; }
+[data-plat="aiqfome"]  { --plat: #7A1FA2; --plat-txt: #fff; }
+[data-plat="rappi"]    { --plat: #FF441F; --plat-txt: #fff; }
+[data-plat="uairango"] { --plat: #E85D04; --plat-txt: #fff; }
+.plat-ic { width: 2.25rem; height: 2.25rem; border-radius: .625rem; display: grid; place-items: center; background: var(--plat); color: var(--plat-txt); font-weight: 800; font-size: .75rem; letter-spacing: -.02em; flex: none; }
+.plat-ic.p { width: 1rem; height: 1rem; border-radius: 99px; font-size: .5rem; }
+.plat-selo { display: inline-flex; align-items: center; gap: .3125rem; padding: .125rem .4375rem .125rem .1875rem; border-radius: 99px; font-size: .6875rem; font-weight: 700; white-space: nowrap; background: color-mix(in oklch, var(--plat) 12%, transparent); color: var(--foreground); border: 1px solid color-mix(in oklch, var(--plat) 35%, transparent); }
+
+.cartao-cab { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .875rem 1rem; border-bottom: 1px solid var(--border); }
+.tabela tr.clicavel:hover td { background: var(--muted); cursor: pointer; }
+.tabela tr.inativo td { color: var(--muted-foreground); }
+.vazio { text-align: center; padding: 2.5rem 1rem; color: var(--muted-foreground); display: flex; flex-direction: column; align-items: center; gap: .375rem; }
+.vazio .t-corpo { color: var(--foreground); font-weight: 650; }
+
+/* barras simples (relatórios). Altura em --v (0–100). */
+.barras { display: flex; align-items: flex-end; gap: .375rem; height: 11rem; padding-top: .5rem; }
+.barras > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: .25rem; height: 100%; justify-content: flex-end; }
+.barras .b { width: 100%; background: var(--primary); border-radius: .25rem .25rem 0 0; height: calc(var(--v) * 1%); min-height: 2px; }
+.barras .b.fraca { background: color-mix(in oklch, var(--primary) 35%, var(--card)); }
+.barras span { font-size: .625rem; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
+.barra-h { height: .5rem; border-radius: 99px; background: var(--muted); overflow: hidden; }
+.barra-h > i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--primary); border-radius: 99px; }
+
+.chip { display: inline-flex; align-items: center; gap: .25rem; padding: .1875rem .5rem; border-radius: .375rem; background: var(--muted); font-size: .75rem; }
+
+.busca { position: relative; }
+.busca > svg { position: absolute; left: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); pointer-events: none; }
+
+.tela-mk { border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; box-shadow: var(--sombra-lg); background: var(--background); }
+.barra-h[data-tom] > i, .barras[data-tom] .b { background: var(--tom); }
+.mini-logo { width: 2.25rem; height: 2.25rem; border-radius: .5rem; display: grid; place-items: center; color: white; font-size: .75rem; font-weight: 800; flex: none; }

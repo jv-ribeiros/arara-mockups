@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Sacola e checkout" data-estado="construido" data-rota="/:slug/sacola" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Sacola e checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>.ctx { width: 390px; }</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Sacola e checkout</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Uma página só, em cartões na ordem em que o cliente pensa: <strong>o que vou comer → como recebo → quem sou →
+    como pago → quanto dá</strong>. Cada mudança chama <span class="mono">quote_order</span>; o resumo é o que será gravado.
+    “Fazer pedido” chama <span class="mono">place_order</span> com <span class="mono">idempotency_key</span>: duplo toque não duplica.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · entrega, cupom de frete, Pix</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt cinza">
+        <div class="cab2">
+          <button class="voltar" title="Voltar ao cardápio"><i data-ico="arrow-left" data-tam="20"></i></button>
+          <div class="cresce"><h1>Sua sacola</h1><p>Pizzaria Demo</p></div>
+        </div>
+
+        <div class="cartao2">
+          <h2>Itens <small>3 itens</small></h2>
+          <div class="linha-sacola">
+            <div class="ft"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=200&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="flame" data-tam="16"></i></div>
+            <div class="cresce">
+              <p class="nome">Pizza Grande (8 fatias)</p>
+              <p class="opts">Calabresa, Portuguesa · Borda catupiry<br />Bacon, Milho <span style="color:var(--ok);font-weight:650">(grátis)</span> · “Metade sem cebola”</p>
+              <div class="linha g3 mt2"><span class="qtd"><button><i data-ico="trash-2" data-tam="13"></i></button><output>1</output><button><i data-ico="plus" data-tam="13"></i></button></span><button class="link2">Editar</button></div>
+            </div>
+            <span class="v-preco">R$ 67,00</span>
+          </div>
+          <div class="linha-sacola">
+            <div class="ft"><img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=200&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><i data-ico="package" data-tam="16"></i></div>
+            <div class="cresce"><p class="nome">Refrigerante 2L</p>
+              <div class="mt2"><span class="qtd"><button><i data-ico="minus" data-tam="13"></i></button><output>2</output><button><i data-ico="plus" data-tam="13"></i></button></span></div></div>
+            <span class="v-preco">R$ 24,00</span>
+          </div>
+          <button class="link2 mt2"><i data-ico="plus" data-tam="14"></i> Adicionar mais itens</button>
+        </div>
+
+        <!-- Entrega ou retirada no topo do bloco: muda taxa, mínimo e prazo. O prazo já aparece no botão. -->
+        <div class="cartao2">
+          <h2>Como você quer receber?</h2>
+          <div class="alternador">
+            <button aria-pressed="true"><i data-ico="bike" data-tam="16"></i> Entrega <small>30–45 min</small></button>
+            <button><i data-ico="store" data-tam="16"></i> Retirar <small>20–40 min</small></button>
+          </div>
+          <!-- A taxa aparece em cada endereço: o cliente descobre ANTES de escolher, não no total. -->
+          <div class="mt3">
+            <button class="esc" role="radio" aria-checked="true"><span class="ic"><i data-ico="map-pin" data-tam="17"></i></span>
+              <div class="cresce"><p class="tit">Casa</p><p class="sub">Rua Barão de Piumhi, 455, ap 302 · Centro</p></div>
+              <div style="text-align:right"><p class="tit" style="font-size:.8125rem">R$ 5,00</p><p class="sub">30–45 min</p></div></button>
+            <button class="esc" role="radio" aria-checked="false"><span class="ic"><i data-ico="map-pin" data-tam="17"></i></span>
+              <div class="cresce"><p class="tit">Trabalho</p><p class="sub">Av. Dr. Arnaldo de Senna, 1210 · Água Vermelha</p></div>
+              <div style="text-align:right"><p class="tit" style="font-size:.8125rem">R$ 8,00</p><p class="sub">40–60 min</p></div></button>
+            <button class="bt2 mt2" style="width:100%"><i data-ico="plus" data-tam="15"></i> Novo endereço</button>
+          </div>
+        </div>
+
+        <div class="cartao2">
+          <h2>Seus dados <small>Logado como Mariana</small></h2>
+          <div class="coluna g3">
+            <label class="campo2"><span>Nome</span><input value="Mariana Couto" /></label>
+            <label class="campo2"><span>WhatsApp</span><input value="(37) 99812-4471" inputmode="tel" /><small>A loja avisa por aqui quando o pedido sair.</small></label>
+          </div>
+        </div>
+
+        <!-- Pagamento em grade 2×2 com o ajuste na própria opção (−5% Pix, +3% crédito). -->
+        <div class="cartao2">
+          <h2>Pagamento <small>na entrega</small></h2>
+          <div class="grade-pag">
+            <button class="esc" role="radio" aria-checked="true"><span class="ic"><i data-ico="qr-code" data-tam="17"></i></span><div><p class="tit">Pix</p><p class="sub" style="color:var(--ok);font-weight:650">5% de desconto</p></div></button>
+            <button class="esc" role="radio" aria-checked="false"><span class="ic"><i data-ico="banknote" data-tam="17"></i></span><div><p class="tit">Dinheiro</p><p class="sub">troco na hora</p></div></button>
+            <button class="esc" role="radio" aria-checked="false"><span class="ic"><i data-ico="credit-card" data-tam="17"></i></span><div><p class="tit">Débito</p><p class="sub">maquininha</p></div></button>
+            <button class="esc" role="radio" aria-checked="false"><span class="ic"><i data-ico="credit-card" data-tam="17"></i></span><div><p class="tit">Crédito</p><p class="sub" style="color:var(--alerta);font-weight:650">+3% de taxa</p></div></button>
+          </div>
+        </div>
+
+        <!-- Cupom e moedas juntos: os dois são desconto, e o cliente precisa ver se somam. -->
+        <div class="cartao2">
+          <h2>Descontos</h2>
+          <div class="esc" aria-checked="true" style="border-style:dashed;cursor:default"><span class="ic"><i data-ico="ticket" data-tam="17"></i></span>
+            <div class="cresce"><p class="tit mono">FRETEGRATIS</p><p class="sub">Entrega grátis aplicada</p></div><button class="fecha" title="Remover cupom"><i data-ico="x" data-tam="15"></i></button></div>
+          <div class="linha entre mt4"><p class="forte" style="margin:0">Trocar moedas</p><span class="v-selo" data-tom="moeda"><i data-ico="coins" data-tam="12"></i> 34 moedas</span></div>
+          <div class="mt2">
+            <button class="esc" role="checkbox" aria-checked="false"><span class="ctl caixa"></span><div class="cresce"><p class="tit">R$ 15 de desconto</p><p class="sub">25 moedas</p></div></button>
+            <!-- Redundante: esmaece com o motivo em vez de sumir, senão o cliente acha que perdeu. -->
+            <button class="esc off" role="checkbox" aria-checked="false"><span class="ctl caixa"></span><div class="cresce"><p class="tit">Entrega grátis</p><p class="sub">10 moedas · a entrega já está grátis pelo cupom</p></div></button>
+            <button class="esc off" role="checkbox" aria-checked="false"><span class="ctl caixa"></span><div class="cresce"><p class="tit">Refri 2L grátis</p><p class="sub">20 moedas · a partir do nível Prata</p></div><i data-ico="crown" data-tam="15"></i></button>
+          </div>
+        </div>
+
+        <div class="cartao2">
+          <label class="campo2"><span>Observação para a loja</span><textarea rows="2">Interfone não funciona, chamar no WhatsApp</textarea></label>
+        </div>
+
+        <!-- Resumo linha a linha do QuoteResult. Cada desconto diz de onde veio. -->
+        <div class="cartao2 resumo2">
+          <div class="l"><span>Subtotal</span><span>R$ 91,00</span></div>
+          <div class="l"><span>Entrega · Centro</span><span>R$ 5,00</span></div>
+          <div class="l desc"><span>Cupom FRETEGRATIS</span><span>− R$ 5,00</span></div>
+          <div class="l desc"><span>Pix −5%</span><span>− R$ 4,55</span></div>
+          <div class="total"><span>Total</span><span>R$ 86,45</span></div>
+          <p class="t-micro mt2 linha g1" style="color:var(--moeda)"><i data-ico="coins" data-tam="13"></i> Você ganha 8 moedas quando o pedido for entregue</p>
+        </div>
+
+        <div class="acao-fixa" style="flex-direction:column;align-items:stretch;gap:.375rem">
+          <button class="cta"><span>Fazer pedido</span><span class="t">R$ 86,45</span></button>
+          <p class="t-micro" style="text-align:center;margin:0">Chega entre 21:00 e 21:15 · pagamento na entrega</p>
+        </div>
+      </div></div>
+      <p class="mk-legenda">91,00 + 5,00 − 5,00 = 91,00. Pix −5% = −4,55. Total 86,45. Moedas: floor(86,45 / 10) = 8 (a entrega foi zerada).</p>
+    </div>
+
+    <!-- ===== Estados (vêm de errors[] do quote_order) ===== -->
+    <div class="coluna g4 ctx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Pedido mínimo da zona (min_order)</p>
+        <!-- Diz QUANTO falta. O botão final repete o motivo. -->
+        <div class="vt" style="border-radius:1rem;padding:1rem;border:1px solid var(--border);background:var(--vt-sup)">
+          <div class="aviso2" data-tom="alerta"><i data-ico="info" data-tam="18"></i><div><b>Faltam R$ 3,00 para entregar no Centro</b><p>Mínimo R$ 25,00 em itens. Na retirada não há mínimo.</p></div></div>
+          <button class="cta centro mt3" style="width:100%" aria-disabled="true">Adicione R$ 3,00 para continuar</button>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Bairro sem entrega</p>
+        <div class="aviso2" data-tom="erro"><i data-ico="map-pin" data-tam="18"></i><div><b>Não entregamos no Jardim Primavera</b><p>Você pode retirar na loja: Rua Barão de Piumhi, 210 · Centro.</p><button class="bt2 sm mt2">Mudar para retirada</button></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Cupom recusado · o motivo exato</p>
+        <div class="vt" style="border-radius:1rem;padding:1rem;border:1px solid var(--border);background:var(--vt-sup)">
+          <div class="linha g2"><label class="campo2 cresce"><input class="mono" value="BEMVINDO" aria-invalid="true" /></label><button class="bt2" style="height:3rem">Aplicar</button></div>
+          <p class="t-micro mt2" style="color:var(--erro);font-weight:600">Este cupom vale só no primeiro pedido.</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Dinheiro com troco</p>
+        <div class="vt" style="border-radius:1rem;padding:1rem;border:1px solid var(--border);background:var(--vt-sup)">
+          <div class="linha g2" style="align-items:flex-end"><label class="campo2 cresce"><span>Troco para quanto?</span><input value="R$ 70,00" aria-invalid="true" inputmode="decimal" /></label><button class="bt2" style="height:3rem">Não preciso</button></div>
+          <p class="t-micro mt2" style="color:var(--erro);font-weight:600">Precisa ser pelo menos R$ 86,45 (o total).</p>
+        </div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">O preço mudou antes de confirmar</p>
+        <div class="aviso2" data-tom="info"><i data-ico="info" data-tam="18"></i><div><b>A oferta do Refrigerante 2L terminou</b><p>Total atualizado: R$ 90,25 (antes R$ 86,45). Confira e confirme.</p></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Sem login · convite pelo benefício</p>
+        <div class="aviso2" data-tom="moeda"><i data-ico="coins" data-tam="18"></i><div><b>Ganhe 8 moedas neste pedido</b><p>Entre com Google para juntar moedas e salvar seus endereços.</p><button class="bt2 sm mt2">Entrar com Google</button></div></div>
+      </div>
+      <div>
+        <p class="t-micro forte" style="margin:0 0 .5rem">Loja fechada / sacola vazia</p>
+        <div class="aviso2" data-tom="neutro"><i data-ico="clock" data-tam="18"></i><div><b>A loja fechou às 23:30</b><p>Sua sacola fica salva. Abrimos amanhã às 18:00.</p></div></div>
+        <div class="vt mt3" style="border-radius:1rem;padding:1.75rem 1rem;border:1px solid var(--border);text-align:center;background:var(--vt-sup)">
+          <i data-ico="shopping-bag" data-tam="28"></i><p class="forte mt2" style="margin:0">Sua sacola está vazia</p><button class="bt2 loja sm mt3">Ver cardápio</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Pagamento sempre na entrega/retirada. Pix com QR e cartão online ficam fora da v1.<br />
+      <strong>2.</strong> Motivo do cupom vem de <span class="mono">{code: "coupon_invalid", reason}</span>; a recompensa redundante esmaece por escolha do front.<br />
+      <strong>3.</strong> “Preço mudou”: antes de gravar, o front recalcula; se o total diferir do mostrado, pede segunda confirmação.<br />
+      <strong>4.</strong> “Chega entre 21:00 e 21:15” = agora + prazo da zona; é estimativa, o acompanhamento recalcula pelo aceite.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

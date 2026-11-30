@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Financeiro · a receber e conciliações" data-estado="aprovado" data-rota="/financeiro/receber · /financeiro/conciliar" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Financeiro · a receber e conciliar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .resumo-conc { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .625rem; }
+  .resumo-conc button { text-align: left; border: 1.5px solid var(--border); border-radius: var(--radius); background: var(--card); padding: .625rem .75rem; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: .125rem; }
+  .resumo-conc button[aria-pressed="true"] { border-color: var(--tom); background: var(--tom-muted); }
+  .resumo-conc b { font-family: var(--fonte-mono); font-size: 1.125rem; }
+  .resumo-conc span { font-size: .6875rem; color: var(--muted-foreground); font-weight: 600; }
+  .banco { display: grid; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); gap: .5rem; align-items: center; padding: .5rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .banco .box { border: 1px solid var(--border); border-radius: .625rem; padding: .5rem .625rem; background: var(--card); }
+  .banco .box.sug { border-style: dashed; border-color: var(--ok); background: color-mix(in oklch, var(--ok) 5%, var(--card)); }
+  .banco .box.vazio { border-style: dashed; color: var(--muted-foreground); }
+  .banco small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §20.5–20.7 · 3 de 4</p>
+  <h1 class="t-display mt2">Financeiro · a receber e conciliações</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    O dinheiro das vendas entra sozinho, com a taxa e o prazo de cada bandeira e parcela. As conciliações respondem o que o dono não
+    consegue ver na planilha: <strong>a maquininha cobrou a taxa certa?</strong>, <strong>o iFood repassou tudo?</strong> e <strong>o que é cada
+    linha do extrato?</strong>. Fiado e convênio de empresa ficam aqui também. <a href="financeiro.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= A receber ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1><span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Outra receita</button><button class="btn btn-sm btn-primario" disabled title="Selecione o que caiu">Marcar recebido</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Fluxo de caixa</a><a>A pagar</a><a aria-current="page">A receber</a><a>Conciliar</a><a>Equipe</a><a>Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="kpis">
+        <div class="cartao kpi"><span class="r">Próximos 30 dias</span><span class="v pos">R$ 31.640,20</span><span class="a">líquido, já sem taxas</span></div>
+        <div class="cartao kpi"><span class="r">Taxas do mês</span><span class="v neg">R$ 2.184,90</span><span class="a">cartões 1.284,30 · plataformas 900,60</span></div>
+        <div class="cartao kpi"><span class="r">Fiado e convênio</span><span class="v">R$ 3.912,00</span><span class="a"><b class="neg">R$ 412,00 atrasado</b> · 2 clientes</span></div>
+        <div class="cartao kpi"><span class="r">Parcelado a receber</span><span class="v">R$ 4.180,00</span><span class="a">até março · 23 vendas</span></div>
+      </div>
+      <div class="linha g2"><div class="segmentado"><button aria-pressed="true">Previstos</button><button>Atrasados 1</button><button>Recebidos</button></div><span class="cresce"></span>
+        <div class="segmentado"><button aria-pressed="true">Por dia</button><button>Por origem</button></div>
+        <select class="entrada" style="width:auto;height:2.25rem"><option>Todas as origens</option></select></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th style="width:2rem"></th><th>Cai em</th><th>Origem</th><th class="num">Vendido</th><th class="num">Taxa</th><th class="num">Líquido</th><th>Conta</th><th>Situação</th></tr></thead>
+          <tbody>
+            <tr class="erro"><td><input type="checkbox" /></td><td class="neg">05/11</td><td><b>Convênio · Clínica Sorriso</b><small>fatura de outubro · 26 pedidos</small></td><td class="num">412,00</td><td class="num">—</td><td class="num">412,00</td><td>Inter</td><td><span class="st" data-tom="erro">atrasado 4 dias</span> <button class="btn btn-sm btn-contorno" style="height:1.5rem">Cobrar</button></td></tr>
+            <tr><td><input type="checkbox" /></td><td>10/11</td><td><b>Débito · Visa e Master</b><small>42 vendas de 09/11 · 1,50% · D+1 <span class="auto">auto</span></small></td><td class="num">1.920,40</td><td class="num neg">−28,81</td><td class="num">1.891,59</td><td>Inter</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>10/11</td><td><b>Débito · Elo</b><small>6 vendas de 09/11 · 2,10% · D+1 <span class="auto">auto</span></small></td><td class="num">318,00</td><td class="num neg">−6,68</td><td class="num">311,32</td><td>Inter</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>12/11</td><td><b>iFood · repasse 27/10–02/11</b><small>118 pedidos · comissão 23% + pagamento online 3,2% + 1 promoção <span class="auto">auto</span></small></td><td class="num">7.040,00</td><td class="num neg">−1.900,80</td><td class="num">5.139,20</td><td>Inter</td><td><span class="st" data-tom="alerta">conferir: veio 4.952,80</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>09/12</td><td><b>Crédito à vista</b><small>27 vendas de 09/11 · 3,10% · D+30 <span class="auto">auto</span></small></td><td class="num">2.780,00</td><td class="num neg">−86,18</td><td class="num">2.693,82</td><td>Inter</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>09/12</td><td><b>Crédito parcelado 3x · parcela 1/3</b><small>4 vendas de 09/11 · 4,59% · D+30 por parcela <span class="auto">auto</span></small></td><td class="num">113,33</td><td class="num neg">−5,20</td><td class="num">108,13</td><td>Inter</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+            <tr><td><input type="checkbox" /></td><td>09/12</td><td><b>Vale-refeição · Alelo e VR</b><small>9 vendas de 09/11 · 6,00% · D+30 <span class="auto">auto</span></small></td><td class="num">640,00</td><td class="num neg">−38,40</td><td class="num">601,60</td><td>Inter</td><td><span class="st" data-tom="neutro">previsto</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Fiado e convênio ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Fiado e convênio de empresa</h2>
+  <div class="g2 mt3">
+    <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Quem compra para pagar depois</p><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="13"></i> Cliente ou empresa</button></div>
+      <table class="tab-fin">
+        <thead><tr><th>Cliente</th><th>Fecha</th><th class="num">Limite</th><th class="num">Em aberto</th><th>Situação</th></tr></thead>
+        <tbody>
+          <tr class="erro"><td><b>Clínica Sorriso</b><small>convênio · 8 funcionários autorizados</small></td><td>dia 30 · vence 5</td><td class="num">1.500,00</td><td class="num">412,00 + 186,00</td><td><span class="st" data-tom="erro">atrasado</span><small>novo fiado bloqueado no PDV</small></td></tr>
+          <tr><td><b>Escritório Contábil Rocha</b><small>convênio · desconto 5%</small></td><td>dia 30 · vence 10</td><td class="num">3.000,00</td><td class="num">2.884,00</td><td><span class="st" data-tom="alerta">96% do limite</span></td></tr>
+          <tr><td><b>Seu Antônio (vizinho)</b><small>fiado pessoa física</small></td><td>livre</td><td class="num">300,00</td><td class="num">430,00</td><td><span class="st" data-tom="alerta">passou do limite</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Cobrar · Clínica Sorriso</p><p class="t-micro">Fatura de outubro · 26 pedidos · R$ 412,00 · venceu 05/11</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="cartao" style="padding:.75rem;background:var(--muted);font-size:.8125rem;line-height:1.5">
+          Olá, Clínica Sorriso! Segue a fatura de outubro da Pizzaria Demo: <b>R$ 412,00</b> (26 pedidos), vencida em 05/11.<br />
+          Extrato: pizzariademo.deliverus.com.br/f/K7Q2XM<br />Pix copia e cola: 00020126…5204000053039865406412.00…
+        </div>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Mandar o extrato em PDF junto</label>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-fantasma">Copiar</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario"><i data-ico="message-circle" data-tam="14"></i> Mandar no WhatsApp</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Conciliar · maquininha ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Conciliar · maquininha (venda a venda)</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="financeiro"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Financeiro</h1><span class="cresce"></span><button class="btn btn-sm btn-primario"><i data-ico="upload" data-tam="14"></i> Importar extrato</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Fluxo de caixa</a><a>A pagar</a><a>A receber</a><a aria-current="page">Conciliar</a><a>Equipe</a><a>Fornecedores</a><a>DRE</a><a>Metas</a><a>Contador</a></nav>
+      <div class="linha g3 quebra"><div class="segmentado"><button aria-pressed="true">Maquininha</button><button>Plataformas</button><button>Banco</button></div>
+        <span class="t-micro">Stone · extrato de vendas de outubro importado hoje 09:12 · 422 linhas</span></div>
+      <div class="resumo-conc">
+        <button data-tom="ok"><b>412</b><span>conciliadas</span></button>
+        <button data-tom="alerta" aria-pressed="true"><b>4</b><span>taxa acima da combinada</span></button>
+        <button data-tom="alerta"><b>3</b><span>venda sem extrato</span></button>
+        <button data-tom="info"><b>2</b><span>extrato sem venda</span></button>
+        <button data-tom="erro"><b>1</b><span>chargeback</span></button>
+      </div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Venda no Deliverus</th><th>Extrato da Stone</th><th class="num">Valor</th><th class="num">Taxa combinada</th><th class="num">Taxa cobrada</th><th class="num">Diferença</th><th></th></tr></thead>
+          <tbody>
+            <tr class="alerta"><td>#1032 · Mesa 7 · 18/10 21:14<small>Crédito à vista · Master</small></td><td>NSU 004812 · 18/10 21:14<small>crédito · Master</small></td><td class="num">186,00</td><td class="num">3,10% · 5,77</td><td class="num neg">3,49% · 6,49</td><td class="num neg">−0,72</td><td><button class="btn btn-sm btn-contorno">Aceitar</button></td></tr>
+            <tr class="alerta"><td>#1047 · Balcão · 19/10 20:02<small>Crédito à vista · Master</small></td><td>NSU 005119 · 19/10 20:02</td><td class="num">94,50</td><td class="num">3,10% · 2,93</td><td class="num neg">3,49% · 3,30</td><td class="num neg">−0,37</td><td><button class="btn btn-sm btn-contorno">Aceitar</button></td></tr>
+            <tr><td>#1102 · Entrega · 24/10 20:40<small>Crédito · Visa · na maquininha do entregador</small></td><td class="t-micro">—</td><td class="num">72,00</td><td class="num">3,10%</td><td class="num">—</td><td class="num">—</td><td><span class="st" data-tom="alerta">sem extrato</span></td></tr>
+            <tr><td class="t-micro">—</td><td>NSU 006230 · 27/10 13:05<small>débito · Elo · R$ 38,00</small></td><td class="num">38,00</td><td class="num">—</td><td class="num">2,10%</td><td class="num">—</td><td><button class="btn btn-sm btn-contorno">Lançar venda avulsa</button></td></tr>
+            <tr class="erro"><td>#0988 · Entrega · 12/10<small>Crédito · Visa</small></td><td>Chargeback · 28/10<small>contestado pelo portador</small></td><td class="num neg">−142,00</td><td class="num">—</td><td class="num">—</td><td class="num neg">−142,00</td><td><button class="btn btn-sm btn-contorno">Ver pedido</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">A Stone está cobrando 3,49% no crédito Master</span><span class="aviso-texto">A taxa combinada é 3,10%. Em outubro foram R$ 12,64 a mais em 4 vendas. Aceitar lança a diferença em Taxas; ou atualize a taxa em Configurar se o contrato mudou.</span></div><button class="btn btn-sm btn-contorno">Atualizar taxa</button></div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Conciliar · iFood ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Conciliar · plataformas (pedido a pedido)</h2>
+  <p class="t-micro" style="max-width:60rem">Importa o relatório financeiro do portal do iFood (CSV) e casa com os pedidos que entraram pela integração (§12). Diz onde foram parar os R$ 186,40.</p>
+  <div class="cartao mt3" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">iFood · repasse de 12/11 · ciclo 27/10–02/11</p><span class="t-micro">previsto 5.139,20 · caiu 4.952,80 · <b class="neg">−186,40</b></span></div>
+    <table class="tab-fin">
+      <thead><tr><th>Pedido</th><th>O que aconteceu</th><th class="num">Vendido</th><th class="num">Previsto</th><th class="num">Repassado</th><th class="num">Diferença</th></tr></thead>
+      <tbody>
+        <tr class="alerta"><td>iFood 7741 · #1118<small>28/10 20:31</small></td><td>Cancelado pelo cliente depois de pronto · iFood cobrou da loja</td><td class="num">68,90</td><td class="num">50,85</td><td class="num neg">−12,40</td><td class="num neg">−63,25</td></tr>
+        <tr class="alerta"><td>iFood 7802 · #1124<small>29/10 21:05</small></td><td>Cancelado · item faltando (loja)</td><td class="num">54,00</td><td class="num">39,85</td><td class="num">0,00</td><td class="num neg">−39,85</td></tr>
+        <tr class="alerta"><td>14 pedidos<small>30/10 a 01/11</small></td><td>Promoção “Pizza em dobro” custeada 100% pela loja</td><td class="num">812,00</td><td class="num">599,26</td><td class="num">515,96</td><td class="num neg">−83,30</td></tr>
+        <tr><td>101 pedidos</td><td>Conferem com o previsto</td><td class="num">6.105,10</td><td class="num">4.449,24</td><td class="num">4.449,24</td><td class="num">0,00</td></tr>
+        <tr class="total"><td colspan="2">Total do ciclo</td><td class="num">7.040,00</td><td class="num">5.139,20</td><td class="num">4.952,80</td><td class="num neg">−186,40</td></tr>
+      </tbody>
+    </table>
+    <div class="linha g2" style="padding:.75rem 1rem"><span class="t-micro cresce">Aceitar lança: cancelamentos (−103,10) em Deduções e promoção (−83,30) em Marketing · plataformas.</span><button class="btn btn-sm btn-contorno">Contestar no iFood</button><button class="btn btn-sm btn-primario">Aceitar e conciliar</button></div>
+  </div>
+</div>
+
+<!-- ======================= Conciliar · banco ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Conciliar · banco (OFX)</h2>
+  <p class="t-micro" style="max-width:60rem">À esquerda o extrato, à direita o que o sistema acha que é. Verde tracejado = sugestão (valor + data ± 3 dias + nome); um toque confirma. O que não tem par vira lançamento com uma categoria, e a regra fica aprendida.</p>
+  <div class="cartao mt3"><div class="cartao-cab"><p class="t-sub">Inter · extrato de 01 a 09/11</p><span class="t-micro">43 movimentos · 31 casados sozinhos · <b>12 para você</b> · saldo do banco 12.315,40 = sistema 12.315,40 <i data-ico="circle-check" data-tam="12" style="color:var(--ok)"></i></span></div>
+    <div class="cartao-corpo" style="padding-top:0">
+      <div class="banco"><div class="box"><b>08/11 · PIX REC STONE INSTITUICAO</b><small>crédito · + 1.402,10</small></div><i data-ico="arrow-right" data-tam="16" style="justify-self:center;color:var(--ok)"></i><div class="box sug"><b>Débito de 07/11 · Stone</b><small>recebível previsto 1.402,10 · mesmo valor e dia</small><div class="linha g2 mt1"><button class="btn btn-sm btn-primario">Confirmar</button><button class="btn btn-sm btn-fantasma">Outro</button></div></div></div>
+      <div class="banco"><div class="box"><b>06/11 · PAG BOLETO VIVO</b><small>débito · − 129,90</small></div><i data-ico="arrow-right" data-tam="16" style="justify-self:center;color:var(--ok)"></i><div class="box sug"><b>Internet · Vivo</b><small>conta a pagar de 05/11 · aberta · 129,90</small><div class="linha g2 mt1"><button class="btn btn-sm btn-primario">Confirmar e marcar paga</button></div></div></div>
+      <div class="banco"><div class="box"><b>07/11 · TARIFA PACOTE SERVICOS</b><small>débito · − 49,90</small></div><i data-ico="arrow-right" data-tam="16" style="justify-self:center;color:var(--muted-foreground)"></i><div class="box vazio"><b style="color:var(--foreground)">Sem par</b><div class="linha g2 mt1"><select class="entrada" style="height:2rem"><option>Taxas · Tarifas bancárias</option></select><label class="chk t-micro"><span class="chave" aria-checked="true"></span> sempre que vier “TARIFA PACOTE”</label></div></div></div>
+      <div class="banco"><div class="box"><b>08/11 · PIX ENV JOAO SILVA</b><small>débito · − 300,00</small></div><i data-ico="arrow-right" data-tam="16" style="justify-self:center;color:var(--muted-foreground)"></i><div class="box vazio"><b style="color:var(--foreground)">Sem par</b><div class="linha g2 mt1"><select class="entrada" style="height:2rem"><option>Escolha…</option><option>Retirada do dono (pró-labore)</option><option>Adiantamento de funcionário</option></select></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Taxa por bandeira × modalidade (débito, crédito à vista, 2–6x, 7–12x) por forma de pagamento; o PDV passa a perguntar a bandeira e as parcelas no cartão (um toque a mais no receber). Sem bandeira, vale a taxa padrão da modalidade.<br />
+      <strong>2.</strong> Casamento venda × extrato por valor + horário (± 2 min) e, quando o PDV tiver, NSU/código de autorização. Leitores de arquivo para Stone, Cielo, Rede, PagBank, GetNet e Mercado Pago (CSV/Excel do portal de cada um); integração por API com a adquirente fica para depois.<br />
+      <strong>3.</strong> Relatório do iFood: CSV de “Conciliação financeira” do portal do parceiro; as outras plataformas entram quando tiverem relatório exportável.<br />
+      <strong>4.</strong> Banco: OFX (todos os bancos) e CSV do Inter, Nubank, Itaú, Bradesco, BB, Santander, Caixa, Sicoob. Open Finance fica para depois.<br />
+      <strong>5.</strong> Fiado usa o cliente da loja (<span class="mono">customers</span>) ou uma empresa; pedido “pagar depois” no PDV exige cliente com fiado liberado e respeita o limite.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

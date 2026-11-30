@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Balança e produto por peso" data-estado="construido" data-rota="/pdv/balcao · /pdv/pesagem · /cardapio/produtos/:id · /configuracoes#balanca" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Balança e produto por peso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  kbd { font-family: var(--fonte-mono); font-size: .625rem; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: .25rem; padding: 0 .25rem; color: var(--muted-foreground); background: var(--muted); }
+  .bl { padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
+  .kg { font-family: var(--fonte-mono); font-size: .6875rem; color: var(--muted-foreground); }
+  .dig { font-size: .625rem; font-weight: 700; color: var(--alerta); border: 1px solid currentColor; border-radius: .25rem; padding: 0 .25rem; margin-left: .25rem; }
+  /* Chip da balança na busca: o caixa sabe se a balança responde antes de tocar no produto. */
+  .chip-bal { display: inline-flex; align-items: center; gap: .375rem; height: 3rem; padding: 0 .875rem; border-radius: var(--radius); border: 1.5px solid var(--border); font-size: .8125rem; font-weight: 650; background: var(--card); white-space: nowrap; }
+  .chip-bal .ponto { width: .5rem; height: .5rem; border-radius: 99px; background: var(--ok); }
+  .chip-bal .mono { font-size: .9375rem; }
+  .toque .por-kg { margin-left: .25rem; font-size: .5625rem; font-weight: 800; letter-spacing: .04em; color: var(--primary); border: 1px solid currentColor; border-radius: .25rem; padding: 0 .25rem; }
+
+  /* Visor: o número que manda na tela. Grande e monoespaçado; a cor diz se pode lançar. */
+  .visor { border-radius: 1rem; background: #111014; color: #f6f5f7; padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: .25rem; }
+  .visor .peso { font-family: var(--fonte-mono); font-size: 3.5rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .visor .peso small { font-size: 1.25rem; opacity: .6; margin-left: .25rem; }
+  .visor .estado { display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 700; }
+  .visor .estado .ponto { width: .5rem; height: .5rem; border-radius: 99px; background: var(--c); }
+  .visor .conta { display: flex; justify-content: space-between; font-family: var(--fonte-mono); font-size: .8125rem; opacity: .75; }
+  .visor[data-st="estavel"] { --c: #22c55e; }
+  .visor[data-st="instavel"] { --c: #f59e0b; }
+  .visor[data-st="erro"] { --c: #ef4444; }
+  .visor[data-st="instavel"] .peso { opacity: .55; }
+  .valor-linha { display: flex; justify-content: space-between; align-items: baseline; padding: .75rem 0 0; }
+  .valor-linha b { font-family: var(--fonte-mono); font-size: 1.75rem; letter-spacing: -.02em; }
+
+  .estados { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+
+  /* Pesagem */
+  .pes { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; height: 100%; }
+  .pes-main { padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .pes .visor .peso { font-size: 6rem; }
+  .pes-prod { display: flex; align-items: center; gap: .75rem; border: 1.5px solid var(--border); border-radius: var(--radius); padding: .75rem 1rem; background: var(--card); }
+  .comanda-in { display: flex; align-items: center; gap: .75rem; }
+  .comanda-in input { height: 4.5rem; font-size: 2.25rem; font-family: var(--fonte-mono); font-weight: 700; text-align: center; width: 10rem; }
+  .ultimas .li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) auto; gap: .5rem; align-items: center; padding: .625rem 0; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .ultimas .li .num { font-family: var(--fonte-mono); font-weight: 800; font-size: 1rem; }
+
+  .papel { width: 20rem; background: white; color: #111; font-family: var(--fonte-mono); font-size: .75rem; line-height: 1.55; padding: 1rem 1.125rem; box-shadow: var(--sombra-lg); border: 1px solid var(--border); }
+  .papel .r { display: flex; justify-content: space-between; gap: .5rem; }
+  .papel hr { border: 0; border-top: 1px dashed #999; margin: .5rem 0; }
+  .ean { font-family: var(--fonte-mono); font-size: 1.125rem; letter-spacing: .08em; }
+  .ean span { padding: 0 .125rem; border-radius: .25rem; }
+  .ean .c { background: color-mix(in oklch, var(--info) 18%, transparent); }
+  .ean .v { background: color-mix(in oklch, var(--ok) 20%, transparent); }
+  .ean .d { background: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV e painel · apps/manager</p>
+  <h1 class="t-display mt2">Balança e produto por peso</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Produto por quilo é um produto como os outros, com <strong>preço do quilo</strong>. No balcão, tocar nele abre o visor da balança;
+    bipar a etiqueta da balança etiquetadora entra direto. Restaurante por quilo ganha o modo <strong>Pesagem</strong>: põe o prato,
+    digita a comanda, Enter. A balança é lida pelo próprio Chrome do caixa, sem programa a instalar.
+    Regras em <span class="mono">docs/regras.md §19</span>.
+  </p>
+</div>
+
+<!-- ===== 1. Balcão com balança ===== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1 · Balcão · venda rápida com produto por peso</h2>
+<div class="pdv-moldura mt3"><div class="pdv">
+  <header class="pdv-barra" data-pdv="balcao" data-operador="RA" data-pesagem></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 27rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="linha g2">
+        <!-- A busca também recebe o leitor de código de barras (ele "digita" e dá Enter): etiqueta 2… vira produto por peso,
+             EAN de embalado vira 1 unidade. Não há campo separado para o leitor. -->
+        <div class="busca cresce"><i data-ico="scan-barcode" data-tam="16"></i><input class="entrada" style="padding-left:2.25rem;height:3rem;font-size:1rem" placeholder="Código, nome ou bipe a etiqueta (F2)" /></div>
+        <span class="chip-bal" title="Toledo Prix · COM3 · 9600"><span class="ponto"></span><i data-ico="scale" data-tam="16"></i> <span class="mono">0,000 kg</span></span>
+      </div>
+      <div class="cat-abas mt3">
+        <button aria-pressed="true">Mais pedidos</button><button>Pães</button><button>Frios</button><button>Doces</button><button>Bebidas</button>
+      </div>
+      <div class="grade-toque mt3">
+        <button class="toque"><span class="cod">1</span><span class="setor">Sem preparo<span class="por-kg">KG</span></span><span class="n">Pão francês</span><span class="p">16,90 /kg</span></button>
+        <button class="toque"><span class="cod">2</span><span class="setor">Sem preparo<span class="por-kg">KG</span></span><span class="n">Pão de queijo</span><span class="p">49,90 /kg</span></button>
+        <button class="toque"><span class="cod">123</span><span class="setor">Sem preparo<span class="por-kg">KG</span></span><span class="n">Mussarela fatiada</span><span class="p">54,90 /kg</span></button>
+        <button class="toque"><span class="cod">124</span><span class="setor">Sem preparo<span class="por-kg">KG</span></span><span class="n">Presunto cozido sem capa de gordura</span><span class="p">39,90 /kg</span></button>
+        <button class="toque"><span class="qtd">2</span><span class="cod">30</span><span class="setor">Bar</span><span class="n">Café coado 200ml</span><span class="p">5,00</span></button>
+        <button class="toque"><span class="cod">31</span><span class="setor">Sem preparo</span><span class="n">Sonho de creme</span><span class="p">6,50</span></button>
+        <button class="toque"><span class="cod">40</span><span class="setor">Sem preparo</span><span class="n">Coca-Cola lata 350ml</span><span class="p">6,00</span></button>
+        <!-- Oferta por quilo: preço riscado igual ao de unidade. -->
+        <button class="toque"><span class="cod">5</span><span class="setor">Sem preparo<span class="por-kg">KG</span></span><span class="n">Rosca de coco <span class="selo" data-tom="loja" style="font-size:.625rem">Oferta</span></span><span class="p">29,90 <s style="opacity:.6">34,90</s> /kg</span></button>
+      </div>
+    </main>
+
+    <aside class="pdv-painel">
+      <div class="pdv-rola" style="flex:1">
+        <div class="bl">
+          <p class="pdv-sec-titulo">Itens · 4</p>
+          <!-- Linha por peso: peso × preço do quilo embaixo, valor à direita. Sem stepper de quantidade: errou, tira e pesa de novo. -->
+          <div class="lc"><span class="q">1×</span><span><span class="n">Pão francês</span><br /><span class="kg">0,486 kg × 16,90/kg</span></span><span class="v">8,21</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Mussarela fatiada</span><br /><span class="kg">0,312 kg × 54,90/kg · etiqueta</span></span><span class="v">17,12</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Presunto cozido sem capa de gordura</span><br /><span class="kg">0,205 kg × 39,90/kg</span><span class="dig">digitado</span></span><span class="v">8,17</span></div>
+          <div class="lc"><span class="q">2×</span><span><span class="n">Café coado 200ml</span></span><span class="v">10,00</span></div>
+        </div>
+      </div>
+      <div class="totais"><div class="tl grande"><span>Total</span><span class="v">43,50</span></div></div>
+      <div class="bl" style="border:0">
+        <div class="formas" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button class="forma">Pix</button><button class="forma" aria-pressed="true">Dinheiro</button><button class="forma">Débito</button><button class="forma">Crédito</button></div>
+        <button class="btn btn-primario btn-xl mt3" style="width:100%">Receber 43,50 no dinheiro <kbd style="background:transparent;color:inherit;border-color:currentColor">F9</kbd></button>
+      </div>
+    </aside>
+  </div>
+</div></div>
+<p class="t-micro mt2" style="max-width:60rem">Produto por peso tem o selo <b>KG</b> e “/kg” no preço. Chip da balança no topo: verde com o peso ao vivo; cinza “Sem balança” neste computador (aí tocar no produto abre direto o campo de peso).</p>
+</div>
+
+<!-- ===== 2. Pesar ===== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>2 · Tocar num produto por peso</h2>
+  <p class="t-micro" style="max-width:60rem">Diálogo pequeno, no centro, com o visor. Peso estável lança com <kbd>Enter</kbd> (ou sozinho, se a loja ligar “lançar ao estabilizar”). O valor é só prévia: o servidor recalcula a partir do peso (§19.2).</p>
+  <div class="estados mt3">
+
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Pão francês</p><p class="t-micro">16,90 /kg</p></div>
+      <div class="dialogo-corpo">
+        <div class="visor" data-st="estavel">
+          <span class="estado"><span class="ponto"></span> Estável</span>
+          <span class="peso">0,486<small>kg</small></span>
+        </div>
+        <div class="valor-linha"><span class="t-apoio">0,486 kg × 16,90</span><b>8,21</b></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-fantasma"><i data-ico="keyboard" data-tam="14"></i> Digitar</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Lançar <kbd style="background:transparent;color:inherit;border-color:currentColor">↵</kbd></button></div>
+    </div>
+
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Pão de queijo</p><p class="t-micro">49,90 /kg · pote −0,020</p></div>
+      <div class="dialogo-corpo">
+        <div class="visor" data-st="instavel">
+          <span class="estado"><span class="ponto"></span> Estabilizando…</span>
+          <span class="peso">0,3<small>kg</small></span>
+        </div>
+        <div class="valor-linha"><span class="t-apoio">Espere a balança parar</span><b style="opacity:.35">—</b></div>
+      </div>
+      <!-- Desabilitado com motivo, não em silêncio. -->
+      <div class="dialogo-pe"><button class="btn btn-fantasma"><i data-ico="keyboard" data-tam="14"></i> Digitar</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario" disabled title="Peso ainda mexendo">Lançar</button></div>
+    </div>
+
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Presunto cozido sem capa de gordura</p><p class="t-micro">39,90 /kg</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <!-- Digitado: mesmo diálogo, campo no lugar do visor. A marca "digitado" vai para a conta, o papel e o relatório. -->
+        <label class="campo"><span class="campo-rotulo">Peso</span><div class="entrada-prefixo" style="font-size:1.5rem"><input class="entrada num" style="height:3.5rem;font-size:1.75rem;text-align:left" value="0,205" /><span>kg</span></div></label>
+        <div class="valor-linha" style="padding:0"><span class="t-apoio">0,205 kg × 39,90</span><b>8,17</b></div>
+        <p class="t-micro"><i data-ico="info" data-tam="12"></i> Fica marcado <b>digitado</b> na conta e no relatório de pesos digitados.</p>
+      </div>
+      <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Lançar</button></div>
+    </div>
+
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Mussarela fatiada</p><p class="t-micro">54,90 /kg</p></div>
+      <div class="dialogo-corpo">
+        <div class="visor" data-st="erro">
+          <span class="estado"><span class="ponto"></span> Balança não responde</span>
+          <span class="peso" style="opacity:.3">-,---<small>kg</small></span>
+        </div>
+        <p class="t-micro mt2">Confira se está ligada e no cabo. Toledo Prix · COM3. <a style="color:var(--primary)">Testar de novo</a></p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno"><i data-ico="keyboard" data-tam="14"></i> Digitar o peso</button><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button></div>
+    </div>
+
+    <div class="coluna g3">
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sobrecarga · peso negativo · zero</span><span class="aviso-texto">O visor fica vermelho com o motivo (“Tire o peso e zere a balança”). Não lança.</span></div></div>
+      <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Digitar pede PIN</span><span class="aviso-texto">Só se a loja ligar em Configurações → Balança. “Digitar” abre o PIN de gerente antes do campo (8.8).</span></div></div>
+    </div>
+
+    <div class="coluna g3">
+      <div class="aviso" data-tom="ok"><i data-ico="scan-barcode" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Etiqueta lida · Mussarela fatiada 0,312 kg</span><span class="aviso-texto">Bipou, entrou: sem diálogo. A linha mostra “etiqueta”.</span></div></div>
+      <div class="aviso" data-tom="erro"><i data-ico="barcode" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Etiqueta ilegível</span><span class="aviso-texto">Dígito verificador não confere. Bipe de novo ou digite o código.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="barcode" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Código 0456 não é produto por quilo</span><span class="aviso-texto">Cadastre o código 456 num produto por peso, ou confira o formato em Configurações → Balança.</span></div></div>
+      <div class="aviso" data-tom="alerta"><i data-ico="barcode" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Essa etiqueta já entrou nesta venda</span><span class="aviso-texto">Dois pacotes iguais acontecem. <a style="color:var(--primary)">Adicionar mesmo assim</a></span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 3. Pesagem ===== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>3 · Pesagem · restaurante por quilo</h2>
+<p class="t-micro" style="max-width:60rem">Fica no computador ao lado da balança do buffet. O produto é escolhido uma vez e fica; o atendente só põe o prato, digita a comanda e dá Enter. O foco volta sozinho para o número da comanda.</p>
+<div class="pdv-moldura mt3"><div class="pdv">
+  <header class="pdv-barra" data-pdv="pesagem" data-operador="RA" data-pesagem></header>
+  <div class="pdv-corpo" style="grid-template-columns:1fr">
+    <div class="pes">
+      <main class="pes-main">
+        <div class="pes-prod">
+          <i data-ico="utensils" data-tam="20"></i>
+          <div class="cresce"><p class="forte" style="font-size:1.0625rem">Buffet livre</p><p class="t-micro">69,90 /kg · tara do prato 0,320 kg</p></div>
+          <button class="btn btn-contorno btn-sm">Trocar</button>
+        </div>
+        <!-- Bruto, tara e líquido à vista: é a pergunta que o cliente faz no balcão ("tirou o prato?"). -->
+        <div class="visor" data-st="estavel">
+          <div class="linha entre"><span class="estado"><span class="ponto"></span> Estável</span><span class="kg" style="color:inherit;opacity:.7">bruto 0,962 · prato −0,320</span></div>
+          <span class="peso">0,642<small>kg</small></span>
+          <div class="conta"><span>0,642 kg × 69,90</span><span style="font-size:1.75rem;opacity:1;font-weight:700">44,87</span></div>
+        </div>
+        <div class="comanda-in">
+          <label class="campo"><span class="campo-rotulo">Comanda</span><input class="entrada" value="121" /></label>
+          <button class="btn btn-primario btn-xl cresce" style="height:4.5rem;font-size:1.25rem">Lançar na comanda 121 <kbd style="background:transparent;color:inherit;border-color:currentColor">↵</kbd></button>
+        </div>
+        <p class="t-micro">Comanda 121 sem conta aberta: abre agora, sem mesa. Faixa de comandas: 100–299.</p>
+      </main>
+      <aside class="pdv-painel" style="padding:1rem">
+        <p class="pdv-sec-titulo">Últimas pesagens</p>
+        <div class="ultimas">
+          <!-- Desfazer sem PIN só nos 2 primeiros minutos: corrige o "digitei a comanda errada" sem chamar gerente. -->
+          <div class="li"><span class="num">112</span><div>0,514 kg<br /><span class="t-micro">há 40 s · Rafaela</span></div><div class="linha g2"><span class="mono">35,92</span><button class="btn btn-sm btn-fantasma">Desfazer</button></div></div>
+          <div class="li"><span class="num">108</span><div>0,731 kg<br /><span class="t-micro">há 1 min · Rafaela</span></div><div class="linha g2"><span class="mono">51,09</span><button class="btn btn-sm btn-fantasma">Desfazer</button></div></div>
+          <div class="li"><span class="num">115</span><div>0,388 kg<span class="dig">digitado</span><br /><span class="t-micro">há 4 min · Rafaela</span></div><span class="mono">27,12</span></div>
+        </div>
+        <p class="t-micro mt3">Depois de 2 min, tira pela conta da comanda (cancelamento com motivo, 8.3).</p>
+      </aside>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- ===== 4. Cadastro e configuração ===== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>4 · Produto e Configurações → Balança</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start" class="mt3">
+
+  <div class="cartao"><div class="cartao-corpo coluna g3">
+    <p class="t-sub">Editar produto · Preço</p>
+    <!-- "Vendido por" fica junto do preço porque muda o significado do preço. -->
+    <label class="campo"><span class="campo-rotulo">Vendido por</span><div class="segmentado"><button>Unidade</button><button aria-pressed="true">Quilo</button></div></label>
+    <div class="linha g3" style="align-items:flex-end">
+      <label class="campo cresce"><span class="campo-rotulo">Preço do quilo</span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="69,90" /></div></label>
+      <label class="campo cresce"><span class="campo-rotulo">Tara</span><div class="entrada-prefixo"><input class="entrada num" style="text-align:left" value="0,320" /><span>kg</span></div></label>
+      <label class="campo" style="width:8rem"><span class="campo-rotulo">Código / PLU</span><input class="entrada num" value="10" /></label>
+    </div>
+    <p class="t-micro">Tara: peso do prato ou pote, se a balança não desconta sozinha. Código: o mesmo da balança etiquetadora.</p>
+    <!-- Estado restrito esmaece com o motivo. -->
+    <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Só no PDV e no garçom</span><span class="aviso-texto">Produto por quilo não aparece no cardápio online, na mesa pelo QR nem no iFood. Complementos ficam desligados.</span></div></div>
+    <hr style="border:0;border-top:1px solid var(--border)" />
+    <p class="t-sub">Produto por unidade · embalado</p>
+    <label class="campo"><span class="campo-rotulo">Código de barras</span><div class="busca"><i data-ico="barcode" data-tam="15"></i><input class="entrada mono" style="padding-left:2rem" value="7894900011517" /></div></label>
+    <p class="t-micro">Coca-Cola lata 350ml · bipar no balcão adiciona 1 unidade.</p>
+  </div></div>
+
+  <div class="tela-mk" style="min-height:0"><div class="shell">
+    <nav class="lateral" data-shell="config"></nav>
+    <main class="principal">
+      <div class="topo"><h1 class="t-titulo">Configurações</h1><span class="cresce"></span><button class="btn btn-primario btn-sm">Salvar</button></div>
+      <div class="conteudo coluna g4">
+        <section class="coluna g3">
+          <div><p class="t-sub">Balança deste computador</p><p class="t-micro mt1">Fica salva neste computador, como a impressora.</p></div>
+          <div class="cartao" style="padding:.75rem 1rem;border-color:var(--ok)"><div class="linha g3">
+            <i data-ico="usb" data-tam="18"></i>
+            <div class="cresce"><p class="forte">Toledo Prix · COM3</p><p class="t-micro">Lendo agora: <span class="mono">0,486 kg · estável</span></p></div>
+            <button class="btn btn-contorno btn-sm">Testar</button><button class="btn btn-fantasma btn-sm">Desconectar</button>
+          </div></div>
+          <div class="linha g3">
+            <label class="campo cresce"><span class="campo-rotulo">Modelo</span><select class="entrada"><option>Toledo (Prix, 9094)</option><option>Filizola</option><option>Elgin</option><option>Urano</option></select></label>
+            <label class="campo" style="width:9rem"><span class="campo-rotulo">Velocidade</span><select class="entrada"><option>9600</option><option>4800</option><option>2400</option></select></label>
+          </div>
+          <label class="chk"><span class="chave"></span> Lançar sozinho quando o peso estabilizar</label>
+          <label class="chk"><span class="chave"></span> Digitar peso pede PIN de gerente</label>
+          <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Sem balança ligada</span><span class="aviso-texto">“Conectar balança” abre a lista de portas do Chrome. Só funciona no Chrome ou Edge do computador; no tablet o peso é digitado.</span></div></div>
+        </section>
+        <section class="coluna g3" style="padding-top:1rem;border-top:1px solid var(--border)">
+          <div><p class="t-sub">Etiqueta da balança</p><p class="t-micro mt1">Vale para a loja toda. Confira com uma etiqueta impressa.</p></div>
+          <div class="linha g3">
+            <label class="campo"><span class="campo-rotulo">Código</span><div class="segmentado"><button aria-pressed="true">4</button><button>5</button><button>6</button></div></label>
+            <label class="campo"><span class="campo-rotulo">Campo</span><div class="segmentado"><button aria-pressed="true">5</button><button>6</button></div></label>
+            <label class="campo"><span class="campo-rotulo">Traz</span><div class="segmentado"><button aria-pressed="true">Peso</button><button>Valor</button></div></label>
+          </div>
+          <label class="campo"><span class="campo-rotulo">Bipe uma etiqueta para testar</span><input class="entrada mono" value="2012300003122" /></label>
+          <div class="cartao" style="padding:.75rem 1rem"><p class="ean"><span class="d">2</span><span class="c">0123</span><span class="d">00</span><span class="v">00312</span><span class="d">2</span></p>
+            <p class="t-micro mt1"><b style="color:var(--info)">código 123</b> · Mussarela fatiada · <b style="color:var(--ok)">0,312 kg</b> · 17,12 · dígito ok</p></div>
+        </section>
+      </div>
+    </main>
+  </div></div>
+</div>
+</div>
+
+<!-- ===== 5. Papel e relatório ===== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>5 · Papel, nota e relatório</h2>
+  <div class="linha mt3" style="gap:2rem;align-items:flex-start;flex-wrap:wrap">
+    <div class="papel">
+      <p style="text-align:center;font-weight:700">EMPÓRIO DEMO<br />VENDA RÁPIDA #2087</p><hr />
+      <div class="r"><span>PAO FRANCES</span><span>8,21</span></div><div>&nbsp;&nbsp;0,486 kg x 16,90/kg</div>
+      <div class="r"><span>MUSSARELA FATIADA</span><span>17,12</span></div><div>&nbsp;&nbsp;0,312 kg x 54,90/kg</div>
+      <div class="r"><span>PRESUNTO COZIDO S/ CAPA</span><span>8,17</span></div><div>&nbsp;&nbsp;0,205 kg x 39,90/kg (digitado)</div>
+      <div class="r"><span>2x CAFE COADO 200ML</span><span>10,00</span></div><hr />
+      <div class="r" style="font-weight:700"><span>TOTAL</span><span>43,50</span></div>
+      <p style="text-align:center;font-size:.625rem;margin-top:.5rem">NÃO É DOCUMENTO FISCAL</p>
+    </div>
+    <div class="coluna g3" style="max-width:30rem">
+      <div class="cartao"><div class="cartao-corpo">
+        <p class="t-sub">NFC-e</p>
+        <p class="t-micro mt1 mono">uCom KG · qCom 0.486 · vUnCom 16.90 · vProd 8.21</p>
+        <p class="t-micro mt1">O valor da linha é o mesmo do recibo; a diferença de arredondamento (8,2134 → 8,21) fica dentro da tolerância de 1 centavo.</p>
+      </div></div>
+      <div class="cartao"><div class="cartao-corpo">
+        <p class="t-sub">Relatórios → Produtos</p>
+        <table class="tabela mt2" style="font-size:.8125rem"><thead><tr><th>Produto</th><th class="num">Vendido</th><th class="num">R$</th></tr></thead>
+          <tbody><tr><td>Buffet livre</td><td class="num">184,212 kg</td><td class="num">12.876,10</td></tr><tr><td>Pão francês</td><td class="num">96,540 kg</td><td class="num">1.631,40</td></tr><tr><td>Café coado 200ml</td><td class="num">412</td><td class="num">2.060,00</td></tr></tbody></table>
+      </div></div>
+      <div class="cartao"><div class="cartao-corpo">
+        <p class="t-sub">Relatórios → Pesos digitados</p>
+        <p class="t-micro mt1">Por operador, no período: quantas linhas, kg e R$. Muito peso digitado com a balança ligada é sinal para o dono olhar.</p>
+        <table class="tabela mt2" style="font-size:.8125rem"><thead><tr><th>Operador</th><th class="num">Linhas</th><th class="num">kg</th><th class="num">R$</th></tr></thead>
+          <tbody><tr><td>Rafaela</td><td class="num">3</td><td class="num">0,981</td><td class="num">58,40</td></tr><tr><td>Diego (garçom)</td><td class="num">11</td><td class="num">5,204</td><td class="num">363,76</td></tr></tbody></table>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Banco: <span class="mono">products.sold_by</span> (<span class="mono">unit|weight</span>), <span class="mono">tare_g</span>, <span class="mono">barcode</span>; <span class="mono">order_items.weight_g</span>, <span class="mono">price_per_kg_cents</span>, <span class="mono">weight_source</span> (<span class="mono">scale|label|typed</span>); <span class="mono">stores.scale_label</span> (jsonb) e <span class="mono">scale_typed_requires_pin</span>. Linha por peso = <span class="mono">quantity 1</span>, então o check <span class="mono">total = unit × quantity</span>, relatórios e divisão de conta seguem iguais.<br />
+      <strong>2.</strong> <span class="mono">build_quote</span> recebe <span class="mono">weight_g</span> (ou <span class="mono">label_cents</span>) no item e calcula <span class="mono">unit_price_cents</span> antes do <span class="mono">pricing.quote</span>, que não muda. A prévia do terminal usa a mesma conta em <span class="mono">@bandeja/pricing</span>, com caso novo nos fixtures.<br />
+      <strong>3.</strong> Leitura pela <b>Web Serial</b> do Chrome/Edge (precisa de HTTPS, que o painel já tem). Protocolo ENQ → STX + peso + ETX; respostas com <span class="mono">I</span>/<span class="mono">N</span>/<span class="mono">S</span> = instável, negativo, sobrecarga. Pede o peso a cada 300 ms enquanto o visor está aberto. Modelos fora desse protocolo ficam para depois.<br />
+      <strong>4.</strong> Leitor de código de barras = teclado (digita e dá Enter), na busca do balcão e da conta. Sem driver.<br />
+      <strong>5.</strong> Pesagem lança pela mesma função da conta (<span class="mono">add_tab_items</span> com envio), abrindo a comanda com <span class="mono">open_tab</span> se preciso. Item por peso de restaurante usa setor “sem preparo”.<br />
+      <strong>6.</strong> Garçom: produto por peso aparece no app com o campo de peso (sempre digitado).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

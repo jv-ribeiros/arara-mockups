@@ -1,0 +1,186 @@
+<!doctype html>
+<!-- Painel de aprovação. O placar é contado dos selos da lista (script no fim), não digitado.
+     O estado de verdade mora no <meta name="mockup" data-estado> de cada arquivo: mudou lá, muda o selo aqui. -->
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Arara · Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  .p { max-width: 62rem; margin-inline: auto; padding: 2.5rem 1.5rem 5rem; }
+  .placar { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0 2rem; }
+  @media (max-width: 720px) { .placar { grid-template-columns: 1fr 1fr; } }
+  .kpi { display: flex; flex-direction: column; gap: .125rem; }
+  .kpi-rotulo { font-size: .6875rem; font-weight: 650; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+  .kpi-valor { font-size: 1.625rem; font-weight: 750; }
+  .kpi-apoio { font-size: .75rem; color: var(--muted-foreground); }
+  .lista { display: flex; flex-direction: column; gap: .25rem; }
+  .item { display: grid; grid-template-columns: 2rem 1fr auto auto; gap: .75rem; align-items: center; padding: .625rem .75rem; border-radius: var(--radius); text-decoration: none; color: inherit; border: 1px solid transparent; }
+  .item:hover { background: var(--card); border-color: var(--border); }
+  .item-nome { font-weight: 650; display: block; }
+  .item-desc { font-size: .75rem; color: var(--muted-foreground); display: block; }
+  .item-rota { font-family: var(--fonte-mono); font-size: .6875rem; color: var(--muted-foreground); }
+  .secao { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); margin: 2rem 0 .5rem; }
+  .marca { display: flex; align-items: center; gap: .625rem; }
+  .marca svg { width: 2.25rem; }
+  .herda { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .herda a { display: flex; gap: .5rem; align-items: center; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); color: inherit; text-decoration: none; font-size: .8125rem; }
+  .herda a:hover { border-color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="p">
+  <div class="marca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.5a2.25 2.25 0 1 1 2.25-2.25c0 1-1 1.5-2.25 2.4V9"/><path d="M12 9 2.8 16.3A1.6 1.6 0 0 0 3.8 19h16.4a1.6 1.6 0 0 0 1-2.7Z"/></svg>
+    <h1 class="t-display">Arara · Design</h1>
+  </div>
+  <p class="t-apoio mt2" style="max-width:46rem">
+    O Deliverus para lojas de roupa e calçado. Mesmo sistema visual, mesmo backend, mesmos pacotes de domínio. Aqui estão só as telas
+    que <strong>mudam</strong> para o varejo de moda: PDV com leitor, troca, condicional, catálogo em grade, estoque por variante, crediário, canais de venda e loja online.
+    O que não muda (financeiro, notas fiscais, caixa, assinatura) aponta para o mockup do Deliverus, no fim da página.
+  </p>
+  <p class="t-micro mt2">“Arara” é nome provisório. Loja de exemplo em todas as telas: Ateliê Lume (Savassi, BH).</p>
+
+  <div class="placar">
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Rascunho</span><span class="kpi-valor" data-placar="rascunho">0</span></div>
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Em revisão</span><span class="kpi-valor" style="color:var(--alerta)" data-placar="revisao">0</span><span class="kpi-apoio">esperando você</span></div>
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Aprovadas</span><span class="kpi-valor" style="color:var(--ok)" data-placar="aprovado">0</span><span class="kpi-apoio">liberadas para construir</span></div>
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Construídas</span><span class="kpi-valor" data-placar="construido">0</span></div>
+  </div>
+
+  <p class="secao">PDV · balcão da loja · apps/painel</p>
+  <div class="lista">
+    <a class="item" href="pages/pdv.html"><i data-ico="scan-barcode" data-tam="17"></i>
+      <span><span class="item-nome">Venda</span><span class="item-desc">Leitor de código de barras, busca, escolha de cor e tamanho com estoque, vendedora, cliente com cashback e crediário</span></span>
+      <span class="item-rota">/pdv</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="modals/pagamento.html"><i data-ico="banknote" data-tam="17"></i>
+      <span><span class="item-nome">Receber a venda</span><span class="item-desc">Várias formas, crediário em parcelas com carnê, vale-troca, cashback; bloqueios do crediário</span></span>
+      <span class="item-rota">/pdv/receber</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/pdv-troca.html"><i data-ico="undo-2" data-tam="17"></i>
+      <span><span class="item-nome">Troca e devolução</span><span class="item-desc">A partir da venda, valor pago (não o de hoje), motivo, volta ao estoque ou avaria, trocar agora, vale ou estorno</span></span>
+      <span class="item-rota">/pdv/troca</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/condicional.html"><i data-ico="briefcase" data-tam="17"></i>
+      <span><span class="item-nome">Condicional (mala)</span><span class="item-desc">Malas fora por prazo, acerto bipando o que voltou, só o que ficou vira venda</span></span>
+      <span class="item-rota">/pdv/condicional</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/pedidos-online.html"><i data-ico="package" data-tam="17"></i>
+      <span><span class="item-nome">Pedidos online · separar e enviar</span><span class="item-desc">Quadro por status com selo do canal, prazo do marketplace, conferência bipando, falta de peça</span></span>
+      <span class="item-rota">/pedidos</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+  </div>
+
+  <p class="secao">Catálogo e clientes · apps/painel</p>
+  <div class="lista">
+    <a class="item" href="pages/produtos.html"><i data-ico="shirt" data-tam="17"></i>
+      <span><span class="item-nome">Produtos</span><span class="item-desc">Peça com mini grade por tamanho, coleção, filtros de grade furada, sem foto e parados; vazio com importar NF-e</span></span>
+      <span class="item-rota">/catalogo/produtos</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/produto-editar.html"><i data-ico="layers" data-tam="17"></i>
+      <span><span class="item-nome">Produto · grade, fotos e medidas</span><span class="item-desc">Tamanhos × cores geram variantes com SKU, EAN e preço; fotos por cor; tabela de medidas; canais; NCM</span></span>
+      <span class="item-rota">/catalogo/produtos/:id</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/grades.html"><i data-ico="ruler" data-tam="17"></i>
+      <span><span class="item-nome">Tamanhos e cores</span><span class="item-desc">Grades ordenadas, cores com amostra, estampa, esconder em vez de apagar</span></span>
+      <span class="item-rota">/catalogo/grades</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/etiquetas.html"><i data-ico="barcode" data-tam="17"></i>
+      <span><span class="item-nome">Etiquetas</span><span class="item-desc">Fila automática pela nota de entrada, modelos tag/adesiva, impressão térmica pelo print-agent</span></span>
+      <span class="item-rota">/catalogo/etiquetas</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/promocoes.html"><i data-ico="tag" data-tam="17"></i>
+      <span><span class="item-nome">Promoções e cupons</span><span class="item-desc">Liquidação por coleção, leve 3 pague 2, progressivo, cashback, “sem troca”, canais</span></span>
+      <span class="item-rota">/catalogo/promocoes</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/clientes.html"><i data-ico="users" data-tam="17"></i>
+      <span><span class="item-nome">Clientes</span><span class="item-desc">O que ela veste, preferências, saldo (cashback, vale, crediário), lista de espera por variante, compras com foto</span></span>
+      <span class="item-rota">/clientes</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/vendedores.html"><i data-ico="award" data-tam="17"></i>
+      <span><span class="item-nome">Vendedores e metas</span><span class="item-desc">Meta com marca do dia, comissão sobre o que ficou vendido, troca desconta, extrato para a folha</span></span>
+      <span class="item-rota">/vendedores</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+  </div>
+
+  <p class="secao">Loja · apps/painel</p>
+  <div class="lista">
+    <a class="item" href="pages/relatorios.html"><i data-ico="bar-chart" data-tam="17"></i>
+      <span><span class="item-nome">Relatórios</span><span class="item-desc">Comparação com o ano anterior, mapa de calor de tamanhos, vendido × comprado, por canal</span></span>
+      <span class="item-rota">/relatorios</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/consultor.html"><i data-ico="sparkles" data-tam="17"></i>
+      <span><span class="item-nome">Consultora</span><span class="item-desc">Grade completa, estoque parado, cobertura; diagnósticos com ação (repor, liquidar, comprar outro tamanho)</span></span>
+      <span class="item-rota">/consultora</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/envio.html"><i data-ico="truck" data-tam="17"></i>
+      <span><span class="item-nome">Entrega e frete</span><span class="item-desc">Retirada, motoboy por zona (Deliverus), Melhor Envio, frete grátis, caixas, simulador</span></span>
+      <span class="item-rota">/loja/envio</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/atendimento.html"><i data-ico="message-circle" data-tam="17"></i>
+      <span><span class="item-nome">WhatsApp · vendedora com IA</span><span class="item-desc">IA que mostra foto, consulta estoque, reserva e manda Pix; passa para gente; permissões</span></span>
+      <span class="item-rota">/atendimento</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/integracoes.html"><i data-ico="shopping-bag" data-tam="17"></i>
+      <span><span class="item-nome">Canais de venda</span><span class="item-desc">Mercado Livre, Shopee, Instagram, TikTok, Shein; saldo único; de-para de cor e tamanho</span></span>
+      <span class="item-rota">/integracoes</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+  </div>
+
+  <p class="secao">Gestão · Estoque e Financeiro · apps/gestao</p>
+  <div class="lista">
+    <a class="item" href="pages/estoque.html"><i data-ico="warehouse" data-tam="17"></i>
+      <span><span class="item-nome">Posição de estoque</span><span class="item-desc">Disponível, condicional, reservado, divergências; grade de saldo por peça; movimentos da variante</span></span>
+      <span class="item-rota">/estoque</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/compras.html"><i data-ico="shopping-cart" data-tam="17"></i>
+      <span><span class="item-nome">Compras · pedido em grade</span><span class="item-desc">Sugestão por célula, prazo do fornecedor, pagamento vira contas a pagar, casamento com a NF</span></span>
+      <span class="item-rota">/estoque/compras/:id</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/inventario.html"><i data-ico="list-checks" data-tam="17"></i>
+      <span><span class="item-nome">Inventário com leitor</span><span class="item-desc">Por setor, celular como coletor, diferenças com pista (etiqueta trocada, mala fora)</span></span>
+      <span class="item-rota">/estoque/inventario/:id</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/crediario.html"><i data-ico="book-open" data-tam="17"></i>
+      <span><span class="item-nome">Crediário</span><span class="item-desc">Carteira na rua, atrasadas, receber parcelas com multa, Pix, renegociar, bloqueio</span></span>
+      <span class="item-rota">/financeiro/crediario</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+  </div>
+
+  <p class="secao">Cliente comprando · apps/loja</p>
+  <div class="lista">
+    <a class="item" href="pages/loja.html"><i data-ico="store" data-tam="17"></i>
+      <span><span class="item-nome">Vitrine</span><span class="item-desc">Celular e desktop, coleção, filtro “meu tamanho”, última peça, promoção</span></span>
+      <span class="item-rota">/:slug</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/loja-produto.html"><i data-ico="shirt" data-tam="17"></i>
+      <span><span class="item-nome">Produto e guia de medidas</span><span class="item-desc">Cor troca fotos, tamanho com “última” e esgotado, retire hoje, recomendação de tamanho, avise-me</span></span>
+      <span class="item-rota">/:slug/p/:produto</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+    <a class="item" href="pages/sacola.html"><i data-ico="shopping-bag" data-tam="17"></i>
+      <span><span class="item-nome">Sacola e checkout</span><span class="item-desc">Trocar tamanho na sacola, peça que acabou, frete por CEP, retirada, Pix com desconto, cashback</span></span>
+      <span class="item-rota">/:slug/sacola</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+  </div>
+
+  <p class="secao">Padrões</p>
+  <div class="lista">
+    <a class="item" href="patterns/estados.html"><i data-ico="layout-grid" data-tam="17"></i>
+      <span><span class="item-nome">Estados transversais</span><span class="item-desc">Vazio, filtro sem resultado, carregando, erro, sem permissão, bloqueado; tons do segmento</span></span>
+      <span class="item-rota">todas</span><span class="selo" data-tom="alerta">Em revisão</span></a>
+  </div>
+
+  <p class="secao">Herdado do Deliverus sem mudança · abre o mockup de lá</p>
+  <div class="herda">
+    <a href="../../iJota/design/pages/caixa.html"><i data-ico="lock" data-tam="15"></i> Caixa (abertura, sangria, fechamento)</a>
+    <a href="../../iJota/design/pages/nfce.html"><i data-ico="receipt" data-tam="15"></i> Notas fiscais (NFC-e/NF-e)</a>
+    <a href="../../iJota/design/pages/estoque-fiscal.html"><i data-ico="file-text" data-tam="15"></i> Notas de entrada (XML)</a>
+    <a href="../../iJota/design/pages/financeiro-pagar.html"><i data-ico="arrow-up-right" data-tam="15"></i> A pagar</a>
+    <a href="../../iJota/design/pages/financeiro-receber.html"><i data-ico="arrow-down-left" data-tam="15"></i> A receber</a>
+    <a href="../../iJota/design/pages/financeiro-dre.html"><i data-ico="bar-chart" data-tam="15"></i> DRE e indicadores</a>
+    <a href="../../iJota/design/pages/assinatura.html"><i data-ico="credit-card" data-tam="15"></i> Assinatura e planos</a>
+    <a href="../../iJota/design/pages/criar-loja.html"><i data-ico="rocket" data-tam="15"></i> Criar a loja</a>
+    <a href="../../iJota/design/pages/painel-login.html"><i data-ico="log-out" data-tam="15"></i> Entrar no painel</a>
+  </div>
+
+  <p class="t-legenda mt8">
+    Tokens em <code class="mono">assets/tokens.css</code>: mesmo sistema do Deliverus, só a marca muda. Peças de moda em <code class="mono">assets/moda.css</code>,
+    loja online em <code class="mono">assets/loja.css</code>. Ícones: <code class="mono">assets/icones.js</code> (traço do lucide, com os de moda acrescentados).
+  </p>
+</div>
+
+<script>
+  const ROTULO = { rascunho: "Rascunho", revisao: "Em revisão", aprovado: "Aprovada", construido: "Construída" };
+  const contagem = { rascunho: 0, revisao: 0, aprovado: 0, construido: 0 };
+  for (const selo of document.querySelectorAll(".item .selo")) {
+    const estado = Object.keys(ROTULO).find((k) => ROTULO[k] === selo.textContent.trim());
+    if (estado) contagem[estado]++;
+  }
+  for (const [estado, n] of Object.entries(contagem)) {
+    const alvo = document.querySelector(`[data-placar="${estado}"]`);
+    if (alvo) alvo.textContent = n;
+  }
+</script>
+<script src="assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Editar produto · botões de IA e foto" data-estado="construido" data-rota="/cardapio/produtos/:id" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Editar produto · IA e foto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .mk-card { max-width: 52rem; }
+  .info { display: grid; grid-template-columns: minmax(0, 1fr) 11rem; gap: 1.25rem; }
+
+  /* Um botão de IA só, igual em todo lugar: pílula pequena com o brilho, cor da marca. */
+  .ia { display: inline-flex; align-items: center; gap: .3125rem; height: 1.75rem; padding: 0 .625rem; border-radius: 99px;
+        border: 1px solid color-mix(in oklch, var(--primary) 35%, transparent); background: color-mix(in oklch, var(--primary) 7%, var(--card));
+        color: var(--primary); font: inherit; font-size: .75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .ia:disabled { opacity: .45; cursor: not-allowed; }
+  .ia.fantasma { border-color: transparent; background: none; color: var(--muted-foreground); }
+
+  /* A. Ação dentro do campo: Sugerir mora no fim do input, Escrever no canto do texto. O rótulo fica limpo. */
+  .com-acao { position: relative; }
+  .com-acao .entrada { padding-right: 6.5rem; }
+  .com-acao > .ia { position: absolute; right: .375rem; top: 50%; transform: translateY(-50%); }
+  .texto-acao { position: relative; }
+  .texto-acao textarea { padding-bottom: 2.5rem; resize: vertical; }
+  .texto-acao .barra { position: absolute; right: .375rem; bottom: .375rem; display: flex; gap: .25rem; }
+
+  /* Foto: o quadro e uma barra de ações com a mesma largura. Remover vira ícone no canto da foto. */
+  .foto { display: flex; flex-direction: column; gap: .5rem; }
+  .quadro { position: relative; aspect-ratio: 1; border-radius: var(--radius); border: 1px dashed var(--border); background: var(--muted); overflow: hidden; display: grid; place-items: center; }
+  .quadro img { width: 100%; height: 100%; object-fit: cover; }
+  .quadro .x { position: absolute; top: .375rem; right: .375rem; width: 1.75rem; height: 1.75rem; border-radius: 99px; border: 0; background: rgba(15,10,20,.6); color: white; display: grid; place-items: center; cursor: pointer; }
+  .quadro .tag { position: absolute; left: .375rem; bottom: .375rem; font-size: .5625rem; font-weight: 800; letter-spacing: .04em; background: rgba(15,10,20,.6); color: white; border-radius: .25rem; padding: .0625rem .3125rem; }
+  .acoes-foto { display: grid; grid-template-columns: 1fr 1fr; gap: .375rem; }
+  .acoes-foto > * { justify-content: center; height: 2rem; }
+  .vazio-foto { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: .75rem; text-align: center; color: var(--muted-foreground); font-size: .6875rem; }
+
+  /* B. Uma faixa de IA no topo do card, que faz as três coisas. */
+  .faixa-ia { display: flex; align-items: center; gap: .5rem; padding: .625rem .875rem; border-radius: var(--radius); background: color-mix(in oklch, var(--primary) 6%, var(--card)); border: 1px solid color-mix(in oklch, var(--primary) 20%, transparent); }
+  .faixa-ia b { font-size: .8125rem; }
+
+  .estados { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 52rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Painel · apps/manager · ajuste de produto-editar.html</p>
+  <h1 class="t-display mt2">Editar produto · botões de IA e foto</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Hoje “Sugerir” fica solto no fim do rótulo (encostado na coluna da foto) e “Foto com IA” é um link sem alinhamento embaixo de
+    “Remover foto”. Proposta: <strong>um botão de IA só</strong> (mesma pílula em todo lugar) e cada um <strong>dentro do campo que ele preenche</strong>.
+    A foto ganha uma barra de duas ações com a largura do quadro, e “Remover” vira o × no canto da foto.
+  </p>
+</div>
+
+<!-- ===================== A (recomendada) ===================== -->
+<div class="mk-secao">
+  <h2>A · Ação dentro do campo <span class="selo" data-tom="ok">recomendada</span></h2>
+  <div class="cartao mk-card mt3"><div class="cartao-corpo">
+    <p class="t-sub" style="margin:0 0 1rem">Informações</p>
+    <div class="info">
+      <div class="coluna g3">
+        <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span>
+          <div class="com-acao"><input class="entrada" value="Self Serive" /><button class="ia" type="button"><i data-ico="sparkles" data-tam="12"></i> Sugerir</button></div></label>
+        <label class="campo"><span class="campo-rotulo">Descrição</span>
+          <!-- Depois de escrever, "Desfazer" aparece ao lado, discreto: volta o texto de antes. -->
+          <div class="texto-acao"><textarea class="entrada" rows="3">Nosso delicioso self-service com gostinho de comida de casa, feito com todo carinho da nossa família pra sua. Tem sempre uma variedade boa pra deixar todo mundo feliz!</textarea>
+            <span class="barra"><button class="ia fantasma" type="button"><i data-ico="rotate-ccw" data-tam="12"></i> Desfazer</button><button class="ia" type="button"><i data-ico="sparkles" data-tam="12"></i> Escrever</button></span></div>
+          <span class="campo-ajuda">Escrita pela IA. Confira os ingredientes antes de salvar.</span></label>
+        <label class="campo"><span class="campo-rotulo">Categoria</span><select class="entrada"><option>Restaurante</option></select></label>
+      </div>
+      <div class="campo"><span class="campo-rotulo">Foto</span>
+        <div class="foto">
+          <div class="quadro"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" />
+            <button class="x" title="Remover foto"><i data-ico="x" data-tam="14"></i></button></div>
+          <div class="acoes-foto">
+            <button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="13"></i> Trocar</button>
+            <button class="ia" type="button" style="height:2rem;border-radius:var(--radius)"><i data-ico="sparkles" data-tam="12"></i> Gerar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ===================== B ===================== -->
+<div class="mk-secao">
+  <h2>B · Faixa de IA no topo do card</h2>
+  <p class="t-micro" style="max-width:52rem">Os campos ficam sem botão; uma faixa só oferece as três ajudas. Mais limpo, mas a ação fica longe do campo e o “Desfazer” precisa morar na faixa.</p>
+  <div class="cartao mk-card mt3"><div class="cartao-corpo">
+    <p class="t-sub" style="margin:0 0 .75rem">Informações</p>
+    <div class="faixa-ia mb3" style="margin-bottom:1rem">
+      <i data-ico="sparkles" data-tam="16" style="color:var(--primary)"></i><b>Melhorar com IA</b><span class="cresce"></span>
+      <button class="ia">Sugerir nome</button><button class="ia">Escrever descrição</button><button class="ia">Gerar foto</button>
+    </div>
+    <div class="info">
+      <div class="coluna g3">
+        <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Self Serive" /></label>
+        <label class="campo"><span class="campo-rotulo">Descrição</span><textarea class="entrada" rows="3">Nosso delicioso self-service com gostinho de comida de casa…</textarea></label>
+      </div>
+      <div class="campo"><span class="campo-rotulo">Foto</span>
+        <div class="foto"><div class="quadro"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><button class="x"><i data-ico="x" data-tam="14"></i></button></div>
+          <button class="btn btn-sm btn-contorno" style="justify-content:center"><i data-ico="upload" data-tam="13"></i> Trocar foto</button></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- ===================== Estados (valem para A) ===================== -->
+<div class="mk-secao" style="padding-bottom:2rem">
+  <h2>Estados (opção A)</h2>
+  <div class="estados mt3">
+    <div class="cartao"><div class="cartao-corpo coluna g2">
+      <p class="t-micro forte" style="margin:0">Sem foto · duas saídas do mesmo tamanho</p>
+      <div class="foto" style="width:11rem">
+        <div class="quadro"><div class="vazio-foto"><i data-ico="upload" data-tam="20"></i>Arraste a foto aqui<br />quadrada, 800×800</div></div>
+        <div class="acoes-foto"><button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="13"></i> Enviar</button><button class="ia" style="height:2rem;border-radius:var(--radius)"><i data-ico="sparkles" data-tam="12"></i> Gerar</button></div>
+      </div>
+    </div></div>
+    <div class="cartao"><div class="cartao-corpo coluna g2">
+      <p class="t-micro forte" style="margin:0">Foto gerada por IA · selo no canto</p>
+      <div class="foto" style="width:11rem">
+        <div class="quadro"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=70&auto=format&fit=crop" alt="" onerror="this.remove()" /><span class="tag">IA</span><button class="x"><i data-ico="x" data-tam="14"></i></button></div>
+        <div class="acoes-foto"><button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="13"></i> Trocar</button><button class="ia" style="height:2rem;border-radius:var(--radius)"><i data-ico="sparkles" data-tam="12"></i> Outra</button></div>
+      </div>
+    </div></div>
+    <div class="cartao"><div class="cartao-corpo coluna g2">
+      <p class="t-micro forte" style="margin:0">Gerando · o botão vira o andamento</p>
+      <div class="com-acao"><input class="entrada" value="Self Serive" /><button class="ia" disabled><i data-ico="loader" data-tam="12"></i> Pensando…</button></div>
+      <div class="texto-acao"><textarea class="entrada" rows="2" disabled>Escrevendo…</textarea><span class="barra"><button class="ia" disabled><i data-ico="loader" data-tam="12"></i> Escrevendo…</button></span></div>
+    </div></div>
+    <div class="cartao"><div class="cartao-corpo coluna g2">
+      <p class="t-micro forte" style="margin:0">Bloqueado diz o motivo (title + ajuda)</p>
+      <div class="com-acao"><input class="entrada" value="" placeholder="Ex.: Pizza Grande" /><button class="ia" disabled title="Escreva um nome, mesmo rascunho, antes"><i data-ico="sparkles" data-tam="12"></i> Sugerir</button></div>
+      <span class="campo-ajuda">Escreva um nome, mesmo rascunho, para a IA sugerir.</span>
+      <p class="t-micro" style="margin:0">Acabaram as sugestões do mês: as pílulas esmaecem com “Renova dia 1º”. Sem o suplemento IA, as pílulas não aparecem e a foto fica só com “Enviar/Trocar” (largura cheia).</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Só visual: os mesmos componentes (<span class="mono">SugerirTitulo</span>, <span class="mono">EscreverDescricao</span>, <span class="mono">BotaoFotoIa</span>) e o mesmo balão de 3 sugestões, que abre embaixo do campo Nome.<br />
+      <strong>2.</strong> “Gerar” abre o diálogo de foto com IA de hoje (prompt + gerar · 1 crédito). Remover a foto continua sem confirmação, mas com “Desfazer” no aviso que aparece.<br />
+      <strong>3.</strong> A mesma pílula de IA passa a valer nos outros lugares que têm botão de IA (logo e capa em Configurações), para não ter dois estilos.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

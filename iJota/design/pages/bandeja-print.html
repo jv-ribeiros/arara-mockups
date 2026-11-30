@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Deliverus Print" data-estado="construido" data-rota="(programa do Windows)" data-app="print-agent" data-indice="../index.html" />
+<title>Deliverus · Deliverus Print</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* Janela do Windows: 420 x 640, sem redimensionar. Fechar no X esconde para a bandeja (não sai). */
+  .janela { width: 26.25rem; background: var(--background); border: 1px solid var(--border); border-radius: .625rem; box-shadow: var(--sombra-lg); overflow: hidden; display: flex; flex-direction: column; height: 40rem; }
+  .barra-win { height: 2rem; display: flex; align-items: center; gap: .5rem; padding-left: .75rem; background: var(--card); border-bottom: 1px solid var(--border); font-size: .75rem; color: var(--muted-foreground); flex: none; }
+  .barra-win .bp { width: 1rem; height: 1rem; border-radius: .25rem; background: var(--primary); color: var(--primary-foreground); display: grid; place-items: center; font-size: .5625rem; font-weight: 800; }
+  .barra-win .ctl { margin-left: auto; display: flex; }
+  .barra-win .ctl span { width: 2.75rem; height: 2rem; display: grid; place-items: center; }
+  .corpo-win { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .875rem; }
+  .pe-win { flex: none; border-top: 1px solid var(--border); background: var(--card); padding: .5rem 1rem; display: flex; align-items: center; gap: .5rem; font-size: .6875rem; color: var(--muted-foreground); }
+
+  /* Cabeçalho: o estado geral em uma frase, com a cor do tom. É o que se lê de relance. */
+  .estado { border-radius: calc(var(--radius) * 1.25); padding: 1rem; display: flex; gap: .875rem; align-items: center; background: var(--tom-muted); border: 1px solid var(--tom-border); }
+  .estado .ic { width: 2.75rem; height: 2.75rem; border-radius: 99px; background: var(--tom); color: white; display: grid; place-items: center; flex: none; }
+  .estado > div > b { display: block; font-size: 1rem; letter-spacing: -.01em; }
+  .estado span { font-size: .75rem; color: var(--muted-foreground); }
+
+  .imp { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: .75rem .875rem; display: grid; grid-template-columns: auto 1fr auto; gap: .125rem .75rem; align-items: center; }
+  .imp .ic { grid-row: span 2; width: 2.25rem; height: 2.25rem; border-radius: .625rem; background: var(--tom-muted); color: var(--tom); display: grid; place-items: center; }
+  .imp .nome { font-weight: 700; font-size: .875rem; }
+  .imp .det { font-size: .6875rem; color: var(--muted-foreground); grid-column: 2; }
+  .imp .act { grid-row: span 2; grid-column: 3; display: flex; align-items: center; gap: .375rem; }
+  .imp .msg { grid-column: 1 / -1; margin-top: .5rem; font-size: .75rem; color: var(--tom); background: var(--tom-muted); border-radius: .5rem; padding: .375rem .5rem; }
+
+  .hist { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+  .hist .l { display: grid; grid-template-columns: 2.75rem 1fr auto; gap: .5rem; align-items: center; padding: .4375rem .75rem; font-size: .75rem; }
+  .hist .l + .l { border-top: 1px solid var(--border); }
+  .hist time { font-family: var(--fonte-mono); color: var(--muted-foreground); }
+  .hist .p { color: var(--muted-foreground); }
+
+  .codigo { display: flex; gap: .375rem; justify-content: center; align-items: center; }
+  .codigo i.c { font-style: normal; width: 2.25rem; height: 2.875rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); display: grid; place-items: center; font-family: var(--fonte-mono); font-size: 1.25rem; font-weight: 700; }
+  .codigo i.c.foco { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent); }
+  .codigo .tr { color: var(--muted-foreground); font-weight: 700; }
+
+  .menu-bandeja { width: 15rem; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; box-shadow: var(--sombra-lg); padding: .25rem; font-size: .8125rem; }
+  .menu-bandeja div { padding: .4375rem .625rem; border-radius: .375rem; display: flex; gap: .5rem; align-items: center; }
+  .menu-bandeja div:hover { background: var(--muted); }
+  .menu-bandeja hr { border: 0; border-top: 1px solid var(--border); margin: .25rem 0; }
+  .menu-bandeja .cab { font-weight: 700; color: var(--muted-foreground); font-size: .6875rem; }
+  .bandeja-win { display: inline-flex; gap: .625rem; align-items: center; background: oklch(25% 0.01 270); color: white; padding: .375rem .75rem; border-radius: .375rem; font-size: .75rem; }
+  .bandeja-win .bp { width: 1.125rem; height: 1.125rem; border-radius: .25rem; background: var(--primary); display: grid; place-items: center; font-size: .5625rem; font-weight: 800; position: relative; }
+  .bandeja-win .bp::after { content: ""; position: absolute; right: -.1875rem; bottom: -.1875rem; width: .5rem; height: .5rem; border-radius: 99px; background: var(--tom); border: 1.5px solid oklch(25% 0.01 270); }
+  .grade-win { display: grid; grid-template-columns: repeat(auto-fill, 26.25rem); gap: 2rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Programa do Windows · apps/print-agent</p>
+  <h1 class="t-display mt2">Deliverus Print</h1>
+  <p class="t-apoio mt2" style="max-width:58rem">
+    O programa que fica no PC da loja e <strong>imprime sozinho</strong> o que o sistema manda: comanda da cozinha,
+    via do entregador, pedido completo, caixa. Funciona com impressora USB, de rede (IP) ou qualquer impressora
+    instalada no Windows. Depois de conectado, <strong>ninguém precisa abrir a janela</strong>: ele liga com o Windows,
+    fica no canto do relógio e a bolinha do ícone diz se está tudo certo.
+    A janela existe para três coisas: conectar a loja na primeira vez, ver por que algo não saiu e testar uma impressora.
+  </p>
+</div>
+
+<!-- ============================================================= -->
+<div class="mk-secao">
+  <h2>1 · Primeira vez: conectar à loja</h2>
+  <p class="t-apoio" style="max-width:52rem">O código sai no painel (Configurações → Impressão → Conectar um PC). Oito letras, vale 10 minutos, um uso só. Não pede e-mail nem senha: quem gerou o código já é o gerente.</p>
+  <div class="grade-win mt3">
+
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win" style="justify-content:center;align-items:center;text-align:center;gap:1.25rem">
+        <span class="estado" data-tom="info" style="background:none;border:0;padding:0"><span class="ic" style="width:3.5rem;height:3.5rem"><i data-ico="printer" data-tam="24"></i></span></span>
+        <div><p class="t-titulo" style="margin:0;font-size:1.25rem">Conectar à sua loja</p>
+          <p class="t-micro mt1" style="max-width:19rem">No painel, abra <b>Configurações → Impressão</b>, clique em <b>Conectar um PC</b> e digite aqui o código que aparecer.</p></div>
+        <!-- Caixas por letra: dá para conferir o código com o painel olhando caractere a caractere. Colar também funciona. -->
+        <div class="codigo"><i class="c">K</i><i class="c">7</i><i class="c">M</i><i class="c">Q</i><span class="tr">–</span><i class="c">X</i><i class="c foco">4</i><i class="c"></i><i class="c"></i></div>
+        <button class="btn btn-primario" style="width:16rem" disabled title="Digite as 8 letras do código">Conectar</button>
+        <p class="t-micro" style="margin:0">Não tem acesso ao painel? Peça ao dono ou gerente da loja.</p>
+      </div>
+      <div class="pe-win">Versão 1.0.0</div>
+    </div>
+
+    <!-- Erro do código: diz o que fazer, não só "inválido". -->
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win" style="justify-content:center;align-items:center;text-align:center;gap:1.25rem">
+        <span class="estado" data-tom="info" style="background:none;border:0;padding:0"><span class="ic" style="width:3.5rem;height:3.5rem"><i data-ico="printer" data-tam="24"></i></span></span>
+        <div><p class="t-titulo" style="margin:0;font-size:1.25rem">Conectar à sua loja</p></div>
+        <div class="codigo"><i class="c">K</i><i class="c">7</i><i class="c">M</i><i class="c">Q</i><span class="tr">–</span><i class="c">X</i><i class="c">4</i><i class="c">P</i><i class="c">9</i></div>
+        <div class="aviso" data-tom="erro" style="text-align:left;width:100%"><i data-ico="circle-x" data-tam="16"></i><div class="aviso-corpo">
+          <span class="aviso-titulo">Código não aceito</span>
+          <span class="aviso-texto">Ele pode ter vencido (vale 10 min) ou já ter sido usado. Gere outro no painel e digite de novo.</span></div></div>
+        <button class="btn btn-primario" style="width:16rem">Conectar</button>
+      </div>
+      <div class="pe-win">Versão 1.0.0</div>
+    </div>
+
+    <!-- Acabou de conectar: ainda não há impressora ligada a este PC. Ajuda a cadastrar mostrando
+         as impressoras que o Windows já conhece, com o nome exato para digitar no painel. -->
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win">
+        <div class="estado" data-tom="alerta"><span class="ic"><i data-ico="triangle-alert" data-tam="20"></i></span>
+          <div><b>Conectado, falta a impressora</b><span>Pizzaria Fratelli · este PC é o <b>PC do caixa</b></span></div></div>
+        <div class="cartao" style="padding:.875rem 1rem">
+          <p class="forte" style="margin:0 0 .375rem">Último passo, no painel</p>
+          <ol class="t-micro" style="margin:0;padding-left:1.125rem;line-height:1.8">
+            <li>Configurações → Impressão → edite (ou cadastre) a impressora</li>
+            <li>Em <b>Agente que imprime</b>, escolha <b>PC do caixa</b></li>
+            <li>Ela aparece aqui sozinha, em segundos</li>
+          </ol>
+        </div>
+        <div>
+          <p class="secao-titulo">Impressoras que este PC enxerga</p>
+          <div class="hist">
+            <div class="l" style="grid-template-columns:1.25rem 1fr auto"><i data-ico="printer" data-tam="14"></i><span><b>ELGIN i9</b> <span class="p">· USB001</span></span><button class="btn btn-sm btn-fantasma"><i data-ico="copy" data-tam="12"></i> Copiar nome</button></div>
+            <div class="l" style="grid-template-columns:1.25rem 1fr auto"><i data-ico="printer" data-tam="14"></i><span><b>EPSON TM-T20X Receipt</b> <span class="p">· USB002</span></span><button class="btn btn-sm btn-fantasma"><i data-ico="copy" data-tam="12"></i> Copiar nome</button></div>
+            <div class="l" style="grid-template-columns:1.25rem 1fr auto"><i data-ico="printer" data-tam="14"></i><span><b>Microsoft Print to PDF</b> <span class="p">· PORTPROMPT</span></span><span></span></div>
+          </div>
+          <p class="t-micro mt2" style="margin-bottom:0">Impressora de rede (IP) não aparece aqui: cadastre no painel como <b>Rede</b> com o IP, ex.: <span class="mono">192.168.0.51:9100</span>.</p>
+        </div>
+      </div>
+      <div class="pe-win"><span class="cresce">Versão 1.0.0</span><span>Atualizado</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<div class="mk-secao">
+  <h2>2 · Dia a dia</h2>
+  <p class="t-apoio" style="max-width:52rem">Uma linha por impressora ligada a este PC, com o estado dela, e os últimos papéis. Nada para configurar aqui: impressora, papel 80/58 e o que sai onde continuam no painel, que é a fonte da verdade.</p>
+  <div class="grade-win mt3">
+
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win">
+        <div class="estado" data-tom="ok"><span class="ic"><i data-ico="check" data-tam="20"></i></span>
+          <div><b>Imprimindo sozinho</b><span>Pizzaria Fratelli · PC do caixa</span></div></div>
+        <div class="coluna g2">
+          <p class="secao-titulo" style="margin:0">Impressoras</p>
+          <div class="imp" data-tom="ok"><span class="ic"><i data-ico="chef-hat" data-tam="16"></i></span>
+            <span class="nome">Cozinha</span>
+            <span class="act"><span class="selo" data-tom="ok">Pronta</span><button class="btn btn-sm btn-contorno">Testar</button></span>
+            <span class="det">Rede · 192.168.0.51 · 80mm</span></div>
+          <div class="imp" data-tom="ok"><span class="ic"><i data-ico="receipt" data-tam="16"></i></span>
+            <span class="nome">Caixa</span>
+            <span class="act"><span class="selo" data-tom="ok">Pronta</span><button class="btn btn-sm btn-contorno">Testar</button></span>
+            <span class="det">USB · ELGIN i9 · 80mm</span></div>
+          <div class="imp" data-tom="ok"><span class="ic"><i data-ico="wine" data-tam="16"></i></span>
+            <span class="nome">Bar</span>
+            <span class="act"><span class="selo" data-tom="info">Imprimindo…</span></span>
+            <span class="det">Rede · 192.168.0.52 · 58mm</span></div>
+        </div>
+        <div class="coluna g2">
+          <p class="secao-titulo" style="margin:0">Últimos papéis</p>
+          <div class="hist">
+            <div class="l"><time>21:42</time><span><b>Produção #1047</b> <span class="p">· Cozinha</span></span><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></div>
+            <div class="l"><time>21:42</time><span><b>Produção #1047</b> <span class="p">· Bar</span></span><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></div>
+            <div class="l"><time>21:41</time><span><b>Pedido completo #1047</b> <span class="p">· Caixa · 2 vias</span></span><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></div>
+            <div class="l"><time>21:38</time><span><b>Via do entregador #1044</b> <span class="p">· Caixa</span></span><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></div>
+            <div class="l"><time>21:30</time><span><b>Pré-conta Mesa 12</b> <span class="p">· Caixa · 2ª via</span></span><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="pe-win"><span class="cresce">212 papéis hoje</span><span>Versão 1.0.0</span></div>
+    </div>
+
+    <!-- Impressora com problema: o cabeçalho vira vermelho, a impressora diz o que houve e o que fazer.
+         O mesmo estado vai para o painel/PDV (set_printer_status), onde o caixa vê "Impressora com problema". -->
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win">
+        <div class="estado" data-tom="erro"><span class="ic"><i data-ico="printer" data-tam="20"></i></span>
+          <div><b>Cozinha não está imprimindo</b><span>3 papéis esperando · tentando de novo a cada 10 s</span></div></div>
+        <div class="coluna g2">
+          <p class="secao-titulo" style="margin:0">Impressoras</p>
+          <div class="imp" data-tom="erro"><span class="ic"><i data-ico="chef-hat" data-tam="16"></i></span>
+            <span class="nome">Cozinha</span>
+            <span class="act"><span class="selo" data-tom="erro">Sem resposta</span></span>
+            <span class="det">Rede · 192.168.0.51 · 80mm · 3 na fila</span>
+            <span class="msg">Não responde no IP 192.168.0.51. Veja se está ligada, com o cabo de rede e se o IP mudou (imprima a autoteste segurando o botão FEED ao ligar).</span></div>
+          <div class="imp" data-tom="alerta"><span class="ic"><i data-ico="receipt" data-tam="16"></i></span>
+            <span class="nome">Caixa</span>
+            <span class="act"><span class="selo" data-tom="alerta">Pouco papel</span><button class="btn btn-sm btn-contorno">Testar</button></span>
+            <span class="det">USB · ELGIN i9 · 80mm</span></div>
+          <div class="imp" data-tom="ok"><span class="ic"><i data-ico="wine" data-tam="16"></i></span>
+            <span class="nome">Bar</span>
+            <span class="act"><span class="selo" data-tom="ok">Pronta</span><button class="btn btn-sm btn-contorno">Testar</button></span>
+            <span class="det">Rede · 192.168.0.52 · 58mm</span></div>
+        </div>
+        <div class="coluna g2">
+          <p class="secao-titulo" style="margin:0">Últimos papéis</p>
+          <div class="hist">
+            <div class="l"><time>21:44</time><span><b>Produção #1048</b> <span class="p">· Cozinha</span></span><span class="selo" data-tom="alerta">na fila</span></div>
+            <div class="l"><time>21:43</time><span><b>Acréscimo #1046</b> <span class="p">· Cozinha</span></span><span class="selo" data-tom="alerta">na fila</span></div>
+            <div class="l"><time>21:43</time><span><b>Produção #1048</b> <span class="p">· Bar</span></span><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></div>
+            <!-- Falhou de vez (3 tentativas): fica marcado e sai pelo PDV (Reimprimir), não some em silêncio. -->
+            <div class="l"><time>21:20</time><span><b>Pedido completo #1031</b> <span class="p">· Caixa · tampa aberta</span></span><span class="selo" data-tom="erro">falhou</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="pe-win"><span class="cresce">212 papéis hoje</span><span>Versão 1.0.0</span></div>
+    </div>
+
+    <!-- Sem internet: nada se perde. A fila é do servidor; quando a conexão volta, ele pega o que chegou.
+         Papel com mais de 15 min não sai sozinho (regra 8.10): o caixa confirma no PDV. -->
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win">
+        <div class="estado" data-tom="erro"><span class="ic"><i data-ico="wifi-off" data-tam="20"></i></span>
+          <div><b>Sem internet</b><span>Desde 21:50 · tentando reconectar…</span></div></div>
+        <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo">
+          <span class="aviso-texto">Os pedidos continuam chegando no sistema e esperam na fila. Quando a internet voltar, tudo sai na ordem. Papel com mais de 15 minutos espera alguém confirmar no PDV, para não sair comanda velha na cozinha.</span></div></div>
+        <div class="coluna g2">
+          <p class="secao-titulo" style="margin:0">Impressoras</p>
+          <div class="imp" data-tom="neutro"><span class="ic"><i data-ico="chef-hat" data-tam="16"></i></span><span class="nome">Cozinha</span><span class="act"><span class="selo" data-tom="neutro">Aguardando</span></span><span class="det">Rede · 192.168.0.51 · 80mm</span></div>
+          <div class="imp" data-tom="neutro"><span class="ic"><i data-ico="receipt" data-tam="16"></i></span><span class="nome">Caixa</span><span class="act"><span class="selo" data-tom="neutro">Aguardando</span></span><span class="det">USB · ELGIN i9 · 80mm</span></div>
+        </div>
+      </div>
+      <div class="pe-win"><span class="cresce">212 papéis hoje</span><span>Versão 1.0.0</span></div>
+    </div>
+
+    <!-- Desconectado pelo painel (revoke_device) ou agente apagado: volta à tela de código, explicando. -->
+    <div class="janela">
+      <div class="barra-win"><span class="bp">B</span> Deliverus Print <span class="ctl"><span>—</span><span>✕</span></span></div>
+      <div class="corpo-win" style="justify-content:center;align-items:center;text-align:center;gap:1.25rem">
+        <span class="estado" data-tom="neutro" style="background:none;border:0;padding:0"><span class="ic" style="width:3.5rem;height:3.5rem"><i data-ico="link-2-off" data-tam="24"></i></span></span>
+        <div><p class="t-titulo" style="margin:0;font-size:1.25rem">Este PC foi desconectado</p>
+          <p class="t-micro mt1" style="max-width:19rem">Alguém removeu o <b>PC do caixa</b> no painel da Pizzaria Fratelli. Para voltar a imprimir, gere um código novo e digite aqui.</p></div>
+        <div class="codigo"><i class="c foco"></i><i class="c"></i><i class="c"></i><i class="c"></i><span class="tr">–</span><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+        <button class="btn btn-primario" style="width:16rem" disabled title="Digite as 8 letras do código">Conectar</button>
+      </div>
+      <div class="pe-win">Versão 1.0.0</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================= -->
+<div class="mk-secao">
+  <h2>3 · Ícone perto do relógio</h2>
+  <p class="t-apoio" style="max-width:52rem">A bolinha no ícone é o semáforo: verde imprimindo, amarelo atenção (pouco papel, sem impressora ligada), vermelho parado (impressora sem resposta, sem internet). No vermelho, também sai uma notificação do Windows uma vez. Clicar no ícone abre a janela.</p>
+  <div class="linha g4 mt3" style="align-items:flex-start;flex-wrap:wrap">
+    <div class="coluna g2">
+      <span class="bandeja-win" data-tom="ok"><span class="bp">B</span> 21:42</span>
+      <span class="bandeja-win" data-tom="alerta"><span class="bp">B</span> 21:42</span>
+      <span class="bandeja-win" data-tom="erro"><span class="bp">B</span> 21:42</span>
+    </div>
+    <div class="menu-bandeja">
+      <div class="cab">Pizzaria Fratelli · PC do caixa</div>
+      <hr />
+      <div><i data-ico="monitor" data-tam="14"></i> Abrir Deliverus Print</div>
+      <div><i data-ico="printer" data-tam="14"></i> Testar todas as impressoras</div>
+      <hr />
+      <div><span class="chave" aria-checked="true" style="transform:scale(.8)"></span> Iniciar com o Windows</div>
+      <hr />
+      <div><i data-ico="log-out" data-tam="14"></i> Desconectar da loja…</div>
+      <div><i data-ico="power" data-tam="14"></i> Sair</div>
+    </div>
+    <!-- Sair pede confirmação: fechar o programa sem querer = cozinha sem comanda no meio do serviço. -->
+    <div class="dialogo" style="width:22rem">
+      <div class="dialogo-cab"><p class="t-titulo">Sair do Deliverus Print?</p></div>
+      <div class="dialogo-corpo"><p class="t-micro" style="margin:0">Enquanto estiver fechado, <b>nada imprime sozinho</b> em Cozinha, Caixa e Bar. Os papéis esperam na fila até ele abrir de novo.</p></div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo">Sair mesmo assim</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1. Tecnologia:</strong> Electron (Node + janela), instalador <span class="mono">.exe</span> com electron-builder, atualização automática pelo GitHub Releases (o mesmo link de <span class="mono">NEXT_PUBLIC_PRINT_AGENT_URL</span>). Tudo gratuito. Reaproveita o <span class="mono">@bandeja/print</span>: o papel sai idêntico à prévia do painel. Só Windows na v1.<br />
+      <strong>2. Login:</strong> o programa entra como usuário anônimo do Supabase e resgata o código (<span class="mono">claim_device_pairing</span>). A sessão fica salva no PC. <b>Precisa ligar “Anonymous sign-ins” no Supabase</b> (Authentication → Providers).<br />
+      <strong>3. Fila:</strong> conferência a cada 3 s (<span class="mono">claim_print_jobs</span> → imprime → <span class="mono">finish_print_job</span>). Na construção: sem tempo real (a conferência já basta e não depende de WebSocket), e duas funções novas: <span class="mono">print_agent_state</span> (o que a janela mostra) e <span class="mono">release_print_job</span> (devolve à fila em vez de segurar o papel quando a impressora falha).<br />
+      <strong>4. Ligação:</strong> <b>Rede</b> = ESC/POS direto no IP, porta 9100 se não tiver. <b>USB</b> e <b>Windows</b> = ESC/POS cru pelo spooler do Windows (sem driver especial, funciona com o driver da Elgin/Epson/Bematech). USB com o campo vazio usa a impressora padrão do Windows; com <span class="mono">USB001</span> usa a impressora instalada naquela porta.<br />
+      <strong>5. Estado da impressora:</strong> rede sem resposta = erro. Papel/tampa (“pouco papel”, “tampa aberta”) só nas de rede, que respondem ao pedido de status; USB pelo spooler só diz se a fila do Windows travou.<br />
+      <strong>6. Falha:</strong> tenta 3 vezes (10 s entre elas); na terceira marca <span class="mono">failed</span>, que aparece no PDV para reimprimir.<br />
+      <strong>7. Fora do escopo da v1:</strong> abrir gaveta pelo botão (sai sozinha com sangria/fechamento), Mac/Linux, várias lojas no mesmo PC.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

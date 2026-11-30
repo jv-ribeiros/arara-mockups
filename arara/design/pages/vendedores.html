@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Vendedores e metas" data-estado="revisao" data-rota="/vendedores" data-app="painel" data-indice="../index.html" />
+<title>Arara · Vendedores e metas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .vend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .meta { height: .625rem; border-radius: 99px; background: var(--muted); position: relative; overflow: visible; }
+  .meta > i { position: absolute; inset: 0 auto 0 0; border-radius: 99px; background: var(--tom, var(--primary)); width: calc(var(--v) * 1%); }
+  /* Marca de "onde deveria estar hoje" (dia 28 de 30 = 93%): mostra se está adiantada ou atrasada, não só quanto fez. */
+  .meta > b { position: absolute; top: -.25rem; bottom: -.25rem; width: 2px; background: var(--foreground); left: 93%; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Vendedores e metas</h1>
+  <p class="t-apoio mt2">
+    Em restaurante a equipe é garçom e entregador; em loja de roupa é vendedora comissionada. A tela responde três perguntas do dia a dia:
+    <strong>quem está batendo a meta</strong>, <strong>quanto cada uma vai receber de comissão</strong> e <strong>quem vende bem mas troca muito</strong>.
+    A comissão é calculada sobre o que <strong>ficou</strong> vendido: troca desconta, devolução estorna.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="vendedores" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Vendedores e metas</h1>
+      <div class="segmentado"><button>Semana</button><button aria-pressed="true">Novembro</button><button>Ano</button></div>
+      <span class="cresce"></span>
+      <span class="t-micro">Dia 28 de 30 · loja em 91% da meta</span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="target" data-tam="14"></i> Metas de dezembro</button>
+    </div>
+    <div class="conteudo coluna g4">
+      <div class="vend">
+        <section class="cartao cartao-corpo coluna g3">
+          <div class="linha g2"><span class="avatar">BI</span><div class="cresce"><p class="t-sub">Bianca</p><p class="t-micro">Vendedora · desde 2022</p></div><span class="selo" data-tom="moeda">1º</span></div>
+          <div><div class="linha entre"><span class="num forte" style="font-size:1.25rem">24.380,00</span><span class="t-micro">meta 22.000</span></div><div class="meta mt2" data-tom="ok"><i style="--v:100"></i><b></b></div><p class="t-micro mt1" style="color:var(--ok)">111% · bateu no dia 25</p></div>
+          <dl class="par"><dt>Comissão</dt><dd class="mono">1.219,00 <span class="t-micro">(5%)</span></dd><dt>Peças/venda</dt><dd class="mono">2,8</dd><dt>Ticket</dt><dd class="mono">412,00</dd><dt>Trocas</dt><dd>6%</dd></dl>
+        </section>
+        <section class="cartao cartao-corpo coluna g3">
+          <div class="linha g2"><span class="avatar">LE</span><div class="cresce"><p class="t-sub">Letícia</p><p class="t-micro">Vendedora · desde 2024</p></div><span class="selo" data-tom="neutro">2º</span></div>
+          <div><div class="linha entre"><span class="num forte" style="font-size:1.25rem">18.920,00</span><span class="t-micro">meta 20.000</span></div><div class="meta mt2" data-tom="alerta"><i style="--v:95"></i><b></b></div><p class="t-micro mt1" style="color:var(--alerta)">95% · faltam 1.080,00 em 2 dias</p></div>
+          <dl class="par"><dt>Comissão</dt><dd class="mono">946,00 <span class="t-micro">(5%)</span></dd><dt>Peças/venda</dt><dd class="mono">2,1</dd><dt>Ticket</dt><dd class="mono">344,00</dd><dt>Trocas</dt><dd>9%</dd></dl>
+        </section>
+        <section class="cartao cartao-corpo coluna g3">
+          <div class="linha g2"><span class="avatar">CA</span><div class="cresce"><p class="t-sub">Camila</p><p class="t-micro">Vendedora · desde set/2026</p></div><span class="selo" data-tom="neutro">3º</span></div>
+          <div><div class="linha entre"><span class="num forte" style="font-size:1.25rem">9.410,00</span><span class="t-micro">meta 14.000</span></div><div class="meta mt2" data-tom="erro"><i style="--v:67"></i><b></b></div><p class="t-micro mt1" style="color:var(--erro)">67% · deveria estar em 93%</p></div>
+          <dl class="par"><dt>Comissão</dt><dd class="mono">470,50 <span class="t-micro">(5%)</span></dd><dt>Peças/venda</dt><dd class="mono">1,6</dd><dt>Ticket</dt><dd class="mono">261,00</dd><dt>Trocas</dt><dd style="color:var(--alerta)">18% · alto</dd></dl>
+        </section>
+      </div>
+
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">Extrato da comissão · Letícia · novembro</p><button class="btn btn-sm btn-fantasma"><i data-ico="download" data-tam="14"></i> Exportar para a folha</button></div>
+        <table class="tabela">
+          <thead><tr><th>Data</th><th>Venda</th><th>Cliente</th><th class="num">Valor</th><th class="num">Comissão</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono">27/11</td><td class="mono">4.901</td><td>Renata Lopes</td><td class="num">469,80</td><td class="num">23,49</td><td></td></tr>
+            <tr><td class="mono">26/11</td><td class="mono">4.884</td><td>Cláudia Mendes</td><td class="num">349,90</td><td class="num">17,50</td><td><span class="selo" data-tom="info">mala em aberto · conta no acerto</span></td></tr>
+            <!-- Troca desconta da vendedora original, não de quem atendeu a troca. -->
+            <tr><td class="mono">25/11</td><td class="mono">4.812</td><td>Fernanda Moreira</td><td class="num" style="color:var(--erro)">−215,91</td><td class="num" style="color:var(--erro)">−10,80</td><td><span class="selo" data-tom="neutro">troca · venda de 14/11</span></td></tr>
+            <tr><td class="mono">25/11</td><td class="mono">4.879</td><td>Sem cadastro</td><td class="num">89,90</td><td class="num">4,50</td><td></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Comissão: percentual fixo por vendedora na v1. Faixas (3% até a meta, 5% acima) ficam para depois.</li>
+      <li>Venda online e da IA do WhatsApp vão para “Loja”, sem comissão, a menos que a vendedora seja escolhida no atendimento.</li>
+      <li>A comissão entra no Financeiro como conta a pagar da Equipe (§20.4 do Deliverus).</li>
+      <li>Vendedora vê só o próprio cartão e extrato; o ranking completo é de dono e gerente.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

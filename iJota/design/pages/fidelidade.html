@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Fidelidade" data-estado="construido" data-rota="/marketing/fidelidade" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Fidelidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .ranks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 10rem; gap: .75rem; }
+  .rank { border: 1px solid var(--border); border-radius: var(--radius); padding: .875rem; background: var(--card); display: flex; flex-direction: column; gap: .375rem; }
+  .rec { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) 7rem 8rem 7rem 2.5rem 2rem; gap: .75rem; align-items: center; padding: .625rem .875rem; border-top: 1px solid var(--border); font-size: .8125rem; }
+  .ic { width: 2.25rem; height: 2.25rem; border-radius: .5rem; display: grid; place-items: center; background: var(--moeda-muted); color: var(--moeda); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Fidelidade</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Três blocos, na ordem em que o dono pensa: <strong>quanto o cliente ganha</strong>, <strong>em que ele troca</strong> e <strong>quem sobe de nível</strong>.
+    Cada regra tem a frase que o cliente vai ler, para o dono conferir se faz sentido antes de salvar.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="fidelidade"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Fidelidade</h1><span class="selo" data-tom="ok"><span class="ponto"></span> Ligada</span><span class="cresce"></span><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="kpis">
+        <div class="cartao kpi"><span class="kpi-rotulo">Moedas em circulação</span><span class="kpi-valor">18.420</span><span class="kpi-apoio">≈ R$ 11.050 em recompensas</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Resgates no mês</span><span class="kpi-valor">87</span><span class="kpi-apoio">R$ 1.164,00 de desconto</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Clientes com login</span><span class="kpi-valor">912</span><span class="kpi-apoio">71% dos clientes</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Ouro · Prata · Bronze</span><span class="kpi-valor">34 · 151 · 727</span><span class="kpi-apoio">clientes por nível</span></div>
+      </div>
+
+      <section class="cartao">
+        <div class="cartao-cab"><p class="t-sub">1. Como ganha</p></div>
+        <div class="cartao-corpo coluna g3">
+          <div class="linha g3" style="align-items:flex-end">
+            <label class="campo" style="width:9rem"><span class="campo-rotulo">A cada</span><div class="entrada-prefixo"><span>R$</span><input class="entrada" value="10,00" /></div></label>
+            <span style="padding-bottom:.625rem" class="cresce">pagos (sem contar a entrega), o cliente ganha <b>1 moeda</b></span>
+          </div>
+          <!-- Exemplo com o pedido real do mockup (#1044) para fechar com o checkout.
+               Fórmula do servidor: floor(floor((total − entrega líquida) / cents_per_coin) × multiplicador). -->
+          <div class="aviso" data-tom="moeda"><i data-ico="coins" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Pedido #1044: R$ 75,05 pagos, entrega já zerada pelo cupom → <b>7 moedas</b> (Bronze) · 8 (Prata, 1,2×) · 10 (Ouro, 1,5×). Arredonda para baixo. As moedas entram quando o pedido é <b>concluído</b> e saem se ele for cancelado.</span></div></div>
+        </div>
+      </section>
+
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab"><p class="t-sub">2. Em que troca</p><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Recompensa</button></div>
+        <div class="rec t-legenda" style="border-top:0;background:var(--muted);padding-block:.375rem"><span></span><span>RECOMPENSA</span><span>CUSTO</span><span>NÍVEL MÍNIMO</span><span>RESGATES/MÊS</span><span>ATIVA</span><span></span></div>
+        <div class="rec"><span class="ic"><i data-ico="bike" data-tam="16"></i></span><span><b>Entrega grátis</b><br /><span class="t-micro">Zera a taxa de entrega</span></span><span class="num" style="text-align:left">10 moedas</span><span class="t-micro">todos</span><span class="num" style="text-align:left">52</span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+        <div class="rec"><span class="ic"><i data-ico="ticket" data-tam="16"></i></span><span><b>R$ 15 de desconto</b><br /><span class="t-micro">No pedido</span></span><span class="num" style="text-align:left">25 moedas</span><span class="t-micro">todos</span><span class="num" style="text-align:left">29</span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+        <div class="rec"><span class="ic"><i data-ico="gift" data-tam="16"></i></span><span><b>Refri 2L grátis</b><br /><span class="t-micro">Adiciona Refrigerante 2L por R$ 0,00</span></span><span class="num" style="text-align:left">20 moedas</span><span><span class="selo" data-tom="neutro">Prata+</span></span><span class="num" style="text-align:left">6</span><span class="chave" aria-checked="true"></span><i data-ico="ellipsis" data-tam="15"></i></div>
+        <p class="t-micro" style="padding:.625rem .875rem;border-top:1px solid var(--border)">Uma recompensa de cada tipo por pedido (itens, entrega, pedido). Cupom e recompensa podem ser usados juntos.</p>
+      </section>
+
+      <section class="cartao">
+        <div class="cartao-cab"><div><p class="t-sub">3. Níveis</p><p class="t-micro">Sobe pelo total de moedas ganhas na vida (gastar não rebaixa)</p></div></div>
+        <div class="cartao-corpo ranks">
+          <div class="rank"><span class="selo" data-tom="neutro" style="align-self:flex-start">Bronze</span><p class="t-micro">A partir de</p><p class="kpi-valor" style="font-size:1.125rem">0 moedas</p><p class="t-micro">Multiplicador <b class="num">1,0×</b></p></div>
+          <div class="rank"><input class="entrada" value="Prata" style="height:1.75rem;width:7rem" /><p class="t-micro">A partir de</p><input class="entrada num" style="text-align:left" value="50" /><p class="t-micro">Multiplicador <input class="entrada num" style="width:4rem;height:1.75rem;display:inline-block" value="1,2" />×</p></div>
+          <div class="rank" style="border-color:var(--moeda-border)"><input class="entrada" value="Ouro" style="height:1.75rem;width:7rem" /><p class="t-micro">A partir de</p><input class="entrada num" style="text-align:left" value="150" /><p class="t-micro">Multiplicador <input class="entrada num" style="width:4rem;height:1.75rem;display:inline-block" value="1,5" />×</p></div>
+          <button class="rank vazio" style="border-style:dashed;cursor:pointer;padding:.875rem"><i data-ico="plus" data-tam="18"></i><span class="t-micro">Nível</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Ouro começa antes de Prata</span><span class="aviso-texto">Os níveis precisam subir: Prata 50 → Ouro tem que ser mais que 50.</span></div></div>
+    <div class="dialogo" style="width:auto">
+      <div class="dialogo-cab"><p class="t-titulo">Desligar a fidelidade?</p></div>
+      <div class="dialogo-corpo"><p class="t-micro">Os clientes param de ganhar e de resgatar. <b>O saldo de 18.420 moedas fica guardado</b> e volta quando você religar. Nada é apagado.</p></div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo">Desligar</button></div>
+    </div>
+    <div class="cartao"><div class="vazio"><i data-ico="coins" data-tam="24"></i><p class="t-corpo">Fidelidade desligada</p><p class="t-micro">Cliente com login junta moedas a cada pedido e troca por desconto. Sugestão para começar: 1 moeda a cada R$ 10 e entrega grátis por 10 moedas.</p><button class="btn btn-primario btn-sm mt2">Ligar com a sugestão</button></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Excluir “Refri 2L grátis”</span><span class="aviso-texto">Já foi resgatada 31 vezes, então será desligada em vez de excluída, para manter os pedidos antigos certos.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> O campo “A cada R$” é <span class="mono">stores.cents_per_coin</span> e a chave do topo é <span class="mono">stores.loyalty_enabled</span>. O ganho é sempre 1 moeda por faixa, sem campo para isso.<br />
+      <strong>2.</strong> Os KPIs do topo vêm de uma função nova <span class="mono">loyalty_overview(store_id)</span> (migration 11).<br />
+      <strong>3.</strong> A estimativa “≈ R$” usa o custo médio das recompensas ativas. É só ordem de grandeza.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

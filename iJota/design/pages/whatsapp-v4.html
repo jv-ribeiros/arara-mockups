@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="WhatsApp · atendimento v4 + widget do PDV" data-estado="construido" data-rota="/atendimento · /pdv/*" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · WhatsApp v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  /* ================= Caixa de entrada v4 ================= */
+  .inbox { display: grid; grid-template-columns: 22rem minmax(0, 1fr) 19rem; height: 46rem; border-top: 1px solid var(--border); background: var(--card); }
+
+  /* Lista */
+  .lista { border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .lista-topo { padding: .875rem .875rem .5rem; display: flex; flex-direction: column; gap: .625rem; }
+  .busca-wa { display: flex; align-items: center; gap: .5rem; height: 2.375rem; padding: 0 .75rem; border-radius: 99px; background: var(--muted); color: var(--muted-foreground); font-size: .8125rem; }
+  .busca-wa span { flex: 1; }
+  .abas { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); margin: 0 -.875rem; padding: 0 .625rem; }
+  .abas button { position: relative; border: 0; background: none; padding: .5rem .3125rem .625rem; font: inherit; font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); cursor: pointer; display: inline-flex; gap: .375rem; align-items: center; }
+  .abas button[aria-selected="true"] { color: var(--foreground); }
+  .abas button[aria-selected="true"]::after { content: ""; position: absolute; left: .375rem; right: .375rem; bottom: -1px; height: 2px; border-radius: 2px; background: var(--primary); }
+  .aba-cont { min-width: 1.125rem; height: 1.125rem; padding: 0 .3125rem; border-radius: 99px; background: var(--muted); font-size: .6875rem; display: grid; place-items: center; }
+  .aba-cont.alerta { background: var(--erro); color: #fff; }
+  .filtros { display: flex; gap: .375rem; flex-wrap: wrap; align-items: center; }
+  .filtro-btn { display: inline-flex; gap: .375rem; align-items: center; height: 1.75rem; padding: 0 .625rem; border-radius: 99px; border: 1px dashed var(--border); background: none; font: inherit; font-size: .75rem; font-weight: 600; color: var(--muted-foreground); cursor: pointer; }
+  .filtro-btn b { background: var(--primary); color: var(--primary-foreground); border-radius: 99px; padding: 0 .375rem; font-size: .625rem; }
+  .chip-on { display: inline-flex; gap: .25rem; align-items: center; height: 1.75rem; padding: 0 .5rem 0 .625rem; border-radius: 99px; font-size: .75rem; font-weight: 600; border: 1px solid var(--tom-border, var(--border)); background: var(--tom-muted, var(--muted)); color: var(--tom, var(--foreground)); }
+
+  .itens { list-style: none; margin: 0; padding: .25rem .5rem; overflow-y: auto; flex: 1; }
+  .cv { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); gap: .75rem; padding: .625rem; border-radius: .75rem; cursor: pointer; }
+  .cv:hover { background: var(--muted); }
+  .cv[aria-current="true"] { background: var(--muted); }
+  .av { width: 2.75rem; height: 2.75rem; border-radius: 99px; display: grid; place-items: center; font-weight: 700; font-size: .8125rem; flex: none; }
+  .av.sm { width: 2.25rem; height: 2.25rem; font-size: .75rem; }
+  .av.lg { width: 4rem; height: 4rem; font-size: 1.125rem; }
+  .l1, .l2, .l3 { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .l1 .nome { flex: 1; font-weight: 650; font-size: .875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .l1 .hr { font-size: .6875rem; color: var(--muted-foreground); }
+  .l1 .hr.nova { color: var(--ok); font-weight: 700; }
+  .l2 { margin-top: .125rem; }
+  .l2 .prev { flex: 1; font-size: .8125rem; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; gap: .25rem; align-items: center; }
+  .nl { min-width: 1.25rem; height: 1.25rem; padding: 0 .375rem; border-radius: 99px; background: var(--ok); color: #fff; font-size: .6875rem; font-weight: 700; display: grid; place-items: center; }
+  .l3 { margin-top: .375rem; flex-wrap: wrap; gap: .3125rem; }
+  .espera { display: inline-flex; gap: .1875rem; align-items: center; font-size: .6875rem; font-weight: 700; color: var(--alerta); }
+  .espera.atrasada { color: var(--erro); }
+  .etq { display: inline-flex; gap: .3125rem; align-items: center; font-size: .6875rem; font-weight: 600; padding: .0625rem .5rem .0625rem .375rem; border-radius: 99px; background: var(--tom-muted); color: var(--tom); }
+  .etq i { width: .4375rem; height: .4375rem; border-radius: 99px; background: var(--tom); }
+  .resp { width: 1.25rem; height: 1.25rem; border-radius: 99px; background: var(--info-muted); color: var(--info); font-size: .5625rem; font-weight: 800; display: grid; place-items: center; margin-left: auto; }
+  .resp.g { width: 1.625rem; height: 1.625rem; font-size: .625rem; margin: 0; }
+
+  /* Conversa */
+  .chat { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .cab { display: flex; align-items: center; gap: .625rem; padding: .625rem 1rem; border-bottom: 1px solid var(--border); }
+  .quem { flex: 1; min-width: 0; }
+  .quem p { margin: 0; }
+  .quem .nome { font-weight: 700; font-size: .9375rem; }
+  .quem .sub { display: flex; flex-wrap: wrap; gap: .125rem .5rem; font-size: .75rem; color: var(--muted-foreground); align-items: center; }
+  .robo { display: inline-flex; gap: .25rem; align-items: center; color: var(--ok); }
+  .robo.pausado { color: var(--alerta); }
+  .cab-btn { display: inline-flex; gap: .375rem; align-items: center; height: 2.125rem; padding: 0 .75rem; border-radius: 99px; border: 1px solid var(--border); background: var(--card); font: inherit; font-size: .8125rem; font-weight: 600; cursor: pointer; color: inherit; position: relative; }
+  .cab-btn.primario { background: var(--ok); color: #fff; border-color: transparent; }
+  .cab-btn .cont { position: absolute; top: -.375rem; right: -.375rem; min-width: 1rem; height: 1rem; border-radius: 99px; background: var(--foreground); color: var(--card); font-size: .5625rem; display: grid; place-items: center; }
+  .ico-btn { width: 2.125rem; height: 2.125rem; border-radius: 99px; border: 0; background: none; display: grid; place-items: center; color: var(--muted-foreground); cursor: pointer; }
+  .ico-btn:hover { background: var(--muted); color: var(--foreground); }
+
+  /* Fundo da conversa: padrão discreto, como o WhatsApp, nos tokens do painel. */
+  .msgs { flex: 1; overflow-y: auto; padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: .125rem;
+          background-color: color-mix(in oklch, var(--muted) 60%, var(--background));
+          background-image: radial-gradient(color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px); background-size: 18px 18px; }
+  .dia { align-self: center; margin: .75rem 0 .5rem; font-size: .6875rem; font-weight: 600; padding: .25rem .75rem; border-radius: 99px; background: var(--card); color: var(--muted-foreground); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+  .wa-linha { display: flex; flex-direction: column; margin-top: .5rem; }
+  .wa-linha.colada { margin-top: .125rem; }
+  .wa-linha.cli { align-items: flex-start; }
+  .wa-linha.nos, .wa-linha.auto { align-items: flex-end; }
+  .wa-linha.nota { align-items: center; }
+  .m { position: relative; max-width: 68%; padding: .4375rem .625rem .3125rem; border-radius: 1rem; font-size: .875rem; line-height: 1.45; box-shadow: 0 1px 1px rgb(0 0 0 / .06); white-space: pre-line; }
+  .m.cli { background: var(--card); border-top-left-radius: .25rem; }
+  .wa-linha.colada .m.cli { border-top-left-radius: 1rem; }
+  .m.nos { background: var(--ok-muted); border-top-right-radius: .25rem; }
+  .wa-linha.colada .m.nos { border-top-right-radius: 1rem; }
+  .m.auto { background: var(--info-muted); border-top-right-radius: .25rem; }
+  .m.nota { max-width: 80%; background: var(--alerta-muted); border: 1px dashed var(--alerta-border); border-radius: .75rem; font-size: .8125rem; }
+  .rot { display: flex; gap: .25rem; align-items: center; font-size: .6875rem; font-weight: 700; color: var(--info); margin-bottom: .125rem; }
+  .m.nota .rot { color: var(--alerta); }
+  .m.nos .rot { color: var(--ok); }
+  .hora { float: right; display: inline-flex; gap: .1875rem; align-items: center; margin: .375rem 0 -.125rem .625rem; font-size: .6875rem; color: var(--muted-foreground); }
+  .hora .lida { color: var(--info); }
+  .cita { display: block; border-left: 3px solid var(--ok); background: color-mix(in oklch, var(--foreground) 5%, transparent); border-radius: .5rem; padding: .3125rem .5rem; margin: .125rem 0 .375rem; font-size: .75rem; color: var(--muted-foreground); }
+  .cita b { display: block; color: var(--ok); font-size: .6875rem; }
+  .reacoes { position: absolute; bottom: -.875rem; right: .625rem; background: var(--card); border-radius: 99px; padding: 0 .375rem; font-size: .8125rem; line-height: 1.5rem; box-shadow: 0 1px 3px rgb(0 0 0 / .15); }
+  .m.cli .reacoes { right: auto; left: .625rem; }
+  .wa-linha.com-reacao { margin-bottom: .875rem; }
+  .wa-linha.com-acoes { margin-top: 1.75rem; }
+  .wa-acoes { position: absolute; top: -1.125rem; right: .5rem; display: flex; gap: .125rem; background: var(--card); border-radius: 99px; padding: .1875rem .375rem; box-shadow: 0 4px 14px rgb(0 0 0 / .14); font-size: .875rem; }
+  .wa-acoes span { padding: 0 .125rem; }
+  .doc { display: flex; gap: .625rem; align-items: center; padding: .5rem; border-radius: .625rem; background: color-mix(in oklch, var(--foreground) 5%, transparent); margin: .125rem 0 .375rem; min-width: 15rem; }
+  .doc .ic { width: 2.25rem; height: 2.25rem; border-radius: .5rem; background: var(--erro-muted); color: var(--erro); display: grid; place-items: center; }
+  .doc b { display: block; font-size: .8125rem; }
+  .doc span { font-size: .6875rem; color: var(--muted-foreground); }
+  .voz { display: flex; gap: .625rem; align-items: center; width: 15rem; padding: .25rem 0; }
+  .voz .play { width: 2rem; height: 2rem; border-radius: 99px; background: var(--ok); color: #fff; display: grid; place-items: center; }
+  .voz .onda { flex: 1; height: 1.25rem; background: repeating-linear-gradient(90deg, var(--muted-foreground) 0 2px, transparent 2px 5px); opacity: .45; border-radius: 2px; mask: linear-gradient(0deg, transparent 15%, #000 15% 85%, transparent 85%); }
+  .foto { display: block; width: 13rem; height: 9.5rem; border-radius: .625rem; margin: .125rem -.25rem .375rem; background: linear-gradient(135deg, #d9b38c, #8a5a3b); }
+
+  /* Escrever */
+  .compor { padding: .5rem 1rem .875rem; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: .5rem; }
+  .compor-topo { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .modo { display: inline-flex; padding: .1875rem; border-radius: 99px; background: var(--muted); }
+  .modo button { border: 0; background: none; font: inherit; font-size: .75rem; font-weight: 600; padding: .25rem .75rem; border-radius: 99px; color: var(--muted-foreground); display: inline-flex; gap: .25rem; align-items: center; }
+  .modo button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: 0 1px 2px rgb(0 0 0 / .1); }
+  .rapidas { display: flex; gap: .3125rem; overflow-x: auto; }
+  .rapidas button { flex: none; border: 1px solid var(--border); background: var(--card); border-radius: 99px; padding: .1875rem .625rem; font: inherit; font-size: .75rem; display: inline-flex; gap: .25rem; align-items: center; color: inherit; }
+  .barra-resp { display: flex; gap: .625rem; align-items: center; padding: .4375rem .625rem; border-radius: .75rem; background: var(--muted); border-left: 3px solid var(--ok); font-size: .75rem; }
+  .barra-resp b { color: var(--ok); display: block; font-size: .6875rem; }
+  .wa-campo { display: flex; gap: .375rem; align-items: flex-end; padding: .3125rem .3125rem .3125rem .375rem; border: 1px solid var(--border); border-radius: 1.5rem; background: var(--card); box-shadow: 0 1px 2px rgb(0 0 0 / .04); }
+  .wa-campo.nota { background: var(--alerta-muted); border-color: var(--alerta-border); }
+  .wa-campo .tx { flex: 1; padding: .5rem .25rem; font-size: .875rem; color: var(--muted-foreground); }
+  .enviar { width: 2.5rem; height: 2.5rem; border-radius: 99px; background: var(--ok); color: #fff; display: grid; place-items: center; flex: none; }
+  .gravando { flex: 1; display: flex; gap: .5rem; align-items: center; padding: .5rem; color: var(--erro); font-weight: 600; font-size: .8125rem; }
+  .gravando i.rec { width: .625rem; height: .625rem; border-radius: 99px; background: var(--erro); display: inline-block; }
+
+  /* Ficha */
+  .ficha { border-left: 1px solid var(--border); padding: 1.25rem 1rem; display: flex; flex-direction: column; gap: .75rem; overflow-y: auto; background: color-mix(in oklch, var(--muted) 35%, var(--card)); }
+  .ficha-topo { display: flex; flex-direction: column; align-items: center; gap: .25rem; text-align: center; padding-bottom: .5rem; }
+  .ficha-topo p { margin: 0; }
+  .cartao-f { background: var(--card); border: 1px solid var(--border); border-radius: .875rem; padding: .75rem; display: flex; flex-direction: column; gap: .5rem; font-size: .8125rem; }
+  .wa-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .wa-kpis div { background: var(--muted); border-radius: .625rem; padding: .5rem .625rem; }
+  .wa-kpis b { display: block; font-size: .9375rem; }
+  .wa-kpis span { font-size: .6875rem; color: var(--muted-foreground); }
+  .balcao { display: flex; gap: .625rem; align-items: center; padding: .75rem; border-radius: .875rem; border: 1px dashed var(--border); font-size: .75rem; color: var(--muted-foreground); }
+  .balcao b { display: block; color: var(--foreground); font-size: .8125rem; }
+
+  /* Menus suspensos (mostrados abertos no mockup) */
+  .pop { position: absolute; z-index: 5; min-width: 15rem; background: var(--card); border: 1px solid var(--border); border-radius: .875rem; box-shadow: 0 12px 32px rgb(0 0 0 / .14); padding: .375rem; display: flex; flex-direction: column; font-size: .8125rem; }
+  .pop .sec { font-size: .625rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-foreground); padding: .375rem .5rem .25rem; }
+  .pop .it { display: flex; gap: .5rem; align-items: center; padding: .4375rem .5rem; border-radius: .5rem; }
+  .pop .it:hover { background: var(--muted); }
+  .pop .it.perigo { color: var(--erro); }
+  .pop hr { border: 0; border-top: 1px solid var(--border); margin: .25rem 0; }
+  .ck { width: 1rem; height: 1rem; border-radius: .3125rem; border: 1.5px solid var(--border); display: grid; place-items: center; }
+  .ck.on { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+  .cores { display: flex; gap: .375rem; padding: .25rem .5rem; }
+  .cores i { width: 1.125rem; height: 1.125rem; border-radius: 99px; background: var(--tom); }
+  .cores i.on { outline: 2px solid var(--tom); outline-offset: 2px; }
+  .vitrine-pops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  .vitrine-pops > div { position: relative; min-height: 20rem; }
+  .vitrine-pops .pop { position: static; }
+
+  /* ================= Widget do PDV ================= */
+  .pdv-wa { display: inline-flex; gap: .375rem; align-items: center; height: 2.25rem; padding: 0 .75rem; border-radius: 99px; background: #25d366; color: #fff; font-weight: 700; font-size: .8125rem; position: relative; }
+  .pdv-wa .cont { position: absolute; top: -.375rem; right: -.375rem; min-width: 1.25rem; height: 1.25rem; padding: 0 .3125rem; border-radius: 99px; background: var(--erro); color: #fff; font-size: .6875rem; display: grid; place-items: center; border: 2px solid var(--card); }
+  .moldura-wa { position: relative; overflow: hidden; }
+  .wa-gaveta { position: absolute; top: 3.5rem; right: 0; bottom: 0; width: 26rem; background: var(--card); border-left: 1px solid var(--border); box-shadow: -16px 0 40px rgb(0 0 0 / .12); display: flex; flex-direction: column; }
+  .wa-gaveta-cab { display: flex; align-items: center; gap: .5rem; padding: .75rem .875rem; border-bottom: 1px solid var(--border); }
+  .wa-gaveta-cab .tit { flex: 1; font-weight: 800; display: flex; gap: .5rem; align-items: center; }
+  .wa-gaveta .lista { border: 0; flex: 1; }
+  .wa-gaveta .chat .m { max-width: 82%; }
+  .sombra-pdv { position: absolute; inset: 3.5rem 26rem 0 0; background: rgb(0 0 0 / .18); }
+  .toast-wa { position: absolute; right: 1rem; bottom: 1rem; width: 20rem; background: var(--card); border: 1px solid var(--border); border-radius: .875rem; box-shadow: 0 12px 32px rgb(0 0 0 / .18); padding: .75rem; display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: .625rem; font-size: .8125rem; }
+  .toast-wa p { margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">WhatsApp · apps/manager · revisão</p>
+  <h1 class="t-display mt2">Atendimento v4 e o WhatsApp dentro do PDV</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Duas coisas. <strong>1)</strong> A tela de conversa redesenhada: lista com abas e contadores, filtros num botão só
+    (com o que está ligado aparecendo como chip), etiquetas como pílula colorida, balões agrupados sobre um fundo de
+    conversa, e as ações num cabeçalho limpo, com excluir no menu ⋮.
+    <strong>2)</strong> Quem está no caixa não sai do PDV: um botão verde na barra com o número de quem espera abre
+    uma gaveta com a mesma conversa. Mensagem nova com a gaveta fechada avisa no canto.
+  </p>
+</div>
+
+<!-- ===================================================================== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2 style="max-width:80rem;margin-inline:auto">1 · Tela do painel /atendimento</h2>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="atendimento"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">WhatsApp</h1>
+      <span class="selo" data-tom="ok"><span class="ponto"></span> (37) 99812-0000</span>
+      <span class="selo" data-tom="info"><i data-ico="flame" data-tam="12"></i> Aquecendo · dia 3/7</span>
+      <span class="cresce"></span>
+      <label class="chk t-micro"><span class="chave" role="switch" aria-checked="true"></span> Robô</label>
+      <a class="btn btn-sm btn-contorno"><i data-ico="settings" data-tam="14"></i> Configurar</a>
+    </div>
+    <div class="inbox">
+      <aside class="lista">
+        <div class="lista-topo">
+          <div class="busca-wa"><i data-ico="search" data-tam="15"></i><span>Buscar nome, telefone ou #pedido</span></div>
+          <div class="abas">
+            <button aria-selected="true">Esperando <span class="aba-cont alerta">3</span></button>
+            <button>Minhas <span class="aba-cont">1</span></button>
+            <button>Todas</button>
+            <button>Resolvidas</button>
+          </div>
+          <div class="filtros">
+            <button class="filtro-btn"><i data-ico="list-filter" data-tam="13"></i> Filtros <b>1</b></button>
+            <span class="chip-on" data-tom="ok">VIP <i data-ico="x" data-tam="11"></i></span>
+          </div>
+        </div>
+        <ul class="itens">
+          <li class="cv"><span class="av" style="background:#dde8fb;color:#2b56a8">JS</span><div>
+            <div class="l1"><span class="nome">João Silva</span><span class="hr nova">20:31</span></div>
+            <div class="l2"><span class="prev">🎤 Áudio · 0:14</span><span class="nl">2</span></div>
+            <div class="l3"><span class="espera atrasada"><i data-ico="clock" data-tam="11"></i> 8 min</span><span class="etq" data-tom="erro"><i></i>Reclamação</span></div></div></li>
+          <li class="cv" aria-current="true"><span class="av" style="background:#fde3d9;color:#a5521b">MC</span><div>
+            <div class="l1"><span class="nome">Mariana Couto</span><span class="hr nova">20:39</span></div>
+            <div class="l2"><span class="prev">Consegue trazer troco pra 150?</span><span class="nl">1</span></div>
+            <div class="l3"><span class="espera"><i data-ico="clock" data-tam="11"></i> 1 min</span><span class="selo" data-status="accepted">#1058</span><span class="etq" data-tom="ok"><i></i>VIP</span><span class="resp" title="Com Rafaela">RA</span></div></div></li>
+          <li class="cv"><span class="av" style="background:#dcefe2;color:#256c3e">#</span><div>
+            <div class="l1"><span class="nome mono">(37) 99104-2287</span><span class="hr nova">20:40</span></div>
+            <div class="l2"><span class="prev">Vcs entregam no Jardim América?</span><span class="nl">1</span></div>
+            <div class="l3"><span class="espera"><i data-ico="clock" data-tam="11"></i> agora</span></div></div></li>
+          <li class="cv"><span class="av" style="background:#f3e1fa;color:#7b3a99">PH</span><div>
+            <div class="l1"><span class="nome">Pedro Henrique</span><span class="hr">19:38</span></div>
+            <div class="l2"><span class="prev"><i data-ico="check-check" data-tam="13"></i> Carlos saiu com seu pedido #1055…</span></div>
+            <div class="l3"><span class="selo" data-status="dispatched">#1055</span></div></div></li>
+          <li class="cv"><span class="av" style="background:#fff1c7;color:#8a6200">AL</span><div>
+            <div class="l1"><span class="nome">Ana Luiza Bernardes</span><span class="hr">19:02</span></div>
+            <div class="l2"><span class="prev"><i data-ico="check-check" data-tam="13"></i> Rafaela: Perfeito, até amanhã!</span></div>
+            <div class="l3"><span class="etq" data-tom="info"><i></i>Encomenda</span><span class="resp">RA</span></div></div></li>
+        </ul>
+      </aside>
+
+      <section class="chat">
+        <div class="cab">
+          <span class="av sm" style="background:#fde3d9;color:#a5521b">MC</span>
+          <div class="quem"><p class="nome">Mariana Couto</p><p class="sub"><span class="mono">(37) 99812-4471</span><span class="robo pausado"><i data-ico="bot" data-tam="11"></i> robô pausado até 21:40</span></p></div>
+          <button class="cab-btn"><span class="resp g">RA</span> Rafaela</button>
+          <button class="cab-btn"><i data-ico="tag" data-tam="15"></i><span class="cont">1</span></button>
+          <button class="cab-btn primario"><i data-ico="check" data-tam="15"></i> Resolver</button>
+          <button class="ico-btn"><i data-ico="more-vertical" data-tam="18"></i></button>
+        </div>
+        <div class="msgs">
+          <span class="dia">Hoje</span>
+          <div class="wa-linha cli"><div class="m cli">Boa noite! Vocês tão abertos? Queria uma pizza<span class="hora">19:24</span></div></div>
+          <div class="wa-linha auto"><div class="m auto"><span class="rot"><i data-ico="bot" data-tam="11"></i> Robô · IA</span>Oi, Mariana! 🍕 Estamos abertos sim! A de calabresa com borda de catupiry está saindo muito hoje. Quer o link do cardápio?<span class="hora">19:24 <i data-ico="check-check" data-tam="14" class="lida"></i></span></div></div>
+          <div class="wa-linha auto colada"><div class="m auto">deliverus.com.br/pizzaria-demo<span class="hora">19:24 <i data-ico="check-check" data-tam="14" class="lida"></i></span></div></div>
+          <div class="wa-linha cli"><div class="m cli"><span class="foto"></span>É esse prédio azul, portão do lado<span class="hora">19:41</span></div></div>
+          <div class="wa-linha cli colada"><div class="m cli"><span class="voz"><span class="play"><i data-ico="play" data-tam="13"></i></span><span class="onda"></span><span class="t-micro">0:07</span></span><span class="hora">19:41</span></div></div>
+          <div class="wa-linha nota"><div class="m nota"><span class="rot"><i data-ico="lock" data-tam="11"></i> Nota interna · Rafaela</span>Cliente fiel, sempre pede troco. Mandar o Carlos, que conhece o prédio.<span class="hora">19:42</span></div></div>
+          <div class="wa-linha cli"><div class="m cli"><span class="doc"><span class="ic"><i data-ico="file-text" data-tam="18"></i></span><span><b>comprovante-pix.pdf</b><span>PDF · abrir</span></span></span>Mandei o pix da outra vez, ficou crédito?<span class="hora">19:44</span></div></div>
+          <div class="wa-linha nos com-reacao com-acoes"><div class="m nos"><span class="wa-acoes"><span>👍</span><span>❤️</span><span>😂</span><span>😮</span><span>🙏</span><span><i data-ico="reply" data-tam="14"></i></span></span><span class="rot">Rafaela</span><span class="cita"><b>Mariana</b>Mandei o pix da outra vez, ficou crédito?</span>Ficou sim, R$ 12,00. Já desconto no próximo 😉<span class="hora">19:45 <i data-ico="check-check" data-tam="14" class="lida"></i></span><span class="reacoes">❤️</span></div></div>
+          <div class="wa-linha cli"><div class="m cli">Consegue trazer troco pra 150?<span class="hora">20:39</span></div></div>
+        </div>
+        <div class="compor">
+          <div class="barra-resp"><i data-ico="reply" data-tam="14"></i><div style="flex:1;min-width:0"><b>Mariana</b>Consegue trazer troco pra 150?</div><i data-ico="x" data-tam="14"></i></div>
+          <div class="compor-topo">
+            <div class="modo"><button aria-pressed="true">Mensagem</button><button aria-pressed="false"><i data-ico="lock" data-tam="11"></i> Nota interna</button></div>
+            <div class="rapidas"><button><i data-ico="zap" data-tam="11"></i>pix</button><button><i data-ico="zap" data-tam="11"></i>tempo</button><button><i data-ico="store" data-tam="11"></i> Cardápio</button><button><i data-ico="receipt" data-tam="11"></i> Status #1058</button></div>
+          </div>
+          <div class="wa-campo">
+            <button class="ico-btn"><i data-ico="paperclip" data-tam="18"></i></button>
+            <span class="tx">Consigo sim, Mariana! Já anotei no pedido 😉</span>
+            <span class="enviar"><i data-ico="send" data-tam="17"></i></span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ficha">
+        <div class="ficha-topo">
+          <span class="av lg" style="background:#fde3d9;color:#a5521b">MC</span>
+          <p class="forte" style="font-size:1rem">Mariana Couto</p>
+          <p class="t-micro mono">(37) 99812-4471</p>
+        </div>
+        <div class="cartao-f">
+          <div class="wa-kpis"><div><b>14</b><span>pedidos</span></div><div><b>R$ 91,75</b><span>ticket médio</span></div><div><b>R$ 1.284,50</b><span>gasto total</span></div><div><b>312</b><span>moedas</span></div></div>
+          <span class="t-micro">Último antes deste há 9 dias</span>
+        </div>
+        <div class="cartao-f">
+          <div class="linha entre" style="flex-direction:row;margin:0"><b>Pedido #1058</b><span class="selo" data-status="accepted">Aceito</span></div>
+          <span class="t-micro">Entrega · R. Barão de Piumhi, 455, ap 302 · Centro</span>
+          <span class="t-micro">1× Pizza Grande (½ Calabresa, ½ Portuguesa) · 1× Refri 2L</span>
+          <div class="linha entre" style="flex-direction:row;margin:0"><span>Dinheiro</span><b>R$ 116,00</b></div>
+          <span class="t-micro">Previsão 20:05 a 20:20</span>
+        </div>
+        <div class="balcao"><i data-ico="store" data-tam="18"></i><span><b>Outro pedido?</b>Abre o balcão com o telefone e o nome</span></div>
+      </aside>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ===================================================================== -->
+<div class="mk-secao">
+  <h2>Menus da conversa (abertos)</h2>
+  <div class="vitrine-pops">
+    <div>
+      <p class="t-micro mb2">Filtros (botão da lista)</p>
+      <div class="pop">
+        <span class="it"><span class="ck"></span> Com pedido em andamento</span>
+        <span class="it"><span class="ck"></span> Não lidas</span>
+        <span class="sec">Etiquetas</span>
+        <span class="it"><span class="ck on"><i data-ico="check" data-tam="11"></i></span><span class="etq" data-tom="ok"><i></i>VIP</span></span>
+        <span class="it"><span class="ck"></span><span class="etq" data-tom="erro"><i></i>Reclamação</span></span>
+        <span class="it"><span class="ck"></span><span class="etq" data-tom="info"><i></i>Encomenda</span></span>
+      </div>
+    </div>
+    <div>
+      <p class="t-micro mb2">Etiquetas (cabeçalho): marca e cria na hora</p>
+      <div class="pop">
+        <span class="sec">Etiquetas</span>
+        <span class="it"><span class="ck on"><i data-ico="check" data-tam="11"></i></span><span class="etq" data-tom="ok"><i></i>VIP</span></span>
+        <span class="it"><span class="ck"></span><span class="etq" data-tom="erro"><i></i>Reclamação</span></span>
+        <span class="it"><span class="ck"></span><span class="etq" data-tom="info"><i></i>Encomenda</span></span>
+        <hr />
+        <div style="padding:.25rem .5rem;display:flex;flex-direction:column;gap:.375rem">
+          <input class="entrada" value="Atacado" style="height:2rem" />
+          <div class="cores"><i data-tom="ok"></i><i data-tom="erro"></i><i data-tom="info"></i><i data-tom="alerta"></i><i data-tom="roxo" class="on"></i><i data-tom="neutro"></i></div>
+          <button class="btn btn-sm btn-primario">Criar e marcar</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="t-micro mb2">Menu ⋮</p>
+      <div class="pop">
+        <span class="it"><i data-ico="bot" data-tam="14"></i> Pausar o robô por 2 h</span>
+        <span class="it"><i data-ico="store" data-tam="14"></i> Lançar pedido no balcão</span>
+        <hr />
+        <span class="it perigo"><i data-ico="trash-2" data-tam="14"></i> Excluir conversa</span>
+      </div>
+      <p class="t-micro mt2">Excluir (só dono ou gerente) pede confirmação: “As mensagens somem do painel; no celular da loja continuam. Não dá para desfazer.” As fotos e áudios dela saem do armazenamento.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2 style="max-width:80rem;margin-inline:auto">2 · Widget no PDV (gaveta)</h2>
+  <p class="t-apoio" style="max-width:80rem;margin:0 auto 1rem">Botão verde na barra do PDV, em todas as abas, com quantos esperam resposta.
+    Abre por cima da tela (o PDV continua lá atrás) e fecha no X ou clicando fora. Mesmas ações da tela inteira; “expandir” abre /atendimento.</p>
+<div class="pdv-moldura"><div class="pdv moldura-wa" style="height:44rem">
+  <header class="pdv-barra" data-pdv="pedidos" data-operador="RA"></header>
+  <div style="padding:1.25rem;color:var(--muted-foreground)" class="t-micro">(quadro de pedidos atrás)</div>
+  <div class="sombra-pdv"></div>
+  <div class="wa-gaveta">
+    <div class="wa-gaveta-cab">
+      <span class="tit"><span style="width:1.75rem;height:1.75rem;border-radius:99px;background:#25d366;color:#fff;display:grid;place-items:center"><i data-ico="message-circle" data-tam="15"></i></span> WhatsApp <span class="selo" data-tom="ok"><span class="ponto"></span> conectado</span></span>
+      <button class="ico-btn" title="Abrir a tela inteira"><i data-ico="maximize-2" data-tam="16"></i></button>
+      <button class="ico-btn" title="Fechar"><i data-ico="x" data-tam="18"></i></button>
+    </div>
+    <aside class="lista">
+      <div class="lista-topo">
+        <div class="busca-wa"><i data-ico="search" data-tam="15"></i><span>Buscar</span></div>
+        <div class="abas"><button aria-selected="true">Esperando <span class="aba-cont alerta">3</span></button><button>Minhas</button><button>Todas</button></div>
+      </div>
+      <ul class="itens">
+        <li class="cv"><span class="av" style="background:#dde8fb;color:#2b56a8">JS</span><div>
+          <div class="l1"><span class="nome">João Silva</span><span class="hr nova">20:31</span></div>
+          <div class="l2"><span class="prev">🎤 Áudio · 0:14</span><span class="nl">2</span></div>
+          <div class="l3"><span class="espera atrasada"><i data-ico="clock" data-tam="11"></i> 8 min</span></div></div></li>
+        <li class="cv"><span class="av" style="background:#fde3d9;color:#a5521b">MC</span><div>
+          <div class="l1"><span class="nome">Mariana Couto</span><span class="hr nova">20:39</span></div>
+          <div class="l2"><span class="prev">Consegue trazer troco pra 150?</span><span class="nl">1</span></div>
+          <div class="l3"><span class="espera"><i data-ico="clock" data-tam="11"></i> 1 min</span><span class="selo" data-status="accepted">#1058</span></div></div></li>
+        <li class="cv"><span class="av" style="background:#dcefe2;color:#256c3e">#</span><div>
+          <div class="l1"><span class="nome mono">(37) 99104-2287</span><span class="hr nova">20:40</span></div>
+          <div class="l2"><span class="prev">Vcs entregam no Jardim América?</span><span class="nl">1</span></div></div></li>
+      </ul>
+    </aside>
+  </div>
+</div></div>
+
+<div class="pdv-moldura mt4"><div class="pdv moldura-wa" style="height:44rem">
+  <header class="pdv-barra" data-pdv="balcao" data-operador="RA"></header>
+  <div style="padding:1.25rem;color:var(--muted-foreground)" class="t-micro">(balcão atrás)</div>
+  <div class="sombra-pdv"></div>
+  <div class="wa-gaveta">
+    <section class="chat" style="flex:1">
+      <div class="cab">
+        <button class="ico-btn"><i data-ico="arrow-left" data-tam="18"></i></button>
+        <span class="av sm" style="background:#fde3d9;color:#a5521b">MC</span>
+        <div class="quem"><p class="nome">Mariana Couto</p><p class="sub"><span class="selo" data-status="accepted">#1058</span><span class="robo"><i data-ico="bot" data-tam="11"></i> robô ativo</span></p></div>
+        <button class="cab-btn primario"><i data-ico="check" data-tam="15"></i></button>
+        <button class="ico-btn"><i data-ico="more-vertical" data-tam="18"></i></button>
+      </div>
+      <div class="msgs" style="padding:.75rem 1rem">
+        <span class="dia">Hoje</span>
+        <div class="wa-linha auto"><div class="m auto"><span class="rot"><i data-ico="bot" data-tam="11"></i> Aviso · pedido aceito</span>Pedido #1058 confirmado! 🍕 Chega entre 20:05 e 20:20.<span class="hora">19:32 <i data-ico="check-check" data-tam="14" class="lida"></i></span></div></div>
+        <div class="wa-linha cli"><div class="m cli">Consegue trazer troco pra 150?<span class="hora">20:39</span></div></div>
+      </div>
+      <div class="compor">
+        <div class="rapidas"><button><i data-ico="zap" data-tam="11"></i>pix</button><button><i data-ico="zap" data-tam="11"></i>tempo</button><button><i data-ico="receipt" data-tam="11"></i> Status #1058</button></div>
+        <div class="wa-campo"><button class="ico-btn"><i data-ico="paperclip" data-tam="18"></i></button><span class="tx">Escreva uma mensagem</span><span class="enviar"><i data-ico="mic" data-tam="17"></i></span></div>
+      </div>
+    </section>
+  </div>
+</div></div>
+
+<div class="pdv-moldura mt4"><div class="pdv moldura-wa" style="height:16rem">
+  <header class="pdv-barra" data-pdv="salao" data-operador="RA"></header>
+  <div style="padding:1.25rem;color:var(--muted-foreground)" class="t-micro">Gaveta fechada: o botão verde fica na barra, à esquerda do caixa, com o contador. Mensagem nova avisa no canto (com som, se ligado em Configurar).</div>
+  <div class="toast-wa">
+    <span class="av sm" style="background:#dcefe2;color:#256c3e">#</span>
+    <div><p class="forte">(37) 99104-2287</p><p class="t-micro truncar">Vcs entregam no Jardim América?</p>
+      <p class="mt1"><button class="btn btn-sm" style="background:var(--ok);color:#fff">Responder</button></p></div>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Decisões para aprovar</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Filtros num botão só; o que está ligado vira chip removível. Abas: Esperando, Minhas, Todas, Resolvidas (Com pedido e Não lidas viram filtro).<br />
+      <strong>2.</strong> Balão da loja verde claro (o verde do WhatsApp, que o cliente reconhece), cliente branco, robô/aviso azul claro, nota interna amarela tracejada no meio. Verde também em Resolver, enviar e citação; a cor da marca fica no resto do painel. Mensagens seguidas em até 3 min se colam.<br />
+      <strong>3.</strong> Cabeçalho: atribuir (avatar), etiquetas (com contador), Resolver em destaque, o resto no ⋮ (pausar robô, balcão, excluir).<br />
+      <strong>4.</strong> Excluir conversa: só dono e gerente, com confirmação; apaga do painel e as mídias do armazenamento; no celular continua.<br />
+      <strong>5.</strong> PDV: botão verde na barra (caixa, gerente e dono; só no plano com WhatsApp), gaveta de 26rem por cima, aviso no canto quando chega mensagem com a gaveta fechada. O garçom não vê.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script>
+  // O botão do WhatsApp na barra do PDV (no app: PdvTopBar). Entra à esquerda do caixa.
+  for (const b of document.querySelectorAll('.pdv-barra')) {
+    const caixa = b.querySelector('.pdv-chip');
+    const wa = document.createElement('span');
+    wa.className = 'pdv-wa';
+    wa.innerHTML = '<i data-ico="message-circle" data-tam="15"></i> WhatsApp <span class="cont">3</span>';
+    caixa?.before(wa);
+  }
+</script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

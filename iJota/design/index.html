@@ -1,0 +1,482 @@
+<!doctype html>
+<!-- Painel de aprovação. O placar é contado dos selos da lista (script no fim), não digitado. -->
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Deliverus · Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  .p { max-width: 60rem; margin-inline: auto; padding: 2.5rem 1.5rem 5rem; }
+  .placar { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0 2rem; }
+  @media (max-width: 720px) { .placar { grid-template-columns: 1fr 1fr; } }
+  .kpi { display: flex; flex-direction: column; gap: .125rem; }
+  .kpi-rotulo { font-size: .6875rem; font-weight: 650; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+  .kpi-valor { font-size: 1.625rem; font-weight: 750; }
+  .kpi-apoio { font-size: .75rem; color: var(--muted-foreground); }
+  .lista { display: flex; flex-direction: column; gap: .25rem; }
+  .item { display: grid; grid-template-columns: 2rem 1fr auto auto; gap: .75rem; align-items: center; padding: .625rem .75rem; border-radius: var(--radius); text-decoration: none; color: inherit; border: 1px solid transparent; }
+  .item:hover { background: var(--card); border-color: var(--border); }
+  .item-nome { font-weight: 650; display: block; }
+  .item-desc { font-size: .75rem; color: var(--muted-foreground); display: block; }
+  .item-rota { font-family: var(--fonte-mono); font-size: .6875rem; color: var(--muted-foreground); }
+  .secao { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); margin: 2rem 0 .5rem; }
+</style>
+</head>
+<body>
+<div class="p">
+  <h1 class="t-display">Deliverus · Design</h1>
+  <p class="t-apoio mt2" style="max-width:44rem">
+    Nenhuma tela entra no app antes do HTML dela estar <strong>aprovado</strong>. A v1 inteira: cardápio, PDV (salão, balcão, pedidos, produção, caixa, garçom), gestão, estados transversais e impressões.
+  </p>
+
+  <div class="placar">
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Rascunho</span><span class="kpi-valor" data-placar="rascunho">0</span></div>
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Em revisão</span><span class="kpi-valor" style="color:var(--alerta)" data-placar="revisao">0</span><span class="kpi-apoio">esperando você</span></div>
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Aprovadas</span><span class="kpi-valor" style="color:var(--ok)" data-placar="aprovado">0</span><span class="kpi-apoio">liberadas para construir</span></div>
+    <div class="cartao cartao-corpo kpi"><span class="kpi-rotulo">Construídas</span><span class="kpi-valor" data-placar="construido">0</span></div>
+  </div>
+
+  <p class="secao">Cliente pedindo · apps/web</p>
+  <div class="lista">
+    <a class="item" href="pages/cardapio.html">
+      <i data-ico="store" data-tam="17"></i>
+      <span><span class="item-nome">Cardápio da loja</span><span class="item-desc">Aberta ou fechada, categorias, produtos, sacola flutuante, desktop</span></span>
+      <span class="item-rota">/:slug</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="modals/produto.html">
+      <i data-ico="flame" data-tam="17"></i>
+      <span><span class="item-nome">Produto e complementos</span><span class="item-desc">Meio a meio pelo mais caro, borda, adicionais com grátis</span></span>
+      <span class="item-rota">modal</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="modals/loja-info.html">
+      <i data-ico="info" data-tam="17"></i>
+      <span><span class="item-nome">Informações da loja</span><span class="item-desc">Horários com turnos, taxa por bairro, pagamentos, contato</span></span>
+      <span class="item-rota">folha</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/checkout.html">
+      <i data-ico="shopping-bag" data-tam="17"></i>
+      <span><span class="item-nome">Sacola e checkout</span><span class="item-desc">Entrega ou retirada, zona, pagamento com ajuste, cupom, moedas, bloqueios</span></span>
+      <span class="item-rota">/:slug/sacola</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="modals/endereco.html">
+      <i data-ico="map-pin" data-tam="17"></i>
+      <span><span class="item-nome">Novo endereço</span><span class="item-desc">Bairro escolhido da lista das zonas, CEP só preenche a rua</span></span>
+      <span class="item-rota">folha</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/acompanhar.html">
+      <i data-ico="bike" data-tam="17"></i>
+      <span><span class="item-nome">Acompanhar pedido</span><span class="item-desc">Status ao vivo, previsão em horário, trilha, cancelado com motivo</span></span>
+      <span class="item-rota">/:slug/pedido/:id</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/conta.html">
+      <i data-ico="coins" data-tam="17"></i>
+      <span><span class="item-nome">Minha conta</span><span class="item-desc">Carteira de moedas e nível, recompensas, pedidos, endereços, login Google</span></span>
+      <span class="item-rota">/:slug/conta</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Loja operando · apps/manager</p>
+  <div class="lista">
+    <a class="item" href="pages/painel-login.html">
+      <i data-ico="log-out" data-tam="17"></i>
+      <span><span class="item-nome">Entrar no painel</span><span class="item-desc">E-mail e senha, escolher loja, sem loja</span></span>
+      <span class="item-rota">/entrar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="modals/pedido.html">
+      <i data-ico="printer" data-tam="17"></i>
+      <span><span class="item-nome">Detalhe do pedido</span><span class="item-desc">Gaveta, etapas, financeiro explicado, entregador, cancelar, comanda 80mm</span></span>
+      <span class="item-rota">gaveta</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/historico-pedidos.html">
+      <i data-ico="history" data-tam="17"></i>
+      <span><span class="item-nome">Histórico de pedidos</span><span class="item-desc">Concluídos e cancelados, filtros, soma por pagamento, xlsx</span></span>
+      <span class="item-rota">/pedidos/historico</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/entregadores.html">
+      <i data-ico="bike" data-tam="17"></i>
+      <span><span class="item-nome">Entregadores</span><span class="item-desc">Cadastro e acerto do dia: entregas, taxas, dinheiro a receber</span></span>
+      <span class="item-rota">/entregadores</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/entregador.html">
+      <i data-ico="bike" data-tam="17"></i>
+      <span><span class="item-nome">App do entregador</span><span class="item-desc">Link pessoal, entregas em rota, abrir no mapa, marcar entregue, acerto</span></span>
+      <span class="item-rota">/entregador/[link]</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">PDV · salão, balcão, produção e caixa · apps/manager</p>
+  <div class="lista">
+    <a class="item" href="pages/pdv.html">
+      <i data-ico="layout-grid" data-tam="17"></i>
+      <span><span class="item-nome">Salão</span><span class="item-desc">Mapa de mesas por estado, alertas (conta, pronto, esquecida), comandas, abrir e juntar mesas</span></span>
+      <span class="item-rota">/pdv</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/pdv-conta.html">
+      <i data-ico="receipt" data-tam="17"></i>
+      <span><span class="item-nome">Conta da mesa</span><span class="item-desc">Catálogo de toque e código, rodadas com status de produção, lugares, transferir, cancelar com PIN, pré-conta</span></span>
+      <span class="item-rota">/pdv/mesa/:numero</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="modals/pdv-fechamento.html">
+      <i data-ico="banknote" data-tam="17"></i>
+      <span><span class="item-nome">Receber e fechar conta</span><span class="item-desc">Dividir por pessoa ou por N, vários pagamentos, ajuste por forma, troco, serviço removível</span></span>
+      <span class="item-rota">/pdv/mesa/:numero/receber</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/pedidos.html">
+      <i data-ico="receipt" data-tam="17"></i>
+      <span><span class="item-nome">Pedidos (quadro)</span><span class="item-desc">O quadro aprovado, agora como modo do PDV: andamento por setor, falha de impressão no cartão, receber retirada</span></span>
+      <span class="item-rota">/pdv/pedidos</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/balcao.html">
+      <i data-ico="store" data-tam="17"></i>
+      <span><span class="item-nome">Balcão</span><span class="item-desc">Venda rápida, retirada e entrega por telefone; código de produto, atalhos, cliente pelo telefone</span></span>
+      <span class="item-rota">/pdv/balcao</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/producao.html">
+      <i data-ico="chef-hat" data-tam="17"></i>
+      <span><span class="item-nome">Produção (KDS)</span><span class="item-desc">Fila por setor com salão, balcão e delivery, tempo por cor, pronto por item, cancelamento</span></span>
+      <span class="item-rota">/pdv/producao</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/caixa.html">
+      <i data-ico="lock" data-tam="17"></i>
+      <span><span class="item-nome">Caixa</span><span class="item-desc">Abertura com fundo, por forma, sangria e suprimento, acerto do entregador, fechamento cego</span></span>
+      <span class="item-rota">/pdv/caixa</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/garcom.html">
+      <i data-ico="smartphone" data-tam="17"></i>
+      <span><span class="item-nome">App do garçom</span><span class="item-desc">PIN, minhas mesas, lançar e enviar, aviso de prato pronto, pré-conta</span></span>
+      <span class="item-rota">/garcom</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/salao-config.html">
+      <i data-ico="settings" data-tam="17"></i>
+      <span><span class="item-nome">Salão e equipe</span><span class="item-desc">Áreas e mesas em grade, garçons e PIN, setores por categoria, serviço, couvert, limites de autorização</span></span>
+      <span class="item-rota">/loja/salao</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Cardápio · apps/manager</p>
+  <div class="lista">
+    <a class="item" href="pages/produtos.html">
+      <i data-ico="layout-grid" data-tam="17"></i>
+      <span><span class="item-nome">Produtos e categorias</span><span class="item-desc">Lista na ordem do cliente, arrastar, ligar/desligar, janela de horário</span></span>
+      <span class="item-rota">/cardapio/produtos</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/produto-editar.html">
+      <i data-ico="utensils" data-tam="17"></i>
+      <span><span class="item-nome">Editar produto</span><span class="item-desc">Dados, preço, grupos compartilhados, simulador de preço</span></span>
+      <span class="item-rota">/cardapio/produtos/:id</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/produto-editar-ia.html">
+      <i data-ico="sparkles" data-tam="17"></i>
+      <span><span class="item-nome">Editar produto · botões de IA e foto</span><span class="item-desc">Pílula de IA dentro do campo, barra de ações da foto, estados</span></span>
+      <span class="item-rota">/cardapio/produtos/:id</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/complementos.html">
+      <i data-ico="layers" data-tam="17"></i>
+      <span><span class="item-nome">Grupos de complemento</span><span class="item-desc">Como escolhe e como cobra em frases, com exemplo real</span></span>
+      <span class="item-rota">/cardapio/complementos</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/ofertas-banners.html">
+      <i data-ico="tag" data-tam="17"></i>
+      <span><span class="item-nome">Ofertas e banners</span><span class="item-desc">Oferta sempre com fim, status pela data, banners ordenáveis</span></span>
+      <span class="item-rota">/cardapio/ofertas</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/galeria.html">
+      <i data-ico="image" data-tam="17"></i>
+      <span><span class="item-nome">Galeria e armazenamento</span><span class="item-desc">Foto reaproveitada em vários cadastros, uso por pasta, limpar as sem uso, miniaturas</span></span>
+      <span class="item-rota">/cardapio/galeria</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Gestão · apps/manager</p>
+  <div class="lista">
+    <a class="item" href="pages/clientes.html">
+      <i data-ico="users" data-tam="17"></i>
+      <span><span class="item-nome">Clientes</span><span class="item-desc">Quem sumiu, gasto, gaveta com extrato e ajuste de moedas</span></span>
+      <span class="item-rota">/clientes</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/cupons.html">
+      <i data-ico="ticket" data-tam="17"></i>
+      <span><span class="item-nome">Cupons</span><span class="item-desc">Alvo, valor e regras; uso contra o limite</span></span>
+      <span class="item-rota">/marketing/cupons</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/fidelidade.html">
+      <i data-ico="gift" data-tam="17"></i>
+      <span><span class="item-nome">Fidelidade</span><span class="item-desc">Como ganha, recompensas, níveis com multiplicador</span></span>
+      <span class="item-rota">/marketing/fidelidade</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/relatorios.html">
+      <i data-ico="bar-chart" data-tam="17"></i>
+      <span><span class="item-nome">Relatórios</span><span class="item-desc">Comparativo, vendas por dia, quebras, etapas, produtos, descontos</span></span>
+      <span class="item-rota">/relatorios</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/entrega-horarios.html">
+      <i data-ico="clock" data-tam="17"></i>
+      <span><span class="item-nome">Entrega e horários</span><span class="item-desc">Zonas e bairros, turnos com virada de meia-noite, retirada</span></span>
+      <span class="item-rota">/loja/entrega</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/configuracoes.html">
+      <i data-ico="settings" data-tam="17"></i>
+      <span><span class="item-nome">Configurações</span><span class="item-desc">Loja, marca, contato, pedidos, pagamentos, equipe, impressão</span></span>
+      <span class="item-rota">/configuracoes</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Cadastro e assinatura · apps/manager</p>
+  <div class="lista">
+    <a class="item" href="pages/criar-loja.html">
+      <i data-ico="rocket" data-tam="17"></i>
+      <span><span class="item-nome">Criar minha loja</span><span class="item-desc">Conta, loja e endereço do cardápio, trazer o cardápio, pronto com o que falta para abrir; 14 dias grátis</span></span>
+      <span class="item-rota">/criar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/importar-cardapio.html">
+      <i data-ico="upload" data-tam="17"></i>
+      <span><span class="item-nome">Importar cardápio</span><span class="item-desc">Foto/PDF, texto colado, link do iFood ou planilha; conferir com o que precisa de olho; já existe; resultado com fotos por IA</span></span>
+      <span class="item-rota">/cardapio/produtos/importar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/assinatura.html">
+      <i data-ico="credit-card" data-tam="17"></i>
+      <span><span class="item-nome">Assinatura</span><span class="item-desc">Plano e suplementos com Stripe, ativa e faturas, faixas de teste/atraso/cancelada, loja bloqueada e cardápio fechado</span></span>
+      <span class="item-rota">/assinatura</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Pedido na mesa (QR) · regras §18</p>
+  <div class="lista">
+    <a class="item" href="pages/mesa-qr.html">
+      <i data-ico="qr-code" data-tam="17"></i>
+      <span><span class="item-nome">Pedido na mesa · cliente</span><span class="item-desc">Nome sem login, cardápio da mesa, conferir e enviar, esperando o garçom, conta ao vivo, chamar garçom, pedir a conta</span></span>
+      <span class="item-rota">/:slug/m/:codigo</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/mesa-qr-painel.html">
+      <i data-ico="hand" data-tam="17"></i>
+      <span><span class="item-nome">Pedido na mesa · salão e garçom</span><span class="item-desc">QR e chamada no Agora, confirmar/recusar, modos em Regras da casa, QR da mesa, imprimir QRs, PDV</span></span>
+      <span class="item-rota">/garcom · /loja/salao</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Consultor · a consultora da empresa</p>
+  <div class="lista">
+    <a class="item" href="pages/consultor.html">
+      <i data-ico="sparkles" data-tam="17"></i>
+      <span><span class="item-nome">Consultor · em tempo integral</span><span class="item-desc">Vigia vendas, CMV, estoque, caixa, operação e clientes; diagnóstico até a causa, em reais; botão em todas as telas, faixa nas telas, WhatsApp do dono, perguntas</span></span>
+      <span class="item-rota">/consultor · gaveta</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Gestão · app de Financeiro e Estoque</p>
+  <div class="lista">
+    <a class="item" href="pages/gestao-shell.html">
+      <i data-ico="layout-grid" data-tam="17"></i>
+      <span><span class="item-nome">Gestão · layout do app</span><span class="item-desc">App próprio: seletor de área em dropdown (Financeiro, Estoque, as que vierem), lateral por área, Cadastros comuns, busca Ctrl K, contador só leitura, Operação em modo aparelho, pontes com painel e PDV</span></span>
+      <span class="item-rota">apps/gestao</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Estoque · regras §21</p>
+  <div class="lista">
+    <a class="item" href="pages/estoque.html">
+      <i data-ico="package" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · painel e insumos</span><span class="item-desc">Valor, CMV teórico × real, perdas, cobertura, pendências; insumos com unidades de compra, níveis por local, custo médio, preço por fornecedor</span></span>
+      <span class="item-rota">/estoque</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/estoque-ficha.html">
+      <i data-ico="layers" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · ficha técnica e engenharia de cardápio</span><span class="item-desc">Ficha do produto e de cada sabor (meia a meia), fator de correção, preparos com rendimento, simulador de custo, preço sugerido, matriz estrela/burro de carga</span></span>
+      <span class="item-rota">/estoque/fichas</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/estoque-config.html">
+      <i data-ico="settings" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · configuração da empresa</span><span class="item-desc">Quando a venda baixa por canal (produção, fechamento, emissão), estoque negativo, acabou → desliga, custo, locais, códigos e etiquetas, permissões</span></span>
+      <span class="item-rota">/estoque/configurar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/estoque-movimentos.html">
+      <i data-ico="arrow-right-left" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · operação e compras</span><span class="item-desc">Tela tátil na web com leitor: receber (com pedido, com nota ou sem nota), produzir com etiquetas, perda, transferir; app como complemento; lista de compras e pedido no WhatsApp</span></span>
+      <span class="item-rota">/estoque/operacao</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/estoque-fiscal.html">
+      <i data-ico="file-text" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · notas de entrada e tratativa fiscal</span><span class="item-desc">Gerencial ≠ fiscal: busca na SEFAZ, manifestação, CFOP de entrada, CST, ICMS/ST/IPI, custo efetivo, vincular nota × recebimento, NF-e de devolução, livro de entradas</span></span>
+      <span class="item-rota">/estoque/fiscal</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/estoque-operacoes.html">
+      <i data-ico="settings" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · operações</span><span class="item-desc">O que cada movimento faz, num lugar só: estoque gerencial, custo, CMV, estoque fiscal e livro (CFOP), financeiro (a pagar/receber, categoria) e documento; 11 operações prontas + as do sistema</span></span>
+      <span class="item-rota">/estoque/configurar/operacoes</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/estoque-inventario.html">
+      <i data-ico="check" data-tam="17"></i>
+      <span><span class="item-nome">Estoque · inventário e CMV teórico × real</span><span class="item-desc">Contagem cega no celular, ajuste com motivo, CMV real pela contagem × teórico das fichas por insumo, curva ABC, preço dos insumos</span></span>
+      <span class="item-rota">/estoque/inventario</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+  </div>
+
+  <p class="secao">Financeiro · regras §20</p>
+  <div class="lista">
+    <a class="item" href="pages/financeiro.html">
+      <i data-ico="wallet" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · painel e fluxo de caixa</span><span class="item-desc">Indicadores com meta (CMV, pessoal, prime cost, ponto de equilíbrio), central de pendências, margem por canal, fluxo realizado × previsto com cenários, simulador de antecipação</span></span>
+      <span class="item-rota">/financeiro</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-pagar.html">
+      <i data-ico="receipt" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · a pagar, fornecedores e equipe</span><span class="item-desc">Boleto por código de barras, XML da NF-e (parcelas e itens), rateio, aprovação, pagamento em lote, ficha do fornecedor, folha, serviço dos garçons, entregadores</span></span>
+      <span class="item-rota">/financeiro/pagar</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-f1.html">
+      <i data-ico="file-text" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · F1: a pagar como documento, contas, plano e configurar</span><span class="item-desc">A pagar nos padrões da Gestão: documento de ERP (cabeçalho, parcelas, rateio, totais), boleto, parcelado, recorrente e estimado; pagar parcial e em lote com juros/multa/desconto; contas, plano e centros em Cadastros; aprovação</span></span>
+      <span class="item-rota">/financeiro/pagar</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-f2.html">
+      <i data-ico="hand-coins" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · F2: recebíveis, plataformas, caixas e serviço</span><span class="item-desc">Cada pagamento do PDV vira recebível (taxa, D+N útil, antecipação); repasse previsto das plataformas; conferir o fechamento do caixa (cofre, sangria com destino, diferença por operador); serviço dos garçons a repassar</span></span>
+      <span class="item-rota">/financeiro/receber</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-f3.html">
+      <i data-ico="users" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · F3: fiado e convênio, folha e entregadores</span><span class="item-desc">Pagar depois no PDV com cliente, limite e bloqueio por atraso; fatura com extrato e cobrança por WhatsApp com Pix copia e cola; ficha do funcionário, adiantamento e folha que gera as contas; acerto semanal dos entregadores</span></span>
+      <span class="item-rota">/financeiro/fiado</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-f4.html">
+      <i data-ico="check" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · F4: conciliar maquininha, plataformas e banco</span><span class="item-desc">Extrato da adquirente venda a venda, relatório do iFood pedido a pedido, OFX/CSV do banco com sugestões e regras aprendidas; importador com mapa de colunas</span></span>
+      <span class="item-rota">/financeiro/conciliar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/financeiro-f5.html">
+      <i data-ico="bar-chart" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · F5: painel, fluxo de caixa, DRE, margem por canal e metas</span><span class="item-desc">Receita dos pedidos, CMV real do Estoque, taxas dos recebíveis e equipe; fluxo realizado × previsto com cenários e antecipação; DRE competência/caixa com orçamento; margem por canal; metas</span></span>
+      <span class="item-rota">/financeiro/dre</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/financeiro-f6.html">
+      <i data-ico="lock" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · F6: fechar o mês, pacote do contador e permissões</span><span class="item-desc">Conferência das pendências e trava da competência, reabrir com motivo e registro; pacote do contador em zip ou link de 15 dias; permissões do gerente por ação</span></span>
+      <span class="item-rota">/financeiro/fechamento</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/cadastros-pessoas.html">
+      <i data-ico="users" data-tam="17"></i>
+      <span><span class="item-nome">Cadastros · Pessoas: cadastro base e abas</span><span class="item-desc">A pessoa aberta vira página: aba Cadastro (a entidade) e uma aba por especialização marcada, de cada área, cada uma com o seu Salvar</span></span>
+      <span class="item-rota">/cadastros/pessoas</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-receber.html">
+      <i data-ico="arrow-right-left" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · a receber e conciliações</span><span class="item-desc">Recebíveis por bandeira e parcela, fiado e convênio com cobrança no WhatsApp, conciliação da maquininha venda a venda, do iFood pedido a pedido e do banco (OFX)</span></span>
+      <span class="item-rota">/financeiro/receber</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="pages/financeiro-dre.html">
+      <i data-ico="trending-up" data-tam="17"></i>
+      <span><span class="item-nome">Financeiro · DRE, metas e contador</span><span class="item-desc">DRE competência/caixa com orçamento e ano anterior, margem por canal, metas, fechamento do mês, pacote do contador, taxas por bandeira, permissões, plano de contas</span></span>
+      <span class="item-rota">/financeiro/dre</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+  </div>
+
+  <p class="secao">Balança · regras §19</p>
+  <div class="lista">
+    <a class="item" href="pages/balanca.html">
+      <i data-ico="scale" data-tam="17"></i>
+      <span><span class="item-nome">Balança e produto por peso</span><span class="item-desc">Produto por quilo no balcão, visor da balança, peso digitado, etiqueta da etiquetadora, Pesagem do restaurante por quilo, cadastro e Configurações → Balança</span></span>
+      <span class="item-rota">/pdv/balcao · /pdv/pesagem</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/peso-cardapio.html">
+      <i data-ico="utensils" data-tam="17"></i>
+      <span><span class="item-nome">Peso no cardápio · cliente</span><span class="item-desc">Escolher o peso, valor aproximado com teto, sacola e checkout, acompanhar depois de pesado</span></span>
+      <span class="item-rota">/:slug?produto · /sacola · /pedido</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/peso-acerto.html">
+      <i data-ico="scale" data-tam="17"></i>
+      <span><span class="item-nome">Peso no cardápio · pesar e acertar</span><span class="item-desc">Selo PESAR no quadro, pesar os itens do pedido, teto da tolerância, mesa pelo QR, produto e papel</span></span>
+      <span class="item-rota">/pdv/pedidos · /pdv/mesa</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Site · apps/web</p>
+  <div class="lista">
+    <a class="item" href="pages/lp.html">
+      <i data-ico="rocket" data-tam="17"></i>
+      <span><span class="item-nome">Página principal (LP)</span><span class="item-desc">Herói em aversão à perda, Sem × Com, calculadora (mês/ano/dia), vídeo, depoimentos (só reais), comparativo, preços com risco zero, suporte; destino do anúncio</span></span>
+      <span class="item-rota">/</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/legal.html">
+      <i data-ico="file-text" data-tam="17"></i>
+      <span><span class="item-nome">Termos de uso e Política de privacidade</span><span class="item-desc">Minuta completa (LGPD, Stripe, bloqueio, WhatsApp não oficial, IA); campos para preencher em amarelo</span></span>
+      <span class="item-rota">/termos · /privacidade</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Padrões</p>
+  <div class="lista">
+    <a class="item" href="patterns/estados.html">
+      <i data-ico="square" data-tam="17"></i>
+      <span><span class="item-nome">Estados transversais</span><span class="item-desc">Vazio, carregando, erro (com tradução dos códigos), sem permissão, bloqueado</span></span>
+      <span class="item-rota">—</span><span class="selo" data-tom="ok">Aprovada</span>
+    </a>
+    <a class="item" href="patterns/impressoes.html">
+      <i data-ico="printer" data-tam="17"></i>
+      <span><span class="item-nome">Impressões térmicas</span><span class="item-desc">Modelo v1 evoluído: pedido, via do entregador, senha, produção por setor, cancelar/acréscimo, pré-conta, recibo, Z, sangria, cuponzinho de volta; roteamento por impressora</span></span>
+      <span class="item-rota">80mm · 58mm</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="secao">Suplementos · apps/manager</p>
+  <div class="lista">
+    <a class="item" href="pages/suplementos.html">
+      <i data-ico="zap" data-tam="17"></i>
+      <span><span class="item-nome">Suplementos</span><span class="item-desc">Menu próprio: WhatsApp, Pixel e análise, Deliverus Print, NFC-e, em breve iFood</span></span>
+      <span class="item-rota">/suplementos</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/nfce.html">
+      <i data-ico="receipt" data-tam="17"></i>
+      <span><span class="item-nome">NFC-e · notas</span><span class="item-desc">Notas do dia com rejeição traduzida, contingência, cancelar em 30 min, inutilizar, XML; CPF e cupom no PDV</span></span>
+      <span class="item-rota">/suplementos/nfce</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/nfce-config.html">
+      <i data-ico="settings" data-tam="17"></i>
+      <span><span class="item-nome">NFC-e · configurar</span><span class="item-desc">Empresa e regime, certificado A1, CSC por ambiente, numeração, quando emitir, padrões por categoria, impressão, contador. Fiscal por produto em Editar produto</span></span>
+      <span class="item-rota">/suplementos/nfce/configurar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/atendimento.html">
+      <i data-ico="message-circle" data-tam="17"></i>
+      <span><span class="item-nome">WhatsApp · atendimento</span><span class="item-desc">Vitrine para apresentar (celular do cliente) e a caixa de entrada com o pedido ao lado</span></span>
+      <span class="item-rota">/atendimento</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/atendimento-config.html">
+      <i data-ico="settings" data-tam="17"></i>
+      <span><span class="item-nome">WhatsApp · configurar</span><span class="item-desc">Conexão por QR, avisos do pedido com prévia, robô, respostas rápidas, quem atende</span></span>
+      <span class="item-rota">/atendimento/configurar</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/whatsapp-v4.html">
+      <i data-ico="message-circle" data-tam="17"></i>
+      <span><span class="item-nome">WhatsApp · atendimento v4 + widget do PDV</span><span class="item-desc">Conversa redesenhada (abas, filtros, etiquetas, excluir) e a gaveta do WhatsApp dentro do PDV</span></span>
+      <span class="item-rota">/atendimento · /pdv</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+    <a class="item" href="pages/notificacoes.html">
+      <i data-ico="bell" data-tam="17"></i>
+      <span><span class="item-nome">Notificações (padrão)</span><span class="item-desc">Um jeito só de avisar em todos os apps: tipos, avisos de operação (WhatsApp, pedido novo), onde aparece e como escrever</span></span>
+      <span class="item-rota">todas</span><span class="selo" data-tom="neutro">Construída</span>
+    </a>
+  </div>
+
+  <p class="t-legenda mt8">
+    Tokens em <code class="mono">assets/tokens.css</code>, espelho do CSS dos apps. Mudar um exige mudar o outro na mesma passada.
+    Ícones: <code class="mono">assets/icones.js</code> (traço do lucide).
+  </p>
+</div>
+
+<script>
+  const ROTULO = { rascunho: "Rascunho", revisao: "Em revisão", aprovado: "Aprovada", construido: "Construída" };
+  const contagem = { rascunho: 0, revisao: 0, aprovado: 0, construido: 0 };
+  for (const selo of document.querySelectorAll(".item .selo")) {
+    const estado = Object.keys(ROTULO).find((k) => ROTULO[k] === selo.textContent.trim());
+    if (estado) contagem[estado]++;
+  }
+  for (const [estado, n] of Object.entries(contagem)) {
+    const alvo = document.querySelector(`[data-placar="${estado}"]`);
+    if (alvo) alvo.textContent = n;
+  }
+</script>
+<script src="assets/icones.js"></script>
+</body>
+</html>

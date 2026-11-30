@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Editar produto" data-estado="construido" data-rota="/cardapio/produtos/:id" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Editar produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .form-grade { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.25rem; align-items: start; }
+  .sec { padding: 1.125rem 1.25rem; }
+  .sec + .sec { border-top: 1px solid var(--border); }
+  .duas { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .875rem; }
+  .grupo { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); }
+  .grupo-linha { display: flex; align-items: center; gap: .625rem; padding: .625rem .75rem; }
+  .alca { color: var(--muted-foreground); cursor: grab; }
+  .upload { border: 1.5px dashed var(--border); border-radius: var(--radius); height: 8.5rem; display: grid; place-items: center; text-align: center; color: var(--muted-foreground); font-size: .75rem; }
+  .chk { display: flex; align-items: center; gap: .625rem; font-size: .8125rem; }
+  .sim-linha { display: flex; justify-content: space-between; gap: .75rem; font-size: .8125rem; padding: .1875rem 0; }
+  .sim-linha .num { color: var(--foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Editar produto</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    O cadastro que define o preço que o cliente paga. Por isso ele tem um <strong>simulador</strong>: o dono
+    monta um pedido de teste e vê a conta, linha a linha, com a mesma função do servidor. Nada de descobrir
+    a regra de cobrança pela reclamação do cliente.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk">
+<div class="shell">
+  <nav class="lateral">
+    <div class="marca-bandeja"><b><svg viewBox="80 160 432 368" width="70%" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg></b> Deliverus</div>
+    <div class="troca-loja"><span class="mini-logo" style="background:#E4572E">PD</span><div class="cresce"><p class="t-corpo forte truncar">Pizzaria Demo</p><p class="t-legenda" style="margin:0">Dono</p></div><i data-ico="chevron-down" data-tam="14"></i></div>
+    <a class="nav"><i data-ico="receipt" data-tam="16"></i> Pedidos <span class="cont">2</span></a>
+    <a class="nav"><i data-ico="store" data-tam="16"></i> Pedido de balcão</a>
+    <p class="nav-sec">Cardápio</p>
+    <a class="nav" aria-current="page"><i data-ico="utensils" data-tam="16"></i> Produtos</a>
+    <a class="nav"><i data-ico="layers" data-tam="16"></i> Complementos</a>
+    <a class="nav"><i data-ico="tag" data-tam="16"></i> Ofertas e banners</a>
+    <p class="nav-sec">Clientes</p>
+    <a class="nav"><i data-ico="users" data-tam="16"></i> Clientes</a>
+    <a class="nav"><i data-ico="ticket" data-tam="16"></i> Cupons</a>
+    <a class="nav"><i data-ico="coins" data-tam="16"></i> Fidelidade</a>
+    <p class="nav-sec">Loja</p>
+    <a class="nav"><i data-ico="bar-chart" data-tam="16"></i> Relatórios</a>
+    <a class="nav"><i data-ico="bike" data-tam="16"></i> Entregadores</a>
+    <a class="nav"><i data-ico="map-pin" data-tam="16"></i> Entrega e horários</a>
+    <a class="nav"><i data-ico="settings" data-tam="16"></i> Configurações</a>
+    <div class="lateral-pe"><span class="avatar">JV</span><div class="cresce"><p class="t-corpo forte truncar">João Vitor</p><p class="t-legenda" style="margin:0">Dono</p></div></div>
+  </nav>
+
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <div>
+        <p class="t-micro">Produtos · Pizzas</p>
+        <h1 class="t-titulo">Pizza Grande (8 fatias)</h1>
+      </div>
+      <span class="selo" data-tom="ok" style="margin-left:.25rem">No cardápio</span>
+      <span class="cresce"></span>
+      <span class="t-micro">Alterações não salvas</span>
+      <button class="btn btn-sm btn-fantasma"><i data-ico="copy" data-tam="14"></i> Duplicar</button>
+      <a class="btn btn-sm btn-fantasma" href="../pages/cardapio.html"><i data-ico="external-link" data-tam="14"></i> Ver no cardápio</a>
+      <button class="btn btn-primario">Salvar</button>
+    </div>
+
+    <div class="conteudo">
+      <div class="form-grade">
+        <div class="coluna g4">
+
+          <div class="cartao">
+            <div class="sec">
+              <p class="t-sub">Informações</p>
+              <div style="display:grid;grid-template-columns:1fr 10rem;gap:1rem" class="mt3">
+                <div class="coluna g3">
+                  <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Pizza Grande (8 fatias)" /></label>
+                  <label class="campo"><span class="campo-rotulo">Descrição</span><textarea class="entrada" rows="2">Monte sua pizza com até 2 sabores. Cobramos pelo sabor mais caro.</textarea></label>
+                  <label class="campo"><span class="campo-rotulo">Categoria</span><button class="entrada linha entre" style="text-align:left">Pizzas <i data-ico="chevron-down" data-tam="14"></i></button></label>
+                </div>
+                <div class="campo"><span class="campo-rotulo">Foto</span><div class="upload"><div><i data-ico="upload" data-tam="20"></i><br />Arraste ou clique<br /><span class="t-legenda">JPG/PNG/WebP · até 5 MB<br />quadrada, 800×800</span></div></div></div>
+              </div>
+            </div>
+            <div class="sec">
+              <div class="tres">
+                <label class="chk"><span class="chave" aria-checked="true"></span> No cardápio</label>
+                <label class="chk"><span class="chave" aria-checked="true"></span> Destaque</label>
+                <label class="chk"><span class="chave" aria-checked="true"></span> Aceita observação</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartao">
+            <div class="sec">
+              <p class="t-sub">Preço</p>
+              <div class="duas mt3">
+                <label class="campo">
+                  <span class="campo-rotulo">Preço base</span>
+                  <div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="0,00" /></div>
+                  <!-- Preço 0 é legítimo (o valor vem dos sabores). A ajuda explica o que o
+                       cliente vai ver, para o dono não achar que vai vender de graça. -->
+                  <span class="campo-ajuda">Com preço 0, o valor vem dos complementos. O cliente vê <b>“a partir de R$ 45,00”</b>.</span>
+                </label>
+                <div class="campo">
+                  <span class="campo-rotulo">Oferta</span>
+                  <div class="cartao" style="padding:.625rem .75rem;background:var(--muted);border-style:dashed">
+                    <p class="t-micro">Sem oferta ativa.</p>
+                    <button class="btn btn-sm btn-fantasma" style="padding:0;color:var(--primary)"><i data-ico="plus" data-tam="14"></i> Criar oferta com prazo</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartao">
+            <div class="sec">
+              <div class="linha entre">
+                <div><p class="t-sub">Complementos</p><p class="t-micro">Arraste para mudar a ordem em que o cliente vê.</p></div>
+                <div class="linha g2"><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Vincular grupo existente</button><button class="btn btn-sm btn-contorno"><i data-ico="plus" data-tam="14"></i> Novo grupo</button></div>
+              </div>
+
+              <div class="coluna g2 mt3">
+                <!-- Cada grupo resume a REGRA em português, igual o cliente lê.
+                     "multi / 1..2 / highest" é vocabulário do banco, não do dono. -->
+                <div class="grupo">
+                  <div class="grupo-linha">
+                    <i data-ico="grip-vertical" data-tam="16" class="alca"></i>
+                    <div class="cresce">
+                      <p class="t-corpo forte">Sabores G <span class="t-micro" style="font-weight:400">· “Escolha até 2 sabores”</span></p>
+                      <div class="linha g1 mt1 quebra"><span class="selo" data-tom="neutro">Vários · 1 a 2</span><span class="selo" data-tom="info">Vale o mais caro</span><span class="selo" data-tom="neutro">Obrigatório</span><span class="t-micro">4 opções · R$ 45,00 a R$ 69,00</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="chevron-down" data-tam="15"></i></button>
+                    <button class="btn btn-sm btn-icone btn-fantasma" title="Desvincular deste produto"><i data-ico="x" data-tam="15"></i></button>
+                  </div>
+                </div>
+
+                <div class="grupo">
+                  <div class="grupo-linha">
+                    <i data-ico="grip-vertical" data-tam="16" class="alca"></i>
+                    <div class="cresce">
+                      <p class="t-corpo forte">Borda <span class="t-micro" style="font-weight:400">· “Borda recheada”</span></p>
+                      <div class="linha g1 mt1 quebra"><span class="selo" data-tom="neutro">Um só</span><span class="selo" data-tom="neutro">Opcional</span><span class="t-micro">3 opções · + R$ 9,00 a R$ 11,00</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="chevron-down" data-tam="15"></i></button>
+                    <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="15"></i></button>
+                  </div>
+                </div>
+
+                <!-- Grupo aberto para edição rápida. -->
+                <div class="grupo" style="border-color:var(--primary)">
+                  <div class="grupo-linha">
+                    <i data-ico="grip-vertical" data-tam="16" class="alca"></i>
+                    <div class="cresce">
+                      <p class="t-corpo forte">Adicionais <span class="t-micro" style="font-weight:400">· “Adicionais (1 grátis)”</span></p>
+                      <div class="linha g1 mt1 quebra"><span class="selo" data-tom="neutro">Quantidade · até 6</span><span class="selo" data-tom="ok">1 grátis (mais barato)</span><span class="selo" data-tom="neutro">Opcional</span></div>
+                    </div>
+                    <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="chevron-down" data-tam="15"></i></button>
+                    <button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="15"></i></button>
+                  </div>
+                  <hr class="separador" />
+                  <div style="padding:.875rem .875rem 1rem">
+                    <!-- Grupo é compartilhado: mudar aqui muda em todos. Aviso no TOPO, antes da edição. -->
+                    <div class="aviso" data-tom="info" style="padding:.5rem .75rem"><i data-ico="info" data-tam="15"></i><div class="aviso-corpo"><span class="aviso-texto">Este grupo também está em <b>Pizza Broto</b> e <b>Calzone</b>. Mudanças valem para os 3.</span></div></div>
+
+                    <div class="linha g3 mt3 quebra" style="align-items:flex-end">
+                      <div class="campo"><span class="campo-rotulo">Como o cliente escolhe</span>
+                        <div class="segmentado"><button>Um só</button><button>Vários</button><button aria-pressed="true">Com quantidade</button></div></div>
+                      <label class="campo" style="width:5rem"><span class="campo-rotulo">Mínimo</span><input class="entrada num" value="0" /></label>
+                      <label class="campo" style="width:5rem"><span class="campo-rotulo">Máximo</span><input class="entrada num" value="6" /></label>
+                    </div>
+                    <div class="linha g3 mt3 quebra" style="align-items:flex-end">
+                      <div class="campo"><span class="campo-rotulo">Cobrança</span>
+                        <div class="segmentado"><button aria-pressed="true">Soma tudo</button><button>Vale o mais caro</button><button>Média</button></div></div>
+                      <!-- Grátis só existe em "com quantidade + soma" (constraint do banco).
+                           Em outra combinação o campo esmaece e diz por quê. -->
+                      <label class="campo" style="width:9rem"><span class="campo-rotulo">Grátis</span><input class="entrada num" value="1" /></label>
+                    </div>
+                    <p class="campo-ajuda mt1">As <b>1</b> unidade(s) mais barata(s) escolhidas saem de graça. Empate: a primeira da lista.</p>
+
+                    <table class="tabela mt3">
+                      <thead><tr><th style="width:1.5rem"></th><th>Opção</th><th class="num">Preço R$</th><th class="num">Máx. por pedido</th><th>Ativa</th></tr></thead>
+                      <tbody>
+                        <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td>Bacon</td><td class="num">6,00</td><td class="num">3</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                        <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td>Azeitona</td><td class="num">3,00</td><td class="num">3</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                        <tr><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td>Milho</td><td class="num">3,00</td><td class="num">3</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                        <tr class="somente-leitura" style="opacity:.55;pointer-events:auto"><td><i data-ico="grip-vertical" data-tam="14" class="alca"></i></td><td>Palmito <span class="selo" data-tom="neutro">em falta</span></td><td class="num">5,00</td><td class="num">—</td><td><span class="chave" aria-checked="false"></span></td></tr>
+                      </tbody>
+                    </table>
+                    <button class="btn btn-sm btn-fantasma mt2" style="color:var(--primary);padding:0"><i data-ico="plus" data-tam="14"></i> Adicionar opção</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FISCAL: só aparece com o suplemento NFC-e ligado. Herda da categoria por padrão: o dono não precisa
+               saber o que é NCM para cadastrar uma pizza nova, mas o contador vê de onde veio cada código. -->
+          <div class="cartao" id="fiscal">
+            <div class="sec">
+              <div class="linha entre">
+                <div><p class="t-sub">Fiscal <span class="selo" data-tom="neutro" style="margin-left:.25rem">NFC-e</span></p><p class="t-micro">O que vai na nota deste produto. Em branco, usa o da categoria <b>Pizzas</b>.</p></div>
+                <label class="chk"><span class="chave" role="switch" aria-checked="false"></span> Usar dados próprios</label>
+              </div>
+              <!-- Herdando: os campos mostram o valor herdado esmaecido, com a origem ao lado. -->
+              <div class="tres mt3 somente-leitura">
+                <label class="campo"><span class="campo-rotulo">NCM</span><input class="entrada mono" value="1905.90.90" /><span class="campo-ajuda">da categoria Pizzas</span></label>
+                <label class="campo"><span class="campo-rotulo">CFOP</span><input class="entrada mono" value="5102" /><span class="campo-ajuda">da categoria Pizzas</span></label>
+                <label class="campo"><span class="campo-rotulo">CSOSN</span><input class="entrada mono" value="102" /><span class="campo-ajuda">da categoria Pizzas</span></label>
+              </div>
+              <p class="t-micro mt2">Tributos aproximados (IBPT): <b class="num" style="color:var(--foreground)">13,45%</b> · unidade <span class="mono">UN</span> · origem 0, nacional · sem código de barras</p>
+            </div>
+          </div>
+
+          <div class="linha g2">
+            <button class="btn btn-sm btn-fantasma" style="color:var(--destructive)"><i data-ico="trash-2" data-tam="14"></i> Excluir produto</button>
+            <span class="t-micro">Pedidos antigos não mudam: eles guardam nome e preço da época.</span>
+          </div>
+        </div>
+
+        <!-- COLUNA DIREITA: prévia + simulador, grudados ao rolar. -->
+        <aside class="coluna g4" style="position:sticky;top:7rem">
+          <div class="cartao">
+            <div class="sec">
+              <p class="secao-titulo">Como aparece no cardápio</p>
+              <div class="linha g3" style="--loja:#E4572E">
+                <div class="cresce">
+                  <p class="t-corpo forte">Pizza Grande (8 fatias)</p>
+                  <p class="t-micro duas-linhas">Monte sua pizza com até 2 sabores. Cobramos pelo sabor mais caro.</p>
+                  <p class="t-micro mt1">a partir de <b style="color:var(--foreground)">R$ 45,00</b></p>
+                </div>
+                <div style="width:4rem;height:4rem;border-radius:.75rem;background:linear-gradient(135deg,oklch(88% 0.06 70),oklch(78% 0.09 45));flex:none"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="cartao">
+            <div class="sec">
+              <div class="linha entre"><p class="secao-titulo" style="margin:0">Simular preço</p><button class="btn btn-sm btn-fantasma">Limpar</button></div>
+              <p class="t-micro mt1">Escolha como um cliente e confira a conta.</p>
+              <div class="coluna g2 mt3" style="font-size:.8125rem">
+                <div><span class="t-micro">Sabores</span><div class="linha g1 quebra mt1"><span class="selo" data-tom="info">Calabresa 48,00</span><span class="selo" data-tom="info">Portuguesa 52,00</span><span class="selo">Mussarela</span><span class="selo">Camarão</span></div></div>
+                <div><span class="t-micro">Borda</span><div class="linha g1 quebra mt1"><span class="selo" data-tom="info">Catupiry 9,00</span><span class="selo">Cheddar</span><span class="selo">Chocolate</span></div></div>
+                <div><span class="t-micro">Adicionais</span><div class="linha g1 quebra mt1"><span class="selo" data-tom="info">1× Bacon</span><span class="selo" data-tom="info">1× Milho</span><span class="selo">Azeitona</span></div></div>
+              </div>
+              <hr class="separador mt3" />
+              <!-- A conta explicada: é a mesma saída de quote(), traduzida. -->
+              <div class="mt3">
+                <div class="sim-linha"><span class="sutil">Preço base</span><span class="num">0,00</span></div>
+                <div class="sim-linha"><span class="sutil">Sabores · vale o mais caro (Portuguesa)</span><span class="num">52,00</span></div>
+                <div class="sim-linha"><span class="sutil">Borda · Catupiry</span><span class="num">9,00</span></div>
+                <div class="sim-linha"><span class="sutil">Adicionais · 9,00 − Milho grátis 3,00</span><span class="num">6,00</span></div>
+                <div class="sim-linha" style="border-top:1px dashed var(--border);margin-top:.25rem;padding-top:.375rem;font-weight:750"><span>Cliente paga</span><span class="num">R$ 67,00</span></div>
+              </div>
+              <p class="t-legenda mt2">Calculado com <span class="mono">@bandeja/pricing</span>, a mesma regra do servidor.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+</div>
+</div>
+
+<div class="mk-secao">
+  <h2>Estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem">
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Combinação que o banco recusa</p>
+      <div class="cartao"><div class="cartao-corpo">
+        <div class="linha g3 quebra" style="align-items:flex-end">
+          <div class="campo"><span class="campo-rotulo">Cobrança</span><div class="segmentado"><button>Soma tudo</button><button aria-pressed="true">Vale o mais caro</button><button>Média</button></div></div>
+          <label class="campo somente-leitura" style="width:9rem"><span class="campo-rotulo">Grátis</span><input class="entrada num" value="0" /></label>
+        </div>
+        <p class="campo-ajuda mt1">Grátis só funciona com “Com quantidade” + “Soma tudo”. Em “vale o mais caro” não há o que dar de graça.</p>
+      </div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Erros de formulário</p>
+      <div class="cartao"><div class="cartao-corpo coluna g3">
+        <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="" aria-invalid="true" /><span class="campo-erro">Dê um nome ao produto.</span></label>
+        <div class="linha g3"><label class="campo" style="width:5rem"><span class="campo-rotulo">Mínimo</span><input class="entrada num" value="3" aria-invalid="true" /></label><label class="campo" style="width:5rem"><span class="campo-rotulo">Máximo</span><input class="entrada num" value="2" aria-invalid="true" /></label></div>
+        <span class="campo-erro" style="margin-top:-.5rem">O mínimo não pode passar do máximo.</span>
+      </div></div>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Excluir (confirmação escrita)</p>
+      <div class="dialogo" style="width:auto">
+        <div class="dialogo-cab"><p class="t-titulo">Excluir “Pizza Grande (8 fatias)”?</p></div>
+        <div class="dialogo-corpo coluna g3">
+          <p class="t-micro">Sai do cardápio e das recompensas. Os 312 pedidos que já tiveram este produto continuam iguais nos relatórios. Para tirar do ar só por um tempo, desligue “No cardápio”.</p>
+          <label class="campo"><span class="campo-rotulo">Digite o nome para confirmar</span><input class="entrada" placeholder="Pizza Grande (8 fatias)" /></label>
+        </div>
+        <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo" disabled title="Digite o nome do produto">Excluir</button></div>
+      </div>
+    </div>
+    <div style="grid-column:1/-1">
+      <p class="t-micro forte" style="margin:0 0 .5rem">Fiscal com dados próprios (bebida com substituição tributária)</p>
+      <div class="cartao"><div class="sec">
+        <div class="linha entre">
+          <div><p class="t-sub">Fiscal <span class="selo" data-tom="neutro" style="margin-left:.25rem">NFC-e</span></p><p class="t-micro">Refrigerante 2L · dados próprios, diferentes da categoria.</p></div>
+          <label class="chk"><span class="chave" role="switch" aria-checked="true"></span> Usar dados próprios</label>
+        </div>
+        <div class="tres mt3">
+          <!-- NCM com busca por descrição: o dono digita "refrigerante", não o código. -->
+          <label class="campo"><span class="campo-rotulo">NCM<span class="obrigatorio">*</span></span><input class="entrada mono" value="2202.10.00" /><span class="campo-ajuda">Águas com açúcar ou aromatizadas (refrigerantes)</span></label>
+          <label class="campo"><span class="campo-rotulo">CEST</span><input class="entrada mono" value="03.007.00" /><span class="campo-ajuda">Obrigatório com ST. Sugerido pelo NCM.</span></label>
+          <label class="campo"><span class="campo-rotulo">Código de barras (GTIN)</span><input class="entrada mono" value="7894900027013" /><span class="campo-ajuda">Do rótulo. Sem código: deixe em branco.</span></label>
+        </div>
+        <div class="tres mt3">
+          <label class="campo"><span class="campo-rotulo">CFOP</span><select class="entrada"><option>5102 · venda de mercadoria</option><option selected>5405 · com ST</option></select></label>
+          <label class="campo"><span class="campo-rotulo">CSOSN</span><select class="entrada"><option>102 · sem permissão de crédito</option><option selected>500 · ICMS já cobrado por ST</option></select></label>
+          <label class="campo"><span class="campo-rotulo">Origem</span><select class="entrada"><option selected>0 · nacional</option><option>1 · importação direta</option><option>2 · importado, adquirido no Brasil</option></select></label>
+        </div>
+        <details class="mt3"><summary class="t-micro forte" style="cursor:pointer">Avançado · PIS/COFINS, unidade, IBS/CBS</summary>
+          <div class="tres mt2">
+            <label class="campo"><span class="campo-rotulo">Unidade</span><select class="entrada"><option selected>UN</option><option>KG</option><option>L</option></select></label>
+            <label class="campo"><span class="campo-rotulo">CST PIS/COFINS</span><select class="entrada"><option selected>49 · outras operações de saída</option><option>04 · monofásica, alíquota zero</option></select></label>
+            <label class="campo somente-leitura" title="Simples Nacional fica fora do IBS/CBS até 2027"><span class="campo-rotulo">IBS/CBS (cClassTrib)</span><input class="entrada mono" placeholder="só regime normal" /></label>
+          </div>
+        </details>
+      </div></div>
+      <p class="t-micro mt2">Regime normal (configurado no suplemento): no lugar do CSOSN aparecem <b>CST do ICMS</b> e <b>alíquota</b>. NCM inválido (que não existe na tabela) fica em vermelho na hora, antes de virar rejeição.</p>
+    </div>
+    <div>
+      <p class="t-micro forte" style="margin:0 0 .5rem">Usado como recompensa</p>
+      <div class="aviso" data-tom="alerta"><i data-ico="gift" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">“Refri 2L grátis” usa este produto</span><span class="aviso-texto">Para excluir, troque o produto da recompensa ou desative a recompensa em Fidelidade.</span></div></div>
+      <p class="t-micro forte" style="margin:1.25rem 0 .5rem">Atendente (staff)</p>
+      <p class="t-micro">Abre só para leitura: os campos esmaecem e o topo mostra “Só dono ou gerente edita o cardápio”. O simulador continua funcionando.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta">
+    <div class="aviso-corpo">
+      <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+      <span class="aviso-texto">
+        <strong>1.</strong> “Salvar” grava o produto (update direto via RLS) e depois os vínculos e a ordem (<span class="mono">set_product_groups</span>). Não é uma transação única. Se falhar no meio, o produto salva e os grupos não. Dá para criar uma RPC <span class="mono">save_product</span> se isso incomodar.<br />
+        <strong>2.</strong> A edição rápida do grupo grava direto em <span class="mono">option_groups</span> e <span class="mono">option_items</span>. A tela completa de Complementos tem o mesmo formulário.<br />
+        <strong>3.</strong> “Excluir” um produto com pedidos funciona, porque <span class="mono">order_items.product_id</span> vira null. Produto em recompensa é bloqueado (<span class="mono">on delete restrict</span>), e a tela mostra o aviso em vez de deixar o erro estourar.<br />
+        <strong>4.</strong> A foto é enviada para <span class="mono">store-media/&lt;store_id&gt;/products/&lt;id&gt;.webp</span>. O redimensionamento para 800×800 acontece no navegador antes do upload.<br />
+        <strong>5.</strong> Fiscal (2026-10-28, proposta do suplemento NFC-e): coluna <span class="mono">fiscal</span> (jsonb: ncm, cest, cfop, csosn/cst, origem, gtin, unidade, pis_cofins, ibs_cbs) em <span class="mono">products</span> e <span class="mono">categories</span>, com null = herda. A tabela NCM/CEST e o IBPT vêm de uma tabela global atualizada todo semestre. Ver <a href="nfce-config.html">NFC-e · configurar</a>.
+      </span>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

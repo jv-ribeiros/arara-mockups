@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Acompanhar pedido" data-estado="construido" data-rota="/:slug/pedido/:id" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Acompanhar pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/cardapio.css" />
+<style>
+  .status { background: var(--vt-sup); padding: 1.5rem 1.25rem 1.25rem; }
+  .status .rot { font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--loja); margin: 0; }
+  .status h2 { font-size: 1.625rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; margin: .25rem 0 0; }
+  .status .eta { display: flex; align-items: baseline; gap: .5rem; margin-top: .75rem; }
+  .status .eta b { font-size: 2.25rem; font-weight: 800; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .status .eta span { color: var(--muted-foreground); font-size: .875rem; }
+  /* barra em etapas: lê-se de longe, sem ler texto */
+  .etapas { display: grid; grid-template-columns: repeat(4, 1fr); gap: .375rem; margin-top: 1.25rem; }
+  .etapas i { height: .375rem; border-radius: 99px; background: var(--vt-cinza); display: block; }
+  .etapas i.ok { background: var(--loja); }
+  .etapas i.agora { background: linear-gradient(90deg, var(--loja) 50%, var(--vt-cinza) 50%); background-size: 200% 100%; animation: andar 1.6s linear infinite; }
+  @keyframes andar { from { background-position: 100% 0; } to { background-position: 0 0; } }
+  .etapas-rot { display: grid; grid-template-columns: repeat(4, 1fr); gap: .375rem; margin-top: .375rem; font-size: .6875rem; color: var(--muted-foreground); }
+  .etapas-rot .ok { color: var(--foreground); font-weight: 650; }
+  .pessoa { display: flex; align-items: center; gap: .75rem; }
+  .pessoa .av { width: 2.75rem; height: 2.75rem; border-radius: 99px; background: var(--loja-muted); color: var(--loja); display: grid; place-items: center; font-weight: 800; }
+  .linha-tempo { position: relative; padding-left: 1.5rem; }
+  .linha-tempo div { position: relative; display: flex; justify-content: space-between; padding: .375rem 0; font-size: .875rem; }
+  .linha-tempo div::before { content: ""; position: absolute; left: -1.5rem; top: .625rem; width: .625rem; height: .625rem; border-radius: 99px; background: var(--loja); }
+  .linha-tempo div.fut { color: var(--muted-foreground); }
+  .linha-tempo div.fut::before { background: var(--vt-linha); }
+  .linha-tempo::before { content: ""; position: absolute; left: .28rem; top: .875rem; bottom: .875rem; width: 2px; background: var(--vt-linha); }
+  .linha-tempo span:last-child { font-variant-numeric: tabular-nums; color: var(--muted-foreground); font-size: .8125rem; }
+  .mini { border-radius: 1rem; background: var(--vt-sup); border: 1px solid var(--border); padding: 1.25rem; }
+  .mini h3 { font-size: 1.125rem; font-weight: 800; letter-spacing: -.02em; margin: .5rem 0 0; }
+  .mini .icone { width: 2.75rem; height: 2.75rem; border-radius: .875rem; display: grid; place-items: center; background: var(--tom-muted); color: var(--tom); }
+  .ctx { width: 22rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Cardápio · apps/web · v2</p>
+  <h1 class="t-display mt2">Acompanhar pedido</h1>
+  <p class="t-apoio mt2" style="max-width:52rem">
+    Para onde o cliente vai depois de “Fazer pedido”. Responde num olhar <strong>em que pé está e a que horas chega</strong>:
+    a hora prevista é o maior texto da tela, e a barra em 4 etapas se lê sem ler nada. Atualiza a cada 20 s.
+    O link é o próprio id do pedido (<span class="mono">track_order</span>), sem login, para mandar no WhatsApp.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>Celular · saiu para entrega</h2>
+  <div class="mk-grade">
+    <div>
+      <div class="mk-celular" style="--loja:#D9381E;--loja-foreground:#fff"><div class="mk-tela vt cinza">
+        <div class="cab2">
+          <button class="voltar"><i data-ico="arrow-left" data-tam="20"></i></button>
+          <div class="cresce"><h1>Pedido #1044</h1><p>Pizzaria Demo · hoje 20:12</p></div>
+          <a class="bt2 sm"><i data-ico="message-circle" data-tam="14"></i> Loja</a>
+        </div>
+
+        <div class="status">
+          <p class="rot">Saiu para entrega</p>
+          <h2>Seu pedido está a caminho</h2>
+          <!-- Hora, não "15 min": o cliente compara com o relógio. -->
+          <div class="eta"><b>21:00</b><span>previsão de chegada</span></div>
+          <div class="etapas"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="agora"></i></div>
+          <div class="etapas-rot"><span class="ok">Recebido</span><span class="ok">Preparando</span><span class="ok">Pronto</span><span class="ok">A caminho</span></div>
+        </div>
+
+        <div class="cartao2">
+          <div class="pessoa">
+            <span class="av">C</span>
+            <div class="cresce"><p class="forte" style="margin:0">Carlos está levando</p><p class="t-micro">saiu às 20:41</p></div>
+          </div>
+        </div>
+
+        <div class="cartao2">
+          <h2>Andamento</h2>
+          <div class="linha-tempo">
+            <div><span>Pedido recebido</span><span>20:12</span></div>
+            <div><span>Aceito pela loja</span><span>20:14</span></div>
+            <div><span>Em preparo</span><span>20:15</span></div>
+            <div><span>Pronto</span><span>20:36</span></div>
+            <div><span class="forte">Saiu para entrega</span><span>20:41</span></div>
+            <div class="fut"><span>Entregue</span><span></span></div>
+          </div>
+        </div>
+
+        <div class="cartao2">
+          <h2>Entrega e pagamento</h2>
+          <div class="pessoa"><span class="esc" style="width:auto;padding:0;border:0;background:none"><span class="ic"><i data-ico="map-pin" data-tam="16"></i></span></span><div><p class="forte" style="margin:0">Casa</p><p class="t-micro">Rua Barão de Piumhi, 455, ap 302 · Centro</p></div></div>
+          <div class="pessoa mt3"><span class="esc" style="width:auto;padding:0;border:0;background:none"><span class="ic"><i data-ico="qr-code" data-tam="16"></i></span></span><div><p class="forte" style="margin:0">Pix na entrega</p><p class="t-micro">Peça a chave ou o QR ao entregador</p></div></div>
+        </div>
+
+        <div class="cartao2 resumo2">
+          <h2>Itens</h2>
+          <div class="l" style="color:var(--foreground)"><span>1× Pizza Grande (8 fatias)<br /><small class="t-micro">Calabresa, Portuguesa · Catupiry · Bacon, Milho</small></span><span>67,00</span></div>
+          <div class="l" style="color:var(--foreground)"><span>2× Refrigerante 2L</span><span>24,00</span></div>
+          <div class="l mt2"><span>Subtotal</span><span>91,00</span></div>
+          <div class="l"><span>Entrega</span><span>5,00</span></div>
+          <div class="l desc"><span>Cupom FRETEGRATIS</span><span>−5,00</span></div>
+          <div class="l desc"><span>Pix −5%</span><span>−4,55</span></div>
+          <div class="total"><span>Total</span><span>R$ 86,45</span></div>
+        </div>
+        <div style="height:1rem"></div>
+      </div></div>
+    </div>
+
+    <div class="coluna g3 ctx" style="--loja:#D9381E;--loja-foreground:#fff">
+      <p class="t-micro forte" style="margin:0">O mesmo topo, em outros momentos</p>
+      <div class="mini" data-tom="alerta"><span class="icone"><i data-ico="clock" data-tam="20"></i></span><h3>Esperando a loja aceitar</h3><p class="t-micro mt1">Costuma levar até 3 min. Se a loja não aceitar, você é avisado aqui.</p></div>
+      <div class="mini" data-tom="roxo"><span class="icone"><i data-ico="chef-hat" data-tam="20"></i></span><h3>Em preparo</h3><p class="t-micro mt1">Chega entre 20:45 e 21:00</p></div>
+      <div class="mini" data-tom="ok"><span class="icone"><i data-ico="store" data-tam="20"></i></span><h3>Pronto para retirar</h3><p class="t-micro mt1">Rua Barão de Piumhi, 210 · Centro. Diga o número <b>#1045</b> no balcão.</p></div>
+      <div class="mini" data-tom="ok"><span class="icone"><i data-ico="circle-check" data-tam="20"></i></span><h3>Entregue às 20:58</h3><p class="t-micro mt1" style="color:var(--moeda);font-weight:650">+8 moedas na sua conta</p><button class="bt2 loja sm mt3">Pedir de novo</button></div>
+      <!-- Cancelado: o motivo em linguagem de cliente, nunca o código interno. -->
+      <div class="mini" data-tom="erro"><span class="icone"><i data-ico="x" data-tam="20"></i></span><h3>Pedido cancelado</h3><p class="t-micro mt1">A loja informou: “Sem entregador disponível agora”. Se você já pagou, fale com a loja.</p><button class="bt2 sm mt3"><i data-ico="message-circle" data-tam="14"></i> Falar com a loja</button></div>
+      <div class="aviso2" data-tom="alerta"><i data-ico="wifi-off" data-tam="18"></i><div><b>Sem conexão</b><p>Mostrando a última atualização (20:41).</p></div></div>
+      <div class="mini"><h3 style="margin:0">Pedido não encontrado</h3><p class="t-micro mt1">O link pode estar incompleto. Confira a mensagem que você recebeu.</p><button class="bt2 sm mt3">Ir para o cardápio</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> “21:00” = hora do aceite + <span class="mono">eta_max</span>. A barra tem 4 etapas na entrega (Recebido, Preparando, Pronto, A caminho) e 3 na retirada.<br />
+      <strong>2.</strong> Entregador só pelo primeiro nome, e só depois que sai (<span class="mono">track_order.driver</span>). Sem telefone dele para o cliente.<br />
+      <strong>3.</strong> “Pedir de novo” monta a sacola com o preço de hoje (<span class="mono">reorder_items</span>) e avisa o que saiu do cardápio.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

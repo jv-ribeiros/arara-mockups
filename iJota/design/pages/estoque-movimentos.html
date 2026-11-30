@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · operação (receber, produzir, perder, transferir) e compras" data-estado="aprovado" data-rota="/estoque/operacao · /estoque/compras" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Estoque · operação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  /* Modo tátil: alvos de 3–4rem, números grandes, nada que precise de mouse. Funciona no monitor touch, no tablet e no PC. */
+  .ops { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .625rem; }
+  .ops button { height: 5rem; border-radius: 1rem; border: 1.5px solid var(--border); background: var(--card); font: inherit; font-weight: 750; font-size: .9375rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .375rem; }
+  .ops button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 8%, var(--card)); color: var(--primary); }
+  .bipe { display: flex; align-items: center; gap: .75rem; height: 4rem; padding: 0 1.125rem; border-radius: 1rem; border: 2px solid var(--primary); background: color-mix(in oklch, var(--primary) 4%, var(--card)); font-size: 1.125rem; }
+  .bipe .pisca { width: .625rem; height: .625rem; border-radius: 99px; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in oklch, var(--ok) 25%, transparent); }
+  .lin-op { display: grid; grid-template-columns: minmax(0, 1fr) 12rem 9rem 7rem 2.5rem; gap: .75rem; align-items: center; padding: .75rem 1rem; border-top: 1px solid var(--border); }
+  .lin-op:first-child { border-top: 0; }
+  .lin-op.nova { background: color-mix(in oklch, var(--ok) 7%, transparent); }
+  .lin-op b { font-size: 1rem; } .lin-op small { display: block; color: var(--muted-foreground); font-size: .75rem; }
+  .qtd-g { display: grid; grid-template-columns: 3rem 1fr 3rem; height: 3rem; border: 1.5px solid var(--border); border-radius: .875rem; overflow: hidden; }
+  .qtd-g button { border: 0; background: var(--muted); font: inherit; font-size: 1.25rem; font-weight: 800; }
+  .qtd-g output { display: grid; place-items: center; font-family: var(--fonte-mono); font-weight: 700; font-size: 1.0625rem; }
+  .motivos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .motivos button { height: 3.5rem; border: 1.5px solid var(--border); background: var(--card); border-radius: .875rem; font: inherit; font-size: .875rem; font-weight: 700; }
+  .motivos button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--card)); color: var(--primary); }
+  .fone { width: 18rem; height: 34rem; border-radius: 2.25rem; background: #0b0b0f; padding: .5rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+  .fone .tela { width: 100%; height: 100%; border-radius: 1.875rem; overflow: hidden; background: var(--background); display: flex; flex-direction: column; padding: 1rem; gap: .625rem; }
+  .zap { background: #e7f8ee; border-radius: .75rem; padding: .75rem; font-size: .75rem; line-height: 1.5; white-space: pre-line; font-family: var(--fonte-mono); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §21.0, §21.4 e §21.5</p>
+  <h1 class="t-display mt2">Estoque · operação e compras</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    A tela de <strong>Operação</strong> é da web e é a principal: abre em tela cheia no computador do depósito, no tablet da cozinha ou num monitor touch,
+    com o leitor de código de barras sempre pronto. Seis operações num toque, quantidade por <strong>− / +</strong> ou teclado, e o bipe identifica insumo,
+    embalagem (fardo = 12) ou etiqueta de lote. O app do celular faz o mesmo, como atalho. <a href="estoque.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= Receber (web, tátil) ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Estoque · Operação</h1><span class="t-micro">Depósito · Rafaela</span><span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="layout-grid" data-tam="14"></i> Tela cheia</button></div>
+    <div class="conteudo coluna g4">
+      <div class="ops">
+        <button aria-pressed="true"><i data-ico="package" data-tam="24"></i> Receber</button>
+        <button><i data-ico="chef-hat" data-tam="24"></i> Produzir</button>
+        <button><i data-ico="trash-2" data-tam="24"></i> Perda</button>
+        <button><i data-ico="arrow-right-left" data-tam="24"></i> Transferir</button>
+        <button><i data-ico="check" data-tam="24"></i> Contar</button>
+        <button><i data-ico="printer" data-tam="24"></i> Etiquetas</button>
+      </div>
+      <div class="linha g3 quebra">
+        <!-- Gerencial ≠ fiscal: dá para receber sem a nota. A nota se vincula depois, na aba Fiscal. -->
+        <div class="segmentado"><button>Pelo pedido</button><button>Pela nota (XML)</button><button aria-pressed="true">Sem nota, por enquanto</button></div>
+        <select class="entrada" style="width:auto;height:2.5rem"><option>Fornecedor: Hortifruti Bom Preço</option></select>
+        <select class="entrada" style="width:auto;height:2.5rem"><option>Entra em: Cozinha</option></select>
+      </div>
+      <div class="bipe"><span class="pisca"></span><i data-ico="scan-barcode" data-tam="22"></i><span class="t-apoio">Bipe o produto ou digite o nome…</span><span class="cresce"></span><kbd style="font-family:var(--fonte-mono);font-size:.75rem">pronto para ler</kbd></div>
+      <div class="cartao" style="overflow:hidden">
+        <div class="lin-op nova"><div><b>Tomate italiano</b><small>bipado agora · caixa 20 kg</small></div><div class="qtd-g"><button>−</button><output>2 cx</output><button>+</button></div><span class="mono">= 40 kg</span><input class="entrada num" style="height:3rem" value="7,90" title="preço por kg (opcional sem nota)" /><button class="btn btn-icone btn-fantasma"><i data-ico="x" data-tam="16"></i></button></div>
+        <div class="lin-op"><div><b>Cebola roxa</b><small>saco 20 kg</small></div><div class="qtd-g"><button>−</button><output>18 kg</output><button>+</button></div><span class="mono">= 18 kg</span><input class="entrada num" style="height:3rem" value="5,40" /><button class="btn btn-icone btn-fantasma"><i data-ico="x" data-tam="16"></i></button></div>
+        <div class="lin-op"><div><b>Manjericão</b><small>maço · validade 4 dias</small></div><div class="qtd-g"><button>−</button><output>30 un</output><button>+</button></div><span class="mono">vence 13/11</span><input class="entrada num" style="height:3rem" value="3,20" /><button class="btn btn-icone btn-fantasma"><i data-ico="x" data-tam="16"></i></button></div>
+        <div class="lin-op"><div class="t-micro">+ 20 itens</div><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="linha g3">
+        <label class="chk"><span class="chave" aria-checked="true"></span> Imprimir etiquetas dos que têm lote</label>
+        <span class="cresce"></span>
+        <span class="t-micro">23 itens · R$ 1.180,40 estimado · fica “aguardando nota”</span>
+        <button class="btn btn-primario btn-lg" style="height:3.5rem;padding:0 2rem">Receber 23 itens</button>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Perda e produção (web) ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Perda e produção · mesma tela, outra operação</h2>
+  <div class="g2i mt3">
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub"><i data-ico="trash-2" data-tam="16"></i> Perda</p><span class="t-micro">Cozinha · Paulo</span></div>
+      <div class="cartao-corpo coluna g3" style="padding-top:0">
+        <div class="bipe" style="height:3.5rem"><span class="pisca"></span><i data-ico="scan-barcode" data-tam="20"></i><b>Massa de pizza G</b><span class="t-micro">lote L-1109-03 · etiqueta bipada</span></div>
+        <div class="linha g3"><div class="qtd-g" style="width:14rem"><button>−</button><output>3 un</output><button>+</button></div><span class="t-micro">custo R$ 4,86</span></div>
+        <div class="motivos"><button>Venceu</button><button>Estragou</button><button aria-pressed="true">Queimou / errou</button><button>Caiu</button><button>Refeição da equipe</button><button>Cortesia</button></div>
+        <input class="entrada" style="height:3rem" placeholder="Observação (opcional)" value="forno desregulado" />
+        <button class="btn btn-primario btn-lg" style="height:3.5rem">Registrar perda</button>
+      </div></div>
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub"><i data-ico="chef-hat" data-tam="16"></i> Produzir</p><span class="t-micro">Cozinha · Paulo</span></div>
+      <div class="cartao-corpo coluna g3" style="padding-top:0">
+        <div class="linha g2 quebra"><button class="btn btn-lg btn-primario">Massa G</button><button class="btn btn-lg btn-contorno">Massa broto</button><button class="btn btn-lg btn-contorno">Molho da casa</button><button class="btn btn-lg btn-contorno">Catupiry</button></div>
+        <div class="linha g3"><div class="qtd-g" style="width:14rem"><button>−</button><output>2 receitas</output><button>+</button></div><span class="mono">= 24 bolas</span></div>
+        <table class="tab-fin"><tbody>
+          <tr><td>Farinha de trigo</td><td class="num neg">−7.000 g</td><td class="num t-micro">tem 62 kg</td></tr>
+          <tr><td>Fermento · sal · azeite · açúcar</td><td class="num neg">…</td><td></td></tr>
+          <tr class="total"><td>Entram na câmara fria</td><td class="num pos">+24 bolas</td><td class="num">1,62/bola</td></tr>
+        </tbody></table>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Imprimir 24 etiquetas (validade 12/11)</label>
+        <button class="btn btn-primario btn-lg" style="height:3.5rem">Produzi</button>
+      </div></div>
+  </div>
+</div>
+
+<!-- ======================= App (complemento) ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>No celular · complemento</h2>
+  <p class="t-micro" style="max-width:60rem">As mesmas seis operações no app do PDV/garçom, para quem está longe do computador. A câmera lê o código de barras e a etiqueta. Nada aqui existe só no celular.</p>
+  <div class="linha mt3" style="gap:2rem;align-items:flex-start;flex-wrap:wrap">
+    <div class="fone"><div class="tela">
+      <p class="t-micro" style="margin:0">Estoque · Câmara fria</p><b style="font-size:1.125rem">Transferir</b>
+      <div class="bipe" style="height:3rem;font-size:.875rem"><i data-ico="scan-barcode" data-tam="18"></i> Câmera ou nome</div>
+      <table class="tab-fin"><tbody><tr><td>Mussarela peça</td><td class="num">4 kg</td></tr><tr><td>Massa G</td><td class="num">24 un</td></tr></tbody></table>
+      <span class="t-micro">para: Cozinha</span>
+      <button class="btn btn-primario btn-lg" style="margin-top:auto">Transferir 2 itens</button>
+    </div></div>
+    <div class="fone"><div class="tela">
+      <p class="t-micro" style="margin:0">Estoque · Cozinha</p><b style="font-size:1.125rem">Perda</b>
+      <div class="bipe" style="height:3rem;font-size:.875rem"><i data-ico="scan-barcode" data-tam="18"></i> Massa de pizza G</div>
+      <div class="qtd-g"><button>−</button><output>3 un</output><button>+</button></div>
+      <div class="motivos" style="grid-template-columns:1fr 1fr"><button>Venceu</button><button aria-pressed="true">Queimou</button><button>Caiu</button><button>Equipe</button></div>
+      <button class="btn btn-primario btn-lg" style="margin-top:auto">Registrar</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- ======================= Compras ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Lista de compras e pedido ao fornecedor</h2>
+<div class="aviso mt3" data-tom="info"><div class="aviso-corpo"><span class="aviso-titulo">Substituído em 15/11 (pedido do dono): Compras no formato de ERP</span>
+  <span class="aviso-texto"><b>/estoque/compras</b>: KPIs, “Sugestão de compra” por fornecedor (botão “Montar pedido”) e a lista paginada de pedidos (nº, fornecedor, emissão, entrega, itens, total, situação, Receber).
+  <b>/estoque/compras/novo</b> e <b>/:id</b>: documento com <b>Cabeçalho</b> (fornecedor, emissão, entrega, observação, sugestão para N dias), <b>Itens</b> (insumo por busca, tem, sugerido, quantidade, embalagem, preço, total; “Trazer sugestão”) e <b>Totais</b> + mensagem; barra fixa com Salvar e Salvar e mandar no WhatsApp. Pedido que já começou a chegar abre só para consulta (pedido × recebido × falta), com Receber e Encerrar. A tela abaixo fica como referência da conta.</span></div></div>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Estoque</h1><span class="cresce"></span>
+      <label class="linha g2 t-micro">Comprar para <select class="entrada" style="width:auto;height:2rem"><option>7 dias</option><option>14 dias</option></select></label></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Insumos</a><a>Fichas técnicas</a><a>Operação</a><a aria-current="page">Compras</a><a>Fiscal</a><a>Inventário</a><a>Relatórios</a><a>Configurar</a></nav>
+      <div class="g2">
+        <div class="coluna g4">
+          <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Atacadão</p><span class="t-micro">entrega em 1 dia · pedido mínimo R$ 300</span></div>
+            <table class="tab-fin">
+              <thead><tr><th>Insumo</th><th class="num">Tem</th><th class="num">Consumo/dia</th><th class="num">Sugerido</th><th class="num">Pedir</th><th class="num">Último preço</th><th class="num">Total</th></tr></thead>
+              <tbody>
+                <tr><td><b>Calabresa</b></td><td class="num neg">4,2 kg</td><td class="num">0,9 kg</td><td class="num">9 kg</td><td class="num"><input class="entrada num" style="width:4.5rem;height:1.75rem" value="10 kg" /></td><td class="num">24,50</td><td class="num">245,00</td></tr>
+                <tr><td><b>Farinha de trigo</b></td><td class="num">62 kg</td><td class="num">5,4 kg</td><td class="num">0</td><td class="num"><input class="entrada num" style="width:4.5rem;height:1.75rem" value="2 sacos" /></td><td class="num">89,00</td><td class="num">178,00</td></tr>
+                <tr><td><b>Azeitona preta</b></td><td class="num neg">−0,34 kg</td><td class="num">0,3 kg</td><td class="num">2 baldes</td><td class="num"><input class="entrada num" style="width:4.5rem;height:1.75rem" value="2 baldes" /></td><td class="num">47,60</td><td class="num">95,20</td></tr>
+                <tr class="total"><td colspan="6">3 itens</td><td class="num">518,20</td></tr>
+              </tbody>
+            </table></div>
+          <div class="cartao" style="overflow:hidden"><div class="cartao-cab"><p class="t-sub">Embalagens Minas</p><span class="t-micro">entrega em 3 dias</span></div>
+            <table class="tab-fin"><tbody>
+              <tr><td><b>Caixa de pizza G</b><small>tem 140 · 70/dia · cobre 2 dias</small></td><td class="num"><input class="entrada num" style="width:5rem;height:1.75rem" value="8 fardos" /></td><td class="num">92,50</td><td class="num">740,00</td></tr>
+              <tr><td><b>Caixa de pizza broto</b><small>tem 60 · 18/dia</small></td><td class="num"><input class="entrada num" style="width:5rem;height:1.75rem" value="2 fardos" /></td><td class="num">68,00</td><td class="num">136,00</td></tr>
+            </tbody></table></div>
+        </div>
+        <div class="coluna g3">
+          <div class="cartao"><div class="cartao-cab"><p class="t-sub">Pedido · Atacadão</p></div>
+            <div class="cartao-corpo coluna g3" style="padding-top:0">
+              <div class="zap">Olá! Pedido da Pizzaria Demo para amanhã (10/11):
+• Calabresa – 10 kg
+• Farinha de trigo 25 kg – 2 sacos
+• Azeitona preta fatiada balde 2 kg – 2 baldes
+Entrega: Rua Barão de Piumhi, 210 · até 10h.
+Obrigado!</div>
+              <div class="linha g2"><button class="btn btn-sm btn-fantasma">Copiar</button><span class="cresce"></span><button class="btn btn-sm btn-contorno">PDF por e-mail</button><button class="btn btn-sm btn-primario"><i data-ico="message-circle" data-tam="13"></i> WhatsApp do fornecedor</button></div>
+            </div></div>
+          <div class="aviso" data-tom="neutro"><i data-ico="receipt" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Pedido em aberto</span><span class="aviso-texto">Ao receber “pelo pedido”, a tela já vem com os itens e confere: faltou, veio a mais, preço diferente.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Leitor USB/Bluetooth funciona como teclado: a tela de Operação mantém o foco no campo de bipe; bipe reconhecido soma 1 embalagem e destaca a linha. Código desconhecido oferece “ligar a um insumo” na hora.<br />
+      <strong>2.</strong> Recebimento sem nota usa o último custo do insumo (ou o preço digitado) e é acertado quando a nota é vinculada (Fiscal).<br />
+      <strong>3.</strong> Operação no web pode ficar aberta num terminal do PDV (mesmo login de aparelho, §15) com troca de operador por PIN; quem fez fica em cada movimento.<br />
+      <strong>4.</strong> App: as mesmas telas responsivas dentro do app do PDV/garçom, com câmera para ler códigos.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

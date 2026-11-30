@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Receber a venda" data-estado="revisao" data-rota="/pdv/receber" data-app="painel" data-indice="../index.html" />
+<title>Arara · Receber a venda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .fundo { background: oklch(20% 0.02 318 / .45); padding: 2rem; display: grid; place-items: center; border-radius: 1rem; }
+  .rec { width: 56rem; display: grid; grid-template-columns: minmax(0, 1fr) 20rem; background: var(--card); border-radius: 1.25rem; overflow: hidden; box-shadow: var(--sombra-lg); }
+  .rec-esq { padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .rec-dir { background: var(--muted); padding: 1.25rem; display: flex; flex-direction: column; gap: .75rem; border-left: 1px solid var(--border); }
+  .formas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pago { display: flex; align-items: center; gap: .625rem; padding: .625rem .75rem; border-radius: .75rem; background: var(--card); border: 1px solid var(--border); font-size: .8125rem; }
+  .parcelas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .375rem; }
+  .parcelas button { height: 3.25rem; border-radius: .75rem; border: 1.5px solid var(--border); background: var(--card); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; }
+  .parcelas button small { font-family: var(--fonte-mono); font-weight: 500; font-size: .6875rem; color: var(--muted-foreground); }
+  .parcelas button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--card)); }
+  .parcelas button:disabled { opacity: .4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">PDV · apps/painel · sobre a venda</p>
+  <h1 class="t-display mt2">Receber a venda</h1>
+  <p class="t-apoio mt2">
+    O “Receber e fechar” do Deliverus, com o que loja de roupa usa e restaurante não usa: <strong>cartão parcelado</strong>,
+    <strong>crediário da loja</strong> (o fiado do Deliverus em parcelas), <strong>vale-troca</strong> e <strong>cashback</strong> como forma de pagamento.
+    Uma venda pode ter várias formas de pagamento. O que já foi pago fica listado à direita, e o botão só libera quando o que falta chega a zero.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="fundo">
+  <div class="rec">
+    <div class="rec-esq">
+      <div class="linha entre">
+        <p class="t-titulo">Receber</p>
+        <button class="btn btn-sm btn-fantasma btn-icone"><i data-ico="x" data-tam="16"></i></button>
+      </div>
+
+      <div class="formas">
+        <button class="forma"><i data-ico="qr-code" data-tam="18"></i> Pix <span class="aj" style="color:var(--ok)">−3%</span></button>
+        <button class="forma"><i data-ico="banknote" data-tam="18"></i> Dinheiro</button>
+        <button class="forma"><i data-ico="credit-card" data-tam="18"></i> Débito</button>
+        <button class="forma"><i data-ico="credit-card" data-tam="18"></i> Crédito</button>
+        <button class="forma" aria-pressed="true"><i data-ico="book-open" data-tam="18"></i> Crediário</button>
+        <button class="forma" title="Ana Luiza tem 18,40 · já usado"><i data-ico="coins" data-tam="18"></i> Cashback</button>
+      </div>
+
+      <div class="cartao cartao-corpo coluna g3">
+        <div class="linha entre">
+          <p class="t-sub">Crediário Ateliê Lume</p>
+          <span class="t-micro">limite 1.200,00 · usado 260,00 · <strong style="color:var(--ok)">livre 940,00</strong></span>
+        </div>
+        <div class="campo">
+          <span class="campo-rotulo">Valor no crediário</span>
+          <div class="visor"><small>R$</small>415,41</div>
+        </div>
+        <div class="campo">
+          <span class="campo-rotulo">Parcelas · 1ª em 10/01</span>
+          <!-- Mínimo de parcela vem da configuração (R$ 50). Parcela abaixo do mínimo desabilita com o motivo. -->
+          <div class="parcelas">
+            <button>1x<small>415,41</small></button>
+            <button>2x<small>207,71</small></button>
+            <button aria-pressed="true">3x<small>138,47</small></button>
+            <button>4x<small>103,85</small></button>
+            <button disabled title="Parcela mínima é 50,00">10x<small>41,54</small></button>
+          </div>
+        </div>
+        <div class="aviso" data-tom="info">
+          <i data-ico="printer" data-tam="16"></i>
+          <div class="aviso-corpo"><span class="aviso-titulo">Sai o carnê com a via da cliente</span><span class="aviso-texto">Ela assina a via da loja. As parcelas entram no Crediário (Financeiro) e o WhatsApp lembra 2 dias antes do vencimento.</span></div>
+        </div>
+      </div>
+
+      <div class="campo">
+        <span class="campo-rotulo">CPF na nota</span>
+        <div class="linha g2"><input class="entrada" value="112.408.776-30" style="max-width:14rem" /><span class="t-micro">do cadastro da Ana Luiza</span></div>
+      </div>
+    </div>
+
+    <div class="rec-dir">
+      <p class="pdv-sec-titulo" style="margin:0">Venda · 3 peças</p>
+      <div class="tl"><span class="n">Total</span><span class="v">513,71</span></div>
+
+      <p class="pdv-sec-titulo" style="margin:.5rem 0 0">Já recebido</p>
+      <div class="pago"><i data-ico="ticket" data-tam="16"></i><span class="cresce">Vale-troca <span class="sku">VT-00318</span></span><span class="num">79,90</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></div>
+      <div class="pago"><i data-ico="coins" data-tam="16"></i><span class="cresce">Cashback</span><span class="num">18,40</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></div>
+      <div class="pago" style="border-style:dashed"><i data-ico="book-open" data-tam="16"></i><span class="cresce">Crediário 3x</span><span class="num">415,41</span></div>
+
+      <div class="tl grande" style="margin-top:auto"><span class="n">Falta</span><span class="v" style="color:var(--ok)">0,00</span></div>
+      <p class="t-micro"><i data-ico="coins" data-tam="11"></i> Esta compra gera <strong>19,81</strong> de cashback (4%), liberado em 30 dias. Venda paga com cashback não gera cashback sobre a parte paga com ele.</p>
+      <button class="btn btn-xl btn-primario"><i data-ico="check" data-tam="18"></i> Concluir e emitir NFC-e</button>
+      <div class="linha g2">
+        <button class="btn btn-sm btn-contorno cresce"><i data-ico="message-circle" data-tam="13"></i> Cupom no WhatsApp</button>
+        <button class="btn btn-sm btn-contorno cresce"><i data-ico="printer" data-tam="13"></i> Imprimir</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao mk-cabeca">
+  <h2>Estados que este diálogo precisa ter</h2>
+  <div class="mk-grade">
+    <div class="cartao cartao-corpo coluna g2" style="width:20rem">
+      <span class="aviso" data-tom="erro"><i data-ico="circle-x" data-tam="16"></i><span class="aviso-corpo"><span class="aviso-titulo">Crediário bloqueado</span><span class="aviso-texto">Patrícia tem 2 parcelas atrasadas (412,30). Receba as parcelas antes ou peça liberação da gerente.</span></span></span>
+      <p class="mk-legenda">Cliente com parcela atrasada: o botão Crediário esmaece com o motivo. A liberação pede PIN da gerente e fica registrada.</p>
+    </div>
+    <div class="cartao cartao-corpo coluna g2" style="width:20rem">
+      <span class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><span class="aviso-corpo"><span class="aviso-titulo">Passa do limite em 120,00</span><span class="aviso-texto">Livre 940,00. Receba 120,00 em outra forma ou peça aumento de limite.</span></span></span>
+      <p class="mk-legenda">Valor maior que o limite livre: não trava, oferece completar com outra forma de pagamento.</p>
+    </div>
+    <div class="cartao cartao-corpo coluna g2" style="width:20rem">
+      <span class="aviso" data-tom="neutro"><i data-ico="user" data-tam="16"></i><span class="aviso-corpo"><span class="aviso-titulo">Crediário pede cliente com CPF</span><span class="aviso-texto">Identifique a cliente (F4) para vender no crediário.</span></span></span>
+      <p class="mk-legenda">Venda sem cliente: crediário, cashback e vale nominal esmaecem com esse motivo.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Crediário sem juros até 4x; acima disso a loja configura os juros. Sem análise de crédito externa na v1: o limite é manual por cliente.</li>
+      <li>Cashback: % por loja, liberado depois do prazo de troca (30 dias) para não pagar cashback de peça devolvida. Reusa a carteira de moedas da fidelidade do Deliverus.</li>
+      <li>Cartão parcelado: a maquininha cuida das parcelas. O PDV só registra a quantidade de parcelas para a conciliação do Financeiro.</li>
+      <li>Ajuste por forma de pagamento (−3% no Pix) é a mesma regra do Deliverus (regras §5.3).</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

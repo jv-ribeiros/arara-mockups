@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Produto · grade, fotos e medidas" data-estado="revisao" data-rota="/catalogo/produtos/:id" data-app="painel" data-indice="../index.html" />
+<title>Arara · Produto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+  .form2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
+  .form3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; }
+  .fotos-cor { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+  .fotos-cor .foto { width: 100%; }
+  .add-foto { aspect-ratio: 3/4; border: 1.5px dashed var(--border); border-radius: calc(var(--radius) * .75); display: grid; place-items: center; color: var(--muted-foreground); font-size: .75rem; text-align: center; }
+  .chip-sel { display: inline-flex; align-items: center; gap: .375rem; padding: .25rem .375rem .25rem .5rem; border-radius: 99px; border: 1px solid var(--border); background: var(--card); font-size: .75rem; font-weight: 600; }
+  .var { width: 100%; border-collapse: collapse; font-size: .8125rem; }
+  .var th { font-size: .6875rem; font-weight: 700; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; text-align: left; padding: .375rem .5rem; border-bottom: 1px solid var(--border); }
+  .var td { padding: .3125rem .5rem; border-bottom: 1px solid var(--border); }
+  .var .entrada { height: 1.875rem; font-size: .75rem; }
+  .var tr.grupo td { background: var(--muted); font-weight: 650; padding: .375rem .5rem; }
+  .med td, .med th { text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Produto · grade, fotos e medidas</h1>
+  <p class="t-apoio mt2">
+    O cadastro que mais muda em relação ao Deliverus. A peça tem os dados comuns (nome, tecido, preço). A <strong>grade</strong> nasce de escolher
+    os tamanhos e as cores: o sistema gera todas as combinações, e cada uma ganha SKU, código de barras e, se precisar, um preço diferente
+    (GG mais caro, por exemplo). As <strong>fotos são por cor</strong>, porque é a cor que a cliente troca na loja online. A <strong>tabela de medidas</strong> alimenta o guia de tamanhos.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="produtos" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="produtos.html"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Vestido Midi Linho Alça Fina</h1>
+      <span class="selo" data-tom="ok">À venda</span>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma"><i data-ico="copy" data-tam="14"></i> Duplicar</button>
+      <button class="btn btn-sm btn-contorno"><i data-ico="barcode" data-tam="14"></i> Etiquetas</button>
+      <button class="btn btn-primario">Salvar</button>
+    </div>
+    <div class="conteudo duas">
+      <div class="coluna g4">
+        <section class="cartao">
+          <div class="cartao-cab"><p class="t-sub">A peça</p><button class="btn btn-sm btn-fantasma"><i data-ico="sparkles" data-tam="14"></i> Escrever descrição pela foto</button></div>
+          <div class="cartao-corpo coluna g3">
+            <div class="form2">
+              <label class="campo"><span class="campo-rotulo">Nome<span class="obrigatorio">*</span></span><input class="entrada" value="Vestido Midi Linho Alça Fina" /></label>
+              <label class="campo"><span class="campo-rotulo">Referência</span><input class="entrada mono" value="LUM-VE-0142" /><span class="campo-ajuda">Ref. do fornecedor: CF-22871 (Confecções Serra Azul)</span></label>
+            </div>
+            <div class="form3">
+              <label class="campo"><span class="campo-rotulo">Categoria</span><select class="entrada"><option>Vestidos</option></select></label>
+              <label class="campo"><span class="campo-rotulo">Coleção</span><select class="entrada"><option>Verão 26</option></select></label>
+              <label class="campo"><span class="campo-rotulo">Público</span><select class="entrada"><option>Feminino</option><option>Masculino</option><option>Infantil</option><option>Unissex</option></select></label>
+            </div>
+            <label class="campo"><span class="campo-rotulo">Descrição</span><textarea class="entrada" rows="3">Vestido midi em linho puro, alça fina regulável e fenda lateral discreta. Caimento leve, ideal para dias quentes. Forro na parte de cima.</textarea></label>
+            <div class="form2">
+              <label class="campo"><span class="campo-rotulo">Composição</span><input class="entrada" value="100% linho" /></label>
+              <label class="campo"><span class="campo-rotulo">Cuidados</span><input class="entrada" value="Lavar à mão · não usar secadora · passar morno" /></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="cartao">
+          <div class="cartao-cab">
+            <p class="t-sub">Grade</p>
+            <span class="t-micro">15 variantes · 3 cores × 5 tamanhos</span>
+          </div>
+          <div class="cartao-corpo coluna g3">
+            <div class="form2">
+              <div class="campo">
+                <span class="campo-rotulo">Tamanhos</span>
+                <div class="linha g2"><select class="entrada" style="width:10rem"><option>Letras PP–GG</option><option>Numeração 36–46</option><option>Calçados 34–40</option><option>Único</option></select><span class="t-micro">PP P M G GG</span></div>
+                <span class="campo-ajuda">As grades são cadastradas em <a href="grades.html">Tamanhos e cores</a>.</span>
+              </div>
+              <div class="campo">
+                <span class="campo-rotulo">Cores</span>
+                <div class="linha g1 quebra">
+                  <span class="chip-sel"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia <i data-ico="x" data-tam="11"></i></span>
+                  <span class="chip-sel"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto <i data-ico="x" data-tam="11"></i></span>
+                  <span class="chip-sel"><span class="amostra" style="--amostra:#B5573A"></span> Terracota <i data-ico="x" data-tam="11"></i></span>
+                  <button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="13"></i> Cor</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Agrupado por cor: é como a peça chega da confecção e como se etiqueta. Estoque aqui é só leitura;
+                 mexer em saldo é em Estoque (com motivo), nunca no cadastro, senão some a rastreabilidade. -->
+            <table class="var">
+              <thead><tr><th>Tamanho</th><th>SKU</th><th>Código de barras</th><th style="text-align:right">Preço</th><th style="text-align:right">Estoque</th><th>Vende</th></tr></thead>
+              <tbody>
+                <tr class="grupo"><td colspan="6"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · 11 peças</td></tr>
+                <tr><td>PP</td><td class="sku">LUM-VE-0142-ARE-PP</td><td class="sku">7898 6541 2210 4</td><td class="num">289,90</td><td class="num" style="color:var(--alerta)">1</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td>P</td><td class="sku">LUM-VE-0142-ARE-P</td><td class="sku">7898 6541 2211 1</td><td class="num">289,90</td><td class="num">3</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td>M</td><td class="sku">LUM-VE-0142-ARE-M</td><td class="sku">7898 6541 2212 8</td><td class="num">289,90</td><td class="num" style="color:var(--alerta)">1</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td>G</td><td class="sku">LUM-VE-0142-ARE-G</td><td class="sku">7898 6541 2213 5</td><td class="num">289,90</td><td class="num">4</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td>GG</td><td class="sku">LUM-VE-0142-ARE-GG</td><td class="sku">7898 6541 2214 2</td><td><input class="entrada num" value="309,90" style="width:6rem;margin-left:auto;display:block" /></td><td class="num">2</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr class="grupo"><td colspan="6"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto · 9 peças</td></tr>
+                <tr><td>PP</td><td class="sku">LUM-VE-0142-PRE-PP</td><td class="sku">7898 6541 2215 9</td><td class="num">289,90</td><td class="num">1</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td>P</td><td class="sku">LUM-VE-0142-PRE-P</td><td class="sku">7898 6541 2216 6</td><td class="num">289,90</td><td class="num">3</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td>M</td><td class="sku">LUM-VE-0142-PRE-M</td><td class="sku">7898 6541 2217 3</td><td class="num">289,90</td><td class="num" style="color:var(--erro)">0</td><td><span class="chave" aria-checked="true"></span></td></tr>
+                <tr><td colspan="6" class="t-micro">+ G, GG · <a href="#">mostrar todas</a></td></tr>
+                <!-- Combinação que a confecção não faz: desliga "Vende" e a variante não aparece em lugar nenhum (≠ zerada). -->
+                <tr class="grupo"><td colspan="6"><span class="amostra" style="--amostra:#B5573A"></span> Terracota · 4 peças · <span class="t-micro">não existe em PP</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="cartao">
+          <div class="cartao-cab"><p class="t-sub">Fotos · por cor</p><div class="segmentado"><button aria-pressed="true"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia</button><button><span class="amostra" style="--amostra:#1F1D1C"></span> Preto</button><button><span class="amostra" style="--amostra:#B5573A"></span> Terracota</button></div></div>
+          <div class="cartao-corpo">
+            <div class="fotos-cor">
+              <span class="foto" style="--amostra:#D9C7A7"><span class="selo" data-tom="neutro">Capa</span></span>
+              <span class="foto" style="--amostra:#CDBB9A"></span>
+              <span class="foto" style="--amostra:#E3D4B8"></span>
+              <span class="foto" style="--amostra:#D2BF9C"></span>
+              <span class="add-foto"><span><i data-ico="upload" data-tam="18"></i><br />Arraste fotos<br />ou vídeo curto</span></span>
+            </div>
+            <p class="t-micro mt2">Proporção 3:4. A Galeria do Deliverus guarda e otimiza (R2). Fundo branco para marketplaces é gerado pela IA, se ligado.</p>
+          </div>
+        </section>
+
+        <section class="cartao">
+          <div class="cartao-cab"><p class="t-sub">Tabela de medidas · cm</p><span class="t-micro">aparece no guia de tamanhos da loja online</span></div>
+          <div class="cartao-corpo">
+            <table class="tabela med">
+              <thead><tr><th style="text-align:left">Medida</th><th>PP</th><th>P</th><th>M</th><th>G</th><th>GG</th></tr></thead>
+              <tbody>
+                <tr><td style="text-align:left">Busto</td><td class="num">80</td><td class="num">86</td><td class="num">92</td><td class="num">98</td><td class="num">106</td></tr>
+                <tr><td style="text-align:left">Cintura</td><td class="num">64</td><td class="num">70</td><td class="num">76</td><td class="num">82</td><td class="num">90</td></tr>
+                <tr><td style="text-align:left">Comprimento</td><td class="num">112</td><td class="num">114</td><td class="num">116</td><td class="num">118</td><td class="num">120</td></tr>
+              </tbody>
+            </table>
+            <p class="t-micro mt2">Modelo da foto: 1,72 m, veste P.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="coluna g4">
+        <section class="cartao cartao-corpo coluna g3">
+          <p class="t-sub">Preço</p>
+          <label class="campo"><span class="campo-rotulo">Preço de venda</span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="289,90" /></div></label>
+          <label class="campo"><span class="campo-rotulo">Custo · última NF</span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="112,40" /></div></label>
+          <div class="linha entre t-micro"><span>Markup</span><span class="num forte">2,58×</span></div>
+          <div class="linha entre t-micro"><span>Margem depois de imposto e taxa</span><span class="num forte" style="color:var(--ok)">48%</span></div>
+        </section>
+        <section class="cartao cartao-corpo coluna g3">
+          <p class="t-sub">Onde vende</p>
+          <label class="linha entre"><span class="linha g2"><span class="plat-ic p" data-plat="balcao">L</span> Loja física</span><span class="chave" aria-checked="true"></span></label>
+          <label class="linha entre"><span class="linha g2"><span class="plat-ic p" data-plat="loja">A</span> Loja online</span><span class="chave" aria-checked="true"></span></label>
+          <label class="linha entre"><span class="linha g2"><span class="plat-ic p" data-plat="ml">ML</span> Mercado Livre</span><span class="chave" aria-checked="true"></span></label>
+          <label class="linha entre" title="Shopee pede foto em fundo branco"><span class="linha g2"><span class="plat-ic p" data-plat="shopee">S</span> Shopee</span><span class="chave" aria-checked="false"></span></label>
+          <p class="t-micro">Reserva 1 peça de cada variante para a loja física (não vai para os marketplaces).</p>
+        </section>
+        <section class="cartao cartao-corpo coluna g3">
+          <p class="t-sub">Fiscal</p>
+          <label class="campo"><span class="campo-rotulo">NCM</span><input class="entrada mono" value="6204.49.00" /><span class="campo-ajuda">Vestidos de outras matérias têxteis</span></label>
+          <label class="campo"><span class="campo-rotulo">Origem</span><select class="entrada"><option>0 · Nacional</option></select></label>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Modelo: <span class="mono">products</span> (peça) → <span class="mono">product_variants</span> (cor × tamanho, SKU, EAN, preço opcional). Substitui <span class="mono">option_groups</span> do Deliverus neste segmento.</li>
+      <li>Preço da variante é opcional; vazio herda o da peça. Promoção vale para a peça inteira ou para variantes escolhidas.</li>
+      <li>EAN gerado pela loja usa prefixo próprio (GS1) se ela tiver; senão, código interno “2” + sequência (não serve em marketplace).</li>
+      <li>Trocar a grade de uma peça com estoque não apaga variantes: as que saem ficam desligadas até zerar.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Balcão" data-estado="construido" data-rota="/pdv/balcao" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · PDV Balcão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  .canal { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .375rem; padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
+  .canal button { height: 3.25rem; border-radius: .75rem; border: 1.5px solid var(--border); background: var(--card); font-weight: 650; font-size: .875rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .125rem; cursor: pointer; }
+  .canal button small { font-weight: 500; font-size: .6875rem; color: var(--muted-foreground); }
+  .canal button[aria-pressed="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 7%, var(--card)); color: var(--primary); }
+  .bl { padding: .75rem 1rem; border-bottom: 1px solid var(--border); }
+  .sugestoes { border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--sombra-lg); background: var(--card); margin-top: .25rem; overflow: hidden; }
+  .sug { display: flex; gap: .625rem; align-items: center; padding: .5rem .75rem; font-size: .8125rem; }
+  .sug + .sug { border-top: 1px solid var(--border); }
+  .sug.ativa { background: color-mix(in oklch, var(--primary) 8%, var(--card)); }
+  kbd { font-family: var(--fonte-mono); font-size: .625rem; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: .25rem; padding: 0 .25rem; color: var(--muted-foreground); background: var(--muted); }
+  .atalhos { display: flex; gap: .875rem; flex-wrap: wrap; font-size: .75rem; color: var(--muted-foreground); }
+  .fila-b { display: flex; gap: .5rem; overflow-x: auto; }
+  .fila-b .comanda { min-width: 7.5rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">PDV · apps/manager · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Balcão</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    O modo do PDV para quem <strong>não senta</strong>: o cliente no caixa que paga e leva, a encomenda para buscar e o pedido por telefone para entregar.
+    São três canais na mesma tela, escolhidos no topo do painel. O catálogo, o código de produto e o teclado são os mesmos do salão.
+    A venda rápida recebe na hora, pelo caixa aberto, e retirada e entrega podem ser pagas agora ou depois. Tudo chama
+    <span class="mono">quote_order</span>/<span class="mono">place_order</span> com <span class="mono">origin: "counter"</span>.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="balcao" data-operador="RA"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 27rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem">
+      <div class="linha g2">
+        <div class="busca cresce"><i data-ico="search" data-tam="16"></i><input class="entrada" style="padding-left:2.25rem;height:3rem;font-size:1rem" placeholder="Código ou nome (F2)  ·  2*21 ↵" /></div>
+        <button class="btn btn-contorno btn-lg" title="Abrir a comanda de um cliente do balcão"><i data-ico="ticket" data-tam="16"></i> Comanda</button>
+      </div>
+      <div class="cat-abas mt3">
+        <button aria-pressed="true">Mais pedidos</button><button>Pizzas</button><button>Porções</button><button>Bebidas</button><button>Chopp e cerveja</button><button>Sobremesas</button>
+      </div>
+      <div class="grade-toque mt3">
+        <button class="toque"><span class="qtd">1</span><span class="cod">11</span><span class="setor">Cozinha</span><span class="n">Pizza Grande (8 fatias)</span><span class="p">a partir de 45,00</span></button>
+        <button class="toque"><span class="cod">12</span><span class="setor">Cozinha</span><span class="n">Pizza Broto (4 fatias)</span><span class="p">a partir de 29,00</span></button>
+        <button class="toque"><span class="cod">13</span><span class="setor">Cozinha</span><span class="n">Calzone de calabresa com catupiry e cebola caramelizada</span><span class="p">52,90</span></button>
+        <button class="toque"><span class="cod">31</span><span class="setor">Cozinha</span><span class="n">Batata frita com cheddar e bacon</span><span class="p">32,00</span></button>
+        <!-- Oferta do cardápio vale no balcão também: preço riscado igual. -->
+        <button class="toque"><span class="qtd">1</span><span class="cod">23</span><span class="setor">Sem preparo</span><span class="n">Refrigerante 2L <span class="selo" data-tom="loja" style="font-size:.625rem">Oferta</span></span><span class="p">12,00 <s style="opacity:.6">14,00</s></span></button>
+        <button class="toque"><span class="cod">21</span><span class="setor">Bar</span><span class="n">Chopp 300ml</span><span class="p">9,90</span></button>
+        <button class="toque"><span class="cod">24</span><span class="setor">Bar</span><span class="n">Suco natural 500ml</span><span class="p">9,00</span></button>
+        <button class="toque"><span class="cod">25</span><span class="setor">Sem preparo</span><span class="n">Água sem gás 500ml</span><span class="p">4,00</span></button>
+        <button class="toque"><span class="cod">42</span><span class="setor">Cozinha</span><span class="n">Pizza doce de brigadeiro</span><span class="p">38,00</span></button>
+        <button class="toque"><span class="cod">41</span><span class="setor">Cozinha</span><span class="n">Petit gâteau</span><span class="p">19,90</span></button>
+        <button class="toque off" title="Desligado em Produtos às 19:40"><span class="cod">32</span><span class="setor">Cozinha</span><span class="n">Isca de frango</span><span class="p">acabou · 19:40</span></button>
+        <button class="toque off" title="Fora do cardápio: desligado em Produtos"><span class="cod">26</span><span class="setor">Sem preparo</span><span class="n">Água com gás 500ml</span><span class="p">fora do cardápio</span></button>
+      </div>
+
+      <!-- Pedidos de balcão em andamento: o caixa vê quem está esperando sem trocar de modo. -->
+      <p class="pdv-sec-titulo mt6">Balcão em andamento</p>
+      <div class="fila-b">
+        <div class="comanda" data-tom="roxo"><b>#1061</b><span>Paulo · retirada · preparo</span></div>
+        <div class="comanda" data-tom="ok"><b>#1059</b><span>Ana · retirada · pronto</span></div>
+        <div class="comanda" data-tom="info"><b>#1057</b><span>Joaquim · entrega · a caminho</span></div>
+        <div class="comanda" data-tom="alerta"><b>121</b><span>comanda · 2 chopps</span></div>
+      </div>
+      <div class="atalhos mt4"><span><kbd>F2</kbd> produto</span><span><kbd>F4</kbd> cliente</span><span><kbd>F6</kbd> canal</span><span><kbd>F8</kbd> desconto</span><span><kbd>F9</kbd> receber</span><span><kbd>Ctrl</kbd>+<kbd>↵</kbd> criar</span><span><kbd>Esc</kbd> limpar</span></div>
+    </main>
+
+    <aside class="pdv-painel">
+      <!-- Canal primeiro: decide o que o resto do painel pede. -->
+      <div class="canal">
+        <button><i data-ico="banknote" data-tam="16"></i> Venda rápida<small>paga e leva</small></button>
+        <button><i data-ico="store" data-tam="16"></i> Retirada<small>busca depois</small></button>
+        <button aria-pressed="true"><i data-ico="bike" data-tam="16"></i> Entrega<small>telefone</small></button>
+      </div>
+
+      <div class="pdv-rola" style="flex:1">
+        <!-- CLIENTE: o telefone puxa nome, endereços e saldo (counter_customer_lookup). -->
+        <div class="bl">
+          <p class="pdv-sec-titulo">Cliente <kbd>F4</kbd></p>
+          <div class="busca"><i data-ico="phone" data-tam="15"></i><input class="entrada" style="padding-left:2rem;height:2.75rem" value="37 9981" /></div>
+          <div class="sugestoes">
+            <div class="sug ativa"><span class="avatar">MC</span><div class="cresce"><p class="forte">Mariana Couto</p><p class="t-micro">(37) 99812-4471 · 12 pedidos · último há 2 dias</p></div><span class="selo" data-tom="moeda">34</span></div>
+            <div class="sug"><span class="avatar">MA</span><div class="cresce"><p class="forte">Marcos Antônio Pereira</p><p class="t-micro">(37) 99810-0032 · 3 pedidos</p></div></div>
+            <div class="sug"><i data-ico="plus" data-tam="15"></i><span class="cresce">Novo cliente com <b>37 9981…</b></span></div>
+          </div>
+        </div>
+
+        <div class="bl">
+          <div class="linha entre"><p class="pdv-sec-titulo" style="margin:0">Itens · 2</p><button class="btn btn-sm btn-fantasma" style="height:1.5rem">Repetir último pedido dela</button></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Pizza Grande (8 fatias)</span><br /><span class="d">Mussarela · sem borda</span></span><span class="v">45,00</span></div>
+          <div class="lc"><span class="q">1×</span><span><span class="n">Refrigerante 2L</span></span><span class="v">12,00</span></div>
+        </div>
+
+        <div class="bl coluna g2">
+          <p class="pdv-sec-titulo" style="margin:0">Entrega</p>
+          <div class="cartao" style="padding:.5rem .75rem;border-color:var(--primary)"><p class="t-micro"><b style="color:var(--foreground)">Casa</b> · Rua Barão de Piumhi, 455, ap 302 · Centro</p></div>
+          <div class="linha g2" style="align-items:flex-end">
+            <!-- Taxa vem da zona; sobrescrever marca o campo (delivery_fee_override_cents). -->
+            <label class="campo cresce"><span class="campo-rotulo">Taxa · zona Centro</span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="5,00" /></div></label>
+            <label class="campo cresce"><span class="campo-rotulo">Desconto <kbd>F8</kbd></span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="2,00" /></div></label>
+          </div>
+          <input class="entrada" value="Cliente antigo, arredondou" placeholder="Motivo do desconto (vai para o relatório)" />
+        </div>
+
+        <div class="bl">
+          <div class="linha entre"><p class="pdv-sec-titulo" style="margin:0">Pagamento</p><div class="segmentado"><button aria-pressed="true">Na entrega</button><button>Agora</button></div></div>
+          <div class="formas mt2" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+            <button class="forma">Pix <span class="aj" style="color:var(--ok)">−5%</span></button>
+            <button class="forma" aria-pressed="true">Dinheiro</button>
+            <button class="forma">Débito</button>
+            <button class="forma">Crédito <span class="aj" style="color:var(--alerta)">+3%</span></button>
+          </div>
+          <label class="campo mt2"><span class="campo-rotulo">Troco para</span><div class="entrada-prefixo"><span>R$</span><input class="entrada num" style="text-align:left" value="100,00" /></div></label>
+        </div>
+      </div>
+
+      <div class="totais">
+        <div class="tl"><span>Subtotal</span><span class="v">57,00</span></div>
+        <div class="tl"><span>Entrega</span><span class="v">5,00</span></div>
+        <div class="tl"><span>Desconto · cliente antigo</span><span class="v" style="color:var(--ok)">−2,00</span></div>
+        <div class="tl grande"><span>Total</span><span class="v">60,00</span></div>
+        <p class="t-micro" style="text-align:right">entregador leva 40,00 de troco</p>
+      </div>
+      <div class="linha g2" style="padding:0 1rem 1rem">
+        <label class="chk t-micro"><span class="chave" aria-checked="true"></span> Imprimir</label>
+        <button class="btn btn-primario btn-xl cresce">Criar pedido · 60,00</button>
+      </div>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Os outros dois canais</h2>
+  <div class="mk-grade" style="align-items:flex-start">
+    <!-- VENDA RÁPIDA: sem cliente, sem endereço. O painel vira item + receber. -->
+    <div class="pdv-moldura" style="width:27rem"><div class="pdv-painel" style="height:auto;border-left:0">
+      <div class="canal"><button aria-pressed="true"><i data-ico="banknote" data-tam="16"></i> Venda rápida<small>paga e leva</small></button><button><i data-ico="store" data-tam="16"></i> Retirada<small>busca depois</small></button><button><i data-ico="bike" data-tam="16"></i> Entrega<small>telefone</small></button></div>
+      <div class="bl">
+        <div class="lc"><span class="q">2×</span><span><span class="n">Chopp 300ml</span></span><span class="v">19,80</span></div>
+        <div class="lc"><span class="q">1×</span><span><span class="n">Água sem gás 500ml</span></span><span class="v">4,00</span></div>
+        <p class="t-micro mt2">Cliente opcional: <button class="btn btn-sm btn-fantasma" style="padding:0;height:auto;color:var(--primary)">telefone para moedas</button> · Nome para chamar: <button class="btn btn-sm btn-fantasma" style="padding:0;height:auto;color:var(--primary)">adicionar</button></p>
+      </div>
+      <div class="totais"><div class="tl grande"><span>Total</span><span class="v">23,80</span></div></div>
+      <div class="bl" style="border:0">
+        <div class="formas" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button class="forma">Pix</button><button class="forma">Dinheiro</button><button class="forma" aria-pressed="true">Débito</button><button class="forma">Crédito</button></div>
+        <button class="btn btn-primario btn-xl mt3" style="width:100%">Receber 23,80 no débito <kbd style="background:transparent;color:inherit;border-color:currentColor">F9</kbd></button>
+        <p class="t-micro mt2">Chopp vai para o Bar. Água é sem preparo e já sai pronta. O pedido nasce aceito e pago, e conclui quando tudo ficar pronto.</p>
+      </div>
+    </div></div>
+
+    <div class="coluna g3" style="width:24rem">
+      <div class="cartao"><div class="cartao-corpo">
+        <p class="t-sub">Retirada</p>
+        <p class="t-micro mt1">Nome e telefone obrigatórios (para chamar e avisar). Sem endereço e sem taxa. Mostra o horário previsto da loja (<span class="mono">pickup_eta_min/max</span>) e permite marcar um horário: “buscar às 20:30”.</p>
+        <div class="linha g2 mt3"><label class="campo cresce"><span class="campo-rotulo">Buscar</span><div class="segmentado"><button aria-pressed="true">Assim que ficar pronto</button><button>Às…</button></div></label></div>
+        <p class="t-micro mt2">Pagamento: <b>Agora</b> (passa pelo caixa) ou <b>Na retirada</b> (o pedido fica com “a receber” e o caixa cobra quando o cliente chegar).</p>
+      </div></div>
+      <div class="cartao"><div class="cartao-corpo">
+        <p class="t-sub">Comanda no balcão</p>
+        <p class="t-micro mt1">Para quem fica no balcão bebendo e paga no fim: o botão “Comanda” abre o número do cartão e a tela vira a mesma conta do salão (rodadas, enviar, receber). É <span class="mono">dine_in</span> com <span class="mono">tab_number</span> e sem mesa.</p>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Variações e estados</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem">
+    <!-- Editar reaproveita esta tela. A faixa diz QUAL pedido e a diferença, para o atendente falar "ficou R$ X a mais". -->
+    <div class="aviso" data-tom="info"><i data-ico="pencil" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Editando #1044 · Mariana Couto · em preparo</span><span class="aviso-texto">Antes 75,05 → agora 84,05 (+9,00). Itens existentes mantêm o preço. Item novo vai para a cozinha como “acréscimo #1044”.</span><div class="linha g2 mt2"><button class="btn btn-sm btn-contorno">Cancelar edição</button><button class="btn btn-sm btn-primario">Salvar</button></div></div></div>
+    <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Não dá para criar ainda</span><span class="aviso-texto">• Pizza Grande: escolha pelo menos 1 sabor<br />• Troco para 50,00 é menor que o total (60,00)</span></div></div>
+    <div class="aviso" data-tom="alerta"><i data-ico="map-pin" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Jardim Primavera não está em nenhuma zona</span><span class="aviso-texto">No balcão dá para seguir: digite a taxa combinada com o cliente.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="banknote" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Caixa fechado</span><span class="aviso-texto">Venda rápida e “pagar agora” ficam desabilitados com “Abra o caixa para receber”. Entrega e retirada com pagamento depois continuam funcionando.</span></div></div>
+    <div class="aviso" data-tom="ok"><i data-ico="circle-check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Pedido #1062 criado · comanda impressa</span><span class="aviso-texto">A tela limpa para o próximo, e o pedido aparece em “Balcão em andamento”.</span></div></div>
+    <div class="aviso" data-tom="neutro"><i data-ico="clock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Loja fechada para o cardápio</span><span class="aviso-texto">Sem bloqueio: o balcão ignora o horário (regra §2). Só um chip discreto no topo.</span></div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Venda rápida = <span class="mono">origin counter</span>, <span class="mono">fulfillment pickup</span>, nasce <span class="mono">accepted</span> e paga (uma ou mais linhas em <span class="mono">order_payments</span>, no caixa aberto). Se nada precisar de preparo, conclui na hora.<br />
+      <strong>2.</strong> “Pagar agora” em retirada ou entrega também grava em <span class="mono">order_payments</span>. “Na entrega” mantém o modelo de hoje (forma + troco no pedido), e o dinheiro entra no caixa pelo acerto do entregador.<br />
+      <strong>3.</strong> O motivo do desconto manual vai no <span class="mono">label</span> de <span class="mono">order_discounts</span>, e <span class="mono">place_order</span> precisa aceitar <span class="mono">manual_discount_reason</span> (já listado na migração 11).<br />
+      <strong>4.</strong> Recompensas de moedas não aparecem no balcão (<span class="mono">reward_unavailable</span>). O cliente identificado ganha moedas normalmente.<br />
+      <strong>5.</strong> O rascunho fica no <span class="mono">localStorage</span> do terminal. Pagamentos listados: <span class="mono">available_counter = true</span>.<br />
+      <strong>6.</strong> Esta tela substitui o antigo “Pedido de balcão” do menu lateral. A rota <span class="mono">/balcao</span> redireciona para <span class="mono">/pdv/balcao</span>.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

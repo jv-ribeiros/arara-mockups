@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Galeria e armazenamento" data-estado="construido" data-rota="/cardapio/galeria" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Galeria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  /* Foto de exemplo: gradiente com o nome, porque o mockup abre sem internet e sem banco. */
+  .ft { aspect-ratio: 1; border-radius: calc(var(--radius) * .7); display: flex; align-items: flex-end; padding: .5rem; color: #fff; font-weight: 700; font-size: .75rem; text-shadow: 0 1px 2px rgb(0 0 0 / .4); position: relative; overflow: hidden; }
+  .ft.larga { aspect-ratio: 16 / 7; }
+  .g1c { background: linear-gradient(135deg, #C2410C, #7C2D12); }
+  .g2c { background: linear-gradient(135deg, #CA8A04, #854D0E); }
+  .g3c { background: linear-gradient(135deg, #15803D, #14532D); }
+  .g4c { background: linear-gradient(135deg, #B91C1C, #450A0A); }
+  .g5c { background: linear-gradient(135deg, #7C3AED, #3B0764); }
+  .g6c { background: linear-gradient(135deg, #0E7490, #164E63); }
+  .g7c { background: linear-gradient(135deg, #57534E, #1C1917); }
+
+  .grade-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: .875rem; }
+  .foto { display: flex; flex-direction: column; gap: .375rem; cursor: pointer; border-radius: var(--radius); padding: .375rem; border: 1px solid transparent; }
+  .foto:hover { border-color: var(--border); }
+  .foto[aria-selected="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 6%, transparent); }
+  .foto .marca { position: absolute; top: .375rem; right: .375rem; width: 1.25rem; height: 1.25rem; border-radius: 999px; background: rgb(255 255 255 / .85); border: 1px solid var(--border); }
+  .foto[aria-selected="true"] .marca { background: var(--primary); border-color: var(--primary); }
+  .foto .selo-ft { position: absolute; top: .375rem; left: .375rem; font-size: .625rem; padding: .0625rem .375rem; border-radius: 999px; background: rgb(0 0 0 / .55); color: #fff; font-weight: 600; text-shadow: none; }
+  .foto .uso { font-size: .75rem; line-height: 1.25; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .foto.semuso .ft { opacity: .55; }
+
+  /* Barra de uso: uma cor por pasta, a mesma na legenda. Pasta é identidade aqui, não tom de estado. */
+  .barra { display: flex; height: .625rem; border-radius: 999px; overflow: hidden; background: var(--muted); }
+  .barra i { display: block; height: 100%; }
+  .p-prod { background: #E4572E; } .p-ban { background: #CA8A04; } .p-marca { background: #0E7490; } .p-imp { background: #7C3AED; } .p-wa { background: #15803D; } .p-semuso { background: repeating-linear-gradient(45deg, #A8A29E 0 4px, #D6D3D1 4px 8px); }
+  .legenda { display: flex; flex-wrap: wrap; gap: .375rem 1.25rem; font-size: .75rem; }
+  .legenda span { display: inline-flex; align-items: center; gap: .375rem; }
+  .legenda b { font-variant-numeric: tabular-nums; }
+  .legenda i { width: .625rem; height: .625rem; border-radius: 3px; display: inline-block; }
+
+  .gaveta-mk { width: 24rem; border-left: 1px solid var(--border); background: var(--card); padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem; }
+  .barra-sel { position: sticky; bottom: 0; display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; background: var(--foreground); color: var(--background); border-radius: var(--radius); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · Cardápio</p>
+  <h1 class="t-display mt2">Galeria e armazenamento</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    Toda foto que a loja sobe fica guardada aqui e pode ser <strong>usada de novo</strong> em outro produto, complemento,
+    banner ou recompensa, sem subir de novo. Trocar a foto de um produto não apaga a antiga: ela fica como <em>sem uso</em>
+    e só sai quando alguém limpar. No topo, quanto a loja ocupa e o que dá para liberar. Não tem limite por plano: o número
+    é para a loja saber, não para bloquear.
+  </p>
+</div>
+
+<!-- ======================================================================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>1. A tela</h2>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="galeria"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Galeria</h1><span class="cresce"></span>
+      <!-- Várias de uma vez: o dono costuma ter a pasta de fotos do fotógrafo inteira para subir. -->
+      <button class="btn btn-primario"><i data-ico="upload" data-tam="15"></i> Subir fotos</button>
+    </div>
+    <div class="conteudo coluna g4">
+
+      <!-- Uso primeiro: é a única coisa da tela que pede ação de tempos em tempos. -->
+      <div class="cartao cartao-corpo coluna g3">
+        <div class="linha entre" style="align-items:flex-end">
+          <div>
+            <p class="kpi-rotulo" style="margin:0">Armazenamento da loja</p>
+            <p style="margin:.125rem 0 0"><span class="kpi-valor" style="font-size:1.75rem">186 MB</span> <span class="t-micro">em 412 arquivos</span></p>
+          </div>
+          <div class="linha g2">
+            <span class="t-micro"><b>58 fotos sem uso</b> · 24 MB</span>
+            <button class="btn btn-sm btn-contorno"><i data-ico="trash-2" data-tam="13"></i> Limpar as sem uso</button>
+          </div>
+        </div>
+        <div class="barra">
+          <i class="p-prod" style="width:38%"></i><i class="p-ban" style="width:9%"></i><i class="p-marca" style="width:4%"></i><i class="p-imp" style="width:6%"></i><i class="p-wa" style="width:30%"></i><i class="p-semuso" style="width:13%"></i>
+        </div>
+        <div class="legenda">
+          <span><i class="p-prod"></i> Produtos e complementos <b>71 MB</b></span>
+          <span><i class="p-ban"></i> Banners <b>17 MB</b></span>
+          <span><i class="p-marca"></i> Logo e capa <b>7 MB</b></span>
+          <span><i class="p-imp"></i> Importação do cardápio <b>11 MB</b></span>
+          <!-- WhatsApp entra na conta (ocupa espaço de verdade), mas não na grade: é conversa privada de cliente,
+               e sai junto quando a conversa é excluída no Atendimento. -->
+          <span><i class="p-wa"></i> Conversas do WhatsApp <b>56 MB</b></span>
+          <span><i class="p-semuso"></i> Sem uso <b>24 MB</b></span>
+        </div>
+        <!-- Fotos antigas, de antes da miniatura, deixam a lista do cardápio pesada no celular. Um botão resolve todas. -->
+        <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo">
+          <span class="aviso-titulo">48 fotos ainda sem miniatura</span>
+          <span class="aviso-texto">A lista do cardápio carrega a foto inteira dessas. Gerar as miniaturas leva menos de um minuto e deixa o cardápio mais leve no celular do cliente.</span>
+          <button class="btn btn-sm btn-contorno mt2" style="align-self:flex-start"><i data-ico="refresh-cw" data-tam="13"></i> Gerar miniaturas</button>
+        </div></div>
+      </div>
+
+      <div class="linha g3" style="flex-wrap:wrap">
+        <div class="segmentado"><button aria-pressed="true">Todas <span class="t-micro">354</span></button><button>Em uso <span class="t-micro">296</span></button><button>Sem uso <span class="t-micro">58</span></button></div>
+        <div class="segmentado"><button aria-pressed="true">Todas as pastas</button><button>Produtos</button><button>Banners</button><button>Logo e capa</button></div>
+        <span class="cresce"></span>
+        <label class="entrada-prefixo" style="width:16rem"><span><i data-ico="search" data-tam="14"></i></span><input class="entrada" placeholder="Buscar pelo produto…" /></label>
+      </div>
+
+      <div class="grade-fotos">
+        <!-- Embaixo da foto, ONDE ela está: é o que o dono procura ("qual é a foto da calabresa?"), não o nome do arquivo. -->
+        <div class="foto"><div class="ft g1c">Calabresa<span class="marca"></span></div><p class="uso forte">Pizza Calabresa</p><p class="t-micro" style="margin:0">Produto · 64 KB</p></div>
+        <div class="foto"><div class="ft g2c">Quatro queijos<span class="marca"></span></div><p class="uso forte">Pizza Quatro Queijos +2</p><p class="t-micro" style="margin:0">3 lugares · 71 KB</p></div>
+        <div class="foto" aria-selected="true"><div class="ft g3c">Portuguesa<span class="marca"></span></div><p class="uso forte">Pizza Portuguesa</p><p class="t-micro" style="margin:0">Produto · 58 KB</p></div>
+        <div class="foto"><div class="ft g4c"><span class="selo-ft">IA</span>Coca 2L<span class="marca"></span></div><p class="uso forte">Refrigerante Coca-Cola 2 litros (gelado)</p><p class="t-micro" style="margin:0">Produto · 40 KB</p></div>
+        <div class="foto"><div class="ft g5c">Borda catupiry<span class="marca"></span></div><p class="uso forte">Borda recheada · Catupiry</p><p class="t-micro" style="margin:0">Complemento · 33 KB</p></div>
+        <div class="foto semuso"><div class="ft g1c">Calabresa (antiga)<span class="marca"></span></div><p class="uso" style="color:var(--muted-foreground)">Sem uso há 12 dias</p><p class="t-micro" style="margin:0">Era da Pizza Calabresa · 212 KB</p></div>
+        <div class="foto semuso"><div class="ft g6c"><span class="selo-ft">sem miniatura</span>Açaí 500<span class="marca"></span></div><p class="uso" style="color:var(--muted-foreground)">Sem uso há 3 meses</p><p class="t-micro" style="margin:0">Produto excluído · 380 KB</p></div>
+        <div class="foto"><div class="ft g7c">Logo<span class="marca"></span></div><p class="uso forte">Logo da loja</p><p class="t-micro" style="margin:0">Logo e capa · 22 KB</p></div>
+      </div>
+
+      <!-- Seleção para apagar várias: aparece só depois de marcar a primeira. -->
+      <div class="barra-sel">
+        <span class="forte">1 foto selecionada</span><span class="t-micro" style="color:inherit;opacity:.7">em uso em 1 produto</span><span class="cresce"></span>
+        <button class="btn btn-sm btn-fantasma" style="color:inherit">Desmarcar</button>
+        <!-- Em uso não apaga: a foto sumiria do cardápio sem ninguém perceber. -->
+        <button class="btn btn-sm btn-destrutivo" disabled title="Em uso na Pizza Portuguesa. Troque a foto do produto antes.">Apagar</button>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================================================================= -->
+<div class="mk-secao">
+<h2>2. Escolher foto (no produto, complemento, banner, recompensa, logo e capa)</h2>
+<p class="t-apoio">Substitui o "subir foto" de cada cadastro. Abre na galeria; subir e gerar com IA continuam aqui dentro, e o que sobe
+  já entra na galeria. Foto já usada em outro lugar pode ser usada de novo: o mesmo refrigerante em dois combos é o caso comum.</p>
+<div class="mk-grade">
+  <div class="dialogo" style="width:44rem">
+    <div class="dialogo-cab"><p class="t-titulo">Foto · Pizza Calabresa</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="abas-linha"><a aria-current="true">Da galeria</a><a>Subir do computador</a><a><i data-ico="sparkles" data-tam="13"></i> Gerar com IA</a></div>
+      <!-- Abre já buscando pelo nome do produto: na maioria das vezes a foto certa é a primeira. -->
+      <label class="entrada-prefixo"><span><i data-ico="search" data-tam="14"></i></span><input class="entrada" value="calabresa" /></label>
+      <div class="grade-fotos" style="grid-template-columns:repeat(4,1fr)">
+        <div class="foto" aria-selected="true"><div class="ft g1c">Calabresa<span class="marca"></span></div><p class="uso forte">Atual</p></div>
+        <div class="foto semuso"><div class="ft g1c">Calabresa (antiga)<span class="marca"></span></div><p class="uso" style="color:var(--muted-foreground)">Sem uso</p></div>
+        <div class="foto"><div class="ft g2c">Calabresa acebolada<span class="marca"></span></div><p class="uso">Pizza Calabresa Acebolada</p></div>
+        <div class="foto"><div class="ft g4c">Calzone calabresa<span class="marca"></span></div><p class="uso">Calzone de Calabresa</p></div>
+      </div>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-fantasma" style="margin-right:auto">Tirar a foto</button><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario" disabled title="Esta já é a foto do produto">Usar esta foto</button></div>
+  </div>
+
+  <div class="dialogo" style="width:44rem">
+    <div class="dialogo-cab"><p class="t-titulo">Foto · Banner “Terça em dobro”</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <div class="abas-linha"><a aria-current="true">Da galeria</a><a>Subir do computador</a></div>
+      <div class="grade-fotos" style="grid-template-columns:repeat(2,1fr)">
+        <div class="foto"><div class="ft larga g2c">Terça em dobro<span class="marca"></span></div><p class="uso">Banner · 1200 × 525</p></div>
+        <div class="foto" aria-selected="true"><div class="ft larga g1c">Calabresa<span class="marca"></span></div><p class="uso">Pizza Calabresa · 800 × 800</p></div>
+      </div>
+      <!-- Foto de produto (800 px) esticada num banner (1200 px) fica borrada. Avisa, não proíbe: às vezes é a única foto que a loja tem. -->
+      <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Esta foto tem 800 px de largura e o banner usa 1200. Pode ficar borrada no computador. Para banner, suba uma foto maior.</span></div></div>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Usar mesmo assim</button></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================================================================= -->
+<div class="mk-secao">
+<h2>3. Ficha da foto (clique numa foto da grade)</h2>
+<div class="mk-grade">
+  <div class="gaveta-mk cartao">
+    <div class="ft g2c" style="aspect-ratio:1">Quatro queijos</div>
+    <div>
+      <p class="t-sub" style="margin:0">Usada em 3 lugares</p>
+      <ul class="t-corpo" style="margin:.5rem 0 0;padding-left:1.125rem">
+        <li><a href="#">Pizza Quatro Queijos</a> · produto</li>
+        <li><a href="#">Combo Família</a> · produto</li>
+        <li><a href="#">Pizza grátis no 10º pedido</a> · recompensa</li>
+      </ul>
+    </div>
+    <dl class="par">
+      <dt>Tamanho</dt><dd>71 KB · 800 × 800</dd>
+      <dt>Miniatura</dt><dd>14 KB · 400 × 400</dd>
+      <dt>Enviada</dt><dd>04/11 por João</dd>
+      <dt>Origem</dt><dd>Subida do computador</dd>
+    </dl>
+    <div class="linha g2">
+      <button class="btn btn-sm btn-contorno"><i data-ico="link" data-tam="13"></i> Copiar link</button>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno" style="color:var(--destructive)" disabled title="Em uso em 3 lugares. Troque a foto deles antes.">Apagar</button>
+    </div>
+  </div>
+
+  <!-- Limpar as sem uso: confirmação escrita, mostrando o que sai e o que fica. -->
+  <div class="dialogo">
+    <div class="dialogo-cab"><p class="t-titulo">Limpar 58 fotos sem uso?</p></div>
+    <div class="dialogo-corpo coluna g3">
+      <p class="t-micro" style="margin:0">Libera <b>24 MB</b>. Saem só as fotos que não estão em nenhum produto, complemento, banner, recompensa, logo ou capa.
+        <b>Não dá para desfazer.</b> As conversas do WhatsApp não entram aqui.</p>
+      <div class="linha g1" style="flex-wrap:wrap">
+        <div class="ft g1c" style="width:3rem"></div><div class="ft g6c" style="width:3rem"></div><div class="ft g3c" style="width:3rem"></div><div class="ft g5c" style="width:3rem"></div><span class="t-micro" style="align-self:center">+54</span>
+      </div>
+      <label class="campo"><span class="campo-rotulo">Escreva LIMPAR para confirmar</span><input class="entrada" /></label>
+    </div>
+    <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo" disabled title="Escreva LIMPAR">Apagar 58 fotos</button></div>
+  </div>
+</div>
+</div>
+
+<!-- ======================================================================= -->
+<div class="mk-secao">
+<h2>4. Estados</h2>
+<div class="mk-grade">
+  <div class="cartao"><div class="vazio">
+    <i data-ico="image" data-tam="24"></i>
+    <p class="t-corpo">Nenhuma foto ainda</p>
+    <p class="t-micro">Suba as fotos dos produtos de uma vez. Depois é só escolher na hora de cadastrar.</p>
+    <button class="btn btn-sm btn-primario mt2"><i data-ico="upload" data-tam="13"></i> Subir fotos</button>
+  </div></div>
+
+  <div class="cartao"><div class="vazio">
+    <i data-ico="search" data-tam="24"></i>
+    <p class="t-corpo">Nada com “frango” sem uso</p>
+    <p class="t-micro">A busca procura no nome dos produtos onde a foto está. Foto sem uso não tem produto: tire o filtro “Sem uso”.</p>
+    <button class="btn btn-sm btn-contorno mt2">Ver todas</button>
+  </div></div>
+
+  <div class="cartao cartao-corpo coluna g3">
+    <div class="esqueleto" style="height:4.5rem"></div>
+    <div class="grade-fotos"><div class="esqueleto" style="aspect-ratio:1"></div><div class="esqueleto" style="aspect-ratio:1"></div><div class="esqueleto" style="aspect-ratio:1"></div><div class="esqueleto" style="aspect-ratio:1"></div></div>
+  </div>
+
+  <!-- Subindo várias: progresso por foto, e a que falhou não derruba as outras. -->
+  <div class="cartao cartao-corpo coluna g2">
+    <p class="forte" style="margin:0">Subindo 12 fotos · 9 prontas</p>
+    <div class="barra"><i class="p-prod" style="width:75%"></i></div>
+    <p class="t-micro" style="margin:0;color:var(--erro)">pizza-frango.heic: formato não aceito. Use JPG, PNG ou WebP.</p>
+  </div>
+
+  <div class="aviso" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo">
+    <span class="aviso-titulo">Não foi possível carregar a galeria</span>
+    <span class="aviso-texto">Confira a conexão. As fotos do cardápio continuam no ar.</span>
+    <button class="btn btn-sm btn-contorno mt2" style="align-self:flex-start">Tentar de novo</button>
+  </div></div>
+
+  <!-- Sem permissão: igual aos outros cadastros do cardápio. Para o caixa, o item do menu esmaece com o motivo, como Produtos. -->
+  <div class="cartao cartao-corpo coluna g2">
+    <p class="forte" style="margin:0">Caixa e atendente</p>
+    <p class="t-micro" style="margin:0">“Galeria” aparece esmaecida no menu: <i>Só dono ou gerente</i>. Quem sobe e apaga foto é quem cadastra o cardápio.</p>
+  </div>
+</div>
+</div>
+
+<!-- ======================================================================= -->
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Decidido com o dono (22/11) e assumido para construir</span>
+    <span class="aviso-texto">
+      <strong>Como foi construído (22/11).</strong> Sem a tabela <span class="mono">store_media</span>: a galeria lista o próprio R2 da loja (<span class="mono">midia</span> → <span class="mono">listar</span>), assim upload, IA, importação do iFood e WhatsApp entram sem registrar nada, com o tamanho real. O “em uso” é <span class="mono">media_references</span> (migração 071). No cadastro, “Galeria” entra como botão ao lado de Enviar e Gerar com IA, que continuam como estavam (sem abas no diálogo). Na galeria, “Gerar com IA” faz <strong>destaque (banner), capa e logo</strong>; a foto de produto com IA fica no cadastro do produto. Sem “Enviada por” na ficha: o R2 não guarda quem subiu.<br />
+      <strong>Decidido.</strong> Foto antiga fica na galeria como “sem uso”, e apagar é manual. Miniatura gerada no navegador. Sem limite por plano, o uso é só informativo.<br />
+      <strong>1. Chão novo.</strong> Hoje não existe lista de fotos: o banco guarda só o caminho em <span class="mono">products.image_path</span>, <span class="mono">option_items.image_path</span>, <span class="mono">banners.image_path</span>, <span class="mono">loyalty_rewards.image_path</span> e <span class="mono">stores.logo_path/cover_path</span>. Uma tabela nova, <span class="mono">store_media</span> (caminho, pasta, bytes, largura, altura, miniatura, origem, quem subiu, quando), é preenchida pela edge function <span class="mono">midia</span> na hora de assinar o upload. O tamanho é o mesmo assinado no PUT, então não depende do navegador. A mídia do WhatsApp recebida pela função <span class="mono">whatsapp</span> também entra.<br />
+      <strong>2. Fotos que já existem.</strong> Uma ação de inventário (service role) lista o R2 da loja e cria as linhas, com o tamanho real de cada arquivo.<br />
+      <strong>3. Em uso</strong> é calculado na hora, pelas colunas acima, e não guardado: assim não desincroniza. Apagar confere no servidor que a foto continua sem uso.<br />
+      <strong>4. Miniatura</strong>: <span class="mono">&lt;uuid&gt;.webp</span> → <span class="mono">&lt;uuid&gt;_400.webp</span>, para produto e complemento. O cardápio usa a miniatura na lista e, se ela não existir, cai na foto inteira. “Gerar miniaturas” baixa a foto pelo endereço público, então o domínio da mídia precisa liberar CORS para o painel.<br />
+      <strong>5. Lixo de verdade</strong> some sozinho, sem passar pela galeria: upload assinado que nunca chegou ao R2, e arquivo de importação do cardápio com mais de 30 dias.<br />
+      <strong>6. Menu</strong>: “Galeria” entra em Cardápio, depois de “Ofertas e banners”.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

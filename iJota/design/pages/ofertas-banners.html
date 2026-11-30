@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Ofertas e banners" data-estado="construido" data-rota="/cardapio/ofertas" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Ofertas e banners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .banners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .875rem; }
+  .ban-img { aspect-ratio: 16 / 7; border-radius: calc(var(--radius) * .8) calc(var(--radius) * .8) 0 0; background: linear-gradient(120deg, #E4572E, oklch(70% 0.15 60)); color: white; display: flex; align-items: flex-end; padding: .75rem; font-weight: 800; font-size: 1.125rem; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Ofertas e banners</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Promoção <strong>sempre com data para acabar</strong> (<span class="mono">ends_at</span> obrigatório): oferta esquecida ligada foi
+    prejuízo real no sistema antigo. O status (agendada, ativa, encerrada) é calculado pela data, sem chave liga/desliga.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="ofertas"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Ofertas e banners</h1><span class="cresce"></span><button class="btn btn-primario"><i data-ico="plus" data-tam="15"></i> Nova oferta</button></div>
+    <div class="conteudo coluna g4">
+      <div class="abas-linha"><a aria-current="true">Ofertas <span class="selo">3</span></a><a>Banners <span class="selo">2</span></a></div>
+
+      <div class="cartao" style="overflow:hidden">
+        <table class="tabela">
+          <thead><tr><th>Produto</th><th class="num">Normal R$</th><th class="num">Oferta R$</th><th class="num">Desconto</th><th>Período</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="forte">Refrigerante 2L</td><td class="num">14,00</td><td class="num forte">12,00</td><td class="num">−14%</td><td>23/10 → 23/11 <span class="t-micro">(faltam 28 dias)</span></td><td><span class="selo" data-tom="ok"><span class="ponto"></span> Ativa</span></td><td><button class="btn btn-sm btn-fantasma">Encerrar agora</button></td></tr>
+            <tr><td class="forte">Pizza doce de brigadeiro</td><td class="num">38,00</td><td class="num forte">29,90</td><td class="num">−21%</td><td>01/11 18:00 → 02/11 23:59</td><td><span class="selo" data-tom="info">Agendada · começa em 6 dias</span></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="13"></i></button></td></tr>
+            <tr class="inativo"><td>Suco natural 500ml</td><td class="num">9,00</td><td class="num">7,00</td><td class="num">−22%</td><td>01/10 → 15/10</td><td><span class="selo" data-tom="neutro">Encerrada</span></td><td><button class="btn btn-sm btn-fantasma">Repetir</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="secao-titulo mt4">Banners do cardápio · arraste para ordenar</p>
+      <div class="banners">
+        <div class="cartao"><div class="ban-img">Terça em dobro 🍕</div><div class="cartao-corpo"><p class="forte">Terça em dobro</p><p class="t-micro">Leva para: Pizza Grande · sempre</p><div class="linha entre mt2"><span class="selo" data-tom="ok">No ar</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="13"></i></button></div></div></div>
+        <div class="cartao"><div class="ban-img" style="background:linear-gradient(120deg,oklch(45% 0.15 25),oklch(30% 0.1 20))">Refri 2L por R$ 12</div><div class="cartao-corpo"><p class="forte">Refri em oferta</p><p class="t-micro">Leva para: Refrigerante 2L · até 23/11</p><div class="linha entre mt2"><span class="selo" data-tom="ok">No ar</span><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="pencil" data-tam="13"></i></button></div></div></div>
+        <button class="cartao vazio" style="border-style:dashed;cursor:pointer"><i data-ico="upload" data-tam="22"></i><span class="t-corpo">Novo banner</span><span class="t-micro">1200×525 · JPG/PNG/WebP</span></button>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Diálogo · nova oferta</h2>
+  <div class="mk-grade">
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Nova oferta</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <label class="campo"><span class="campo-rotulo">Produto</span><button class="entrada linha entre">Pizza Grande (8 fatias) <i data-ico="chevron-down" data-tam="14"></i></button></label>
+        <!-- Produto com preço base 0 (valor nos sabores): oferta no preço base não faz nada.
+             A tela avisa em vez de deixar criar uma oferta inútil. -->
+        <div class="aviso" data-tom="alerta"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Este produto custa R$ 0,00 e o preço vem dos sabores. Uma oferta aqui não muda nada. Use um cupom ou mude o preço das opções.</span></div></div>
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Preço da oferta</span><div class="entrada-prefixo"><span>R$</span><input class="entrada" /></div></label></div>
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Começa</span><input class="entrada" value="Agora" /></label><label class="campo cresce"><span class="campo-rotulo">Termina<span class="obrigatorio">*</span></span><input class="entrada" value="30/11/2026 23:59" /></label></div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario" disabled title="Produto sem preço base">Criar oferta</button></div>
+    </div>
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Nova oferta · Suco natural 500ml</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="linha g2"><label class="campo cresce"><span class="campo-rotulo">Preço normal</span><input class="entrada num" value="9,00" disabled /></label><label class="campo cresce"><span class="campo-rotulo">Preço da oferta</span><div class="entrada-prefixo"><span>R$</span><input class="entrada" value="9,50" aria-invalid="true" /></div></label></div>
+        <p class="campo-erro" style="margin-top:-.5rem">A oferta precisa ser menor que o preço normal (R$ 9,00).</p>
+        <p class="t-micro">Se houver duas ofertas no mesmo período, vale a de menor preço.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Criar oferta</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> “Encerrar agora” faz <span class="mono">ends_at = now()</span>, e “Repetir” cria uma oferta nova com o mesmo preço. O banco não tem coluna de ativo para oferta, por desenho.<br />
+      <strong>2.</strong> “Oferta precisa ser menor que o preço normal” é validação do front. O banco aceita, mas <span class="mono">least()</span> ignoraria a oferta.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

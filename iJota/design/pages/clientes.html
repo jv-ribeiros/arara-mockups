@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Clientes" data-estado="construido" data-rota="/clientes" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Clientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .com-gaveta { display: grid; grid-template-columns: minmax(0, 1fr) 30rem; }
+  .ex { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: .5rem; font-size: .8125rem; padding: .375rem 0; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Clientes</h1>
+  <p class="t-apoio mt2" style="max-width:56rem">
+    Quem compra, quanto e quando foi a última vez. A ordem padrão é <strong>quem sumiu</strong> (bom cliente que parou de pedir),
+    porque é isso que o dono quer ver para mandar um cupom no WhatsApp. O detalhe abre ao lado com o extrato de moedas.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="clientes"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Clientes</h1><span class="t-micro">1.284 clientes</span><span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="upload" data-tam="14"></i> Exportar xlsx</button></div>
+    <div class="com-gaveta">
+      <div class="conteudo">
+        <div class="linha g2 quebra">
+          <div class="busca" style="width:18rem"><i data-ico="search" data-tam="15"></i><input class="entrada" style="padding-left:2rem" placeholder="Nome ou telefone" /></div>
+          <div class="segmentado"><button>Todos</button><button aria-pressed="true">Sumiram (30+ dias)</button><button>Novos no mês</button><button>Mais gastam</button></div>
+        </div>
+        <div class="cartao mt3" style="overflow:hidden">
+          <table class="tabela">
+            <thead><tr><th>Cliente</th><th class="num">Pedidos</th><th class="num">Gasto R$</th><th>Último pedido</th><th class="num">Moedas</th></tr></thead>
+            <tbody>
+              <tr class="clicavel" style="background:color-mix(in oklch,var(--primary) 6%,var(--card))"><td><b>Rodrigo Albuquerque</b><br /><span class="t-micro">(37) 99877-1203 · <span style="color:var(--moeda)">Ouro</span></span></td><td class="num">38</td><td class="num">3.412,60</td><td>há 41 dias</td><td class="num">96</td></tr>
+              <tr class="clicavel"><td><b>Patrícia Gomes</b><br /><span class="t-micro">(37) 99102-4450 · Prata</span></td><td class="num">17</td><td class="num">1.288,40</td><td>há 35 dias</td><td class="num">22</td></tr>
+              <tr class="clicavel"><td><b>Lucas Teixeira</b><br /><span class="t-micro">(37) 98822-0091 · Bronze</span></td><td class="num">6</td><td class="num">402,10</td><td>há 33 dias</td><td class="num">40</td></tr>
+              <tr class="clicavel"><td><b>Dona Cida</b> <span class="selo" data-tom="info">Balcão</span><br /><span class="t-micro">(37) 3322-1180 · sem login</span></td><td class="num">22</td><td class="num">1.067,00</td><td>há 31 dias</td><td class="num sutil">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="t-micro mt2">“Sem login” = cliente de balcão ou convidado: não junta moedas. Se ele entrar com Google usando o mesmo telefone, o histórico é unido.</p>
+      </div>
+
+      <aside class="gaveta" style="width:auto;box-shadow:none">
+        <div class="gaveta-cab">
+          <div class="linha g3"><span class="avatar">RA</span><div class="cresce"><p class="t-sub">Rodrigo Albuquerque</p><p class="t-micro">(37) 99877-1203 · rodrigo.alb@exemplo.com</p></div><a class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="14"></i> WhatsApp</a></div>
+          <div class="kpis mt3" style="grid-template-columns:repeat(3,1fr)">
+            <div class="cartao kpi" style="padding:.5rem .75rem"><span class="kpi-rotulo">Pedidos</span><span class="kpi-valor" style="font-size:1.125rem">38</span></div>
+            <div class="cartao kpi" style="padding:.5rem .75rem"><span class="kpi-rotulo">Ticket</span><span class="kpi-valor" style="font-size:1.125rem">89,81</span></div>
+            <div class="cartao kpi" style="padding:.5rem .75rem"><span class="kpi-rotulo">Cliente desde</span><span class="kpi-valor" style="font-size:1.125rem">mar/25</span></div>
+          </div>
+        </div>
+        <div class="gaveta-corpo">
+          <section>
+            <div class="linha entre"><p class="secao-titulo" style="margin:0">Moedas</p><button class="btn btn-sm btn-contorno">Ajustar</button></div>
+            <p class="mt2"><span class="kpi-valor" style="font-size:1.25rem">96</span> <span class="t-micro">de saldo · 412 ganhas na vida · <b style="color:var(--moeda)">Ouro (1,5×)</b></span></p>
+            <!-- Extrato = loyalty_ledger. Nunca saldo editado: todo ajuste vira linha com motivo e autor. -->
+            <div class="mt2">
+              <div class="ex"><time class="mono t-micro">14/09</time><span>Pedido #988 concluído</span><span class="num" style="color:var(--ok)">+12</span></div>
+              <div class="ex"><time class="mono t-micro">14/09</time><span>Resgate · R$ 15 de desconto (#988)</span><span class="num" style="color:var(--erro)">−25</span></div>
+              <div class="ex"><time class="mono t-micro">02/09</time><span>Ajuste por João Vitor · “Pizza chegou fria”</span><span class="num" style="color:var(--ok)">+20</span></div>
+              <div class="ex"><time class="mono t-micro">28/08</time><span>Pedido #951 cancelado · estorno</span><span class="num" style="color:var(--erro)">−9</span></div>
+            </div>
+          </section>
+          <section>
+            <p class="secao-titulo">Endereços</p>
+            <p class="t-micro"><b style="color:var(--foreground)">Casa</b> · Rua Silviano Brandão, 88 · São Luiz</p>
+            <p class="t-micro mt1"><b style="color:var(--foreground)">Trabalho</b> · Av. Brasil, 1500, sala 4 · Centro</p>
+          </section>
+          <section>
+            <p class="secao-titulo">Observação interna</p>
+            <textarea class="entrada" rows="2">Prefere pizza bem assada. Não gosta de ligação, só WhatsApp.</textarea>
+            <p class="campo-ajuda mt1">Só a equipe vê. Aparece no detalhe dos pedidos dele.</p>
+          </section>
+          <section>
+            <p class="secao-titulo">Últimos pedidos</p>
+            <table class="tabela"><tbody>
+              <tr><td class="mono" style="padding-left:0">#988</td><td>14/09</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">94,30</td></tr>
+              <tr><td class="mono" style="padding-left:0">#962</td><td>06/09</td><td><span class="selo" data-status="completed">Concluído</span></td><td class="num">112,00</td></tr>
+              <tr><td class="mono" style="padding-left:0">#951</td><td>28/08</td><td><span class="selo" data-status="cancelled">Cancelado</span></td><td class="num"><s>64,00</s></td></tr>
+            </tbody></table>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao">
+  <h2>Ajustar moedas</h2>
+  <div class="mk-grade">
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Ajustar moedas de Rodrigo</p><p class="t-micro">Saldo atual: 96</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="segmentado"><button aria-pressed="true">Dar moedas</button><button>Tirar moedas</button></div>
+        <label class="campo"><span class="campo-rotulo">Quantidade</span><input class="entrada num" style="text-align:left" value="20" /></label>
+        <label class="campo"><span class="campo-rotulo">Motivo<span class="obrigatorio">*</span></span><input class="entrada" value="Pizza chegou fria" /><span class="campo-ajuda">Fica no extrato que o cliente vê.</span></label>
+        <p class="t-micro">Saldo depois: <b class="num" style="color:var(--foreground)">116</b>. Ajuste não conta para subir de rank.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Dar 20 moedas</button></div>
+    </div>
+    <div class="dialogo" style="width:22rem">
+      <div class="dialogo-corpo" style="padding-top:1.125rem"><p class="t-corpo forte">Tirar 120 moedas</p><p class="campo-erro mt1">O saldo é 96. Não dá para ficar negativo.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> A lista com pedidos, gasto e último pedido usa a função nova <span class="mono">list_customers</span> (migration 11), com os filtros “sumiram”, “novos” e “mais gastam”.<br />
+      <strong>2.</strong> “Ajuste não conta para rank” segue o código atual: <span class="mono">lifetime_coins</span> soma só <span class="mono">earn</span> e <span class="mono">reversal</span>.<br />
+      <strong>3.</strong> Unir o cliente de balcão com o login (mesmo telefone) <b>não existe ainda</b>. Hoje viram dois cadastros. Decidir se entra na v1.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

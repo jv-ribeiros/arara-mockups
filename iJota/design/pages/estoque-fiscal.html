@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · notas de entrada e tratativa fiscal" data-estado="aprovado" data-rota="/estoque/fiscal · /estoque/fiscal/:chave" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Estoque · fiscal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  .cab-nota { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem 1.25rem; font-size: .8125rem; }
+  .cab-nota span { display: block; font-size: .6875rem; color: var(--muted-foreground); font-weight: 600; }
+  .tab-fin.fiscal td, .tab-fin.fiscal th { padding: .4375rem .5rem; font-size: .75rem; }
+  .cfop { font-family: var(--fonte-mono); white-space: nowrap; }
+  .vinc { display: grid; grid-template-columns: minmax(0, 1fr) 2rem minmax(0, 1fr); gap: .75rem; align-items: start; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Painel · apps/manager · regras §21.0 e §21.6</p>
+  <h1 class="t-display mt2">Estoque · notas de entrada e tratativa fiscal</h1>
+  <p class="t-apoio mt2" style="max-width:64rem">
+    <strong>Gerencial ≠ fiscal.</strong> A mercadoria entra no estoque quando chega (recebimento), com ou sem nota. A nota tem vida própria aqui:
+    chega por XML ou pela SEFAZ, é <strong>manifestada</strong>, recebe a <strong>tratativa fiscal</strong> (CFOP de entrada, CST, ICMS, ST, IPI, PIS/COFINS,
+    custo efetivo), é <strong>vinculada</strong> ao recebimento e <strong>escriturada</strong> no livro de entradas. A mesma nota gera as contas a pagar no
+    Financeiro. <a href="estoque.html">← painel</a>
+  </p>
+</div>
+
+<!-- ======================= Lista ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Estoque</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-contorno"><i data-ico="refresh-cw" data-tam="14"></i> Buscar na SEFAZ</button>
+      <button class="btn btn-sm btn-primario"><i data-ico="upload" data-tam="14"></i> Importar XML</button></div>
+    <div class="conteudo coluna g4">
+      <nav class="fin-abas"><a>Painel</a><a>Insumos</a><a>Fichas técnicas</a><a>Operação</a><a>Compras</a><a aria-current="page">Fiscal <span class="selo" data-tom="alerta" style="font-size:.5625rem">5</span></a><a>Inventário</a><a>Relatórios</a><a>Configurar</a></nav>
+      <div class="kpis" style="--n:5">
+        <div class="cartao kpi"><span class="r">Para manifestar</span><span class="v ale">3</span><span class="a">buscadas na SEFAZ · prazo 180 dias</span></div>
+        <div class="cartao kpi"><span class="r">Para tratar</span><span class="v">2</span><span class="a">itens sem CFOP de entrada ou insumo</span></div>
+        <div class="cartao kpi"><span class="r">Recebido sem nota</span><span class="v ale">2</span><span class="a">R$ 3.120,00 no estoque aguardando nota</span></div>
+        <div class="cartao kpi"><span class="r">Nota sem mercadoria</span><span class="v">1</span><span class="a">Laticínios Serra · NF 9.900</span></div>
+        <div class="cartao kpi"><span class="r">Escrituradas · nov</span><span class="v">14</span><span class="a">R$ 18.402,60 · livro de entradas</span></div>
+      </div>
+      <div class="linha g2"><div class="segmentado"><button aria-pressed="true">Pendentes 8</button><button>Escrituradas</button><button>Recebimentos sem nota 2</button><button>Canceladas</button></div><span class="cresce"></span>
+        <select class="entrada" style="width:auto;height:2.25rem"><option>Novembro</option></select></div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th>Nota</th><th>Emitente</th><th>Emitida</th><th class="num">Valor</th><th>Manifestação</th><th>Tratativa</th><th>Recebimento</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono">NF 18.204 · s.1</td><td><b>Distribuidora Bebidas BH</b><small>CNPJ 08.112.450/0001-77</small></td><td>06/11</td><td class="num">3.854,70</td><td><span class="st" data-tom="ok">confirmada</span></td><td><span class="st" data-tom="alerta">1 item sem insumo</span></td><td><span class="st" data-tom="ok">vinculada</span></td><td><button class="btn btn-sm btn-contorno">Tratar</button></td></tr>
+            <tr class="alerta"><td class="mono">NF 4.130 · s.1</td><td><b>Hortifruti Bom Preço</b><small>buscada na SEFAZ</small></td><td>09/11</td><td class="num">1.180,40</td><td><span class="st" data-tom="alerta">manifestar</span></td><td><span class="st" data-tom="neutro">—</span></td><td><span class="st" data-tom="info">casa com receb. de 09/11</span></td><td><button class="btn btn-sm btn-primario">Manifestar</button></td></tr>
+            <tr class="alerta"><td class="mono">NF 77.012 · s.3</td><td><b>Atacadão</b><small>buscada na SEFAZ</small></td><td>08/11</td><td class="num">412,90</td><td><span class="st" data-tom="alerta">manifestar</span></td><td>—</td><td><span class="st" data-tom="erro">não reconheço</span></td><td><button class="btn btn-sm btn-contorno">Desconhecer</button></td></tr>
+            <tr><td class="mono">NF 9.900 · s.1</td><td><b>Laticínios Serra</b></td><td>09/11</td><td class="num">986,00</td><td><span class="st" data-tom="ok">ciência</span></td><td><span class="st" data-tom="ok">tratada</span></td><td><span class="st" data-tom="alerta">aguardando mercadoria</span></td><td><button class="btn btn-sm btn-contorno">Receber</button></td></tr>
+            <tr class="apagado"><td class="mono">NF 9.812 · s.1</td><td><b>Laticínios Serra</b></td><td>08/11</td><td class="num">1.509,64</td><td><span class="st" data-tom="ok">confirmada</span></td><td><span class="st" data-tom="ok">tratada</span></td><td><span class="st" data-tom="ok">vinculada</span></td><td><span class="st" data-tom="ok">escriturada</span></td></tr>
+            <tr class="erro"><td><b>Recebimento sem nota</b><small>09/11 08:10 · Hortifruti Bom Preço · 23 itens</small></td><td colspan="2" class="t-micro">Paulo recebeu · entrou no estoque</td><td class="num">1.180,40</td><td colspan="3" class="t-micro">a NF 4.130 da SEFAZ parece ser esta (mesmo fornecedor, valor e data)</td><td><button class="btn btn-sm btn-contorno">Vincular</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Tratativa fiscal ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Tratativa fiscal da nota</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">NF-e 18.204 · Distribuidora Bebidas BH</h1><span class="cresce"></span><button class="btn btn-sm btn-contorno">DANFE</button><button class="btn btn-sm btn-contorno">Devolver itens</button><button class="btn btn-sm btn-primario" disabled title="Ligue 1 item a um insumo">Escriturar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="cartao"><div class="cartao-corpo">
+        <div class="cab-nota">
+          <div><span>Chave</span><b class="mono" style="font-size:.6875rem">3126 1108 1124 5000 0177 5500 1000 0182 0410 0018 2046</b></div>
+          <div><span>Situação na SEFAZ</span><span class="st" data-tom="ok"><i data-ico="circle-check" data-tam="11"></i> autorizada · consultada hoje 09:40</span></div>
+          <div><span>Manifestação</span><span class="st" data-tom="ok">confirmação da operação · 07/11</span></div>
+          <div><span>Natureza / finalidade</span><b>Venda de mercadoria · normal</b></div>
+          <div><span>Emitente</span><b>Distribuidora Bebidas BH Ltda</b><br />CNPJ 08.112.450/0001-77 · IE 062.418.773.00-12 · MG · regime normal</div>
+          <div><span>Destinatário</span><b>Pizzaria Demo</b><br />Simples Nacional · sem crédito de ICMS</div>
+          <div><span>Pagamento / duplicatas</span><b>3 × 1.284,90</b><br />12/11 · 12/12 · 12/01 <span class="auto" data-o="xml">no financeiro</span></div>
+          <div><span>Recebimento</span><b>06/11 14:30 · Rafaela</b><br />vinculado · conferido sem diferença</div>
+        </div>
+      </div></div>
+      <div class="cartao" style="overflow:auto">
+        <!-- O CFOP de entrada vem da tabela de conversão (editável por fornecedor/NCM). O custo efetivo é o que entra no estoque. -->
+        <table class="tab-fin fiscal">
+          <thead><tr><th>Item</th><th>NCM · CEST</th><th>CFOP</th><th>CST</th><th class="num">Qtd</th><th class="num">Valor</th><th class="num">ICMS</th><th class="num">ICMS-ST</th><th class="num">IPI</th><th class="num">Frete</th><th class="num">Custo efetivo</th><th>Insumo</th></tr></thead>
+          <tbody>
+            <tr><td><b>REFRIG COCA COLA LT 350ML FD12</b><small>GTIN 7894900011517 (fardo 17894900011514)</small></td><td class="mono">2202.10.00 · 03.007.00</td><td class="cfop">5405 → <b>1403</b></td><td class="mono">10</td><td class="num">40 FD</td><td class="num">1.248,00</td><td class="num">224,64<small>18% · sem crédito</small></td><td class="num">99,84</td><td class="num">—</td><td class="num">95,86</td><td class="num"><b>3,01</b>/lata</td><td><span class="st" data-tom="ok">Coca-Cola lata</span><small>fardo = 12 un</small></td></tr>
+            <tr><td><b>CERV ORIGINAL 600ML CX24</b><small>GTIN 7891991015493</small></td><td class="mono">2203.00.00 · 03.021.00</td><td class="cfop">5405 → <b>1403</b></td><td class="mono">10</td><td class="num">10 CX</td><td class="num">1.680,00</td><td class="num">302,40</td><td class="num">268,80</td><td class="num">—</td><td class="num">129,04</td><td class="num"><b>8,66</b>/un</td><td><span class="st" data-tom="ok">Cerveja Original 600</span><small>caixa = 24 un</small></td></tr>
+            <tr class="alerta"><td><b>AGUA MIN S/GAS 500ML FD12</b><small>GTIN 7896065800012</small></td><td class="mono">2201.10.00 · 03.001.00</td><td class="cfop">5405 → <b>1403</b></td><td class="mono">10</td><td class="num">20 FD</td><td class="num">288,00</td><td class="num">51,84</td><td class="num">23,04</td><td class="num">—</td><td class="num">22,12</td><td class="num"><b>1,39</b>/un</td><td><select class="entrada" style="height:1.875rem"><option>Escolha…</option><option>Água sem gás 500 ml</option></select></td></tr>
+            <tr class="total"><td colspan="5">Totais da nota · produtos 3.216,00 + ST 391,68 + frete 247,02</td><td class="num">3.216,00</td><td class="num">578,88</td><td class="num">391,68</td><td class="num">0,00</td><td class="num">247,02</td><td class="num">3.854,70</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g3">
+        <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Simples Nacional</span><span class="aviso-texto">ICMS destacado não vira crédito; ST já recolhida pelo fornecedor (CST 10): na venda, esses itens saem com CSOSN 500 na NFC-e.</span></div></div>
+        <div class="aviso" data-tom="neutro"><i data-ico="arrow-right-left" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">CFOP de entrada</span><span class="aviso-texto">5405 → 1403 (compra para comercialização com ST). Tabela de conversão em Configurar → Fiscal; dá para fixar por fornecedor ou NCM.</span></div></div>
+        <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Produto sem NCM na loja</span><span class="aviso-texto">“Água sem gás 500 ml” vende sem NCM na NFC-e. Usar o da nota (2201.10.00) no fiscal do produto?</span></div><button class="btn btn-sm btn-contorno">Usar</button></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Manifestação, vinculação, devolução ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Manifestar, vincular e devolver</h2>
+  <div class="g3 mt3">
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Manifestar · NF 4.130</p><p class="t-micro">Hortifruti Bom Preço · R$ 1.180,40 · 09/11</p></div>
+      <div class="dialogo-corpo coluna g2">
+        <label class="opcao chk"><span class="chave" aria-checked="true"></span><span><b>Confirmar a operação</b><br /><span class="t-micro">recebi a mercadoria</span></span></label>
+        <label class="opcao chk"><span class="chave"></span><span><b>Ciência</b><br /><span class="t-micro">vi a nota, ainda não recebi (baixa o XML completo)</span></span></label>
+        <label class="opcao chk"><span class="chave"></span><span><b>Desconhecer</b><br /><span class="t-micro">não comprei isso (uso indevido do CNPJ)</span></span></label>
+        <label class="opcao chk"><span class="chave"></span><span><b>Operação não realizada</b><br /><span class="t-micro">comprei, mas não veio / devolvi</span></span></label>
+      </div>
+      <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Enviar à SEFAZ</button></div>
+    </div>
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Vincular nota × recebimento</p><p class="t-micro">NF 4.130 ↔ recebimento de 09/11 08:10</p></div>
+      <div class="dialogo-corpo">
+        <table class="tab-fin">
+          <thead><tr><th>Item</th><th class="num">Recebido</th><th class="num">Na nota</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Tomate italiano</td><td class="num">40 kg</td><td class="num">40 kg</td><td><i data-ico="check" data-tam="14" style="color:var(--ok)"></i></td></tr>
+            <tr class="alerta"><td>Cebola roxa</td><td class="num">18 kg</td><td class="num">20 kg</td><td class="t-micro ale">faltou 2 kg</td></tr>
+            <tr class="alerta"><td>Manjericão</td><td class="num">30 un × 3,20</td><td class="num">30 un × 3,50</td><td class="t-micro ale">preço +9,00</td></tr>
+            <tr><td class="t-micro" colspan="4">+ 20 itens iguais</td></tr>
+          </tbody>
+        </table>
+        <p class="t-micro mt2" style="margin-bottom:0">O estoque não muda (já entrou no recebimento). O custo é acertado pelo valor da nota e as diferenças viram pendência com o fornecedor.</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-fantasma">Mandar diferenças no WhatsApp</button><span class="cresce"></span><button class="btn btn-primario">Vincular</button></div>
+    </div>
+    <div class="dialogo" style="width:100%">
+      <div class="dialogo-cab"><p class="t-titulo">Devolver · NF 18.204</p><p class="t-micro">emite NF-e de devolução referenciando a nota</p></div>
+      <div class="dialogo-corpo coluna g2">
+        <table class="tab-fin"><tbody>
+          <tr><td>Cerveja Original 600 · caixa avariada</td><td class="num"><input class="entrada num" style="width:4rem;height:1.75rem" value="1 cx" /></td></tr>
+        </tbody></table>
+        <div class="linha g2 t-micro"><span class="st" data-tom="neutro">CFOP 5411</span><span class="st" data-tom="neutro">ST devolvida 26,88</span><span class="st" data-tom="neutro">valor 194,88</span></div>
+        <label class="campo"><span class="campo-rotulo">Motivo</span><input class="entrada" value="Caixa com 6 garrafas quebradas" /></label>
+        <p class="t-micro" style="margin:0">Baixa 24 un do estoque (devolução) e abate 194,88 da próxima parcela no Financeiro.</p>
+      </div>
+      <div class="dialogo-pe"><span class="cresce"></span><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario">Emitir NF-e de devolução</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Livro de entradas ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Livro de entradas · novembro</h2>
+  <div class="cartao mt3" style="overflow:hidden">
+    <table class="tab-fin">
+      <thead><tr><th>Entrada</th><th>Nota</th><th>Emitente</th><th>CFOP</th><th class="num">Valor contábil</th><th class="num">Base ICMS</th><th class="num">ICMS</th><th class="num">ST</th><th class="num">IPI</th></tr></thead>
+      <tbody>
+        <tr><td>06/11</td><td class="mono">18.204</td><td>Distribuidora Bebidas BH</td><td class="cfop">1403</td><td class="num">3.854,70</td><td class="num">3.216,00</td><td class="num">578,88</td><td class="num">391,68</td><td class="num">—</td></tr>
+        <tr><td>08/11</td><td class="mono">9.812</td><td>Laticínios Serra</td><td class="cfop">1102</td><td class="num">1.509,64</td><td class="num">1.509,64</td><td class="num">181,16</td><td class="num">—</td><td class="num">—</td></tr>
+        <tr><td colspan="4" class="t-micro">+ 12 notas</td><td class="num">13.038,26</td><td colspan="4"></td></tr>
+        <tr class="total"><td colspan="4">Total do mês · 14 notas</td><td class="num">18.402,60</td><td colspan="4"></td></tr>
+      </tbody>
+    </table>
+    <div class="linha g2" style="padding:.75rem 1rem"><span class="t-micro cresce">Vai no pacote do contador (Financeiro → Contador) com os XMLs.</span><button class="btn btn-sm btn-contorno"><i data-ico="download" data-tam="14"></i> Excel</button></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Busca na SEFAZ (distribuição DF-e), manifestação e NF-e de devolução pelo emissor fiscal que já usamos na NFC-e (BrasilNFe), com o mesmo certificado A1 — <b>confirmar que o plano cobre NF-e modelo 55 e DF-e</b>; se não, a busca/manifestação vai direto à SEFAZ. <b>Construído sem essa parte</b> (etapa 6): o botão “Buscar na SEFAZ” fica desligado, o KPI “Para manifestar” deu lugar a “Para tratar”, e “Devolver” baixa do estoque com o aviso de emitir a NF-e no emissor do contador.<br />
+      <strong>2.</strong> Tabelas: <span class="mono">fiscal_inbound</span> (chave, emitente, situação, manifestação, XML), <span class="mono">fiscal_inbound_items</span> (NCM, CEST, CFOP origem/entrada, CST/CSOSN, bases e valores de ICMS/ST/IPI/PIS/COFINS, rateios, custo efetivo, insumo), <span class="mono">cfop_map</span> (conversão por padrão, fornecedor ou NCM). O recebimento gerencial é o <span class="mono">stock_batches</span> de entrada, que aponta para a nota (<span class="mono">fiscal_inbound_id</span>; 0..n recebimentos por nota).<br />
+      <strong>3.</strong> Escriturar = travar a tratativa e lançar no livro de entradas do mês; precisa da nota vinculada a um recebimento ou marcada “sem estoque” (uso e consumo, ativo).<br />
+      <strong>5.</strong> (16/11) A entrada não depende do XML: “Nota digitada” abre o documento (cabeçalho, itens, despesas, totais, financeiro). Toda nota tem <b>tipo de operação</b> (compra, bonificação, devolução de cliente, transferência recebida, outras; coluna “Tipo” e filtro na lista) e o card <b>Financeiro da nota</b> (forma, categoria, centro de custo, parcelas editáveis) que vira contas a pagar ao escriturar. Saídas/emissão entram com o emissor.<br />
+      <strong>6.</strong> (17/11) Fiscal completo: a tela tem <b>Entradas | Saídas</b>. Saída = documento de NF-e 55 pela operação (cabeçalho, itens com NCM/CFOP/CST, totais) emitida pela BrasilNFe; autorizada baixa o estoque e gera o a receber; cancelar (24 h) e carta de correção. “Devolver itens” monta a NF-e de devolução pronta. Manifestação, “Buscar na SEFAZ” (com resumo até a ciência), livro de saídas e posição gerencial × fiscal.<br />
+      <strong>7.</strong> (18/11) Reforma tributária (regras §21.9): campo <span class="mono">cClassTrib</span> no produto e na operação; em Configurar, a chave “Informar IBS/CBS” (desligada) e as alíquotas do ano. Totais da saída com “IBS · CBS” (estimativa até autorizar, depois o do XML); livros com as colunas IBS e CBS quando houver. Devolução referencia item a item a nota de compra (sem a referência da nota inteira).<br />
+      <strong>8.</strong> (19/11) Nota de saída: coluna <b>Tributos</b> em cada item abre a gaveta lateral com todos os dados tributários (ICMS com BC, redução, alíquota, desoneração, diferimento e FCP; ST com MVA, redução, alíquota e FCP-ST; ST retida; IPI; PIS; COFINS; IBS/CBS; cBenef), três campos por linha, o calculado em cinza, conferência antes de aplicar e “Padrão” para voltar (regras §21.6.1).<br />
+      <strong>4.</strong> SPED Fiscal/EFD não é gerado (Simples não entrega; regime normal fica com o contador, que recebe o livro e os XMLs).
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

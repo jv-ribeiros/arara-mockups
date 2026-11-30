@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Termos de uso e Política de privacidade" data-estado="construido" data-rota="/termos · /privacidade" data-app="web" data-indice="../index.html" />
+<title>Deliverus · Termos de uso e Política de privacidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<style>
+  body { background: var(--card); font-size: 1rem; }
+  .lg-topo { background: var(--marca-ameixa); color: white; }
+  .lg-topo .w { display: flex; align-items: center; gap: 1rem; height: 4rem; }
+  .w { max-width: 72rem; margin-inline: auto; padding-inline: 1.5rem; }
+  .lg-marca { display: flex; align-items: center; gap: .5rem; font-weight: 800; font-size: 1.125rem; color: white; text-decoration: none; }
+  .lg-marca svg { width: 1.75rem; height: 1.75rem; }
+  /* Índice fixo do lado: documento longo, a pessoa pula para o que procura (cancelamento, dados...). */
+  .lg { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: 3rem; padding-block: 3rem 5rem; }
+  .lg-indice { position: sticky; top: 1.5rem; align-self: start; font-size: .8125rem; display: flex; flex-direction: column; gap: .125rem; }
+  .lg-indice a { color: var(--muted-foreground); text-decoration: none; padding: .25rem .5rem; border-radius: .375rem; }
+  .lg-indice a:hover { background: var(--muted); color: var(--foreground); }
+  .lg-indice .abas { display: flex; gap: .25rem; margin-bottom: .75rem; }
+  .lg-indice .abas a { flex: 1; text-align: center; border: 1px solid var(--border); font-weight: 650; color: var(--foreground); }
+  .lg-indice .abas a[aria-current="page"] { background: var(--marca-ameixa); color: white; border-color: var(--marca-ameixa); }
+  article h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+  article h2 { font-size: 1.1875rem; font-weight: 750; letter-spacing: -.015em; margin: 2.25rem 0 .5rem; scroll-margin-top: 1.5rem; }
+  article p, article li { line-height: 1.7; color: color-mix(in oklch, var(--foreground) 88%, transparent); }
+  article p { margin: .625rem 0; }
+  article ul { padding-left: 1.25rem; margin: .5rem 0; }
+  article li { margin: .25rem 0; }
+  .lg-data { color: var(--muted-foreground); font-size: .875rem; margin-top: .5rem; }
+  .lg-resumo { background: var(--muted); border-radius: 1rem; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
+  .lg-resumo p { margin: 0 0 .5rem; font-weight: 700; }
+  .lg-resumo ul { margin: 0; }
+  .lg-tabela { width: 100%; border-collapse: collapse; font-size: .875rem; margin: .75rem 0; }
+  .lg-tabela th, .lg-tabela td { text-align: left; padding: .5rem .625rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .lg-tabela th { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted-foreground); }
+  mark { background: var(--alerta-muted); color: var(--alerta); padding: 0 .25rem; border-radius: .25rem; font-weight: 650; }
+  .lg-sep { border: 0; border-top: 1px solid var(--border); margin: 4rem 0 0; }
+  @media (max-width: 900px) { .lg { grid-template-columns: 1fr; } .lg-indice { position: static; } }
+</style>
+</head>
+<body>
+
+<header class="lg-topo"><div class="w">
+  <a class="lg-marca" href="lp.html"><svg viewBox="80 160 432 368" fill="#FB4300"><path d="M161 168H330A176 176 0 0 1 330 520H138Q129 520 130 511L136 451Q137 442 146 442H318Q331 442 340 433L411 362Q421 350 411 338L340 267Q331 253 318 253H153Q145 253 146 244L152 177Q153 168 161 168Z"/><rect x="90" y="290" width="232" height="42" rx="21"/><rect x="172" y="367" width="150" height="43" rx="21.5"/></svg>Deliverus</a>
+  <span class="cresce"></span>
+  <a class="btn" style="background:var(--marca-laranja);color:white" href="criar-loja.html">Criar minha loja grátis</a>
+</div></header>
+
+<div class="w lg">
+  <nav class="lg-indice">
+    <div class="abas"><a href="#termos" aria-current="page">Termos</a><a href="#privacidade">Privacidade</a></div>
+    <a href="#t1">1. Quem somos</a><a href="#t2">2. O serviço</a><a href="#t3">3. Conta e cadastro</a><a href="#t4">4. Teste grátis</a>
+    <a href="#t5">5. Planos e pagamento</a><a href="#t6">6. Atraso e bloqueio</a><a href="#t7">7. Cancelamento</a>
+    <a href="#t8">8. Responsabilidades da loja</a><a href="#t9">9. Dados dos clientes da loja</a><a href="#t10">10. IA</a>
+    <a href="#t11">11. Serviços de terceiros</a><a href="#t12">12. Disponibilidade</a><a href="#t13">13. Limitação de responsabilidade</a>
+    <a href="#t14">14. Uso proibido</a><a href="#t15">15. Propriedade intelectual</a><a href="#t16">16. Mudanças</a><a href="#t17">17. Lei e foro</a>
+  </nav>
+
+  <div>
+  <!-- ═════════════ TERMOS DE USO ═════════════ -->
+  <article id="termos">
+    <h1>Termos de uso</h1>
+    <p class="lg-data">Última atualização: 19 de novembro de 2026</p>
+
+    <div class="lg-resumo">
+      <p>Resumo em linguagem simples (não substitui o texto completo)</p>
+      <ul>
+        <li>A Deliverus é um sistema para restaurantes venderem pelo próprio cardápio digital e organizarem pedidos, cozinha, entregas e caixa.</li>
+        <li>São 14 dias grátis, sem cartão. Depois, você paga o plano escolhido. Não cobramos comissão por pedido.</li>
+        <li>Sem pagamento, a loja tem 3 dias de carência e depois é bloqueada. Nada é apagado de imediato.</li>
+        <li>Você cancela quando quiser e usa até o fim do período pago.</li>
+        <li>A loja é responsável pelo cardápio, pelos preços, pela entrega e pelos dados dos clientes dela. A Deliverus guarda esses dados em nome da loja.</li>
+      </ul>
+    </div>
+
+    <h2 id="t1">1. Quem somos</h2>
+    <p>A Deliverus é um serviço oferecido pela <strong>NORTE Digital</strong>, de Formiga-MG (“Deliverus”, “nós”). Contato: <a href="mailto:suporte@deliverus.com.br">suporte@deliverus.com.br</a>.</p>
+    <p>Estes Termos regem o uso da plataforma Deliverus pelo estabelecimento que cria uma conta (“Loja”, “você”) e pelas pessoas que a Loja convida para a equipe. Ao criar a conta, você declara que leu e aceita estes Termos e a <a href="#privacidade">Política de privacidade</a>, e que tem poderes para representar a Loja.</p>
+
+    <h2 id="t2">2. O serviço</h2>
+    <p>A Deliverus é um software como serviço (SaaS) que oferece, conforme o plano contratado: cardápio digital com endereço próprio, painel de pedidos (PDV) para delivery, balcão e salão, telas e impressão para a cozinha, aplicativos de garçom e entregador, caixa, clientes, cupons, fidelidade e relatórios, além de suplementos contratados à parte (como WhatsApp, integração com plataformas de delivery, nota fiscal, marketing e inteligência artificial).</p>
+    <p>A Deliverus é uma ferramenta. <strong>Não vendemos, preparamos, entregamos nem recebemos o pagamento dos pedidos da Loja.</strong> A relação de consumo é entre a Loja e o cliente dela.</p>
+    <p>Podemos melhorar, mudar ou retirar funcionalidades. Se uma mudança tirar algo essencial do plano que você paga, avisamos com pelo menos 30 dias de antecedência e você pode cancelar sem custo.</p>
+
+    <h2 id="t3">3. Conta e cadastro</h2>
+    <ul>
+      <li>As informações do cadastro precisam ser verdadeiras e atualizadas. Você é responsável pelo uso da sua conta e da senha, e pelo que as pessoas da sua equipe fazem com o acesso que você deu.</li>
+      <li>O endereço do cardápio (ex.: deliverus.com.br/sualoja) pode ser recusado ou retirado se usar marca de terceiros, enganar o consumidor ou ofender alguém.</li>
+      <li>Cada conta pode criar até 5 lojas sem falar com a gente.</li>
+    </ul>
+
+    <h2 id="t4">4. Teste grátis</h2>
+    <p>Toda conta nova tem 14 dias grátis na primeira loja, com o plano e os suplementos liberados, exceto os que dependem de configuração externa (nota fiscal e integração com plataformas). O teste vale uma vez por conta. Não pedimos cartão para o teste e nada é cobrado automaticamente quando ele acaba: se você não assinar, a loja é bloqueada como descrito na cláusula 6.</p>
+
+    <h2 id="t5">5. Planos e pagamento</h2>
+    <ul>
+      <li>Os planos, suplementos e preços estão na página de preços e na tela Assinatura do painel. Os valores são fixos, sem comissão por pedido e sem limite de pedidos.</li>
+      <li>O pagamento é processado pela Stripe, por cartão de crédito (renovação automática) ou boleto (enviado a cada período). A Deliverus não armazena dados do seu cartão.</li>
+      <li>A assinatura é paga adiantada e renova sozinha no fim de cada período (mês ou ano) até ser cancelada.</li>
+      <li>O plano Anual de lançamento cobra o valor anual uma vez; ao fim do primeiro ano, passa a ser cobrado no valor do plano Mensal vigente, salvo outra oferta que você aceite.</li>
+      <li>Suplemento contratado no meio do período é cobrado proporcionalmente na fatura seguinte. Suplemento desligado continua funcionando até o fim do período já pago, sem devolução.</li>
+      <li>Créditos de imagem são uma compra avulsa, não expiram enquanto a loja existir e não são reembolsáveis depois de usados.</li>
+      <li>Podemos reajustar os preços com aviso de pelo menos 30 dias. O novo valor vale a partir da renovação seguinte ao aviso.</li>
+      <li>Os valores não incluem tributos que venham a incidir por lei sobre a sua contratação, quando aplicáveis.</li>
+    </ul>
+
+    <h2 id="t6">6. Atraso e bloqueio</h2>
+    <ul>
+      <li>Se uma cobrança não for paga, a Loja tem <strong>3 dias de carência</strong> com tudo funcionando e aviso no painel.</li>
+      <li>Depois da carência (ou no fim do teste sem assinatura), a Loja é <strong>bloqueada</strong>: o cardápio aparece como fechado e não recebe pedidos, e o painel fica disponível só para consulta. Pedidos que já estavam em andamento podem ser concluídos.</li>
+      <li>Pagando, a Loja volta a funcionar assim que a Stripe confirma o pagamento.</li>
+      <li>Nada é apagado no bloqueio. Depois de <strong>90 dias</strong> bloqueada ou cancelada, podemos excluir os dados da Loja, conforme a cláusula 9 e a Política de privacidade. Antes disso, você pode pedir a exportação.</li>
+    </ul>
+
+    <h2 id="t7">7. Cancelamento</h2>
+    <ul>
+      <li>Você cancela a qualquer momento na tela Assinatura (Portal do cliente). Não há multa nem fidelidade.</li>
+      <li>O cancelamento vale no fim do período pago: até lá tudo funciona. Não há devolução proporcional de período já iniciado, salvo o direito de arrependimento previsto em lei, quando aplicável.</li>
+      <li>Podemos suspender ou encerrar a conta, com aviso quando possível, se houver violação destes Termos, fraude, ordem judicial ou risco à segurança da plataforma ou de terceiros.</li>
+    </ul>
+
+    <h2 id="t8">8. Responsabilidades da Loja</h2>
+    <ul>
+      <li>Cardápio, preços, fotos, descrições, informações de alergênicos, horários, taxas e áreas de entrega são de responsabilidade da Loja, que deve mantê-los corretos e de acordo com o Código de Defesa do Consumidor.</li>
+      <li>Preparo, qualidade, entrega, troca, reembolso e atendimento ao cliente final são da Loja.</li>
+      <li>Obrigações fiscais (emissão de nota, impostos), sanitárias, trabalhistas e de licenças do estabelecimento são da Loja. Quando a Loja usa o suplemento de nota fiscal, ela é a emitente e responde pelas informações fiscais cadastradas (como NCM, CFOP e regime tributário).</li>
+      <li>A Loja garante ter direito sobre as marcas, logotipos e imagens que publica, e que o cardápio importado de outra plataforma é dela.</li>
+      <li>Campanhas, cupons, fidelidade e mensagens enviadas aos clientes da Loja devem respeitar a lei e o consentimento desses clientes quando exigido.</li>
+    </ul>
+
+    <h2 id="t9">9. Dados dos clientes da Loja</h2>
+    <p>Para os dados pessoais dos clientes da Loja (nome, telefone, endereço, pedidos), <strong>a Loja é a controladora</strong> e a Deliverus é a <strong>operadora</strong>, nos termos da Lei Geral de Proteção de Dados (Lei nº 13.709/2018). A Deliverus trata esses dados só para prestar o serviço e conforme as instruções da Loja, com as medidas de segurança descritas na Política de privacidade. A Loja é responsável por ter base legal para usar esses dados e por atender os pedidos dos titulares; a Deliverus ajuda no que estiver ao seu alcance.</p>
+    <p>Encerrada a conta, os dados ficam disponíveis por 90 dias para exportação e depois podem ser excluídos, ressalvados os que a lei obriga a guardar.</p>
+
+    <h2 id="t10">10. Inteligência artificial</h2>
+    <p>Os recursos de IA (sugestões de nomes e descrições, análise da loja, leitura de cardápio e criação de imagens) usam modelos de terceiros e podem errar. <strong>Toda sugestão só entra na Loja depois que alguém aprova.</strong> Imagens geradas são ilustrativas e devem representar com fidelidade o produto servido. A revisão do que é publicado é da Loja. Não enviamos dados pessoais dos clientes da Loja para a IA.</p>
+
+    <h2 id="t11">11. Serviços de terceiros</h2>
+    <ul>
+      <li>Algumas funções dependem de serviços de terceiros (por exemplo: Stripe, plataformas de delivery como iFood, WhatsApp, Google, provedores de IA, SEFAZ e emissor de nota fiscal). O uso desses serviços também está sujeito às regras de cada um, e a Deliverus não responde por falhas, mudanças ou indisponibilidade deles.</li>
+      <li><strong>WhatsApp:</strong> o suplemento conecta o número da Loja por um método que não é a API oficial do WhatsApp. Existe risco de o WhatsApp restringir ou bloquear o número. Recomendamos usar um número dedicado à loja e não enviar mensagens em massa. A Deliverus não responde por bloqueio do número.</li>
+      <li><strong>Leitura de cardápio de outra plataforma:</strong> depende da página pública dessa plataforma e pode deixar de funcionar sem aviso.</li>
+    </ul>
+
+    <h2 id="t12">12. Disponibilidade e suporte</h2>
+    <p>Trabalhamos para manter a plataforma no ar o tempo todo, mas não garantimos funcionamento ininterrupto ou livre de erros. Manutenções programadas serão avisadas com antecedência sempre que possível, de preferência fora dos horários de pico de delivery. O suporte é feito por WhatsApp e e-mail, em dias úteis, em horário comercial, e em regime de melhor esforço fora dele.</p>
+    <p>Recomendamos que a Loja tenha um plano simples para quedas de internet ou energia (como anotar pedidos à mão), porque elas acontecem fora da Deliverus.</p>
+
+    <h2 id="t13">13. Limitação de responsabilidade</h2>
+    <p>Na máxima extensão permitida por lei, a Deliverus não responde por lucros cessantes, perda de vendas, danos indiretos ou danos causados por informações cadastradas pela Loja, por serviços de terceiros, por uso indevido da conta ou por casos fortuitos e de força maior. Quando houver responsabilidade, ela fica limitada ao valor pago pela Loja à Deliverus nos 12 meses anteriores ao fato. Nada nesta cláusula afasta direitos que a lei não permita limitar.</p>
+
+    <h2 id="t14">14. Uso proibido</h2>
+    <p>Não é permitido usar a Deliverus para vender produtos ilegais ou proibidos, enganar consumidores, enviar spam, tentar acessar dados de outras lojas, contornar limites e bloqueios, fazer engenharia reversa, revender o serviço sem autorização ou sobrecarregar a plataforma de forma intencional.</p>
+
+    <h2 id="t15">15. Propriedade intelectual</h2>
+    <p>O software, a marca Deliverus e os materiais da plataforma são nossos. A assinatura dá à Loja uma licença de uso, não exclusiva e intransferível, enquanto estiver ativa. O conteúdo da Loja (cardápio, fotos, marca) continua sendo da Loja, que nos autoriza a exibi-lo e processá-lo para prestar o serviço.</p>
+
+    <h2 id="t16">16. Mudanças nestes Termos</h2>
+    <p>Podemos atualizar estes Termos. Mudanças relevantes serão avisadas no painel ou por e-mail com pelo menos 15 dias de antecedência. Se você não concordar, pode cancelar antes de a mudança valer; continuar usando depois disso significa aceitar a nova versão.</p>
+
+    <h2 id="t17">17. Lei aplicável e foro</h2>
+    <p>Estes Termos seguem as leis brasileiras. Fica eleito o foro da comarca de Formiga/MG para resolver qualquer questão, salvo quando a lei garantir à Loja o foro do seu próprio domicílio.</p>
+  </article>
+
+  <hr class="lg-sep" />
+
+  <!-- ═════════════ POLÍTICA DE PRIVACIDADE ═════════════ -->
+  <article id="privacidade" style="margin-top:3rem">
+    <h1>Política de privacidade</h1>
+    <p class="lg-data">Última atualização: 19 de novembro de 2026</p>
+
+    <div class="lg-resumo">
+      <p>Resumo em linguagem simples</p>
+      <ul>
+        <li>Coletamos o mínimo para a plataforma funcionar: dados de quem cria a conta e dados dos pedidos feitos nas lojas.</li>
+        <li>Dos donos de loja e da equipe, somos os controladores. Dos clientes que pedem nas lojas, quem decide é a loja; nós guardamos em nome dela.</li>
+        <li>Não vendemos dados. Não guardamos número de cartão.</li>
+        <li>Você pode pedir acesso, correção ou exclusão dos seus dados pelo e-mail <a href="mailto:suporte@deliverus.com.br">suporte@deliverus.com.br</a>.</li>
+      </ul>
+    </div>
+
+    <h2 id="p1">1. Quem trata os seus dados</h2>
+    <p>A <strong>NORTE Digital</strong>, de Formiga-MG, é a responsável pela plataforma Deliverus. O canal para falar sobre os seus dados pessoais, inclusive com quem responde pelo tratamento deles (encarregado), é o e-mail <a href="mailto:suporte@deliverus.com.br">suporte@deliverus.com.br</a>.</p>
+    <p>Esta Política vale para o site, o cardápio digital, o painel e os aplicativos da Deliverus, e segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, “LGPD”).</p>
+
+    <h2 id="p2">2. Papéis: controladora e operadora</h2>
+    <ul>
+      <li><strong>Donos de loja, equipe e visitantes do site:</strong> a Deliverus é a controladora.</li>
+      <li><strong>Clientes que fazem pedidos no cardápio de uma loja:</strong> a loja é a controladora e a Deliverus é operadora, tratando os dados em nome da loja. Para assuntos sobre esses dados, fale primeiro com a loja; se escrever para nós, encaminhamos.</li>
+    </ul>
+
+    <h2 id="p3">3. Quais dados coletamos</h2>
+    <table class="lg-tabela">
+      <thead><tr><th>De quem</th><th>Dados</th></tr></thead>
+      <tbody>
+        <tr><td>Dono da loja e equipe</td><td>Nome, e-mail, senha (guardada de forma criptografada), telefone/WhatsApp, cidade, papel na loja, PIN do terminal, registros de acesso (data, hora, IP, aparelho) e ações feitas no painel.</td></tr>
+        <tr><td>Loja (cobrança)</td><td>Razão social ou nome, CPF/CNPJ, endereço de cobrança, plano e histórico de faturas. Os dados do cartão ou do boleto são coletados e guardados pela Stripe, não pela Deliverus.</td></tr>
+        <tr><td>Cliente da loja</td><td>Nome, telefone, endereços de entrega, pedidos, forma de pagamento escolhida (sem dados de cartão), moedas de fidelidade, cupons usados, CPF na nota (quando informado) e, se entrar com o Google, nome e e-mail da conta Google.</td></tr>
+        <tr><td>Entregador</td><td>Nome, telefone, entregas feitas e valores de acerto.</td></tr>
+        <tr><td>Conversas de WhatsApp</td><td>Quando a loja usa o suplemento: mensagens trocadas com os clientes da loja pelo número dela.</td></tr>
+        <tr><td>Navegação</td><td>Dados técnicos (IP, navegador, páginas) e armazenamento local do navegador para manter o login, a sacola e preferências. De onde veio o pedido (parâmetros de campanha) é gravado no próprio pedido.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="p4">4. Para que usamos e com qual base legal</h2>
+    <table class="lg-tabela">
+      <thead><tr><th>Finalidade</th><th>Base legal (LGPD)</th></tr></thead>
+      <tbody>
+        <tr><td>Criar a conta, prestar o serviço, processar pedidos, imprimir comandas e organizar entregas</td><td>Execução de contrato (art. 7º, V)</td></tr>
+        <tr><td>Cobrança da assinatura e emissão de documentos fiscais</td><td>Execução de contrato e obrigação legal (art. 7º, II e V)</td></tr>
+        <tr><td>Segurança, prevenção a fraude e registros de acesso</td><td>Obrigação legal (Marco Civil da Internet) e legítimo interesse (art. 7º, II e IX)</td></tr>
+        <tr><td>Suporte, avisos sobre a conta e melhoria do produto</td><td>Legítimo interesse (art. 7º, IX)</td></tr>
+        <tr><td>Tags de marketing no cardápio (Meta, Google, TikTok), quando a loja liga</td><td>Consentimento do visitante, pedido no aviso de cookies (art. 7º, I)</td></tr>
+        <tr><td>Comunicações comerciais da Deliverus para donos de loja</td><td>Legítimo interesse, com opção de descadastro a qualquer momento</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="p5">5. Com quem compartilhamos</h2>
+    <p>Não vendemos dados pessoais. Compartilhamos só o necessário, com:</p>
+    <ul>
+      <li><strong>A loja</strong> em que o cliente fez o pedido (ela vê os dados dos clientes dela, nunca de outras lojas);</li>
+      <li><strong>Infraestrutura</strong>: Supabase (banco de dados, login e arquivos), Amazon Web Services – AWS (servidores e hospedagem), Vercel (hospedagem do site) e Cloudflare (rede, proteção contra ataques e armazenamento de imagens e mídia);</li>
+      <li><strong>Pagamento da assinatura</strong>: Stripe;</li>
+      <li><strong>E-mail</strong>: Resend, para confirmações, avisos da conta e recuperação de senha;</li>
+      <li><strong>Login</strong>: Google, quando a pessoa escolhe entrar com o Google;</li>
+      <li><strong>Inteligência artificial</strong>: OpenRouter e os modelos acessados por ele, só com dados do cardápio e números agregados da loja, <strong>nunca com dados pessoais de clientes</strong>;</li>
+      <li><strong>Suplementos ligados pela loja</strong>: plataformas de delivery (como o iFood), WhatsApp, Meta, Google e TikTok (tags de marketing, com consentimento), emissor de nota fiscal e SEFAZ;</li>
+      <li><strong>Autoridades</strong>, quando houver obrigação legal ou ordem judicial.</li>
+    </ul>
+
+    <h2 id="p6">6. Transferência internacional</h2>
+    <p>Alguns desses fornecedores guardam ou processam dados fora do Brasil (por exemplo, nos Estados Unidos). Nesses casos, a transferência segue o art. 33 da LGPD, com fornecedores que adotam cláusulas contratuais e medidas de segurança compatíveis com a lei brasileira.</p>
+
+    <h2 id="p7">7. Por quanto tempo guardamos</h2>
+    <ul>
+      <li>Dados da conta e da loja: enquanto a conta existir e por até 90 dias depois do cancelamento ou bloqueio, para permitir a volta ou a exportação.</li>
+      <li>Pedidos e documentos fiscais: pelo prazo exigido pela legislação fiscal (em geral, 5 anos), quando aplicável.</li>
+      <li>Registros de acesso: pelo menos 6 meses, como exige o Marco Civil da Internet.</li>
+      <li>Depois disso, os dados são excluídos ou anonimizados.</li>
+    </ul>
+
+    <h2 id="p8">8. Seus direitos</h2>
+    <p>Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados, acesso, correção, anonimização, bloqueio ou eliminação de dados desnecessários, portabilidade, informação sobre com quem compartilhamos, e revogação do consentimento. Também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+    <p>Para exercer, escreva para <a href="mailto:suporte@deliverus.com.br">suporte@deliverus.com.br</a>. Respondemos em até 15 dias. Se o pedido for sobre dados de cliente de uma loja, avisamos a loja, que é quem decide sobre eles.</p>
+
+    <h2 id="p9">9. Segurança</h2>
+    <p>Usamos conexão criptografada (HTTPS), senhas guardadas com criptografia, isolamento dos dados de cada loja no banco, controle de acesso por papel (dono, gerente, caixa, garçom) e registros de acesso. Nenhum sistema é totalmente imune a incidentes; se acontecer um incidente que possa trazer risco relevante, avisamos as pessoas afetadas e a ANPD, como manda a lei.</p>
+
+    <h2 id="p10">10. Cookies e armazenamento local</h2>
+    <p>Usamos armazenamento essencial no navegador para manter a sessão, a sacola e preferências do aparelho. Quando a loja liga tags de marketing no cardápio dela, o visitante vê um aviso e só carregamos essas tags se ele aceitar. Recusar não impede de fazer o pedido.</p>
+
+    <h2 id="p11">11. Crianças</h2>
+    <p>A Deliverus não é voltada a menores de 18 anos. A criação de conta de loja exige maioridade.</p>
+
+    <h2 id="p12">12. Mudanças nesta Política</h2>
+    <p>Podemos atualizar esta Política. A data no topo mostra a última versão; mudanças relevantes serão avisadas no painel ou por e-mail.</p>
+  </article>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding:0 1.5rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> <strong>Este texto é uma minuta.</strong> Foi escrito a partir de como a Deliverus funciona hoje, mas precisa da revisão de um advogado antes de publicar, principalmente cláusulas 6, 7, 9 e 13 dos Termos.<br />
+      <strong>2.</strong> Os campos em amarelo dependem de você: razão social, CNPJ, endereço, e-mail de contato, encarregado (DPO) e e-mail dele, cidade do foro, provedor de hospedagem e de e-mail.<br />
+      <strong>3.</strong> Prazos que eu defini e você pode mudar: 90 dias guardando os dados depois do cancelamento, 15 dias para responder pedido de titular, 30 dias de aviso para reajuste, 15 dias para mudança dos Termos, suporte em horário comercial.<br />
+      <strong>4.</strong> O aviso sobre o WhatsApp não oficial está de propósito: protege a Deliverus se um número for bloqueado.<br />
+      <strong>5.</strong> No app, são duas páginas (<span class="mono">/termos</span> e <span class="mono">/privacidade</span>) com este mesmo layout; aqui estão juntas para revisar de uma vez.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

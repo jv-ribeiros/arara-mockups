@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Assinatura" data-estado="construido" data-rota="/assinatura" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Assinatura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .lado { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1.25rem; align-items: start; }
+  .planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .plano { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); padding: 1rem; display: flex; flex-direction: column; gap: .375rem; cursor: pointer; position: relative; }
+  .plano p { margin: 0; }
+  .plano[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  .plano .valor { font-family: var(--fonte-mono); font-size: 1.5rem; font-weight: 750; letter-spacing: -.02em; }
+  .plano .selo { position: absolute; top: -.625rem; right: .75rem; }
+  .sup { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto auto; gap: .875rem; align-items: center; padding: .75rem 0; border-top: 1px solid var(--border); }
+  .sup p { margin: 0; }
+  .sup .ic { width: 2.25rem; height: 2.25rem; border-radius: .625rem; display: grid; place-items: center; background: var(--muted); color: var(--primary); }
+  .resumo .l { display: flex; justify-content: space-between; font-size: .8125rem; padding: .25rem 0; }
+  .resumo .total { border-top: 1px solid var(--border); margin-top: .5rem; padding-top: .625rem; font-weight: 750; font-size: .9375rem; }
+  /* Faixa do topo: igual em todas as telas do painel, acima do .topo. Cor = tom da situação. */
+  .faixa { display: flex; align-items: center; gap: .625rem; padding: .5rem 1.5rem; font-size: .8125rem; background: var(--tom-muted); color: var(--foreground); border-bottom: 1px solid var(--tom-border); }
+  .faixa > .ico { color: var(--tom); flex: none; }
+  .faixa b { color: var(--tom); }
+  .comparar td:not(:first-child), .comparar th:not(:first-child) { text-align: center; width: 4.5rem; color: var(--muted-foreground); }
+  .comparar td svg { color: var(--ok); }
+  .duas-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-items: start; }
+  .cel-mini { width: 340px; height: 600px; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Loja · apps/manager</p>
+  <h1 class="t-display mt2">Assinatura</h1>
+  <p class="t-apoio mt2" style="max-width:62rem">
+    Onde o dono escolhe o plano (Basic, Pro ou Max, mensal ou anual), compra créditos de IA e paga (regras §16). O pagamento acontece na Stripe:
+    Checkout para assinar, Portal do cliente para trocar cartão, ver fatura e cancelar. A Deliverus nunca vê cartão.
+    A situação da loja (teste, ativa, atrasada, bloqueada) só muda quando a Stripe avisa.
+  </p>
+</div>
+
+<!-- ═════════════ 1. Em teste: escolher e assinar ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+<p class="t-micro forte" style="margin:0 0 .5rem">1. Em teste, escolhendo o plano</p>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="assinatura"></nav>
+  <main class="principal">
+    <div class="faixa" data-tom="info"><i data-ico="gift" data-tam="16"></i><span class="cresce">Teste grátis: <b>faltam 9 dias</b> (até 18/11).</span></div>
+    <div class="topo"><h1 class="t-titulo">Assinatura</h1></div>
+    <div class="conteudo" style="max-width:72rem">
+      <div class="lado">
+        <div class="coluna g4">
+          <!-- Basic, Pro e Max (regras §16.2). Mensal | Anual troca os valores; o anual mostra o mês equivalente,
+               o total do ano e o desconto. Não há suplemento avulso: o que a loja tem vem do plano. -->
+          <section class="cartao">
+            <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Plano</p><p class="t-micro" style="margin:.125rem 0 0">Pedidos ilimitados em todos. Sem comissão, sem fidelidade de contrato.</p></div>
+              <div class="segmentado"><button aria-pressed="true">Mensal</button><button>Anual <span class="t-micro" style="color:var(--ok)">até 12,5% off</span></button></div></div>
+            <div class="cartao-corpo">
+              <div class="planos">
+                <div class="plano">
+                  <p class="forte">Basic</p>
+                  <p><span class="valor">R$ 89</span> <span class="t-micro">/mês</span></p>
+                  <p class="t-micro">O essencial para vender delivery pelo seu link, com NFC-e.</p>
+                </div>
+                <div class="plano" aria-pressed="true">
+                  <span class="selo" data-tom="info">mais escolhido</span>
+                  <p class="forte">Pro</p>
+                  <p><span class="valor">R$ 149</span> <span class="t-micro">/mês</span></p>
+                  <p class="t-micro">O Basic com os apps do garçom e do entregador, IA e Marketing.</p>
+                </div>
+                <div class="plano">
+                  <p class="forte">Max</p>
+                  <p><span class="valor">R$ 249</span> <span class="t-micro">/mês</span></p>
+                  <p class="t-micro">O Pro com WhatsApp, Integrações, Gestão (estoque e financeiro) e NF-e.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- O que vem em cada um: a pessoa vê o que ganha subindo de plano, sem ir à LP. -->
+          <section class="cartao">
+            <div class="cartao-cab"><div><p class="t-sub" style="margin:0">O que vem em cada plano</p></div></div>
+            <table class="tabela comparar">
+              <thead><tr><th></th><th>Basic</th><th>Pro</th><th>Max</th></tr></thead>
+              <tbody>
+                <tr><td>Cardápio, PDV, salão, cozinha, impressão, fidelidade, cupons e relatórios</td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>Nota fiscal (NFC-e)</td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>Apps do garçom e do entregador</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>IA · Consultor</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>Marketing e tráfego</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>WhatsApp</td><td>—</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>Integrações (iFood e outras)</td><td>—</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>Gestão: estoque e financeiro</td><td>—</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td></tr>
+                <tr><td>NF-e de compra e venda</td><td>—</td><td>—</td><td><i data-ico="check" data-tam="15"></i></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <!-- Resumo fixo do lado. -->
+        <aside class="cartao resumo" style="position:sticky;top:5rem">
+          <div class="cartao-corpo coluna g2">
+            <p class="t-sub" style="margin:0">Resumo</p>
+            <div>
+              <div class="l"><span>Plano Pro · mensal</span><span class="num">R$ 149,00</span></div>
+              <div class="l total"><span>Por mês</span><span class="num">R$ 149,00</span></div>
+            </div>
+            <!-- Assinar no teste não corta o teste (trial_end na Stripe): sem isso, quem é decidido seria punido. -->
+            <p class="t-micro" style="margin:0">Primeira cobrança em <b>18/11</b>, quando o teste acaba. Assinar agora não corta os dias que faltam.</p>
+            <div class="campo"><span class="campo-rotulo">Pagar com</span>
+              <div class="segmentado" style="width:100%"><button aria-pressed="true" style="flex:1"><i data-ico="credit-card" data-tam="14"></i> Cartão</button><button style="flex:1"><i data-ico="receipt" data-tam="14"></i> Boleto</button></div>
+              <span class="campo-ajuda">Cartão renova sozinho. Boleto chega por e-mail todo mês.</span>
+            </div>
+            <button class="btn btn-primario btn-lg">Assinar · R$ 149,00/mês</button>
+            <p class="t-micro" style="margin:0;text-align:center"><i data-ico="lock" data-tam="12"></i> Pagamento na Stripe. Cancele quando quiser.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ═════════════ 2. Ativa ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+<p class="t-micro forte" style="margin:0 0 .5rem">2. Assinatura ativa</p>
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="assinatura"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Assinatura</h1><span class="cresce"></span><button class="btn btn-sm btn-contorno"><i data-ico="external-link" data-tam="14"></i> Cartão, faturas e cancelar</button></div>
+    <div class="conteudo coluna g4" style="max-width:72rem">
+      <div class="kpis">
+        <div class="cartao kpi"><span class="kpi-rotulo">Situação</span><span class="kpi-valor" style="color:var(--ok)">Ativa</span><span class="kpi-apoio">Pro · mensal desde 18/11</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Próxima cobrança</span><span class="kpi-valor num" style="text-align:left">R$ 149,00</span><span class="kpi-apoio">18/12</span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Forma</span><span class="kpi-valor" style="font-size:1rem;padding:.3rem 0">Visa •••• 4242</span><span class="kpi-apoio"><a href="#" style="color:var(--primary)">trocar</a></span></div>
+        <div class="cartao kpi"><span class="kpi-rotulo">Créditos de IA</span><span class="kpi-valor">7</span><span class="kpi-apoio">1 crédito = 1 imagem</span></div>
+      </div>
+
+      <div class="duas-col">
+        <div class="coluna g4">
+          <!-- O plano com o que ele libera; o que é de plano maior aparece com o selo dele, para mostrar o upgrade. -->
+          <section class="cartao">
+            <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Seu plano</p><p class="t-micro" style="margin:.125rem 0 0">Pro · mensal · R$ 149/mês</p></div><button class="btn btn-sm btn-contorno">Mudar plano</button></div>
+            <div class="cartao-corpo" style="padding-top:0">
+              <div class="sup"><span class="ic"><i data-ico="receipt" data-tam="17"></i></span><span><p class="forte">NFC-e</p></span><span></span><span class="selo" data-tom="ok">incluso</span></div>
+              <div class="sup"><span class="ic"><i data-ico="bike" data-tam="17"></i></span><span><p class="forte">Apps do garçom e do entregador</p></span><span></span><span class="selo" data-tom="ok">incluso</span></div>
+              <div class="sup"><span class="ic"><i data-ico="sparkles" data-tam="17"></i></span><span><p class="forte">IA · Consultor</p></span><span></span><span class="selo" data-tom="ok">incluso</span></div>
+              <div class="sup"><span class="ic"><i data-ico="bar-chart" data-tam="17"></i></span><span><p class="forte">Marketing e tráfego</p></span><span></span><span class="selo" data-tom="ok">incluso</span></div>
+              <div class="sup" style="opacity:.7"><span class="ic"><i data-ico="message-circle" data-tam="17"></i></span><span><p class="forte">WhatsApp</p></span><span></span><span class="selo" data-tom="neutro">no Max</span></div>
+              <div class="sup" style="opacity:.7"><span class="ic"><i data-ico="shopping-bag" data-tam="17"></i></span><span><p class="forte">Integrações</p></span><span></span><span class="selo" data-tom="neutro">no Max</span></div>
+              <div class="sup" style="opacity:.7"><span class="ic"><i data-ico="package" data-tam="17"></i></span><span><p class="forte">Gestão e NF-e</p></span><span></span><span class="selo" data-tom="neutro">no Max</span></div>
+            </div>
+          </section>
+
+          <!-- Créditos de IA: R$ 1 cada, de 10 a 1.000. Atalhos para os pacotes comuns. -->
+          <section class="cartao">
+            <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Créditos de IA</p><p class="t-micro" style="margin:.125rem 0 0">Foto, logo, capa ou banner com IA. R$ 1 por crédito, em qualquer plano.</p></div></div>
+            <div class="cartao-corpo linha g2" style="flex-wrap:wrap">
+              <div class="segmentado"><button>10</button><button aria-pressed="true">30</button><button>100</button></div>
+              <input class="input" type="number" value="30" min="10" max="1000" style="width:6rem" />
+              <span class="cresce"></span>
+              <button class="btn btn-primario">Comprar 30 · R$ 30,00</button>
+            </div>
+          </section>
+        </div>
+
+        <section class="cartao">
+          <div class="cartao-cab"><div><p class="t-sub" style="margin:0">Faturas</p></div></div>
+          <table class="tabela">
+            <thead><tr><th>Data</th><th>Descrição</th><th class="num">R$</th><th>Situação</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="mono">18/11/26</td><td>Pro</td><td class="num">149,00</td><td><span class="selo" data-tom="ok">paga</span></td><td><a class="btn btn-sm btn-icone btn-fantasma" title="Baixar PDF"><i data-ico="download" data-tam="14"></i></a></td></tr>
+              <tr><td class="mono">12/11/26</td><td>Crédito de IA × 30</td><td class="num">30,00</td><td><span class="selo" data-tom="ok">paga</span></td><td><a class="btn btn-sm btn-icone btn-fantasma" title="Baixar PDF"><i data-ico="download" data-tam="14"></i></a></td></tr>
+            </tbody>
+          </table>
+          <p class="t-micro" style="padding:.75rem 1rem;margin:0">A nota fiscal da mensalidade chega por e-mail.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ═════════════ 3. Faixas de aviso (em todas as telas) ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="t-micro forte" style="margin:0 0 .5rem">3. Faixa no topo de todas as telas do painel e do PDV</p>
+  <p class="t-micro" style="margin:0 0 .75rem;max-width:56rem">Fica acima do topo, não fecha (a não ser a do teste, que fecha por um dia). Dono vê valor e botão; gerente e equipe veem só a data e “fale com o dono”, porque não podem resolver (§16.3).</p>
+  <div class="tela-mk coluna">
+    <div class="faixa" data-tom="alerta"><i data-ico="clock" data-tam="16"></i><span class="cresce">Seu teste acaba <b>amanhã</b>. Assine para a loja continuar recebendo pedidos.</span><a class="btn btn-sm btn-primario" href="#">Escolher plano</a><button class="btn btn-sm btn-icone btn-fantasma" title="Fechar até amanhã"><i data-ico="x" data-tam="14"></i></button></div>
+    <div class="faixa" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><span class="cresce">O pagamento de 18/12 (R$ 266,00) não passou. <b>A loja para de receber pedidos em 21/12 às 23:59.</b></span><a class="btn btn-sm btn-primario" href="#">Pagar agora</a></div>
+    <div class="faixa" data-tom="erro"><i data-ico="triangle-alert" data-tam="16"></i><span class="cresce">A assinatura da loja está atrasada. <b>Os pedidos param em 21/12.</b> Avise o dono.</span><span class="t-micro">visão do gerente e da equipe</span></div>
+    <div class="faixa" data-tom="info"><i data-ico="info" data-tam="16"></i><span class="cresce">Assinatura cancelada. Tudo funciona até <b>18/01</b>; depois a loja para de receber pedidos.</span><a class="btn btn-sm btn-contorno" href="#">Reativar</a></div>
+  </div>
+</div>
+
+<!-- ═════════════ 4. Bloqueada ═════════════ -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="t-micro forte" style="margin:0 0 .5rem">4. Loja bloqueada (acabou a carência ou o teste sem assinar)</p>
+  <div class="duas-col" style="grid-template-columns:minmax(0,1fr) auto">
+    <!-- Painel só leitura: vê tudo (pedidos, relatórios, clientes) para o dono saber o que vai perder, mas não muda nada.
+         Nada é apagado (§16.4). -->
+    <div class="tela-mk"><div class="shell" style="min-height:36rem">
+      <nav class="lateral" data-shell="produtos"></nav>
+      <main class="principal">
+        <div class="faixa" data-tom="erro"><i data-ico="lock" data-tam="16"></i><span class="cresce"><b>Loja bloqueada desde 22/12.</b> O cardápio não recebe pedidos e o painel está só para consulta. Nada foi apagado.</span><a class="btn btn-sm btn-primario" href="#">Pagar e liberar</a></div>
+        <div class="topo"><h1 class="t-titulo">Produtos</h1><span class="cresce"></span><button class="btn btn-sm btn-primario" disabled title="Loja bloqueada: pague a assinatura para editar"><i data-ico="plus" data-tam="14"></i> Novo produto</button></div>
+        <div class="conteudo">
+          <table class="tabela somente-leitura" style="opacity:.75">
+            <thead><tr><th>Produto</th><th>Categoria</th><th class="num">R$</th><th>Ativo</th></tr></thead>
+            <tbody>
+              <tr><td>Pizza Calabresa Acebolada</td><td>Pizzas salgadas</td><td class="num">54,90</td><td><span class="chave" aria-checked="true"></span></td></tr>
+              <tr><td>Smash Duplo com Cheddar</td><td>Burgers</td><td class="num">36,90</td><td><span class="chave" aria-checked="true"></span></td></tr>
+              <tr><td>Combo Família: Pizza Grande + Refri 2 L</td><td>Combos</td><td class="num">79,90</td><td><span class="chave" aria-checked="true"></span></td></tr>
+            </tbody>
+          </table>
+          <!-- O PDV avisa no toque, não some: o caixa entende por que não consegue lançar. -->
+          <div class="dialogo mt6">
+            <div class="dialogo-cab"><p class="t-sub" style="margin:0">Não dá para abrir pedido agora</p></div>
+            <div class="dialogo-corpo"><p class="t-corpo" style="margin:0">A assinatura da Casa Brasa está atrasada e a loja está bloqueada. Os pedidos que já estavam em andamento podem ser concluídos normalmente.</p></div>
+            <div class="dialogo-pe"><button class="btn btn-contorno">Entendi</button></div>
+          </div>
+        </div>
+      </main>
+    </div></div>
+
+    <!-- Cardápio: igual a "fechada", sem dizer que é falta de pagamento. O cliente final não tem nada com isso,
+         e expor a loja seria ruim para o nosso cliente. -->
+    <div class="mk-celular cel-mini"><div class="mk-tela" style="display:grid;place-items:center;padding:2rem;text-align:center">
+      <div class="coluna g3" style="align-items:center">
+        <span class="mini-logo" style="background:#B23A1E;width:4rem;height:4rem;font-size:1.25rem">CB</span>
+        <p class="t-titulo" style="margin:0">Casa Brasa Pizza &amp; Burger</p>
+        <span class="selo" data-tom="neutro">● fechado no momento</span>
+        <p class="t-micro" style="margin:0">Não estamos recebendo pedidos pelo cardápio agora.</p>
+        <a class="btn btn-contorno"><i data-ico="message-circle" data-tam="16"></i> Falar no WhatsApp</a>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:2rem 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Preços são os sugeridos (Mensal R$ 149, Anual R$ 990 no 1º ano, Completo R$ 249, suplementos de R$ 29 a R$ 69, 30 créditos por R$ 29,90). Ficam em <span class="mono">billing_plans</span>, não no código: mudar preço não precisa de deploy.<br />
+      <strong>2.</strong> Pix fica fora até confirmar na sua conta Stripe se ela aceita Pix em assinatura. Cartão e boleto funcionam com assinatura na Stripe Brasil.<br />
+      <strong>3.</strong> Contratar suplemento no meio do mês cobra o proporcional na próxima fatura (padrão da Stripe). Desligar não devolve: vale até o fim do mês pago.<br />
+      <strong>4.</strong> Trocar Mensal → Anual cobra o anual na hora e desconta o que sobrou do mês. Anual → Mensal só no fim do ano.<br />
+      <strong>5.</strong> Completo inclui os 4 suplementos; com ele as chaves aparecem ligadas e travadas, com “incluso no Completo”.<br />
+      <strong>6.</strong> A nota fiscal da mensalidade é sua (precisa do CNPJ); a Stripe só manda o recibo. Emitir a NFS-e é outro passo, fora daqui.<br />
+      <strong>7.</strong> Cliente final nunca vê que a loja está bloqueada por pagamento: o cardápio fica igual a “fechado”, com o WhatsApp da loja.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

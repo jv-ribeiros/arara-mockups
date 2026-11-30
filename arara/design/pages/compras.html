@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Compras · pedido em grade" data-estado="revisao" data-rota="/estoque/compras/:id" data-app="gestao" data-indice="../index.html" />
+<title>Arara · Compras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 1rem; align-items: start; }
+  .item-compra { padding: 1rem; display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; }
+  .item-compra + .item-compra { border-top: 1px solid var(--border); }
+  .sug { font-size: .5625rem; color: var(--muted-foreground); display: block; text-align: center; margin-top: .125rem; font-family: var(--fonte-mono); }
+  .grade input.cel.mudou { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 6%, var(--card)); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Gestão · apps/gestao · Estoque</p>
+  <h1 class="t-display mt2">Compras · pedido de reposição em grade</h1>
+  <p class="t-apoio mt2">
+    O pedido para a confecção é feito <strong>em grade</strong>: para cada peça, quantas de cada cor em cada tamanho. O sistema sugere as quantidades pelo que vendeu
+    e pelo formato de tamanhos que a loja vende (o mapa de calor dos Relatórios). A lojista ajusta célula por célula. Quando a nota chega, a conferência e a entrada
+    seguem o fluxo de notas de entrada do Deliverus: XML, de-para e custo.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="compras" data-area="estoque"></nav>
+  <main class="principal">
+    <div class="topo">
+      <a class="btn btn-sm btn-icone btn-fantasma" href="#"><i data-ico="arrow-left" data-tam="16"></i></a>
+      <h1 class="t-titulo">Pedido de compra #PC-0118</h1>
+      <span class="selo" data-tom="neutro">Rascunho</span>
+      <span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma"><i data-ico="plus" data-tam="14"></i> Peça</button>
+      <button class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="14"></i> Mandar no WhatsApp do fornecedor</button>
+      <button class="btn btn-primario">Fechar pedido</button>
+    </div>
+    <div class="conteudo duas">
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab">
+          <div><p class="t-sub">Confecções Serra Azul</p><p class="t-micro">Prazo médio de entrega: 12 dias · pedido mínimo 30 peças · aberto pela Consultora</p></div>
+          <label class="chk t-micro"><span class="chave" aria-checked="true"></span> Mostrar sugestão</label>
+        </div>
+        <div class="item-compra">
+          <span class="foto" style="--amostra:#1F1D1C;width:4rem"></span>
+          <div class="coluna g2">
+            <div class="linha entre"><div><p class="forte">Calça Wide Leg Alfaiataria</p><p class="sku">LUM-CA-0088 · ref. forn. CF-20114 · custo 98,80</p></div><span class="num forte">22 peças · 2.173,60</span></div>
+            <!-- Embaixo de cada célula, a sugestão do sistema (vendas de 60 dias × formato de tamanho − saldo). Célula editada fica com a borda da marca. -->
+            <table class="grade">
+              <thead><tr><th></th><th>36</th><th>38</th><th>40</th><th>42</th><th>44</th><th>46</th><th class="tot">Total</th></tr></thead>
+              <tbody>
+                <tr><th class="cor"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto</th><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 2</span></td><td><input class="cel mudou" value="4" /><span class="sug">sug 3 · tem 2</span></td><td><input class="cel" value="3" /><span class="sug">sug 3 · tem 2</span></td><td><input class="cel" value="2" /><span class="sug">sug 2 · tem 1</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 1</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 0</span></td><td class="tot">12</td></tr>
+                <tr><th class="cor"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo</th><td><input class="cel" value="0" /><span class="sug">sug 0 · tem 2</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 2</span></td><td><input class="cel" value="3" /><span class="sug">sug 3 · tem 0</span></td><td><input class="cel" value="2" /><span class="sug">sug 2 · tem 1</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 0</span></td><td><span class="cel fora">—</span></td><td class="tot">7</td></tr>
+                <tr><th class="cor"><span class="amostra" style="--amostra:#F2EDE3"></span> Off-white</th><td><input class="cel" value="0" /><span class="sug">sug 0 · tem 1</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 3</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 4</span></td><td><input class="cel" value="1" /><span class="sug">sug 1 · tem 2</span></td><td><input class="cel" value="0" /><span class="sug">sug 0 · tem 1</span></td><td><span class="cel fora">—</span></td><td class="tot">3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="item-compra">
+          <span class="foto" style="--amostra:#D9C7A7;width:4rem"></span>
+          <div class="coluna g2">
+            <div class="linha entre"><div><p class="forte">Vestido Midi Linho Alça Fina</p><p class="sku">LUM-VE-0142 · ref. forn. CF-22871 · custo 112,40</p></div><span class="num forte">10 peças · 1.124,00</span></div>
+            <table class="grade">
+              <thead><tr><th></th><th>PP</th><th>P</th><th>M</th><th>G</th><th>GG</th><th class="tot">Total</th></tr></thead>
+              <tbody>
+                <tr><th class="cor"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto</th><td><input class="cel" value="1" /></td><td><input class="cel" value="1" /></td><td><input class="cel" value="3" /></td><td><input class="cel" value="1" /></td><td><input class="cel" value="0" /></td><td class="tot">6</td></tr>
+                <tr><th class="cor"><span class="amostra" style="--amostra:#B5573A"></span> Terracota</th><td><span class="cel fora">—</span></td><td><input class="cel" value="0" /></td><td><input class="cel" value="2" /></td><td><input class="cel" value="0" /></td><td><input class="cel" value="2" /></td><td class="tot">4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <div class="coluna g4">
+        <section class="cartao cartao-corpo coluna g3">
+          <p class="t-sub">Resumo</p>
+          <div class="linha entre"><span class="t-micro">Peças</span><span class="num forte">32</span></div>
+          <div class="linha entre"><span class="t-micro">Custo</span><span class="num forte">3.297,60</span></div>
+          <div class="linha entre"><span class="t-micro">Venda prevista</span><span class="num">8.216,80</span></div>
+          <div class="linha entre"><span class="t-micro">Chega em</span><span>~10/12 · antes do Natal</span></div>
+          <hr class="separador" />
+          <label class="campo"><span class="campo-rotulo">Pagamento</span><select class="entrada"><option>Boleto 30/60/90</option></select><span class="campo-ajuda">Vira 3 contas a pagar no Financeiro quando a nota entrar.</span></label>
+        </section>
+        <section class="cartao cartao-corpo coluna g2">
+          <p class="t-sub">Quando a nota chegar</p>
+          <p class="t-micro">Importe o XML em <a href="../../../iJota/design/pages/estoque-fiscal.html">Notas de entrada ↗</a>. Os itens da nota casam com este pedido pela ref. do fornecedor + cor + tamanho, e o que veio diferente aparece para conferir.</p>
+          <p class="t-micro">As etiquetas das 32 peças vão para a fila de <a href="etiquetas.html">Etiquetas</a>.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Sugestão = (venda dos últimos 60 dias ÷ 60 × dias até a próxima compra + mínimo) − disponível, distribuída pelo formato de tamanhos da categoria. Arredonda para baixo; zero quando já tem.</li>
+      <li>Pedido de compra e entrada reusam <span class="mono">compras</span> e <span class="mono">fiscal_entrada</span> do Deliverus, com a grade como forma de digitar os itens.</li>
+      <li>Coleção nova (peça que nunca vendeu) não tem sugestão: a grade abre vazia com o formato da categoria como dica.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

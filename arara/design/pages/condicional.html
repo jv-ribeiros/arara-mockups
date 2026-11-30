@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="PDV · Condicional" data-estado="revisao" data-rota="/pdv/condicional" data-app="painel" data-indice="../index.html" />
+<title>Arara · PDV · Condicional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .malas { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .625rem; }
+  /* Mesmo desenho da mesa do PDV do Deliverus: faixa do tom no topo + palavra do estado. Aqui o estado é o prazo. */
+  .mala { display: flex; flex-direction: column; gap: .5rem; padding: .75rem .875rem; border-radius: .875rem; border: 1.5px solid var(--tom-border); background: color-mix(in oklch, var(--tom-muted) 55%, var(--card)); box-shadow: inset 0 4px 0 var(--tom); cursor: pointer; text-align: left; font: inherit; color: inherit; }
+  .mala[aria-selected="true"] { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .mala-estado { font-size: .6875rem; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; color: var(--tom); }
+  .fotos { display: flex; }
+  .fotos .foto { width: 1.75rem; border: 2px solid var(--card); margin-right: -.5rem; border-radius: .375rem; }
+  .pc { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: .625rem; align-items: center; padding: .5rem 0; }
+  .pc + .pc { border-top: 1px solid var(--border); }
+  .pc .segmentado button { padding: .3125rem .5rem; font-size: .75rem; }
+  .pc.voltou .forte { color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">PDV · apps/painel · tela cheia</p>
+  <h1 class="t-display mt2">PDV · Condicional (mala)</h1>
+  <p class="t-apoio mt2">
+    A cliente de confiança leva várias peças para provar em casa e devolve em alguns dias o que não quiser. É muito comum em loja de bairro
+    e sem sistema vira caderno. Enquanto a mala está fora, as peças <strong>saem do disponível</strong> (não aparecem para venda nem na loja online),
+    mas <strong>continuam no estoque</strong>. No acerto, cada peça é marcada como <strong>ficou</strong> ou <strong>voltou</strong>, e só o que ficou vira venda.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="pdv-moldura"><div class="pdv">
+  <header class="pdv-barra" data-pdv="condicional" data-operador="BI"></header>
+
+  <div class="pdv-corpo" style="grid-template-columns:minmax(0,1fr) 26rem">
+    <main class="pdv-rola" style="padding:1rem 1.25rem;display:flex;flex-direction:column;gap:1rem">
+      <div class="linha g2">
+        <div class="filtro-mesas linha g2">
+          <button class="btn btn-sm btn-contorno" aria-pressed="true">Todas · 9</button>
+          <button class="btn btn-sm btn-contorno" data-tom="erro"><span class="ponto"></span> Atrasadas · 1</button>
+          <button class="btn btn-sm btn-contorno" data-tom="alerta"><span class="ponto"></span> Vencem hoje · 2</button>
+          <button class="btn btn-sm btn-contorno" data-tom="info"><span class="ponto"></span> No prazo · 6</button>
+        </div>
+        <span class="cresce"></span>
+        <span class="t-micro">Fora da loja: <strong class="mono">37 peças · 7.842,30</strong></span>
+        <a class="btn btn-primario" href="pdv.html"><i data-ico="plus" data-tam="15"></i> Nova mala</a>
+      </div>
+
+      <div class="malas">
+        <button class="mala" data-tom="erro">
+          <div class="linha entre"><span class="mala-estado">Atrasada · 2 dias</span><span class="sku">#C-0291</span></div>
+          <p class="forte">Patrícia Souza</p>
+          <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#1F2A44"></span><span class="foto" style="--amostra:#B5573A"></span><span class="foto" style="--amostra:#F2EDE3"></span></div><span class="num forte">689,70</span></div>
+          <p class="t-micro">3 peças · saiu 21/11 com Camila · lembrete enviado ontem</p>
+        </button>
+        <button class="mala" data-tom="alerta" aria-selected="true">
+          <div class="linha entre"><span class="mala-estado">Vence hoje</span><span class="sku">#C-0297</span></div>
+          <p class="forte">Juliana Ribeiro de Castro Albuquerque</p>
+          <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#D9C7A7"></span><span class="foto" style="--amostra:#1F1D1C"></span><span class="foto" style="--amostra:#8DA4C0"></span><span class="foto" style="--amostra:#A8672F"></span></div><span class="num forte">1.149,50</span></div>
+          <p class="t-micro">5 peças · saiu 25/11 com Bianca</p>
+        </button>
+        <button class="mala" data-tom="alerta">
+          <div class="linha entre"><span class="mala-estado">Vence hoje</span><span class="sku">#C-0298</span></div>
+          <p class="forte">Renata Lopes</p>
+          <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#6B6B3A"></span><span class="foto" style="--amostra:#F2EDE3"></span></div><span class="num forte">469,80</span></div>
+          <p class="t-micro">2 peças · saiu 25/11 com Letícia</p>
+        </button>
+        <button class="mala" data-tom="info">
+          <div class="linha entre"><span class="mala-estado">Até 30/11</span><span class="sku">#C-0301</span></div>
+          <p class="forte">Ana Luiza Prado</p>
+          <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#6E1F2E"></span><span class="foto" style="--amostra:#1F1D1C"></span><span class="foto" style="--amostra:#D9C7A7"></span><span class="foto" style="--amostra:#F2EDE3"></span></div><span class="num forte">1.287,40</span></div>
+          <p class="t-micro">6 peças · saiu 27/11 com Bianca</p>
+        </button>
+        <button class="mala" data-tom="info">
+          <div class="linha entre"><span class="mala-estado">Até 01/12</span><span class="sku">#C-0302</span></div>
+          <p class="forte">Cláudia Mendes</p>
+          <div class="linha entre"><div class="fotos"><span class="foto" style="--amostra:#8DA4C0"></span></div><span class="num forte">349,90</span></div>
+          <p class="t-micro">1 peça · saiu 28/11 com Letícia</p>
+        </button>
+      </div>
+    </main>
+
+    <aside class="pdv-painel">
+      <div class="pdv-sec">
+        <div class="linha entre"><p class="t-sub">#C-0297 · acerto</p><span class="selo" data-tom="alerta">Vence hoje</span></div>
+        <p class="t-micro mt1">Juliana Ribeiro de Castro Albuquerque · (31) 99702-1180</p>
+        <div class="linha g2 mt2">
+          <button class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="13"></i> Lembrar no WhatsApp</button>
+          <button class="btn btn-sm btn-contorno"><i data-ico="calendar-clock" data-tam="13"></i> Mais 2 dias</button>
+        </div>
+      </div>
+      <div class="pdv-rola" style="flex:1">
+        <div class="pdv-sec">
+          <p class="pdv-sec-titulo">Bipe o que voltou · o resto fica</p>
+          <!-- Acerto pelo leitor: bipar marca "voltou". Peça que ela não trouxe e não ficou não existe: ou ficou ou voltou. -->
+          <div class="pc">
+            <span class="foto mini" style="--amostra:#D9C7A7"></span>
+            <div><p class="forte truncar">Vestido Midi Linho Alça Fina</p><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · M · 289,90</span></div>
+            <div class="segmentado"><button aria-pressed="true">Ficou</button><button>Voltou</button></div>
+          </div>
+          <div class="pc voltou">
+            <span class="foto mini" style="--amostra:#D9C7A7"></span>
+            <div><p class="forte truncar">Vestido Midi Linho Alça Fina</p><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · G · 289,90</span></div>
+            <div class="segmentado"><button>Ficou</button><button aria-pressed="true">Voltou</button></div>
+          </div>
+          <div class="pc">
+            <span class="foto mini" style="--amostra:#1F1D1C"></span>
+            <div><p class="forte truncar">Body Canelado Decote V</p><span class="variante"><span class="amostra" style="--amostra:#1F1D1C"></span> Preto · M · 89,90</span></div>
+            <div class="segmentado"><button aria-pressed="true">Ficou</button><button>Voltou</button></div>
+          </div>
+          <div class="pc voltou">
+            <span class="foto mini" style="--amostra:#8DA4C0"></span>
+            <div><p class="forte truncar">Jaqueta Jeans Oversized Lavagem Clara com Botões de Metal</p><span class="variante"><span class="amostra" style="--amostra:#8DA4C0"></span> Jeans claro · M · 349,90</span></div>
+            <div class="segmentado"><button>Ficou</button><button aria-pressed="true">Voltou</button></div>
+          </div>
+          <div class="pc">
+            <span class="foto mini" style="--amostra:#A8672F"></span>
+            <div><p class="forte truncar">Sandália Rasteira Tiras Trançadas</p><span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 37 · 129,90</span></div>
+            <div class="segmentado"><button aria-pressed="true">Ficou</button><button>Voltou</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="totais">
+        <div class="tl"><span class="n">Voltou · 2 peças</span><span class="v">639,80</span></div>
+        <div class="tl grande"><span class="n">Ficou · 3 peças</span><span class="v">509,70</span></div>
+      </div>
+      <div style="padding:1rem">
+        <a class="btn btn-xl btn-primario" style="width:100%" href="../modals/pagamento.html">Receber 509,70</a>
+        <p class="t-micro mt2" style="text-align:center">As 2 peças que voltaram ficam disponíveis de novo na loja e no site.</p>
+      </div>
+    </aside>
+  </div>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Só cliente com CPF e telefone leva mala. Limite de valor por cliente (o mesmo limite do crediário).</li>
+      <li>Prazo padrão de 3 dias, configurável. Lembrete automático no WhatsApp no dia do vencimento e no dia seguinte.</li>
+      <li>Fiscal: a mala sai com NF-e de remessa em consignação/demonstração (CFOP 5.912) e o acerto emite o retorno e a venda. Validar com contador; na v1 dá pra deixar desligado e emitir só a NFC-e do que ficou.</li>
+      <li>A comissão é de quem montou a mala, não de quem fez o acerto.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/pdv-shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

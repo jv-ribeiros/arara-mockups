@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Etiquetas" data-estado="revisao" data-rota="/catalogo/etiquetas" data-app="painel" data-indice="../index.html" />
+<title>Arara · Etiquetas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1rem; align-items: start; }
+  /* Etiqueta tag de papel 35×60 mm, a que vai pendurada na peça. Em escala 2:1 na tela. */
+  .tag { width: 7rem; height: 12rem; background: white; color: #111; border-radius: .375rem .375rem .5rem .5rem; box-shadow: var(--sombra-lg); padding: .875rem .5rem .5rem; display: flex; flex-direction: column; gap: .25rem; position: relative; font-family: var(--fonte); }
+  .tag::before { content: ""; position: absolute; top: .375rem; left: 50%; width: .5rem; height: .5rem; border-radius: 99px; border: 1px solid #bbb; transform: translateX(-50%); }
+  .tag .lj { font-size: .5625rem; font-weight: 800; letter-spacing: .12em; text-align: center; margin-top: .375rem; }
+  .tag .nm { font-size: .625rem; line-height: 1.2; font-weight: 600; }
+  .tag .vr { font-size: .9375rem; font-weight: 800; }
+  .tag .pc { font-size: 1.125rem; font-weight: 800; margin-top: auto; font-variant-numeric: tabular-nums; }
+  .tag .cb { height: 1.75rem; background: repeating-linear-gradient(90deg, #111 0 1px, transparent 1px 2px, #111 2px 4px, transparent 4px 5px, #111 5px 6px, transparent 6px 8px); }
+  .tag .num-cb { font-family: var(--fonte-mono); font-size: .5rem; text-align: center; }
+  .fila td .entrada { height: 1.875rem; width: 4rem; text-align: right; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Painel · apps/painel</p>
+  <h1 class="t-display mt2">Etiquetas</h1>
+  <p class="t-apoio mt2">
+    Toda peça precisa de etiqueta com código de barras, senão o PDV não bipa. A fila de impressão se monta sozinha quando entra mercadoria
+    (uma etiqueta por peça recebida na nota) e pode ser completada à mão. Imprime na térmica de etiqueta (Zebra/Argox/Elgin) pelo agente de impressão do Deliverus,
+    que hoje imprime comanda e passa a imprimir etiqueta também.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="etiquetas" data-area="vendas"></nav>
+  <main class="principal">
+    <div class="topo">
+      <h1 class="t-titulo">Etiquetas</h1>
+      <span class="cresce"></span>
+      <span class="selo" data-tom="ok"><span class="ponto"></span> Argox OS-214 · pronta</span>
+    </div>
+    <div class="conteudo duas">
+      <section class="cartao" style="overflow:hidden">
+        <div class="cartao-cab">
+          <div><p class="t-sub">Fila de impressão</p><p class="t-micro">Da NF 33.871 (Confecções Serra Azul) recebida hoje · 48 peças</p></div>
+          <div class="linha g2"><div class="busca" style="width:14rem"><i data-ico="scan-barcode" data-tam="14"></i><input class="entrada" style="padding-left:2rem;height:1.875rem" placeholder="Bipe ou busque para somar" /></div></div>
+        </div>
+        <table class="tabela fila">
+          <thead><tr><th>Peça</th><th>Variante</th><th class="num">Preço</th><th class="num">Etiquetas</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Vestido Midi Linho Alça Fina</b></td><td><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · P</span></td><td class="num">289,90</td><td class="num"><input class="entrada num" value="4" /></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></td></tr>
+            <tr><td><b>Vestido Midi Linho Alça Fina</b></td><td><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · M</span></td><td class="num">289,90</td><td class="num"><input class="entrada num" value="6" /></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></td></tr>
+            <tr><td><b>Vestido Midi Linho Alça Fina</b></td><td><span class="variante"><span class="amostra" style="--amostra:#D9C7A7"></span> Areia · GG</span></td><td class="num">309,90</td><td class="num"><input class="entrada num" value="2" /></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></td></tr>
+            <tr><td><b>Calça Wide Leg Alfaiataria</b></td><td><span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 38</span></td><td class="num">239,90</td><td class="num"><input class="entrada num" value="5" /></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></td></tr>
+            <tr><td><b>Calça Wide Leg Alfaiataria</b></td><td><span class="variante"><span class="amostra" style="--amostra:#A8672F"></span> Caramelo · 40</span></td><td class="num">239,90</td><td class="num"><input class="entrada num" value="5" /></td><td><button class="btn btn-sm btn-icone btn-fantasma"><i data-ico="x" data-tam="13"></i></button></td></tr>
+            <tr><td colspan="5" class="t-micro">+ 9 variantes · <a href="#">mostrar todas</a></td></tr>
+          </tbody>
+        </table>
+        <div class="cartao-corpo linha g2" style="border-top:1px solid var(--border)">
+          <label class="chk"><span class="chave" aria-checked="false"></span> Imprimir preço “de/por” das peças em promoção</label>
+          <span class="cresce"></span>
+          <button class="btn btn-contorno">Limpar fila</button>
+          <button class="btn btn-primario"><i data-ico="printer" data-tam="15"></i> Imprimir 48 etiquetas</button>
+        </div>
+      </section>
+
+      <section class="cartao cartao-corpo coluna g3">
+        <p class="t-sub">Modelo</p>
+        <div class="segmentado"><button aria-pressed="true">Tag 35×60</button><button>Adesiva 40×25</button><button>Gôndola</button></div>
+        <div class="linha g4" style="justify-content:center;padding:1rem 0;background:var(--muted);border-radius:var(--radius)">
+          <div class="tag">
+            <span class="lj">ATELIÊ LUME</span>
+            <span class="nm">Vestido Midi Linho Alça Fina</span>
+            <span class="t-legenda" style="color:#555">Areia</span>
+            <span class="vr">P</span>
+            <span class="pc">R$ 289,90</span>
+            <span class="cb"></span>
+            <span class="num-cb">7898654122111</span>
+          </div>
+        </div>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Nome da loja</label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Cor</label>
+        <label class="chk"><span class="chave" aria-checked="false"></span> Referência</label>
+        <label class="chk"><span class="chave" aria-checked="false"></span> Parcelamento (“ou 3x de 96,63”)</label>
+      </section>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Impressão em ZPL/EPL pelo print-agent do Deliverus (apps/print-agent). Precisa ganhar o tipo de trabalho “etiqueta”.</li>
+      <li>Remarcação de preço (promoção) não reimprime sozinha; a fila de remarcação é gerada pela promoção, se a loja quiser.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

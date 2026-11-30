@@ -1,0 +1,269 @@
+/* ============================================================================
+   Arara · tokens e primitivos dos mockups.
+
+   Mesmo sistema visual do Deliverus (iJota/design/assets/tokens.css): mesma escala, mesmos tons,
+   mesmos primitivos. Muda só a marca (--primary e --marca-*). Quando o app existir, este arquivo
+   vira ESPELHO do CSS base dele: mudou um token aqui, muda lá na mesma passada.
+
+   Duas marcas convivem:
+   - Painel e Gestão: marca Arara, fixa.
+   - Loja online: cor da LOJA (stores.primary_color), injetada em --loja. Tudo que é "da loja" usa --loja.
+   ========================================================================== */
+
+:root {
+  --background: oklch(98.7% 0.004 330);
+  --foreground: oklch(20% 0.045 318);
+  --card: oklch(100% 0 0);
+  --muted: oklch(96.3% 0.008 330);
+  --muted-foreground: oklch(50% 0.03 320);
+  --border: oklch(90.8% 0.012 330);
+  --ring: oklch(58% 0.17 355);
+
+  /* marca Arara (painel e Gestão) */
+  --primary: oklch(50% 0.17 355);
+  --primary-foreground: oklch(99% 0 0);
+  /* Arara: cores da marca. Só na marca; o resto usa --primary. */
+  --marca-cor: #B0265E;
+  --marca-tinta: #1E1220;
+  --destructive: oklch(53% 0.21 15);
+  --destructive-foreground: oklch(99% 0 0);
+
+  /* cor da loja (cardápio) — sobrescrita por loja: style="--loja: #2F2A26" */
+  --loja: #2F2A26;
+  --loja-foreground: #fff;
+
+  --radius: 0.75rem;
+  --fonte: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+  --sombra-sm: 0 1px 2px oklch(0% 0 0 / 0.06);
+  --sombra-lg: 0 18px 40px -16px oklch(20% 0.02 60 / 0.35);
+}
+
+/* Painel tem modo escuro. A loja online segue o sistema. */
+[data-tema="escuro"] {
+  --background: oklch(16.5% 0.03 318);
+  --foreground: oklch(96% 0.006 320);
+  --card: oklch(20.5% 0.035 318);
+  --muted: oklch(25% 0.035 318);
+  --muted-foreground: oklch(72% 0.025 320);
+  --border: oklch(31% 0.035 318);
+  --primary: oklch(72% 0.14 355);
+  --primary-foreground: oklch(17% 0.06 318);
+}
+
+/* Derivadas da cor da loja: recalculadas onde --loja é trocada (custom property
+   com var() resolve no elemento que declara, então :root sozinho não basta). */
+:root, [style*="--loja"] {
+  --loja-muted: color-mix(in oklch, var(--loja) 10%, var(--card));
+  --loja-border: color-mix(in oklch, var(--loja) 30%, var(--card));
+}
+[data-tema="escuro"], [data-tema="escuro"] [style*="--loja"] {
+  --loja-muted: color-mix(in oklch, var(--loja) 18%, var(--card));
+  --loja-border: color-mix(in oklch, var(--loja) 45%, var(--card));
+}
+
+/* --- Tons: universais + status do pedido -------------------------------- */
+
+:root {
+  --ok: oklch(50% 0.13 155);      --ok-muted: oklch(95.5% 0.04 155);     --ok-border: oklch(85% 0.08 155);
+  --alerta: oklch(56% 0.14 70);   --alerta-muted: oklch(96% 0.05 85);    --alerta-border: oklch(86% 0.1 80);
+  --erro: oklch(52% 0.2 15);      --erro-muted: oklch(96% 0.03 12);      --erro-border: oklch(87% 0.07 12);
+  --info: oklch(51% 0.14 250);    --info-muted: oklch(95.5% 0.035 250);  --info-border: oklch(86% 0.06 250);
+  --neutro: oklch(46% 0.02 320);  --neutro-muted: oklch(95.5% 0.006 330); --neutro-border: oklch(89% 0.01 330);
+  --roxo: oklch(50% 0.17 300);    --roxo-muted: oklch(95.5% 0.035 300);  --roxo-border: oklch(86% 0.07 300);
+  --moeda: oklch(58% 0.13 85);    --moeda-muted: oklch(96% 0.06 90);     --moeda-border: oklch(86% 0.11 88);
+}
+[data-tema="escuro"] {
+  --ok-muted: oklch(26% 0.05 155);     --ok-border: oklch(36% 0.08 155);     --ok: oklch(75% 0.14 155);
+  --alerta-muted: oklch(28% 0.06 75);  --alerta-border: oklch(40% 0.09 75);  --alerta: oklch(80% 0.14 80);
+  --erro-muted: oklch(27% 0.07 15);    --erro-border: oklch(38% 0.11 15);    --erro: oklch(74% 0.15 15);
+  --info-muted: oklch(27% 0.05 250);   --info-border: oklch(38% 0.08 250);   --info: oklch(76% 0.11 250);
+  --neutro-muted: oklch(25% 0.025 318); --neutro-border: oklch(33% 0.03 318); --neutro: oklch(76% 0.02 320);
+  --roxo-muted: oklch(27% 0.06 300);   --roxo-border: oklch(38% 0.1 300);    --roxo: oklch(76% 0.13 300);
+  --moeda-muted: oklch(29% 0.06 88);   --moeda-border: oklch(40% 0.09 88);   --moeda: oklch(82% 0.14 88);
+}
+
+[data-tom="ok"]     { --tom: var(--ok);     --tom-muted: var(--ok-muted);     --tom-border: var(--ok-border); }
+[data-tom="alerta"] { --tom: var(--alerta); --tom-muted: var(--alerta-muted); --tom-border: var(--alerta-border); }
+[data-tom="erro"]   { --tom: var(--erro);   --tom-muted: var(--erro-muted);   --tom-border: var(--erro-border); }
+[data-tom="info"]   { --tom: var(--info);   --tom-muted: var(--info-muted);   --tom-border: var(--info-border); }
+[data-tom="neutro"] { --tom: var(--neutro); --tom-muted: var(--neutro-muted); --tom-border: var(--neutro-border); }
+[data-tom="roxo"]   { --tom: var(--roxo);   --tom-muted: var(--roxo-muted);   --tom-border: var(--roxo-border); }
+[data-tom="moeda"]  { --tom: var(--moeda);  --tom-muted: var(--moeda-muted);  --tom-border: var(--moeda-border); }
+[data-tom="loja"]   { --tom: var(--loja);   --tom-muted: var(--loja-muted);   --tom-border: var(--loja-border); }
+
+/* Status do pedido online → tom. Fechado: componente usa data-status, nunca cor.
+   "pago" grita (alguém precisa separar), entregue some no neutro. */
+[data-status="aguardando"] { --tom: var(--neutro); --tom-muted: var(--neutro-muted); --tom-border: var(--neutro-border); }
+[data-status="pago"]       { --tom: var(--alerta); --tom-muted: var(--alerta-muted); --tom-border: var(--alerta-border); }
+[data-status="separando"]  { --tom: var(--roxo);   --tom-muted: var(--roxo-muted);   --tom-border: var(--roxo-border); }
+[data-status="pronto"]     { --tom: var(--ok);     --tom-muted: var(--ok-muted);     --tom-border: var(--ok-border); }
+[data-status="enviado"]    { --tom: var(--info);   --tom-muted: var(--info-muted);   --tom-border: var(--info-border); }
+[data-status="entregue"]   { --tom: var(--neutro); --tom-muted: var(--neutro-muted); --tom-border: var(--neutro-border); }
+[data-status="cancelado"]  { --tom: var(--erro);   --tom-muted: var(--erro-muted);   --tom-border: var(--erro-border); }
+
+/* Cor do PRODUTO (Areia, Preto, Oliva) é dado do cadastro, não tom de estado: vem em --amostra
+   (product_colors.hex). Nunca usar --amostra para dizer ok ou erro. */
+.amostra { width: 1rem; height: 1rem; border-radius: 99px; background: var(--amostra, var(--muted)); border: 1px solid color-mix(in oklch, var(--foreground) 18%, transparent); flex: none; display: inline-block; vertical-align: middle; }
+.amostra.g { width: 1.5rem; height: 1.5rem; }
+
+/* --- Base ---------------------------------------------------------------- */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--background); color: var(--foreground);
+  font-family: var(--fonte); font-size: .875rem; line-height: 1.5;
+  -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01";
+}
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; }
+svg.ico { display: inline-block; flex: none; vertical-align: middle; }
+
+/* --- Tipografia ---------------------------------------------------------- */
+
+.t-display { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.025em; line-height: 1.15; margin: 0; }
+.t-titulo  { font-size: 1.125rem; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+.t-sub     { font-size: .9375rem; font-weight: 650; margin: 0; }
+.t-apoio   { color: var(--muted-foreground); margin: 0; }
+.t-corpo   { font-size: .875rem; margin: 0; }
+.t-micro   { font-size: .75rem; color: var(--muted-foreground); margin: 0; }
+.t-legenda { font-size: .6875rem; color: var(--muted-foreground); }
+.eyebrow {
+  font-size: .6875rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted-foreground); margin: 0;
+}
+.forte { font-weight: 650; }
+.sutil { color: var(--muted-foreground); }
+.riscado { text-decoration: line-through; color: var(--muted-foreground); }
+.mono  { font-family: var(--fonte-mono); }
+
+/* Número que se COMPARA (tabelas, totais do painel): mono, tabular, à direita. */
+.num { font-family: var(--fonte-mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+/* Preço de vitrine (cardápio): tabular sem mono — mono num cardápio parece nota fiscal. */
+.preco { font-variant-numeric: tabular-nums; font-weight: 650; white-space: nowrap; }
+
+/* --- Primitivos ---------------------------------------------------------- */
+
+.cartao { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); }
+.cartao-corpo { padding: 1rem; }
+
+.selo {
+  display: inline-flex; align-items: center; gap: .3125rem;
+  padding: .125rem .5rem; border-radius: 999px; border: 1px solid var(--tom-border, var(--border));
+  background: var(--tom-muted, var(--muted)); color: var(--tom, var(--foreground));
+  font-size: .6875rem; font-weight: 650; white-space: nowrap; line-height: 1.4;
+}
+.ponto { width: .4375rem; height: .4375rem; border-radius: 99px; background: var(--tom, currentColor); flex: none; }
+
+.aviso {
+  display: flex; gap: .625rem; padding: .75rem .875rem;
+  border: 1px solid var(--tom-border, var(--border)); border-radius: var(--radius);
+  background: var(--tom-muted, var(--muted)); color: var(--tom, var(--foreground));
+  font-size: .8125rem;
+}
+.aviso-corpo { display: flex; flex-direction: column; gap: .1875rem; min-width: 0; }
+.aviso-titulo { font-weight: 650; }
+.aviso-texto { color: color-mix(in oklch, currentColor 80%, transparent); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4375rem;
+  height: 2.25rem; padding: 0 .875rem; border: 1px solid transparent;
+  border-radius: calc(var(--radius) * .75); font-size: .8125rem; font-weight: 650;
+  cursor: pointer; font-family: inherit; white-space: nowrap; text-decoration: none;
+  background: transparent;
+}
+.btn-sm { height: 1.875rem; padding: 0 .625rem; font-size: .75rem; }
+.btn-lg { height: 3rem; padding: 0 1.25rem; font-size: .9375rem; border-radius: var(--radius); }
+.btn-icone { width: 2.25rem; padding: 0; }
+.btn-sm.btn-icone { width: 1.875rem; }
+.btn-primario { background: var(--primary); color: var(--primary-foreground); }
+.btn-loja { background: var(--loja); color: var(--loja-foreground); }
+.btn-contorno { border-color: var(--border); background: var(--card); color: var(--foreground); }
+.btn-fantasma { color: var(--foreground); }
+.btn-fantasma:hover, .btn-contorno:hover { background: var(--muted); }
+.btn-destrutivo { background: var(--destructive); color: var(--destructive-foreground); }
+.btn-tom { background: var(--tom); color: var(--card); }
+/* Desabilitado sempre com title/legenda dizendo o motivo. */
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.campo { display: flex; flex-direction: column; gap: .375rem; min-width: 0; }
+.campo-rotulo { font-size: .75rem; font-weight: 650; }
+.campo-rotulo .obrigatorio { color: var(--destructive); margin-left: .125rem; }
+.campo-ajuda { font-size: .75rem; color: var(--muted-foreground); }
+.campo-erro { font-size: .75rem; color: var(--destructive); font-weight: 550; }
+
+.entrada {
+  height: 2.25rem; padding: 0 .625rem; border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * .75); background: var(--card);
+  color: var(--foreground); font-family: inherit; font-size: .8125rem; width: 100%;
+}
+textarea.entrada { height: auto; padding: .5rem .625rem; resize: vertical; }
+.entrada:focus { outline: 2px solid color-mix(in oklch, var(--ring) 40%, transparent); outline-offset: 1px; border-color: var(--ring); }
+.entrada[aria-invalid="true"] { border-color: var(--destructive); }
+.entrada-prefixo { position: relative; }
+.entrada-prefixo > span { position: absolute; left: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .8125rem; }
+.entrada-prefixo > .entrada { padding-left: 2rem; }
+/* Unidade depois do valor (kg, g, %): o span vem depois do input e vai para a direita. */
+.entrada-prefixo > .entrada + span { left: auto; right: .75rem; }
+.entrada-prefixo > .entrada:has(+ span) { padding-left: .75rem; padding-right: 2.75rem; }
+
+.chave {
+  width: 2.125rem; height: 1.25rem; border-radius: 99px; background: var(--border);
+  position: relative; flex: none; display: inline-block;
+}
+.chave::after { content: ""; position: absolute; top: .125rem; left: .125rem; width: 1rem; height: 1rem; border-radius: 99px; background: white; box-shadow: var(--sombra-sm); }
+.chave[aria-checked="true"] { background: var(--primary); }
+.chave[aria-checked="true"]::after { left: 1rem; }
+
+.segmentado { display: inline-flex; padding: .1875rem; gap: .125rem; background: var(--muted); border-radius: calc(var(--radius) * .8); }
+.segmentado > button { border: 0; background: transparent; padding: .375rem .75rem; border-radius: calc(var(--radius) * .6); font-size: .8125rem; font-weight: 600; color: var(--muted-foreground); cursor: pointer; display: inline-flex; align-items: center; gap: .375rem; }
+.segmentado > button[aria-pressed="true"] { background: var(--card); color: var(--foreground); box-shadow: var(--sombra-sm); }
+
+/* passo +/- (quantidade): painel e cardápio. Cor via --passo-cor. */
+.passo { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 99px; background: var(--card); }
+.passo button { width: 2rem; height: 2rem; border: 0; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--passo-cor, var(--primary)); border-radius: 99px; font-weight: 700; }
+.passo button:disabled { color: var(--muted-foreground); opacity: .45; cursor: not-allowed; }
+.passo output { min-width: 1.5rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; font-size: .875rem; }
+.passo-lg button { width: 2.75rem; height: 2.75rem; }
+
+.chk { display: inline-flex; align-items: center; gap: .625rem; font-size: .8125rem; }
+
+.separador { height: 1px; background: var(--border); border: 0; margin: 0; }
+.esqueleto { background: linear-gradient(90deg, var(--muted), color-mix(in oklch, var(--muted) 60%, var(--card)), var(--muted)); background-size: 200% 100%; animation: brilho 1.4s infinite linear; border-radius: .375rem; }
+@keyframes brilho { to { background-position: -200% 0; } }
+
+.somente-leitura { opacity: .55; pointer-events: none; }
+
+/* --- Painel de apresentação dos mockups (não vai para o app) -------------- */
+
+.mk-barra {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: .75rem;
+  padding: .5rem 1rem; background: oklch(20% 0.01 270); color: oklch(92% 0 0); font-size: .75rem;
+}
+.mk-barra a { color: inherit; }
+.mk-barra .mk-esp { flex: 1; }
+.mk-barra button { background: oklch(30% 0.01 270); border: 0; color: inherit; padding: .25rem .625rem; border-radius: .375rem; cursor: pointer; font-size: .75rem; }
+.mk-secao { max-width: 80rem; margin: 3rem auto 0; padding: 0 1.5rem; }
+.mk-secao > h2 { font-size: .6875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-foreground); margin: 0 0 1rem; }
+.mk-grade { display: flex; flex-wrap: wrap; gap: 2rem; align-items: flex-start; }
+.mk-legenda { font-size: .75rem; color: var(--muted-foreground); margin-top: .5rem; max-width: 24rem; }
+.mk-celular {
+  width: 390px; height: 844px; border-radius: 2.25rem; border: 10px solid oklch(18% 0 0);
+  overflow: hidden; position: relative; background: var(--background); box-shadow: var(--sombra-lg); flex: none;
+}
+.mk-celular > .mk-tela { height: 100%; overflow-y: auto; scrollbar-width: none; position: relative; }
+
+/* --- Utilitários --------------------------------------------------------- */
+
+.linha { display: flex; align-items: center; }
+.coluna { display: flex; flex-direction: column; }
+.entre { justify-content: space-between; }
+.cresce { flex: 1; min-width: 0; }
+.quebra { flex-wrap: wrap; }
+.g1 { gap: .25rem; } .g2 { gap: .5rem; } .g3 { gap: .75rem; } .g4 { gap: 1rem; }
+.mt1 { margin-top: .25rem; }  .mt2 { margin-top: .5rem; } .mt3 { margin-top: .75rem; }
+.mt4 { margin-top: 1rem; }    .mt6 { margin-top: 1.5rem; } .mt8 { margin-top: 2rem; }
+.mb4 { margin-bottom: 1rem; }
+.truncar { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duas-linhas { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

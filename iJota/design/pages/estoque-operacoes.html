@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Estoque · operações (o que cada movimento faz)" data-estado="aprovado" data-rota="/estoque/configurar/operacoes · /estoque/configurar/operacoes/:id" data-app="gestao" data-indice="../index.html" />
+<title>Deliverus · Estoque · operações</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/financeiro.css" />
+<style>
+  /* Efeito de uma operação: um selo curto por coluna; "—" é não mexe. */
+  .ef { display: inline-flex; align-items: center; gap: .25rem; font-size: .6875rem; font-weight: 700; border-radius: .375rem; padding: .0625rem .375rem; background: var(--tom-muted); color: var(--tom); border: 1px solid var(--tom-border); white-space: nowrap; }
+  .ef-nao { color: var(--muted-foreground); font-size: .75rem; }
+  .bloco-op { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1.25rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+  .bloco-op:first-child { border-top: 0; padding-top: 0; }
+  .bloco-op h3 { margin: 0; font-size: .875rem; }
+  .bloco-op p { margin: .25rem 0 0; font-size: .75rem; color: var(--muted-foreground); }
+  .escolhas { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .5rem; }
+  .esc { display: flex; gap: .625rem; align-items: flex-start; border: 1.5px solid var(--border); border-radius: var(--radius); padding: .625rem .75rem; background: var(--card); font-size: .8125rem; }
+  .esc .marca { width: 1rem; height: 1rem; border-radius: 99px; border: 2px solid var(--border); flex: none; margin-top: .125rem; }
+  .esc[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 5%, var(--card)); }
+  .esc[aria-checked="true"] .marca { border: 5px solid var(--primary); }
+  .esc b { display: block; } .esc small { color: var(--muted-foreground); font-size: .6875rem; }
+  .resultado { border: 1px dashed var(--primary); border-radius: var(--radius); padding: .875rem 1rem; background: color-mix(in oklch, var(--primary) 3%, var(--card)); font-size: .8125rem; }
+  .resultado li { margin: .25rem 0; }
+  .campo-linha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .sel { position: relative; } .sel .entrada { padding-right: 2rem; }
+  .sel::after { content: "▾"; position: absolute; right: .625rem; top: 50%; transform: translateY(-50%); color: var(--muted-foreground); font-size: .75rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem">
+  <p class="eyebrow">Gestão · apps/gestao · regras §21.0, §21.4, §21.6 e §20.2</p>
+  <h1 class="t-display mt2">Estoque · operações</h1>
+  <p class="t-apoio mt2" style="max-width:66rem">
+    Todo movimento do estoque tem uma <strong>operação</strong> — receber, perder, transferir, ajustar, cada nota de entrada ou saída. A operação diz,
+    num lugar só, o que acontece: <strong>estoque gerencial</strong>, <strong>custo</strong>, <strong>CMV</strong>, <strong>estoque fiscal e livro</strong>,
+    <strong>financeiro</strong> e que <strong>documento</strong> pede. Assim a compra, a bonificação e a perda nunca se contradizem entre o estoque, a DRE e o
+    contas a pagar. Vem um jogo pronto de operações de restaurante; a loja ajusta e cria as suas. <a href="estoque-config.html">← configurar estoque</a>
+  </p>
+</div>
+
+<!-- ======================= Lista ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Configurar estoque · Operações</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-primario"><i data-ico="plus" data-tam="14"></i> Operação</button></div>
+    <div class="conteudo coluna g4">
+      <div class="linha g2 quebra">
+        <div class="segmentado"><button aria-pressed="true">Todas 14</button><button>Entradas 6</button><button>Saídas 5</button><button>Do sistema 3</button><button>Desativadas</button></div>
+        <span class="cresce"></span>
+        <div class="busca"><i data-ico="search" data-tam="14"></i><input class="entrada" style="padding-left:2rem;height:2.25rem;width:15rem" placeholder="Código ou nome da operação" /></div>
+      </div>
+      <div class="cartao" style="overflow:hidden">
+        <table class="tab-fin">
+          <thead><tr><th style="width:3rem">Cód.</th><th>Operação</th><th>Estoque</th><th>Custo</th><th>CMV</th><th>Fiscal · CFOP</th><th>Financeiro</th><th>Documento</th><th></th></tr></thead>
+          <tbody>
+            <tr class="sub"><td colspan="9">Entradas</td></tr>
+            <tr><td class="mono">1</td><td><b>Compra para estoque</b><small>padrão do Receber e da nota de compra</small></td><td><span class="ef" data-tom="ok">+ entra</span></td><td><span class="ef" data-tom="info">custo médio pela nota</span></td><td class="ef-nao">—</td><td class="cfop">1102 · 2102<small>ST: 1403 · 2403</small></td><td><span class="ef" data-tom="erro">a pagar</span><small>Compras para o estoque</small></td><td class="t-micro">aceita sem nota<small>fica aguardando nota</small></td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">2</td><td><b>Compra de uso e consumo</b><small>limpeza, descartável que não se controla</small></td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="cfop">1556 · 2556</td><td><span class="ef" data-tom="erro">a pagar</span><small>Material de limpeza e uso</small></td><td class="t-micro">exige nota</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">3</td><td><b>Compra de ativo</b><small>forno, freezer, reforma</small></td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="cfop">1551 · 2551</td><td><span class="ef" data-tom="erro">a pagar</span><small>Investimentos · Equipamentos · <b>aprovação</b></small></td><td class="t-micro">exige nota</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">4</td><td><b>Bonificação</b><small>nota com CFOP 5910/6910 cai aqui sozinha</small></td><td><span class="ef" data-tom="ok">+ entra</span></td><td><span class="ef" data-tom="alerta">custo zero</span></td><td class="ef-nao">—</td><td class="cfop">1910 · 2910</td><td class="ef-nao">—</td><td class="t-micro">exige nota</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">5</td><td><b>Devolução de cliente</b><small>mercadoria que volta (revenda)</small></td><td><span class="ef" data-tom="ok">+ entra</span></td><td><span class="ef" data-tom="neutro">custo médio atual</span></td><td><span class="ef" data-tom="ok">estorna</span></td><td class="cfop">1202 · 2202</td><td class="ef-nao">—<small>o estorno do dinheiro é no PDV</small></td><td class="t-micro">aceita sem nota</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">6</td><td><b>Transferência recebida</b><small>de outra loja do grupo</small></td><td><span class="ef" data-tom="ok">+ entra</span></td><td><span class="ef" data-tom="neutro">custo da origem</span></td><td class="ef-nao">—</td><td class="cfop">1152 · 2152</td><td class="ef-nao">—</td><td class="t-micro">aceita sem nota</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr class="sub"><td colspan="9">Saídas</td></tr>
+            <tr><td class="mono">7</td><td><b>Devolução ao fornecedor</b><small>avariado, errado, vencido na entrega</small></td><td><span class="ef" data-tom="erro">− sai</span></td><td><span class="ef" data-tom="neutro">pelo custo da nota original</span></td><td class="ef-nao">—</td><td class="cfop">5202 · 6202<small>ST: 5411 · 6411</small></td><td><span class="ef" data-tom="ok">a receber</span><small>abate a próxima parcela</small></td><td class="t-micro">emite NF-e <span class="selo" data-tom="neutro" style="font-size:.5625rem">com o emissor</span></td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">8</td><td><b>Transferência enviada</b></td><td><span class="ef" data-tom="erro">− sai</span></td><td><span class="ef" data-tom="neutro">custo médio atual</span></td><td class="ef-nao">—</td><td class="cfop">5152 · 6152</td><td class="ef-nao">—</td><td class="t-micro">emite NF-e <span class="selo" data-tom="neutro" style="font-size:.5625rem">com o emissor</span></td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">9</td><td><b>Perda / quebra</b><small>venceu, estragou, queimou, caiu</small></td><td><span class="ef" data-tom="erro">− sai</span></td><td><span class="ef" data-tom="neutro">custo médio atual</span></td><td><span class="ef" data-tom="erro">entra no CMV</span></td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="t-micro">sem nota · motivo obrigatório</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">10</td><td><b>Consumo interno</b><small>refeição da equipe, cortesia, degustação</small></td><td><span class="ef" data-tom="erro">− sai</span></td><td><span class="ef" data-tom="neutro">custo médio atual</span></td><td><span class="ef" data-tom="roxo">despesa</span><small>Pessoal · Vale-refeição</small></td><td class="ef-nao">—</td><td class="ef-nao">—<small>sem pagamento: só DRE</small></td><td class="t-micro">sem nota</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr><td class="mono">11</td><td><b>Ajuste de inventário</b><small>contagem e correção manual</small></td><td><span class="ef" data-tom="info">± ajusta</span></td><td><span class="ef" data-tom="neutro">custo médio atual</span></td><td><span class="ef" data-tom="erro">entra no CMV</span><small>"sem explicação"</small></td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="t-micro">sem nota · motivo obrigatório</td><td><button class="btn btn-sm btn-fantasma">Editar</button></td></tr>
+            <tr class="sub"><td colspan="9">Do sistema <span class="t-micro" style="font-weight:500">· regras fixas, só renomeia</span></td></tr>
+            <tr class="apagado"><td class="mono">12</td><td><b>Venda pela ficha</b><small>baixa da venda no momento do canal</small></td><td><span class="ef" data-tom="erro">− sai</span></td><td><span class="ef" data-tom="neutro">custo médio atual</span></td><td><span class="ef" data-tom="erro">CMV teórico</span></td><td class="cfop">pela NFC-e</td><td class="ef-nao">— <small>a receita vem da venda</small></td><td class="t-micro">automático</td><td><i data-ico="lock" data-tam="14"></i></td></tr>
+            <tr class="apagado"><td class="mono">13</td><td><b>Estorno de venda</b><small>cancelado antes de fazer</small></td><td><span class="ef" data-tom="ok">+ volta</span></td><td><span class="ef" data-tom="neutro">custo da baixa</span></td><td><span class="ef" data-tom="ok">estorna</span></td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="t-micro">automático</td><td><i data-ico="lock" data-tam="14"></i></td></tr>
+            <tr class="apagado"><td class="mono">14</td><td><b>Produção de preparo</b><small>sai a receita, entra o rendimento</small></td><td><span class="ef" data-tom="info">− insumos · + preparo</span></td><td><span class="ef" data-tom="info">custo da receita</span></td><td class="ef-nao">— <small>entra quando vende</small></td><td class="ef-nao">—</td><td class="ef-nao">—</td><td class="t-micro">automático</td><td><i data-ico="lock" data-tam="14"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="t-micro" style="margin:0">Mudar uma regra vale daqui para frente: o que já foi lançado fica como foi. Operação usada não se apaga, desativa.</p>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Editar ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<h2>Editar uma operação</h2>
+<div class="tela-mk mt3"><div class="shell">
+  <nav class="lateral" data-shell="estoque"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Operação · 1 · Compra para estoque</h1><span class="cresce"></span>
+      <button class="btn btn-sm btn-fantasma">Desativar</button><button class="btn btn-sm btn-contorno">Duplicar</button><button class="btn btn-sm btn-primario">Salvar</button></div>
+    <div class="conteudo" style="display:grid;grid-template-columns:minmax(0,1fr) 22rem;gap:1rem;align-items:start">
+      <div class="cartao"><div class="cartao-cab"><p class="t-sub">Identificação</p></div>
+        <div class="cartao-corpo coluna g4">
+          <div class="campo-linha">
+            <label class="campo"><span class="campo-rotulo">Código</span><input class="entrada mono" value="1" disabled /></label>
+            <label class="campo" style="grid-column:span 2"><span class="campo-rotulo">Nome</span><input class="entrada" value="Compra para estoque" /></label>
+            <label class="campo"><span class="campo-rotulo">Direção</span><div class="segmentado"><button aria-pressed="true">Entrada</button><button>Saída</button></div></label>
+          </div>
+          <label class="campo"><span class="campo-rotulo">É a padrão de</span>
+            <div class="linha g2 quebra"><span class="selo" data-tom="info">Receber (Operação)</span><span class="selo" data-tom="info">Nota de compra (XML e digitada)</span><span class="t-micro">uma operação padrão por tela; as outras se escolhem na hora</span></div></label>
+
+          <div>
+            <div class="bloco-op"><div><h3>Estoque gerencial</h3><p>O que está na prateleira.</p></div>
+              <div class="escolhas"><div class="esc" aria-checked="true"><span class="marca"></span><span><b>Entra</b><small>soma no local escolhido</small></span></div><div class="esc"><span class="marca"></span><span><b>Não mexe</b><small>despesa ou ativo</small></span></div></div></div>
+
+            <div class="bloco-op"><div><h3>Custo</h3><p>Como o custo médio do insumo reage.</p></div>
+              <div class="escolhas">
+                <div class="esc" aria-checked="true"><span class="marca"></span><span><b>Pelo valor da nota</b><small>recalcula o médio (custo efetivo: + IPI, ST, frete − desconto − créditos)</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Custo zero</b><small>dilui o médio (bonificação)</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Custo médio atual</b><small>entra sem mudar o médio</small></span></div>
+              </div></div>
+
+            <div class="bloco-op"><div><h3>CMV</h3><p>Se o movimento conta como custo da mercadoria na DRE.</p></div>
+              <div class="escolhas">
+                <div class="esc" aria-checked="true"><span class="marca"></span><span><b>Não entra</b><small>compra é estoque, não CMV</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Entra no CMV</b><small>perda, ajuste</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Vira despesa</b><small>numa categoria (consumo interno)</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Estorna o CMV</b><small>devolução de cliente</small></span></div>
+              </div></div>
+
+            <div class="bloco-op"><div><h3>Estoque fiscal e livro</h3><p>O que vai para o livro de entradas/saídas e para a posição fiscal.</p></div>
+              <div class="coluna g3">
+                <label class="chk"><span class="chave" aria-checked="true"></span> Escritura no livro e movimenta o estoque fiscal</label>
+                <div class="campo-linha">
+                  <label class="campo"><span class="campo-rotulo">CFOP dentro do estado</span><input class="entrada mono" value="1102" /></label>
+                  <label class="campo"><span class="campo-rotulo">Fora do estado</span><input class="entrada mono" value="2102" /></label>
+                  <label class="campo"><span class="campo-rotulo">Com ST · dentro</span><input class="entrada mono" value="1403" /></label>
+                  <label class="campo"><span class="campo-rotulo">Com ST · fora</span><input class="entrada mono" value="2403" /></label>
+                </div>
+                <label class="campo"><span class="campo-rotulo">Ao importar XML, cai nesta operação quando o CFOP do fornecedor for</span>
+                  <input class="entrada mono" value="5101, 5102, 5401, 5403, 5405, 6101, 6102, 6401, 6403" />
+                  <span class="campo-ajuda">A Bonificação pega 5910/6910; o que não casar com nenhuma vem como a padrão (esta).</span></label>
+              </div></div>
+
+            <div class="bloco-op"><div><h3>Financeiro</h3><p>O que nasce no contas a pagar ou a receber ao escriturar.</p></div>
+              <div class="coluna g3">
+                <div class="escolhas">
+                  <div class="esc" aria-checked="true"><span class="marca"></span><span><b>Gera a pagar</b><small>uma conta por parcela</small></span></div>
+                  <div class="esc"><span class="marca"></span><span><b>Gera a receber</b><small>devolução ao fornecedor</small></span></div>
+                  <div class="esc"><span class="marca"></span><span><b>Nada</b></span></div>
+                </div>
+                <div class="campo-linha">
+                  <label class="campo" style="grid-column:span 2"><span class="campo-rotulo">Categoria padrão</span><div class="sel"><input class="entrada" value="41 · Insumos e mercadorias — Compras para o estoque" /></div></label>
+                  <label class="campo"><span class="campo-rotulo">Centro de custo padrão</span><div class="sel"><input class="entrada" placeholder="Sem centro (rateado)" /></div></label>
+                  <label class="campo"><span class="campo-rotulo">Aprovação</span><div class="segmentado"><button aria-pressed="true">Pelo limite</button><button>Sempre</button></div></label>
+                </div>
+              </div></div>
+
+            <div class="bloco-op"><div><h3>Documento</h3><p>O que a operação pede para ser lançada.</p></div>
+              <div class="escolhas">
+                <div class="esc" aria-checked="true"><span class="marca"></span><span><b>Aceita sem nota</b><small>recebe agora, a nota vincula depois</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Exige nota</b><small>XML ou digitada</small></span></div>
+                <div class="esc"><span class="marca"></span><span><b>Emite NF-e</b><small>saídas, com o emissor</small></span></div>
+              </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coluna g3">
+        <div class="resultado">
+          <b>Na prática</b>
+          <p class="t-micro" style="margin:.25rem 0 .5rem">Receber 10 kg de mussarela a R$ 31,90/kg, NF 9.812, 2 parcelas:</p>
+          <ul style="margin:0;padding-left:1.125rem">
+            <li>+10 kg no Depósito</li>
+            <li>custo médio da mussarela: 30,40 → 30,95/kg</li>
+            <li>livro de entradas: CFOP 1102, R$ 319,00</li>
+            <li>2 contas a pagar em <b>Insumos e mercadorias</b> (fora da DRE)</li>
+            <li>CMV: nada agora; entra quando vender, pela ficha</li>
+          </ul>
+        </div>
+        <div class="aviso" data-tom="info"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">A combinação que não faz sentido trava com o motivo: "Não mexe no estoque" desliga Custo e CMV; "Saída" troca "Gera a pagar" por "Gera a receber".</span></div></div>
+        <div class="aviso" data-tom="neutro"><i data-ico="history" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-texto">Usada em 312 movimentos desde 11/11. Mudanças valem para os próximos.</span></div></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<!-- ======================= Onde se escolhe ======================= -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Onde a operação aparece</h2>
+  <div class="g2 mt3">
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Operação · Receber / Perda</p><span class="t-micro">tátil, com a padrão já escolhida</span></div>
+      <div class="cartao-corpo coluna g3">
+        <div class="linha g3 quebra">
+          <label class="linha g2 t-micro">Operação <div class="sel" style="width:17rem"><input class="entrada" style="height:2.5rem" value="1 · Compra para estoque" /></div></label>
+          <span class="ef" data-tom="ok">+ estoque</span><span class="ef" data-tom="info">custo pela nota</span><span class="ef" data-tom="erro">a pagar ao escriturar</span>
+        </div>
+        <div class="linha g3 quebra">
+          <label class="linha g2 t-micro">Operação <div class="sel" style="width:17rem"><input class="entrada" style="height:2.5rem" value="10 · Consumo interno" /></div></label>
+          <span class="ef" data-tom="erro">− estoque</span><span class="ef" data-tom="roxo">despesa: Vale-refeição</span>
+        </div>
+        <p class="t-micro" style="margin:0">Os selos dizem, antes de confirmar, o que vai acontecer. Na Perda, os motivos (Venceu, Estragou…) continuam em botões; a operação muda só quando não é perda (consumo interno, cortesia).</p>
+      </div></div>
+    <div class="cartao"><div class="cartao-cab"><p class="t-sub">Nota de entrada (XML ou digitada)</p></div>
+      <div class="cartao-corpo coluna g3">
+        <div class="cab-nota" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;font-size:.8125rem">
+          <div><span class="t-micro" style="display:block;font-weight:600">Operação</span><div class="sel"><input class="entrada" value="4 · Bonificação" /></div><small class="t-micro">veio pelo CFOP 5910 do XML</small></div>
+          <div><span class="t-micro" style="display:block;font-weight:600">O que vai acontecer</span><span class="ef" data-tom="ok">+ estoque</span> <span class="ef" data-tom="alerta">custo zero</span> <span class="ef" data-tom="neutro">livro 1910</span> <span class="ef" data-tom="neutro">sem financeiro</span></div>
+        </div>
+        <p class="t-micro" style="margin:0">Por item também: uma nota de compra com 1 caixa bonificada tem os itens na operação da nota e aquele item em “Bonificação”.</p>
+      </div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tabela <span class="mono">stock_operations</span> com as regras; <span class="mono">stock_batches</span>, <span class="mono">fiscal_inbound</span> e o item da nota ganham <span class="mono">operation_id</span>. O tipo fixo da migração 050 (<span class="mono">operation</span>) vira a operação equivalente numa migração nova e continua só para leitura.<br />
+      <strong>2.</strong> Um motor só no banco aplica a operação (estoque, custo, livro, financeiro) na mesma transação; a conta (custo efetivo, rateio, parcelas) segue nos pacotes. Receber, Perder, Transferir, Ajustar e as notas passam por ele.<br />
+      <strong>3.</strong> Operações do sistema (venda, estorno, produção) têm regra fixa; as 11 prontas podem ser renomeadas, ter CFOP/categoria/documento mudados e desativadas, nunca apagadas depois de usadas.<br />
+      <strong>4.</strong> “Vira despesa” (consumo interno) lança na DRE pelo custo, na categoria escolhida, sem conta a pagar. “Estorna o CMV” (devolução de cliente) diminui o CMV do mês.<br />
+      <strong>5.</strong> Estoque fiscal = saldo pelas notas escrituradas (operações que escrituram), ao lado do gerencial no relatório de Posição. SPED/EFD continua fora.<br />
+      <strong>6.</strong> Devolução ao fornecedor gera a receber (abatimento) já agora; a NF-e de saída e a transferência enviada emitem quando o emissor estiver confirmado.<br />
+      <strong>7.</strong> Operação por item na nota (mockup acima) entra junto; quando omitida, vale a da nota.<br />
+      <strong>8.</strong> (aprovado em 16/11) Cadastro único de <b>Pessoas</b>: fornecedor, cliente, funcionário, entregador, plataforma e transportadora são especializações da mesma pessoa (um CPF/CNPJ). A devolução emitida e a nota recebida apontam para a mesma pessoa; o saldo dela (a receber − a pagar) abate um no outro.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Detalhe do pedido" data-estado="construido" data-rota="/pedidos/:id" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Detalhe do pedido</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<style>
+  .fundo { background: oklch(20% 0.01 270 / .35); display: flex; justify-content: flex-end; min-height: 56rem; border-radius: .75rem; overflow: hidden; }
+  .etapas { display: grid; grid-template-columns: repeat(5, 1fr); gap: .25rem; }
+  .etapa { display: flex; flex-direction: column; gap: .25rem; font-size: .6875rem; }
+  .etapa .barra { height: .3125rem; border-radius: 99px; background: var(--border); }
+  .etapa.feita .barra { background: var(--tom); }
+  .etapa.atual .barra { background: linear-gradient(90deg, var(--tom) 50%, var(--border) 50%); }
+  .etapa .rot { font-weight: 650; }
+  .etapa:not(.feita):not(.atual) { color: var(--muted-foreground); }
+  .it { display: grid; grid-template-columns: 2rem 1fr auto; gap: .125rem .5rem; font-size: .8125rem; padding: .625rem 0; }
+  .it + .it { border-top: 1px solid var(--border); }
+  .it .q { font-family: var(--fonte-mono); font-weight: 600; }
+  .it .ops { grid-column: 2 / 4; display: grid; grid-template-columns: 1fr auto; gap: .0625rem .5rem; font-size: .75rem; color: var(--muted-foreground); }
+  .obs { grid-column: 2 / 4; background: var(--alerta-muted); color: var(--alerta); border: 1px solid var(--alerta-border); border-radius: .5rem; padding: .25rem .5rem; font-size: .75rem; font-weight: 650; margin-top: .25rem; }
+  .ev { display: grid; grid-template-columns: 3rem 1fr; gap: .5rem; font-size: .75rem; padding: .1875rem 0; }
+  .ev time { font-family: var(--fonte-mono); color: var(--muted-foreground); }
+  /* Comanda 80mm: preto no branco, sem cor, fonte grande no que a cozinha lê de longe. */
+  .comanda { width: 302px; background: white; color: black; font-family: var(--fonte-mono); font-size: 12px; line-height: 1.35; padding: 14px 12px; box-shadow: var(--sombra-lg); }
+  .comanda .grande { font-size: 22px; font-weight: 700; }
+  .comanda hr { border: 0; border-top: 1px dashed black; margin: 8px 0; }
+  .comanda .l { display: flex; justify-content: space-between; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Painel · apps/manager</p>
+  <h1 class="t-display mt2">Detalhe do pedido</h1>
+  <p class="t-apoio mt2" style="max-width:54rem">
+    Gaveta à direita sobre o quadro, para não perder o quadro de vista. Mostra o pedido como foi
+    gravado (foto), com <strong>de onde veio cada centavo</strong>. Ações: próxima etapa, entregador, imprimir,
+    editar (antes de sair para entrega) e cancelar com motivo.
+  </p>
+</div>
+
+<div class="mk-secao">
+  <h2>#1044 · Mariana · em preparo (o mesmo pedido do mockup de checkout)</h2>
+  <div class="fundo">
+    <aside class="gaveta">
+      <div class="gaveta-cab">
+        <div class="linha g2">
+          <span class="mono forte" style="font-size:1.375rem">#1044</span>
+          <span class="selo" data-status="preparing"><span class="ponto"></span> Em preparo</span>
+          <span class="selo" data-tom="neutro">Cardápio</span>
+          <span class="cresce"></span>
+          <button class="btn btn-icone btn-fantasma" title="Fechar"><i data-ico="x" data-tam="18"></i></button>
+        </div>
+        <p class="t-micro mt1">Sexta, 24/10 às 20:31 · entrega prevista até 21:16</p>
+
+        <!-- Etapas com horário real (order_events). Mostra quanto tempo ficou em cada uma:
+             é daqui que sai o relatório de tempo por etapa. -->
+        <div class="etapas mt3" data-status="preparing">
+          <div class="etapa feita"><span class="barra"></span><span class="rot">Recebido</span><span class="mono">20:31</span></div>
+          <div class="etapa feita"><span class="barra"></span><span class="rot">Aceito</span><span class="mono">20:32</span></div>
+          <div class="etapa atual"><span class="barra"></span><span class="rot">Preparo</span><span class="mono">20:35 · 12 min</span></div>
+          <div class="etapa"><span class="barra"></span><span class="rot">Pronto</span><span>—</span></div>
+          <div class="etapa"><span class="barra"></span><span class="rot">Em rota</span><span>—</span></div>
+        </div>
+      </div>
+
+      <div class="gaveta-corpo">
+        <section>
+          <p class="secao-titulo">Cliente</p>
+          <div class="linha g3">
+            <span class="avatar">MC</span>
+            <div class="cresce">
+              <p class="t-corpo forte">Mariana Couto</p>
+              <p class="t-micro">(37) 99812-4471 · 12º pedido · <span style="color:var(--moeda);font-weight:650">Bronze · 34 moedas</span></p>
+            </div>
+            <a class="btn btn-sm btn-contorno"><i data-ico="message-circle" data-tam="14"></i> WhatsApp</a>
+          </div>
+        </section>
+
+        <section>
+          <p class="secao-titulo">Entrega</p>
+          <dl class="par">
+            <dt>Endereço</dt><dd>Rua Barão de Piumhi, 455, ap 302<br />Centro · Formiga/MG</dd>
+            <dt>Zona</dt><dd>Centro · 30–45 min</dd>
+            <dt>Entregador</dt>
+            <dd>
+              <!-- Trocar entregador funciona até concluir (assign_driver). Lista só ativos. -->
+              <button class="btn btn-sm btn-contorno" style="width:100%;justify-content:space-between">Escolher entregador <i data-ico="chevron-down" data-tam="14"></i></button>
+              <span class="t-legenda">Obrigatório para sair para entrega.</span>
+            </dd>
+          </dl>
+        </section>
+
+        <section>
+          <p class="secao-titulo">Itens</p>
+          <div class="it">
+            <span class="q">1×</span><span class="forte">Pizza Grande (8 fatias)</span><span class="num">67,00</span>
+            <div class="ops">
+              <span>Sabores: Calabresa, <b style="color:var(--foreground)">Portuguesa</b> <span class="t-legenda">(vale o mais caro)</span></span><span class="num">52,00</span>
+              <span>Borda: Catupiry</span><span class="num">9,00</span>
+              <span>Adicionais: Bacon, Milho <span style="color:var(--ok);font-weight:650">(1 grátis)</span></span><span class="num">6,00</span>
+            </div>
+            <span class="obs">Obs.: Metade sem cebola</span>
+          </div>
+          <div class="it">
+            <span class="q">1×</span><span class="forte">Refrigerante 2L</span><span class="num">12,00</span>
+            <div class="ops"><span>Oferta (de 14,00)</span><span></span></div>
+          </div>
+          <div class="aviso mt2" data-tom="alerta" style="padding:.5rem .75rem">
+            <i data-ico="message-circle" data-tam="15"></i>
+            <div class="aviso-corpo"><span class="aviso-titulo">Interfone não funciona, chamar no WhatsApp</span></div>
+          </div>
+        </section>
+
+        <!-- Financeiro: espelho exato das colunas do pedido. Valores em R$ sem símbolo e
+             alinhados (tabular) para conferir de olho na hora de fechar o caixa. -->
+        <section>
+          <p class="secao-titulo">Pagamento · Pix na entrega</p>
+          <table class="tabela" style="font-size:.8125rem">
+            <tbody>
+              <tr><td style="padding-left:0">Subtotal</td><td class="num">79,00</td></tr>
+              <tr><td style="padding-left:0">Entrega (Centro)</td><td class="num">5,00</td></tr>
+              <tr><td style="padding-left:0;color:var(--ok)">Cupom FRETEGRATIS · entrega</td><td class="num" style="color:var(--ok)">−5,00</td></tr>
+              <tr><td style="padding-left:0;color:var(--ok)">Pix −5%</td><td class="num" style="color:var(--ok)">−3,95</td></tr>
+              <tr><td style="padding-left:0;font-weight:750;border-bottom:0">Total a receber</td><td class="num" style="font-weight:750;font-size:1rem;border-bottom:0">R$ 75,05</td></tr>
+            </tbody>
+          </table>
+          <p class="t-micro linha g1 mt1"><i data-ico="coins" data-tam="13"></i> Cliente ganha 7 moedas ao concluir.</p>
+        </section>
+
+        <section>
+          <p class="secao-titulo">Histórico</p>
+          <div class="ev"><time>20:31</time><span>Pedido recebido pelo cardápio</span></div>
+          <div class="ev"><time>20:32</time><span>Aceito por João Vitor · comanda impressa</span></div>
+          <div class="ev"><time>20:35</time><span>Preparo iniciado por Rafa (cozinha)</span></div>
+        </section>
+      </div>
+
+      <!-- UM botão principal: a próxima etapa. Cancelar fica à esquerda, longe dele. -->
+      <div class="gaveta-pe">
+        <button class="btn btn-sm btn-fantasma" style="color:var(--destructive)">Cancelar pedido</button>
+        <span class="cresce"></span>
+        <button class="btn btn-sm btn-contorno"><i data-ico="pencil" data-tam="14"></i> Editar</button>
+        <button class="btn btn-sm btn-contorno"><i data-ico="printer" data-tam="14"></i> Imprimir</button>
+        <button class="btn btn-primario"><i data-ico="check" data-tam="15"></i> Marcar pronto</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- =====================================================================
+     DIÁLOGOS E VARIAÇÕES
+     ===================================================================== -->
+<div class="mk-secao">
+  <h2>Cancelar, despachar e comanda</h2>
+  <div class="mk-grade">
+
+    <!-- Cancelar diz O QUE ACONTECE (moedas voltam, cupom volta), não só "tem certeza?". -->
+    <div class="dialogo">
+      <div class="dialogo-cab"><p class="t-titulo">Cancelar pedido #1044?</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="campo">
+          <span class="campo-rotulo">Motivo<span class="obrigatorio">*</span></span>
+          <div class="linha g1 quebra">
+            <span class="selo" data-tom="neutro">Cliente desistiu</span>
+            <span class="selo" data-tom="info">Sem entregador</span>
+            <span class="selo" data-tom="neutro">Endereço não atendido</span>
+            <span class="selo" data-tom="neutro">Item em falta</span>
+          </div>
+          <textarea class="entrada" rows="2">Sem entregador disponível</textarea>
+          <span class="campo-ajuda">O cliente vê este motivo no acompanhamento.</span>
+        </div>
+        <div class="aviso" data-tom="neutro">
+          <div class="aviso-corpo">
+            <span class="aviso-titulo">Ao cancelar</span>
+            <span class="aviso-texto">• Sai do faturamento do dia (R$ 75,05)<br />• O cupom FRETEGRATIS volta a valer para Mariana<br />• Não há moedas a devolver</span>
+          </div>
+        </div>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Voltar</button><button class="btn btn-destrutivo">Cancelar pedido</button></div>
+    </div>
+
+    <div class="coluna g4">
+      <div class="dialogo" style="width:22rem">
+        <div class="dialogo-cab"><p class="t-titulo">Quem leva o #1041?</p><p class="t-micro">Água Vermelha · Felipe Andrade</p></div>
+        <div class="dialogo-corpo coluna g2">
+          <!-- Mostra quantas entregas cada um tem na rua AGORA: decide sozinho quem está livre. -->
+          <button class="btn btn-contorno btn-lg" style="justify-content:space-between"><span class="linha g2"><span class="avatar">CA</span> Carlos</span><span class="selo" data-tom="info">1 na rua</span></button>
+          <button class="btn btn-contorno btn-lg" style="justify-content:space-between"><span class="linha g2"><span class="avatar">MA</span> Marina</span><span class="selo" data-tom="info">1 na rua</span></button>
+          <button class="btn btn-contorno btn-lg" style="justify-content:space-between"><span class="linha g2"><span class="avatar">LU</span> Lucas</span><span class="selo" data-tom="ok">livre</span></button>
+        </div>
+        <div class="dialogo-pe"><button class="btn btn-contorno">Só atribuir</button><button class="btn btn-primario">Atribuir e despachar</button></div>
+      </div>
+
+      <div class="cartao" style="width:22rem"><div class="cartao-corpo">
+        <p class="t-micro forte">Pedido concluído há 2 dias</p>
+        <p class="t-micro mt1">Editar e trocar entregador somem. Cancelar fica só para dono/gerente, com aviso: “Estorna 8 moedas ganhas por Mariana”.</p>
+      </div></div>
+      <div class="cartao" style="width:22rem"><div class="cartao-corpo">
+        <p class="t-micro forte">Botão Editar depois de despachar</p>
+        <button class="btn btn-sm btn-contorno mt2" disabled title="Pedido já saiu para entrega"><i data-ico="pencil" data-tam="14"></i> Editar</button>
+        <p class="t-legenda mt1">“Pedido já saiu para entrega — não dá mais para editar.”</p>
+      </div></div>
+    </div>
+
+    <div>
+      <div class="comanda">
+        <div style="text-align:center">PIZZARIA DEMO</div>
+        <div class="l mt1"><span class="grande">#1044</span><span style="text-align:right">ENTREGA<br />24/10 20:31</span></div>
+        <hr />
+        <div>Mariana Couto · (37) 99812-4471</div>
+        <div>R. Barão de Piumhi, 455, ap 302</div>
+        <div>Centro — zona Centro</div>
+        <hr />
+        <div class="l" style="font-size:14px;font-weight:700"><span>1x PIZZA GRANDE</span><span>67,00</span></div>
+        <div>  Sabores: Calabresa / Portuguesa</div>
+        <div>  Borda: Catupiry</div>
+        <div>  + Bacon  + Milho (grátis)</div>
+        <div style="font-weight:700">  &gt;&gt; METADE SEM CEBOLA</div>
+        <div class="l mt1" style="font-size:14px;font-weight:700"><span>1x REFRIGERANTE 2L</span><span>12,00</span></div>
+        <hr />
+        <div style="font-weight:700">OBS: Interfone não funciona, chamar no WhatsApp</div>
+        <hr />
+        <div class="l"><span>Subtotal</span><span>79,00</span></div>
+        <div class="l"><span>Entrega</span><span>5,00</span></div>
+        <div class="l"><span>Cupom FRETEGRATIS</span><span>-5,00</span></div>
+        <div class="l"><span>Pix -5%</span><span>-3,95</span></div>
+        <div class="l" style="font-size:16px;font-weight:700"><span>TOTAL</span><span>75,05</span></div>
+        <div>Pagamento: PIX na entrega</div>
+      </div>
+      <p class="mk-legenda">Comanda 80mm (302px). Impressa pelo navegador com CSS de impressão.</p>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="padding-bottom:5rem">
+  <div class="aviso" data-tom="alerta">
+    <div class="aviso-corpo">
+      <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+      <span class="aviso-texto">
+        <strong>1.</strong> A contagem “X na rua” por entregador é calculada no front a partir dos pedidos <span class="mono">dispatched</span> do quadro. Não tem função própria.<br />
+        <strong>2.</strong> “Atribuir e despachar” faz duas chamadas: <span class="mono">assign_driver</span> e depois <span class="mono">set_order_status('dispatched')</span>. Se a segunda falhar, o entregador fica atribuído e o pedido continua pronto.<br />
+        <strong>3.</strong> O texto “Ao cancelar” é montado no front com os dados do pedido (descontos e moedas). O servidor não devolve uma prévia do cancelamento.<br />
+        <strong>4.</strong> A tela de Editar abre o mesmo formulário do pedido de balcão, preenchido. Ela ainda não foi desenhada.<br />
+        <strong>5.</strong> O histórico mostra o nome de quem agiu, vindo de <span class="mono">store_members.name</span>. Em <span class="mono">order_events</span> só existe <span class="mono">created_by</span> (uuid).
+      </span>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

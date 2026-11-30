@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Pedido na mesa · salão e garçom" data-estado="construido" data-rota="/garcom · /loja/salao" data-app="manager" data-indice="../index.html" />
+<title>Deliverus · Pedido na mesa · salão e garçom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/painel.css" />
+<link rel="stylesheet" href="../assets/pdv.css" />
+<style>
+  /* Celular do garçom: mesmas peças do garcom-v2.html */
+  .fones { display: grid; grid-template-columns: repeat(2, 22rem); gap: 2rem; justify-content: center; }
+  .fone { width: 22rem; height: 46rem; border-radius: 2.5rem; background: #0b0b0f; padding: .625rem; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+  .tela { width: 100%; height: 100%; border-radius: 2rem; overflow: hidden; position: relative; background: var(--g-fundo); color: var(--foreground); display: flex; flex-direction: column; }
+  .leg { max-width: 22rem; margin: .875rem auto 0; font-size: .8125rem; color: var(--muted-foreground); line-height: 1.45; }
+  .leg b { color: var(--foreground); }
+  :root { --g-fundo: #f4f2f5; --g-sup: #ffffff; --g-escuro: #1b0f22; --g-linha: #e7e2ea;
+          --st-pronto: #16a34a; --st-conta: #7c3aed; --st-espera: #d97706; --st-nova: #2563eb; --st-qr: #db2777; --st-chama: #0891b2; }
+  .barra-st { display: flex; justify-content: space-between; padding: .5rem 1.25rem 0; font-size: .6875rem; font-weight: 700; }
+  .cab { padding: .5rem 1rem .75rem; display: flex; align-items: center; gap: .625rem; }
+  .cab .av { width: 2.25rem; height: 2.25rem; border-radius: 99px; background: var(--g-escuro); color: white; display: grid; place-items: center; font-weight: 800; font-size: .75rem; }
+  .cab h1 { font-size: 1.25rem; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+  .cab p { margin: 0; font-size: .75rem; color: var(--muted-foreground); }
+  .rola { flex: 1; overflow: hidden; padding: 0 .875rem; }
+  .agora { display: flex; flex-direction: column; gap: .5rem; }
+  .ag-cartao { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; background: var(--g-sup); border-radius: 1.125rem; padding: .75rem; border-left: .3125rem solid var(--c); box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+  .ag-cartao .ic { width: 2.75rem; height: 2.75rem; border-radius: .875rem; display: grid; place-items: center; background: color-mix(in oklch, var(--c) 14%, white); color: var(--c); }
+  .ag-cartao b { display: block; font-size: .9375rem; letter-spacing: -.01em; }
+  .ag-cartao span { font-size: .75rem; color: var(--muted-foreground); }
+  .ag-cartao .bt { height: 2.5rem; padding: 0 .875rem; border-radius: .75rem; border: 0; background: var(--c); color: white; font: inherit; font-weight: 750; font-size: .8125rem; }
+  .tab { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--g-sup); border-top: 1px solid var(--g-linha); padding: .375rem .25rem .75rem; }
+  .tab a { display: flex; flex-direction: column; align-items: center; gap: .125rem; font-size: .625rem; font-weight: 700; color: var(--muted-foreground); position: relative; }
+  .tab a[aria-current] { color: var(--g-escuro); }
+  .tab .ct { position: absolute; top: -.125rem; left: 58%; min-width: 1rem; height: 1rem; border-radius: 99px; background: var(--erro); color: white; font-size: .5625rem; display: grid; place-items: center; padding: 0 .25rem; }
+  .folha { position: absolute; left: 0; right: 0; bottom: 0; background: var(--g-sup); border-radius: 1.5rem 1.5rem 0 0; padding: .5rem 1rem 1rem; box-shadow: 0 -20px 40px -20px rgba(0,0,0,.35); }
+  .folha .alca { width: 2.25rem; height: .3125rem; border-radius: 99px; background: var(--g-linha); margin: 0 auto .75rem; }
+  .veu { position: absolute; inset: 0; background: rgba(15,10,20,.4); }
+  .li { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .5rem; align-items: center; padding: .4375rem 0; border-top: 1px solid var(--g-linha); font-size: .8125rem; }
+  .li .q { font-family: var(--fonte-mono); font-weight: 800; }
+  .li small { display: block; color: var(--muted-foreground); font-size: .6875rem; }
+  .li .v { font-family: var(--fonte-mono); font-size: .75rem; }
+  .qr-selo { display: inline-flex; align-items: center; gap: .25rem; font-size: .625rem; font-weight: 800; color: var(--st-qr); background: color-mix(in oklch, var(--st-qr) 10%, white); border-radius: .375rem; padding: .0625rem .375rem; }
+  .pessoas { display: flex; align-items: center; gap: .5rem; margin: .5rem 0; font-size: .8125rem; }
+  .pessoas .st { display: inline-flex; align-items: center; border: 1.5px solid var(--g-linha); border-radius: .75rem; }
+  .pessoas .st button { width: 2.25rem; height: 2.25rem; border: 0; background: none; font: inherit; font-weight: 800; }
+  .pessoas .st b { font-family: var(--fonte-mono); min-width: 1.5rem; text-align: center; }
+  .acoes2 { display: grid; grid-template-columns: 1fr 2fr; gap: .5rem; margin-top: .75rem; }
+  .acoes2 button { height: 3rem; border-radius: .875rem; font: inherit; font-weight: 800; font-size: .875rem; border: 1.5px solid var(--g-linha); background: var(--g-sup); }
+  .acoes2 button.prim { background: var(--g-escuro); color: white; border-color: var(--g-escuro); }
+  .motivos { display: flex; flex-wrap: wrap; gap: .375rem; margin-top: .5rem; }
+  .motivos button { border: 1.5px solid var(--g-linha); background: var(--g-sup); border-radius: .75rem; padding: .375rem .625rem; font: inherit; font-size: .75rem; font-weight: 700; }
+
+  /* Folha A4 de QRs */
+  .a4 { width: 42rem; aspect-ratio: 210 / 297; background: white; color: #111; box-shadow: var(--sombra-lg); border: 1px solid var(--border); padding: 1.75rem; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 1rem; }
+  .cartao-qr { border: 1.5px dashed #c8c8c8; border-radius: .75rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .375rem; text-align: center; padding: .75rem; }
+  .cartao-qr .loja { font-size: .75rem; font-weight: 700; color: #555; }
+  .cartao-qr .mesa { font-size: 1.75rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .cartao-qr .dica { font-size: .6875rem; color: #555; }
+  /* QR de mentira: só a forma. O app gera o QR de verdade no navegador (biblioteca qrcode). */
+  .qr { width: 7.5rem; height: 7.5rem; position: relative;
+        background: conic-gradient(#111 25%, white 0 50%, #111 0 75%, white 0) 0 0 / .9375rem .9375rem; }
+  .qr::before, .qr::after, .qr i { content: ""; position: absolute; width: 2.25rem; height: 2.25rem; background: white; border: .4375rem solid #111; box-shadow: inset 0 0 0 .3125rem white, inset 0 0 0 1rem #111; }
+  .qr::before { top: 0; left: 0; } .qr::after { top: 0; right: 0; } .qr i { bottom: 0; left: 0; }
+  .regra { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; align-items: center; padding: .875rem 0; }
+  .regra + .regra { border-top: 1px solid var(--border); }
+  .modos { display: flex; flex-direction: column; gap: .5rem; margin-top: .75rem; }
+  .modos label { display: flex; gap: .75rem; align-items: flex-start; border: 1.5px solid var(--border); border-radius: var(--radius); padding: .75rem .875rem; }
+  .modos label[aria-checked="true"] { border-color: var(--primary); background: color-mix(in oklch, var(--primary) 5%, transparent); }
+  .modos .marca { width: 1rem; height: 1rem; border-radius: 99px; border: 2px solid var(--border); flex: none; margin-top: .125rem; }
+  .modos label[aria-checked="true"] .marca { border: 5px solid var(--primary); }
+  .modos b { display: block; font-size: .875rem; }
+  .modos small { font-size: .75rem; color: var(--muted-foreground); }
+</style>
+</head>
+<body>
+
+<div class="mk-secao">
+  <p class="eyebrow">Painel · apps/manager · salão e app do garçom</p>
+  <h1 class="t-display mt2">Pedido na mesa · salão e garçom</h1>
+  <p class="t-apoio mt2" style="max-width:60rem">
+    O outro lado do QR (<a href="mesa-qr.html">mesa-qr.html</a>). Nada de tela nova para o garçom: o pedido do cliente entra no
+    <strong>Agora</strong> que ele já usa, com um botão só. A loja liga o QR e escolhe quanto controle quer em Salão → Regras da casa,
+    e imprime os QRs em Salão → Mesas. Regras em <span class="mono">docs/regras.md §18</span>.
+  </p>
+</div>
+
+<div class="mk-secao" style="max-width:none">
+  <div class="fones">
+
+    <!-- 1. Agora com QR -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:42</span><span>●●● 5G</span></div>
+        <div class="cab"><span class="av">DI</span><div class="cresce"><h1>Agora</h1><p>Diego · 6 mesas suas · salão cheio</p></div><i data-ico="bell" data-tam="20"></i></div>
+        <div class="rola">
+          <!-- QR esperando vem antes de tudo: o cliente está olhando o celular esperando, e a regra é expirar em 15 min.
+               Chamada vem logo depois: alguém levantou a mão. -->
+          <div class="agora">
+            <div class="ag-cartao" style="--c:var(--st-qr)"><span class="ic"><i data-ico="qr-code" data-tam="20"></i></span>
+              <div><b>Mesa 9 quer pedir</b><span>Ana · 3 itens · R$ 62,70 · há 40 s</span></div><button class="bt">Ver</button></div>
+            <div class="ag-cartao" style="--c:var(--st-chama)"><span class="ic"><i data-ico="hand" data-tam="20"></i></span>
+              <div><b>Mesa 7 chamou</b><span>há 2 min</span></div><button class="bt">Fui</button></div>
+            <div class="ag-cartao" style="--c:var(--st-pronto)"><span class="ic"><i data-ico="chef-hat" data-tam="20"></i></span>
+              <div><b>Mesa 7 · 2 itens prontos</b><span>Chopp Brahma ×2 · no passe há 1 min</span></div><button class="bt">Servi</button></div>
+            <div class="ag-cartao" style="--c:var(--st-conta)"><span class="ic"><i data-ico="receipt" data-tam="20"></i></span>
+              <div><b>Mesa 12 pediu a conta</b><span>pelo celular · igual entre 4 · R$ 214,30</span></div><button class="bt">Levar</button></div>
+            <!-- Rodada pelo QR em conta já aberta não pede nada: vira só um aviso, para o garçom saber que a mesa pediu. -->
+            <div class="ag-cartao" style="--c:var(--st-nova);opacity:.85"><span class="ic"><i data-ico="send" data-tam="20"></i></span>
+              <div><b>Mesa 5 pediu pelo QR</b><span>Lucas · 2 itens · já na cozinha</span></div><button class="bt" style="background:transparent;color:var(--c);border:1.5px solid var(--c)">Ok</button></div>
+          </div>
+        </div>
+        <nav class="tab"><a aria-current="page"><i data-ico="zap" data-tam="20"></i>Agora<span class="ct">5</span></a><a><i data-ico="layout-grid" data-tam="20"></i>Salão</a><a><i data-ico="bell" data-tam="20"></i>Avisos</a><a><i data-ico="user" data-tam="20"></i>Turno</a></nav>
+      </div></div>
+      <p class="leg"><b>Agora.</b> Dois cartões novos (QR esperando e chamada) e um aviso (rodada pelo QR que já foi). Mesa sem garçom: o cartão aparece para todos; quem tocar primeiro vira o responsável e o cartão some dos outros.</p>
+    </div>
+
+    <!-- 2. Confirmar pedido do QR -->
+    <div>
+      <div class="fone"><div class="tela">
+        <div class="barra-st"><span>20:42</span><span>●●● 5G</span></div>
+        <div class="cab"><span class="av">DI</span><div class="cresce"><h1>Agora</h1><p>Diego</p></div></div>
+        <div class="rola"></div>
+        <div class="veu"></div>
+        <div class="folha">
+          <div class="alca"></div>
+          <div class="linha entre"><div><p class="t-micro">Pedido pelo QR · há 40 s</p><p style="font-size:1.25rem;font-weight:800;margin:0;letter-spacing:-.02em">Mesa 9 · mesa livre</p></div><span class="qr-selo"><i data-ico="qr-code" data-tam="11"></i> 1º pedido</span></div>
+          <div class="mt2">
+            <div class="li"><span class="q">2×</span><div>Chopp Brahma 300 ml<small>Ana</small></div><span class="v">23,80</span></div>
+            <div class="li"><span class="q">1×</span><div>Batata frita com cheddar e bacon<small>Mesa toda · sem cebolinha</small></div><span class="v">38,90</span></div>
+            <div class="li"><span class="q"></span><div><b>Total</b></div><span class="v"><b>62,70</b></span></div>
+          </div>
+          <!-- Pessoas vem do número de nomes no QR; o garçom acerta olhando a mesa (couvert depende disso). -->
+          <div class="pessoas"><span class="cresce">Pessoas na mesa</span><span class="st"><button>−</button><b>2</b><button>+</button></span></div>
+          <p class="t-micro">Confirmar abre a conta da mesa 9 no seu nome e manda os itens para a cozinha e o bar.</p>
+          <div class="acoes2"><button>Recusar</button><button class="prim">Confirmar e enviar</button></div>
+          <p class="t-micro mt3 forte">Ao recusar, o cliente vê o motivo:</p>
+          <div class="motivos"><button>Mesa errada</button><button>Item acabou</button><button>Cozinha fechou</button><button>Outro…</button></div>
+        </div>
+        <nav class="tab" style="visibility:hidden"><a>.</a></nav>
+      </div></div>
+      <p class="leg"><b>Ver.</b> Confirmar = <span class="mono">open_tab</span> + <span class="mono">add_tab_items(p_send)</span> numa transação. O garçom não muda item aqui: se precisar, confirma e ajusta na conta como sempre (cancelamento com PIN).</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== Painel: regras e QRs ===== -->
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="salao"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Salão e equipe</h1><span class="cresce"></span><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="abas-linha"><a>Mesas</a><a>Equipe</a><a>Setores</a><a aria-current="true">Regras da casa</a></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start">
+        <div class="cartao"><div class="cartao-corpo">
+          <div class="linha entre"><div><p class="t-sub">Pedido pelo celular (QR)</p><p class="t-micro">O cliente lê o QR da mesa, pede e acompanha a conta.</p></div><span class="chave" aria-checked="true"></span></div>
+          <!-- Três modos, um texto curto cada dizendo o efeito no salão — não o nome técnico. -->
+          <div class="modos">
+            <label aria-checked="true"><span class="marca"></span><span><b>Garçom confirma o 1º pedido da mesa</b><small>Abrir a conta passa pelo garçom; depois, a mesa pede direto para a cozinha. Recomendado.</small></span></label>
+            <label><span class="marca"></span><span><b>Garçom confirma todo pedido</b><small>Mais controle, mais trabalho. Bom para começar e ver como os clientes usam.</small></span></label>
+            <label><span class="marca"></span><span><b>Tudo direto para a cozinha</b><small>O cliente abre a conta sozinho. Use se a casa confere a mesa na entrada.</small></span></label>
+          </div>
+          <div class="regra mt2"><div><p class="forte">Pedido esperando expira em</p><p class="t-micro">Sem ninguém confirmar, o cliente é avisado e os itens voltam para a sacola dele.</p></div><div class="linha g2"><input class="entrada num" value="15" style="width:4.5rem" /><span>min</span></div></div>
+        </div></div>
+        <div class="coluna g3">
+          <div class="aviso" data-tom="neutro"><i data-ico="info" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Só com caixa aberto</span><span class="aviso-texto">Sem caixa aberto, o QR mostra o cardápio só para ver. Pagamento continua com o garçom ou no caixa.</span></div></div>
+          <div class="aviso" data-tom="alerta"><i data-ico="triangle-alert" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Loja só com comandas e QR ligado</span><span class="aviso-texto">Cada número da faixa (100–299) ganha um QR. Imprima e cole no cartão da comanda.</span></div></div>
+          <div class="aviso" data-tom="neutro"><i data-ico="lock" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Gerente vê, caixa não</span><span class="aviso-texto">Ligar o QR e mudar o modo: gerente e dono. Garçom e caixa veem a tela esmaecida.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+<div class="tela-mk"><div class="shell">
+  <nav class="lateral" data-shell="salao"></nav>
+  <main class="principal">
+    <div class="topo"><h1 class="t-titulo">Salão e equipe</h1><span class="cresce"></span>
+      <button class="btn btn-contorno btn-sm"><i data-ico="printer" data-tam="14"></i> Imprimir QRs</button><button class="btn btn-primario btn-sm">Salvar</button></div>
+    <div class="conteudo coluna g4">
+      <div class="abas-linha"><a aria-current="true">Mesas</a><a>Equipe</a><a>Setores</a><a>Regras da casa</a></div>
+      <div class="cartao"><div class="cartao-corpo">
+        <div class="linha g3" style="align-items:end">
+          <label class="campo" style="width:7rem"><span class="campo-rotulo">Mesa nº</span><input class="entrada num" value="7" /></label>
+          <label class="campo" style="width:7rem"><span class="campo-rotulo">Lugares</span><input class="entrada num" value="4" /></label>
+          <label class="campo cresce"><span class="campo-rotulo">Área</span><select class="entrada"><option>Salão</option></select></label>
+          <label class="chk"><span class="chave" aria-checked="true"></span> Ativa</label>
+        </div>
+        <!-- QR da mesa no próprio cartão de edição: é onde o dono procura quando um cartão some. -->
+        <div class="linha g4 mt4" style="padding-top:1rem;border-top:1px solid var(--border)">
+          <div class="qr" style="width:5rem;height:5rem;background-size:.625rem .625rem"><i></i></div>
+          <div class="cresce">
+            <p class="forte">QR da mesa 7</p>
+            <p class="t-micro mono">pizzariademo.deliverus.com.br/m/KX7RT2QA</p>
+            <p class="t-micro">Gerado em 12/10. Mudar o número da mesa não muda o QR.</p>
+          </div>
+          <button class="btn btn-contorno btn-sm"><i data-ico="printer" data-tam="14"></i> Imprimir</button>
+          <button class="btn btn-contorno btn-sm" title="O QR impresso para de funcionar"><i data-ico="refresh-cw" data-tam="14"></i> Gerar novo</button>
+        </div>
+      </div></div>
+
+      <!-- Confirmação escrita: gerar novo invalida o papel que está na mesa. -->
+      <div class="dialogo" style="max-width:30rem">
+        <div class="dialogo-cab"><p class="t-titulo">Gerar QR novo para a mesa 7?</p></div>
+        <div class="dialogo-corpo coluna g3">
+          <p class="t-apoio">O QR impresso que está na mesa 7 <b>para de funcionar na hora</b>. Quem estiver com a conta aberta continua vendo pelo link que já abriu até fechar a conta.</p>
+          <p class="t-micro">Use quando o cartão sumiu ou a foto do QR circulou.</p>
+        </div>
+        <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-destrutivo">Gerar e imprimir</button></div>
+      </div>
+    </div>
+  </main>
+</div></div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Imprimir QRs · folha A4, 6 por página</h2>
+  <p class="t-micro" style="max-width:52rem">Abre o diálogo de impressão do navegador. Escolhe: todas as mesas, uma área, mesas escolhidas ou comandas (faixa). Cartão com linha de corte, para plastificar ou pôr num display de mesa.</p>
+  <div class="linha g4 mt3" style="align-items:flex-start">
+    <div class="a4">
+      <div class="cartao-qr"><span class="loja">Pizzaria Demo</span><div class="qr"><i></i></div><span class="mesa">Mesa 1</span><span class="dica">Aponte a câmera para ver o cardápio e pedir</span></div>
+      <div class="cartao-qr"><span class="loja">Pizzaria Demo</span><div class="qr"><i></i></div><span class="mesa">Mesa 2</span><span class="dica">Aponte a câmera para ver o cardápio e pedir</span></div>
+      <div class="cartao-qr"><span class="loja">Pizzaria Demo</span><div class="qr"><i></i></div><span class="mesa">Mesa 3</span><span class="dica">Aponte a câmera para ver o cardápio e pedir</span></div>
+      <div class="cartao-qr"><span class="loja">Pizzaria Demo</span><div class="qr"><i></i></div><span class="mesa">Mesa 4</span><span class="dica">Aponte a câmera para ver o cardápio e pedir</span></div>
+      <div class="cartao-qr"><span class="loja">Pizzaria Demo</span><div class="qr"><i></i></div><span class="mesa">Mesa 5</span><span class="dica">Aponte a câmera para ver o cardápio e pedir</span></div>
+      <div class="cartao-qr"><span class="loja">Pizzaria Demo</span><div class="qr"><i></i></div><span class="mesa">Comanda 100</span><span class="dica">Aponte a câmera para ver o cardápio e pedir</span></div>
+    </div>
+    <div class="dialogo" style="width:22rem">
+      <div class="dialogo-cab"><p class="t-titulo">Imprimir QRs</p></div>
+      <div class="dialogo-corpo coluna g3">
+        <div class="segmentado"><button aria-pressed="true">Mesas</button><button>Comandas</button></div>
+        <label class="campo"><span class="campo-rotulo">Quais</span><select class="entrada"><option>Todas · 18 mesas</option><option>Salão · 12</option><option>Varanda · 6</option><option>Escolher…</option></select></label>
+        <label class="chk"><span class="chave" aria-checked="true"></span> Logo da loja no cartão</label>
+        <p class="t-micro">18 cartões · 3 folhas A4</p>
+      </div>
+      <div class="dialogo-pe"><button class="btn btn-contorno">Cancelar</button><button class="btn btn-primario"><i data-ico="printer" data-tam="14"></i> Imprimir</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 2rem">
+  <h2>Salão do PDV · mesa com QR</h2>
+  <p class="t-micro" style="max-width:52rem">O caixa vê o mesmo que o garçom: pino rosa = QR esperando confirmação (confirma ou recusa pela conta), pino azul-claro = chamou. Itens do QR na conta e na comanda de produção levam “QR · Ana”.</p>
+  <div class="linha g3 mt3">
+    <div class="mesa" style="width:7rem;position:relative;border-color:var(--st-qr)"><span class="mesa-num">9</span><span class="mesa-meta">QR esperando</span></div>
+    <div class="mesa" style="width:7rem;border-color:var(--st-chama)"><span class="mesa-num">7</span><span class="mesa-meta">chamou · 2 min</span></div>
+    <div class="cartao" style="width:24rem"><div class="cartao-corpo">
+      <p class="t-micro forte">Comanda da cozinha · mesa 9 · rodada 1</p>
+      <p class="mono mt2" style="font-size:.8125rem;line-height:1.6">1x BATATA CHEDDAR BACON<br />&nbsp;&nbsp;- sem cebolinha<br />&nbsp;&nbsp;QR · Mesa toda · conf. Diego</p>
+    </div></div>
+  </div>
+</div>
+
+<div class="mk-secao" style="max-width:none;padding:0 2rem 5rem">
+  <div class="aviso" data-tom="alerta"><div class="aviso-corpo">
+    <span class="aviso-titulo">Assumido enquanto não houver resposta</span>
+    <span class="aviso-texto">
+      <strong>1.</strong> Tabelas novas: <span class="mono">dine_qr_codes</span> (código, mesa ou comanda, ativo, gerado em), <span class="mono">qr_requests</span> (pedido esperando: mesa/comanda, nome, itens em jsonb, status <span class="mono">pending|accepted|rejected|expired|withdrawn</span>, motivo, quem decidiu), <span class="mono">tab_guests</span> (conta, lugar, nome) e <span class="mono">waiter_calls</span> (mesa/conta, aberta, atendida por). Em <span class="mono">order_items</span>: <span class="mono">source</span> (<span class="mono">staff|qr</span>) e <span class="mono">guest_name</span>. Em <span class="mono">stores</span>: <span class="mono">qr_order_mode</span>, <span class="mono">qr_request_expire_minutes</span>.<br />
+      <strong>2.</strong> Cliente anônimo fala só por RPC <span class="mono">security definer</span> com o código do QR (<span class="mono">get_qr_table</span>, <span class="mono">place_qr_order</span>, <span class="mono">withdraw_qr_order</span>, <span class="mono">call_waiter</span>, <span class="mono">qr_request_bill</span>); nenhuma tabela aberta para <span class="mono">anon</span>. Realtime do cliente por canal broadcast com o código, não por tabela.<br />
+      <strong>3.</strong> Confirmar e recusar (<span class="mono">accept_qr_request</span>, <span class="mono">reject_qr_request</span>, <span class="mono">resolve_waiter_call</span>) usam <span class="mono">pdv_operator</span> com papéis da equipe (garçom e caixa). Na expiração, quem limpa é a própria leitura (como o “segurar” do 15.1), sem cron.<br />
+      <strong>4.</strong> QR gerado no navegador (pacote <span class="mono">qrcode</span>, sem serviço externo). Domínio do link é o do cardápio da loja.<br />
+      <strong>5.</strong> “Mesa 5 pediu pelo QR” (rodada direta) é só aviso no Agora, some com “Ok” ou em 3 min.
+    </span>
+  </div></div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/shell.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Loja online · vitrine" data-estado="revisao" data-rota="/:slug" data-app="loja" data-indice="../index.html" />
+<title>Arara · Loja online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<link rel="stylesheet" href="../assets/loja.css" />
+<style>
+  .banner { margin: 0; aspect-ratio: 4/5; position: relative; background: linear-gradient(180deg, transparent 50%, oklch(0% 0 0 / .45)), repeating-linear-gradient(115deg, oklch(100% 0 0 / .05) 0 2px, transparent 2px 6px), #CDB99A; display: flex; align-items: flex-end; padding: 1.25rem; color: white; }
+  .banner h2 { font-family: Georgia, serif; font-weight: 500; font-size: 1.75rem; line-height: 1.1; margin: 0; }
+  .filtros { display: flex; gap: .5rem; padding: .75rem 1rem 0; overflow-x: auto; scrollbar-width: none; }
+  .filtros button { flex: none; height: 2rem; padding: 0 .75rem; border-radius: 99px; border: 1px solid var(--border); background: var(--card); font-size: .75rem; font-weight: 600; display: inline-flex; align-items: center; gap: .375rem; }
+  .filtros button[aria-pressed="true"] { background: var(--foreground); color: var(--card); border-color: var(--foreground); }
+  .desk { border: 1px solid var(--border); border-radius: .75rem; overflow: hidden; box-shadow: var(--sombra-lg); width: 64rem; background: var(--background); }
+  .desk .lj-grade { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1rem; padding: 1.5rem 2rem; }
+  .desk .lj-topo { padding: 1rem 2rem; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Loja online · apps/loja</p>
+  <h1 class="t-display mt2">Loja online · vitrine</h1>
+  <p class="t-apoio mt2">
+    O cardápio do Deliverus virou loja. A estrutura técnica é a mesma (link da loja, cor da loja, app instalável, login Google), mas a vitrine é de moda:
+    <strong>foto grande</strong>, poucas palavras e <strong>filtro por tamanho</strong>. A cliente que veste M quer ver só o que tem no M, e esse filtro
+    esconde a peça que acabou no tamanho dela. Quem chega pelo Instagram cai direto na peça ou na coleção.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="mk-grade">
+  <div>
+    <div class="mk-celular" style="--loja:#2F2A26"><div class="mk-tela lj">
+      <header class="lj-topo">
+        <span class="lj-ic"><i data-ico="list" data-tam="20"></i></span>
+        <span class="lj-logo cresce" style="text-align:center">Lume</span>
+        <span class="lj-ic"><i data-ico="search" data-tam="20"></i></span>
+        <a class="lj-ic" href="sacola.html" style="color:inherit"><i data-ico="shopping-bag" data-tam="20"></i><span class="n">2</span></a>
+      </header>
+      <nav class="lj-cats"><a aria-current="true">Novidades</a><a>Vestidos</a><a>Calças</a><a>Blusas</a><a>Calçados</a><a>Sale</a></nav>
+      <figure class="banner"><div><p class="eyebrow" style="color:#fff;opacity:.85">Coleção</p><h2>Verão 26 · linho e luz</h2><p style="margin:.5rem 0 0;font-size:.8125rem">Ver a coleção →</p></div></figure>
+      <div class="filtros">
+        <button aria-pressed="true"><i data-ico="ruler" data-tam="12"></i> Meu tamanho: M</button>
+        <button>Cor</button><button>Preço</button><button><i data-ico="sliders" data-tam="12"></i> Ordenar</button>
+      </div>
+      <p class="t-micro" style="padding:.5rem 1rem 0">38 peças com M disponível</p>
+      <div class="lj-grade">
+        <a class="lj-card" href="loja-produto.html">
+          <span class="foto" style="--amostra:#D9C7A7"><span class="selo" data-tom="neutro" style="background:#fff;color:#222;border:0">Novo</span><span class="lj-fav"><i data-ico="heart" data-tam="14"></i></span></span>
+          <span class="nome">Vestido Midi Linho Alça Fina</span>
+          <span class="lj-preco">R$ 289,90<span class="parc">ou 3x de 96,63</span></span>
+          <span class="cores-mini"><span class="amostra" style="--amostra:#D9C7A7"></span><span class="amostra" style="--amostra:#1F1D1C"></span><span class="amostra" style="--amostra:#B5573A"></span></span>
+        </a>
+        <a class="lj-card">
+          <span class="foto" style="--amostra:#1F1D1C"><span class="lj-fav"><i data-ico="heart" data-tam="14"></i></span></span>
+          <span class="nome">Calça Wide Leg Alfaiataria</span>
+          <span class="lj-preco">R$ 239,90<span class="parc">ou 3x de 79,97</span></span>
+          <span class="cores-mini"><span class="amostra" style="--amostra:#1F1D1C"></span><span class="amostra" style="--amostra:#F2EDE3"></span><span class="amostra" style="--amostra:#A8672F"></span></span>
+        </a>
+        <a class="lj-card">
+          <span class="foto" style="--amostra:#6E1F2E"><span class="selo" data-tom="erro" style="border:0">−40%</span><span class="lj-fav"><i data-ico="heart" data-tam="14"></i></span></span>
+          <span class="nome">Blusa Tricô Canelado Gola Alta</span>
+          <span class="lj-preco"><span class="de">159,90</span>R$ 95,94</span>
+          <span class="cores-mini"><span class="amostra" style="--amostra:#F2EDE3"></span><span class="amostra" style="--amostra:#6E1F2E"></span></span>
+        </a>
+        <!-- Última peça no tamanho filtrado: avisa, mas não usa vermelho (não é erro, é urgência). -->
+        <a class="lj-card">
+          <span class="foto" style="--amostra:#8DA4C0"><span class="lj-fav"><i data-ico="heart" data-tam="14"></i></span></span>
+          <span class="nome">Jaqueta Jeans Oversized Lavagem Clara</span>
+          <span class="lj-preco">R$ 349,90<span class="parc" style="color:var(--alerta);font-weight:600">última no M</span></span>
+          <span class="cores-mini"><span class="amostra" style="--amostra:#8DA4C0"></span></span>
+        </a>
+      </div>
+    </div></div>
+    <p class="mk-legenda">Celular: o filtro “Meu tamanho” vem do login (o que ela costuma vestir) e pode ser desligado.</p>
+  </div>
+
+  <div>
+    <div class="desk" style="--loja:#2F2A26"><div class="lj">
+      <header class="lj-topo">
+        <span class="lj-logo">Lume</span>
+        <nav class="linha g4 cresce" style="justify-content:center;font-size:.8125rem;font-weight:600"><span>Novidades</span><span>Vestidos</span><span>Calças</span><span>Blusas</span><span>Calçados</span><span style="color:var(--erro)">Sale</span></nav>
+        <span class="lj-ic"><i data-ico="search" data-tam="18"></i></span><span class="lj-ic"><i data-ico="user" data-tam="18"></i></span>
+        <span class="lj-ic"><i data-ico="shopping-bag" data-tam="18"></i><span class="n">2</span></span>
+      </header>
+      <div class="linha g3" style="padding:1.5rem 2rem 0">
+        <h2 class="lj-titulo cresce">Vestidos</h2>
+        <div class="filtros" style="padding:0"><button aria-pressed="true">M</button><button>Cor</button><button>Preço</button><button>Mais vendidos</button></div>
+      </div>
+      <div class="lj-grade">
+        <a class="lj-card"><span class="foto" style="--amostra:#D9C7A7"></span><span class="nome">Vestido Midi Linho Alça Fina</span><span class="lj-preco">R$ 289,90</span></a>
+        <a class="lj-card"><span class="foto" style="--amostra:#6B6B3A"></span><span class="nome">Vestido Curto Linho Botões</span><span class="lj-preco">R$ 249,90</span></a>
+        <a class="lj-card"><span class="foto" style="--amostra:#1F2A44"></span><span class="nome">Vestido Chemise Poá Marinho</span><span class="lj-preco">R$ 269,90</span></a>
+        <a class="lj-card"><span class="foto" style="--amostra:#B5573A"></span><span class="nome">Vestido Longo Alça Terracota</span><span class="lj-preco">R$ 319,90</span></a>
+      </div>
+    </div></div>
+    <p class="mk-legenda">Desktop: 4 colunas, filtro de tamanho no topo da categoria.</p>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Mesmo app do cardápio do Deliverus (apps/web) com outro layout por segmento, não um app novo. Rota, PWA e login iguais.</li>
+      <li>Domínio próprio (lojalume.com.br) apontando para a loja é um suplemento pago.</li>
+      <li>Peça sem foto não aparece na vitrine (decisão de qualidade; o painel avisa em Produtos).</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>

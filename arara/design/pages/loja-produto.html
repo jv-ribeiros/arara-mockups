@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="mockup" data-nome="Loja online · produto e guia de medidas" data-estado="revisao" data-rota="/:slug/p/:produto" data-app="loja" data-indice="../index.html" />
+<title>Arara · Produto na loja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/tokens.css" />
+<link rel="stylesheet" href="../assets/moda.css" />
+<link rel="stylesheet" href="../assets/loja.css" />
+<style>
+  .galeria { position: relative; }
+  .galeria .foto { width: 100%; border-radius: 0; }
+  .pontos { position: absolute; bottom: .75rem; left: 50%; transform: translateX(-50%); display: flex; gap: .25rem; }
+  .pontos i { width: .375rem; height: .375rem; border-radius: 99px; background: oklch(100% 0 0 / .5); }
+  .pontos i:first-child { background: white; width: 1rem; }
+  .tam { border-radius: .375rem; }
+  .linha-info { display: flex; align-items: center; gap: .625rem; font-size: .8125rem; padding: .625rem 0; }
+  .linha-info + .linha-info { border-top: 1px solid var(--border); }
+  .folha { position: absolute; inset: auto 0 0 0; background: var(--card); border-radius: 1.25rem 1.25rem 0 0; box-shadow: 0 -12px 40px oklch(0% 0 0 / .2); max-height: 88%; overflow-y: auto; }
+  .veu { position: absolute; inset: 0; background: oklch(0% 0 0 / .4); }
+  .med th, .med td { text-align: center; padding: .4375rem .25rem; font-size: .75rem; border-bottom: 1px solid var(--border); }
+  .med th:first-child, .med td:first-child { text-align: left; }
+  .med .sel { background: color-mix(in oklch, var(--loja) 10%, var(--card)); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="mk-secao mk-cabeca">
+  <p class="eyebrow">Loja online · apps/loja</p>
+  <h1 class="t-display mt2">Loja online · produto e guia de medidas</h1>
+  <p class="t-apoio mt2">
+    A página que decide a venda e evita a troca. Trocar a cor troca as fotos. Cada tamanho mostra se tem: <strong>esgotado continua visível</strong>, com “avise-me quando chegar”,
+    e o que está acabando diz “últimas”. O guia de medidas usa a tabela do cadastro e recomenda um tamanho a partir de altura e medidas (ou do que ela comprou e não trocou).
+    E mostra uma coisa que só quem tem loja física pode oferecer: <strong>retirar hoje na loja</strong>.
+  </p>
+</div>
+
+<div class="mk-secao mk-palco">
+<div class="mk-grade">
+  <div>
+    <div class="mk-celular" style="--loja:#2F2A26"><div class="mk-tela lj">
+      <header class="lj-topo">
+        <a class="lj-ic" href="loja.html" style="color:inherit"><i data-ico="chevron-left" data-tam="20"></i></a>
+        <span class="lj-logo cresce" style="text-align:center">Lume</span>
+        <span class="lj-ic"><i data-ico="heart" data-tam="20"></i></span>
+        <span class="lj-ic"><i data-ico="shopping-bag" data-tam="20"></i><span class="n">2</span></span>
+      </header>
+      <div class="galeria"><span class="foto" style="--amostra:#D9C7A7"></span><div class="pontos"><i></i><i></i><i></i><i></i></div></div>
+      <div class="lj-sec coluna g3">
+        <div>
+          <h1 class="lj-titulo" style="font-size:1.25rem">Vestido Midi Linho Alça Fina</h1>
+          <p class="lj-preco mt1" style="font-size:1.0625rem">R$ 289,90<span class="parc">ou 3x de 96,63 sem juros · 5% off no Pix</span></p>
+        </div>
+        <div class="coluna g2">
+          <span class="t-micro"><b style="color:var(--foreground)">Cor:</b> Areia</span>
+          <div class="cores">
+            <button class="cor-bt" aria-pressed="true"><span style="--amostra:#D9C7A7"></span></button>
+            <button class="cor-bt"><span style="--amostra:#1F1D1C"></span></button>
+            <button class="cor-bt"><span style="--amostra:#B5573A"></span></button>
+          </div>
+        </div>
+        <div class="coluna g2">
+          <div class="linha entre"><span class="t-micro"><b style="color:var(--foreground)">Tamanho:</b> M</span><a class="t-micro" style="color:var(--foreground);text-decoration:underline"><i data-ico="ruler" data-tam="12"></i> Guia de medidas</a></div>
+          <div class="tams">
+            <button class="tam">PP<span class="ult">última</span></button>
+            <button class="tam">P</button>
+            <button class="tam" aria-pressed="true">M<span class="ult">última</span></button>
+            <button class="tam">G</button>
+            <button class="tam">GG</button>
+          </div>
+          <p class="t-micro" style="color:var(--ok)"><i data-ico="check" data-tam="12"></i> Pelas suas compras, M é o seu tamanho nesta marca.</p>
+        </div>
+        <div>
+          <div class="linha-info"><i data-ico="store" data-tam="16"></i><span class="cresce"><b>Retire hoje</b> na loja Savassi · pronto em 2 horas</span><span class="selo" data-tom="ok">Grátis</span></div>
+          <div class="linha-info"><i data-ico="truck" data-tam="16"></i><span class="cresce">Entrega em <b>Contagem</b>: Sedex amanhã · R$ 28,40</span><a class="t-micro">mudar CEP</a></div>
+          <div class="linha-info"><i data-ico="undo-2" data-tam="16"></i><span class="cresce">Primeira troca grátis em até 30 dias</span></div>
+        </div>
+        <p class="t-micro">100% linho · alça regulável · fenda lateral · forro na parte de cima. Modelo tem 1,72 m e veste P.</p>
+      </div>
+      <div class="lj-fixo">
+        <button class="lj-btn">Colocar na sacola · M</button>
+        <button class="lj-btn contorno"><i data-ico="message-circle" data-tam="16"></i> Tirar dúvida no WhatsApp</button>
+      </div>
+    </div></div>
+    <p class="mk-legenda">Produto: cor troca as fotos; “última” vem do disponível; retirada aparece só se a loja física tem a variante.</p>
+  </div>
+
+  <div>
+    <div class="mk-celular" style="--loja:#2F2A26"><div class="mk-tela lj" style="position:relative">
+      <div class="galeria"><span class="foto" style="--amostra:#1F1D1C"></span></div>
+      <div class="veu"></div>
+      <div class="folha">
+        <div class="lj-sec linha entre"><p class="lj-titulo" style="font-size:1.125rem">Guia de medidas</p><span class="lj-ic"><i data-ico="x" data-tam="18"></i></span></div>
+        <div class="lj-sec coluna g3">
+          <p class="t-micro">Vestido Midi Linho Alça Fina · em cm, medida da peça</p>
+          <table class="med" style="width:100%;border-collapse:collapse">
+            <thead><tr><th></th><th>PP</th><th>P</th><th class="sel">M</th><th>G</th><th>GG</th></tr></thead>
+            <tbody>
+              <tr><td>Busto</td><td>80</td><td>86</td><td class="sel">92</td><td>98</td><td>106</td></tr>
+              <tr><td>Cintura</td><td>64</td><td>70</td><td class="sel">76</td><td>82</td><td>90</td></tr>
+              <tr><td>Comprimento</td><td>112</td><td>114</td><td class="sel">116</td><td>118</td><td>120</td></tr>
+            </tbody>
+          </table>
+          <p class="forte" style="margin-top:.5rem">Qual o meu tamanho?</p>
+          <div class="linha g2">
+            <label class="campo cresce"><span class="campo-rotulo">Altura</span><input class="entrada" value="1,65 m" /></label>
+            <label class="campo cresce"><span class="campo-rotulo">Busto</span><input class="entrada" value="90 cm" /></label>
+            <label class="campo cresce"><span class="campo-rotulo">Cintura</span><input class="entrada" value="74 cm" /></label>
+          </div>
+          <div class="aviso" data-tom="ok"><i data-ico="check" data-tam="16"></i><div class="aviso-corpo"><span class="aviso-titulo">Recomendamos M</span><span class="aviso-texto">Folga de 2 cm no busto e na cintura. O comprimento fica abaixo do joelho na sua altura.</span></div></div>
+          <p class="t-micro">Preto · M está <b>esgotado</b>. <a style="text-decoration:underline">Avise-me quando chegar</a> ou veja em Areia, que tem M.</p>
+        </div>
+      </div>
+    </div></div>
+    <p class="mk-legenda">Guia de medidas: tabela do cadastro + recomendação. Quando o tamanho recomendado está esgotado na cor, oferece avise-me e outra cor.</p>
+  </div>
+</div>
+</div>
+
+<div class="mk-secao mk-cabeca" style="margin-bottom:4rem">
+  <div class="mk-assumido">
+    <h2>Assumido enquanto não houver resposta</h2>
+    <ul>
+      <li>Recomendação de tamanho é regra simples (medida do corpo + folga mínima por categoria), sem IA na v1. Com histórico de compra sem troca, ele tem prioridade.</li>
+      <li>“Última” = disponível 1 na variante. Mostrar “restam 2” fica opcional por loja.</li>
+      <li>Avise-me grava na lista de espera do cliente (ver Clientes) e dispara no WhatsApp quando a variante volta.</li>
+      <li>“Primeira troca grátis” é texto configurável; a regra de prazo é a mesma do PDV.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="../assets/mockup.js"></script>
+<script src="../assets/icones.js"></script>
+</body>
+</html>
