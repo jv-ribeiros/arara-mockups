@@ -4,211 +4,167 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="mockup" data-nome="Loja · tema Editorial" data-estado="revisao" data-rota="/:slug" data-app="loja" data-indice="../index.html" />
-<title>Lume · Verão 26</title>
+<title>LUME · Verão 26</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Jost:wght@300;400;500;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://images.unsplash.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../assets/vitrine.css" />
 </head>
 <body class="lj-ed">
 
-<!-- Cabeçalho transparente sobre a foto e sólido depois dela, com a marca no centro (gramática Louis Vuitton).
-     Esconde ao rolar para baixo e volta ao subir: a peça ocupa a tela, o menu não. -->
-<header class="ed-topo sobre">
+<!-- Cabeçalho mínimo: Menu e Buscar à esquerda, marca no centro, conta e sacola à direita, tudo em texto pequeno.
+     Transparente sobre a primeira tela (onde a marca gigante já está) e branco depois. Some ao descer, volta ao subir. -->
+<header class="ed-topo sobre cx">
   <div class="lado">
-    <button class="acao" type="button" data-menu><i data-ico="menu" data-tam="20"></i><span class="txt">Menu</span></button>
-    <button class="acao so-desk" type="button"><i data-ico="search" data-tam="18"></i><span class="txt">Buscar</span></button>
+    <button class="acao" type="button" data-menu><i data-ico="menu" data-tam="18"></i><span class="so-desk">Menu</span></button>
+    <button class="acao so-desk" type="button">Buscar</button>
   </div>
-  <a class="ed-marca" href="vitrine.html"><b>LUME</b><small>Ateliê · Belo Horizonte</small></a>
+  <a class="ed-logo" href="vitrine.html">LUME</a>
   <div class="lado dir">
-    <a class="acao so-desk" href="#atendimento"><span class="txt">Fale com a Bianca</span></a>
-    <button class="acao so-desk" type="button" aria-label="Favoritos"><i data-ico="heart" data-tam="18"></i></button>
-    <button class="acao ed-sacola" type="button" data-abre-sacola aria-label="Sacola"><i data-ico="shopping-bag" data-tam="19"></i><span class="n" data-sacola-n><span>1</span></span></button>
+    <a class="acao so-desk" href="#atendimento">Fale com a Bianca</a>
+    <a class="acao so-desk" href="#">Conta</a>
+    <button class="acao ed-sacola" type="button" data-abre-sacola>Sacola <span class="n" data-sacola-n>(1)</span></button>
   </div>
 </header>
 
 <nav class="ed-menu" aria-label="Menu">
   <div class="lista">
-    <button class="fechar" type="button" data-menu-fecha><i data-ico="x" data-tam="18"></i> Fechar</button>
-    <a href="#novidades">Novidades <small>32 peças</small></a>
-    <a href="#categorias">Vestidos <small>48</small></a>
-    <a href="#categorias">Alfaiataria <small>27</small></a>
-    <a href="#categorias">Tricô <small>19</small></a>
-    <a href="#categorias">Calçados <small>34</small></a>
-    <a href="#look"><em>Verão 26</em> <small>a coleção</small></a>
-    <div class="rodape-menu"><span>Minha conta</span><span>Provar em casa</span><span>Lojas</span></div>
+    <button class="fechar cx" type="button" data-menu-fecha><i data-ico="x" data-tam="16"></i> Fechar</button>
+    <a href="#novidades">Novidades</a>
+    <a href="#novidades">Vestidos</a>
+    <a href="#novidades">Alfaiataria</a>
+    <a href="#novidades">Tricô</a>
+    <a href="#novidades">Calçados</a>
+    <a href="#editorial">Verão 26</a>
+    <div class="rodape-menu cx"><span>Conta</span><span>Provar em casa</span><span>Loja Savassi</span></div>
   </div>
-  <div class="imagem"><div class="quadro livre" data-peca="vestido" data-cor="#B4532F" data-fundo="linear-gradient(160deg,#E7D3BC,#C79C77)" data-lado="meio"></div></div>
+  <figure><img data-f="terra2" data-w="1000" alt="" /></figure>
 </nav>
 
 <main>
-  <!-- Hero em tela cheia que troca sozinho, com barra de progresso (o lugar do vídeo de campanha nas casas de luxo).
-       Sem foto ainda: a peça em SVG sobre campo de cor com grão. Com a foto da lojista, o quadro usa data-foto. -->
-  <section class="ed-hero" aria-label="Coleção">
-    <div class="ed-slide">
-      <div class="cena"><div class="quadro" data-peca="vestido" data-cor="#D9C7A7" data-fundo="radial-gradient(120% 90% at 70% 40%,#C7A784 0%,#8C6A4A 55%,#3E2D20 100%)" data-lado="dir"></div></div>
-      <div class="texto">
-        <span class="ed-rotulo">Verão 26 · Coleção Lume</span>
-        <h1>Linho,<br /><em>à luz de BH</em></h1>
-        <div class="acoes"><a class="ed-btn claro" href="#novidades">Descobrir a coleção</a><a class="ed-link" href="vitrine-produto.html">Vestido Midi · R$ 289,90</a></div>
+  <!-- Primeira tela: díptico de campanha de ponta a ponta, trocando sozinho, e a marca atravessando a foto.
+       É a assinatura das grifes hoje. No celular vira uma foto só. -->
+  <section class="ed-hero" aria-label="Campanha Verão 26">
+    <div class="ed-slide" data-titulo="Verão 26 · Linho terracota">
+      <div class="foto"><img data-f="terraRocha" data-w="1100" alt="Vestido de linho terracota" /></div>
+      <div class="foto"><img data-f="terra1" data-w="1100" alt="" /></div>
+    </div>
+    <div class="ed-slide" data-titulo="Alfaiataria em tons de areia">
+      <div class="foto"><img data-f="casaco" data-w="1100" alt="Casaco longo areia" /></div>
+      <div class="foto"><img data-f="terninho" data-w="1100" alt="" /></div>
+    </div>
+    <div class="ed-slide" data-titulo="Mostarda, a cor da estação">
+      <div class="foto"><img data-f="mostarda" data-w="1100" alt="Vestido mostarda" /></div>
+      <div class="foto"><img data-f="flor" data-w="1100" alt="" /></div>
+    </div>
+    <div class="ed-marca-xl" aria-hidden="true">LUME</div>
+    <div class="ed-legenda">
+      <div class="txt">
+        <h1 data-titulo>Verão 26 · Linho terracota</h1>
+        <a class="cx sub" href="#novidades" style="align-self:flex-start">Descobrir a coleção</a>
       </div>
+      <div class="slides"><button type="button" aria-label="Campanha 1"><i></i></button><button type="button" aria-label="Campanha 2"><i></i></button><button type="button" aria-label="Campanha 3"><i></i></button></div>
     </div>
-    <div class="ed-slide">
-      <div class="cena"><div class="quadro" data-peca="calca" data-cor="#E8E1D6" data-fundo="radial-gradient(110% 90% at 70% 45%,#3F3530 0%,#1E1A18 60%,#0E0C0B 100%)" data-lado="dir"></div></div>
-      <div class="texto">
-        <span class="ed-rotulo">Alfaiataria</span>
-        <h1>Corte reto,<br /><em>sem pressa</em></h1>
-        <div class="acoes"><a class="ed-btn claro" href="#novidades">Ver alfaiataria</a><a class="ed-link" href="#look">Compre o look</a></div>
+  </section>
+
+  <div class="ed-faixa cx-s"><span>Frete grátis acima de R$ 399 em BH</span><span>Provar em casa</span><span>Retire em 2 horas na Savassi</span><span>6x sem juros</span></div>
+
+  <!-- Grade colada, 4 por linha, 1 px entre as fotos. Passar o mouse troca a foto e sobe a faixa de tamanhos
+       (adicionar sem abrir o produto). Tamanho riscado = esgotado: não some. -->
+  <div class="ed-cab cx" id="novidades">
+    <div class="abas"><button type="button" data-aba aria-pressed="true">Novidades</button><button type="button" data-aba>Vestidos</button><button type="button" data-aba>Alfaiataria</button><button type="button" data-aba>Calçados</button></div>
+    <a class="sub" href="#">Ver tudo</a>
+  </div>
+  <div class="ed-grade" data-grade="novidades"></div>
+
+  <a class="ed-cheio rev" id="editorial" href="vitrine-produto.html">
+    <img data-f="praia1" data-w="1800" data-sizes="100vw" alt="Vestido de linho areia na praia" />
+    <div class="legenda"><span class="cx">Editorial · Verão 26</span><h2>O linho do verão</h2><span class="cx sub">Ver a história</span></div>
+  </a>
+
+  <div class="ed-duas">
+    <a class="rev" href="vitrine-produto.html"><div class="foto"><img data-f="terra3" data-w="1200" alt="Vestidos" /></div><div class="info cx"><span>Vestidos</span><span class="sub">Comprar</span></div></a>
+    <a class="rev" href="#novidades"><div class="foto"><img data-f="terninho" data-w="1200" alt="Alfaiataria" /></div><div class="info cx"><span>Alfaiataria</span><span class="sub">Comprar</span></div></a>
+  </div>
+
+  <section class="ed-texto">
+    <div class="foto rev"><img data-f="tecido1" data-w="1200" alt="Linho em detalhe" /></div>
+    <div class="corpo rev">
+      <span class="cx apoio">O ateliê</span>
+      <h2>Linho europeu, cortado e costurado em Belo Horizonte.</h2>
+      <p class="apoio">Cada peça sai em lotes de 20 a 30. Quando uma cor acaba, ela não volta igual.</p>
+      <a class="cx sub" href="#" style="align-self:flex-start">Conhecer o ateliê</a>
+    </div>
+  </section>
+
+  <!-- Compre o look: a foto inteira com os pontos, e a lista com o total do lado. -->
+  <section class="ed-look">
+    <div class="cena rev">
+      <img data-f="look" data-w="1200" alt="Look com trench, regata e pantalona" />
+      <button class="ponto" type="button" style="left:72%;top:58%" aria-label="Trench"><i data-ico="plus" data-tam="12"></i><span class="dica"><span>Trench Linho Areia</span><span class="apoio">R$ 529,90</span></span></button>
+      <button class="ponto" type="button" style="left:42%;top:56%" aria-label="Regata"><i data-ico="plus" data-tam="12"></i><span class="dica"><span>Regata Canelada</span><span class="apoio">R$ 89,90</span></span></button>
+      <button class="ponto" type="button" style="left:48%;top:88%" aria-label="Pantalona"><i data-ico="plus" data-tam="12"></i><span class="dica"><span>Calça Pantalona Linho</span><span class="apoio">R$ 239,90</span></span></button>
+    </div>
+    <div class="lado rev">
+      <span class="cx apoio">Compre o look</span>
+      <h2 style="font-size:clamp(1.5rem,2.4vw,2.25rem);font-weight:500;letter-spacing:-.02em;margin-top:.75rem">Sábado na Savassi</h2>
+      <div class="itens">
+        <div class="item"><div class="foto"><img data-f="casaco" data-w="200" data-sizes="80px" alt="" /></div><span>Trench Linho Areia<br /><span class="apoio">Areia · M</span></span><span class="preco">R$ 529,90</span></div>
+        <div class="item"><div class="foto"><img data-f="regata" data-w="200" data-sizes="80px" alt="" /></div><span>Regata Canelada<br /><span class="apoio">Branco · M</span></span><span class="preco">R$ 89,90</span></div>
+        <div class="item"><div class="foto"><img data-f="rua" data-w="200" data-sizes="80px" alt="" /></div><span>Calça Pantalona Linho<br /><span class="apoio">Bege · 38</span></span><span class="preco">R$ 239,90</span></div>
       </div>
+      <div class="total"><span>O look completo</span><span class="preco">R$ 859,70</span></div>
+      <button class="ed-btn" type="button" data-add-look>Adicionar o look à sacola</button>
     </div>
-    <div class="ed-slide">
-      <div class="cena"><div class="quadro" data-peca="blusa" data-cor="#EADFCB" data-fundo="radial-gradient(120% 90% at 70% 40%,#C2643F 0%,#8E3B23 55%,#4A1C10 100%)" data-lado="dir"></div></div>
-      <div class="texto">
-        <span class="ed-rotulo">Tricô fio leve</span>
-        <h1>Para as noites<br /><em>que esfriam</em></h1>
-        <div class="acoes"><a class="ed-btn claro" href="#novidades">Ver tricô</a><a class="ed-link" href="#servicos">Provar em casa</a></div>
+  </section>
+
+  <!-- Serviços só em texto. Cada um é uma função do Arara funcionando por trás, não promessa de marketing. -->
+  <section class="ed-servicos" id="servicos">
+    <div class="ed-servico rev"><span class="cx">Provar em casa</span><p class="apoio">Leve até 3 peças, fique com o que amar e devolva o resto em 2 dias. Paga só o que ficar.</p><a class="cx-s sub" href="vitrine-produto.html">Como funciona</a></div>
+    <div class="ed-servico rev"><span class="cx">Retire em 2 horas</span><p class="apoio">A loja e o site têm o mesmo estoque. Se tem na Savassi, separamos para você buscar hoje.</p><a class="cx-s sub" href="vitrine-produto.html">Ver na loja</a></div>
+    <div class="ed-servico rev"><span class="cx">Embalagem de presente</span><p class="apoio">Caixa de papel reciclado, laço de algodão e cartão escrito à mão. Sem preço dentro.</p><a class="cx-s sub" href="#">Presentear</a></div>
+    <div class="ed-servico rev"><span class="cx">Troca em 30 dias</span><p class="apoio">Troque na loja ou pelos Correios, sem custo, em até 30 dias.</p><a class="cx-s sub" href="#">Trocas</a></div>
+  </section>
+
+  <!-- A "client advisor" das grifes, que aqui é a vendedora de verdade (com a IA fora do horário, atendimento.html). -->
+  <section class="ed-atende" id="atendimento">
+    <div class="foto"><img data-f="flor" data-w="1200" alt="" /></div>
+    <div class="corpo">
+      <span class="cx apoio">Atendimento</span>
+      <h2>Uma vendedora só para você, no WhatsApp.</h2>
+      <div class="ed-vend cx-s"><span class="on"></span>Bianca · na loja agora</div>
+      <div class="ed-chat">
+        <div class="b cli">O vestido de linho terracota tem no M? Tenho 1,65.</div>
+        <div class="b ela">Tem 1, é o último na Savassi. Com 1,65 ele bate no meio da canela. Separo para você provar em casa?</div>
       </div>
-    </div>
-    <div class="progresso"><button type="button" aria-label="Slide 1"><i></i></button><button type="button" aria-label="Slide 2"><i></i></button><button type="button" aria-label="Slide 3"><i></i></button><span class="cont">01 / 03</span></div>
-    <span class="rolar">Rolar</span>
-  </section>
-
-  <div class="ed-faixa" aria-hidden="true"><div class="rolo">
-    <span>Frete grátis acima de R$ 399 em BH</span><span>Provar em casa: leve 3, pague o que ficar</span><span>Retire em 2 horas na Savassi</span><span>Troca grátis em 30 dias</span><span>6x sem juros · 5% off no Pix</span>
-    <span>Frete grátis acima de R$ 399 em BH</span><span>Provar em casa: leve 3, pague o que ficar</span><span>Retire em 2 horas na Savassi</span><span>Troca grátis em 30 dias</span><span>6x sem juros · 5% off no Pix</span>
-  </div></div>
-
-  <section class="ed-sec" id="categorias">
-    <div class="ed-sec-cab rev">
-      <div><span class="ed-rotulo">Comprar por categoria</span><h2 class="ed-titulo">O guarda-roupa<br /><em>do verão</em></h2></div>
-      <a class="ed-link" href="#novidades">Ver tudo <i data-ico="arrow-right" data-tam="14"></i></a>
-    </div>
-    <div class="ed-cats">
-      <a class="ed-cat rev" href="#novidades"><div class="quadro" data-peca="vestido" data-cor="#1F1D1C"></div><p>Vestidos <small>48</small></p></a>
-      <a class="ed-cat rev d1" href="#novidades"><div class="quadro" data-peca="calca" data-cor="#6B6B3A"></div><p>Alfaiataria <small>27</small></p></a>
-      <a class="ed-cat rev d2" href="#novidades"><div class="quadro" data-peca="blusa" data-cor="#EADFCB"></div><p>Tricô <small>19</small></p></a>
-      <a class="ed-cat rev d3" href="#novidades"><div class="quadro" data-peca="sandalia" data-cor="#A8672F"></div><p>Calçados <small>34</small></p></a>
+      <a class="ed-btn auto" href="#" style="align-self:flex-start;margin-top:.5rem">Conversar no WhatsApp</a>
     </div>
   </section>
 
-  <!-- Trilho com arraste: no desktop arrasta com o mouse ou usa as setas; no celular, o dedo.
-       Passar o mouse mostra as costas e o "Adicionar" com os tamanhos: compra sem abrir o produto.
-       Tamanho riscado é o esgotado naquela cor; ele não some (regra do Arara). -->
-  <section class="ed-sec" id="novidades" style="padding-top:0">
-    <div class="ed-sec-cab rev">
-      <div><span class="ed-rotulo">Acabou de chegar</span><h2 class="ed-titulo">Novidades</h2></div>
-      <div class="ed-setas"><button type="button" data-ant aria-label="Anterior"><i data-ico="chevron-left" data-tam="18"></i></button><button type="button" data-prox aria-label="Próximo"><i data-ico="chevron-right" data-tam="18"></i></button></div>
-    </div>
-    <div class="ed-trilho" data-trilho="novidades"></div>
-    <div class="ed-barra-trilho"><i></i></div>
-  </section>
-
-  <section class="ed-dividido">
-    <div class="lado-img"><div class="quadro" data-paralaxe data-peca="vestido" data-cor="#B4532F" data-fundo="linear-gradient(170deg,#E9DCCB 0%,#D2B79A 100%)" data-lado="meio"></div></div>
-    <div class="lado-txt">
-      <span class="ed-numero rev">01 — O linho</span>
-      <h2 class="ed-titulo rev">Tecido que respira,<br /><em>costurado aqui</em></h2>
-      <p class="ed-apoio rev">Linho europeu lavado, cortado e costurado no nosso ateliê em Belo Horizonte. Cada vestido sai em lotes pequenos. Quando acaba uma cor, ela não volta igual.</p>
-      <div class="rev"><a class="ed-link" href="vitrine-produto.html">Descobrir os vestidos <i data-ico="arrow-right" data-tam="14"></i></a></div>
-    </div>
-  </section>
-
-  <section class="ed-dividido inverso escuro">
-    <div class="lado-img"><div class="quadro" data-paralaxe data-peca="jaqueta" data-cor="#8A7B5E" data-fundo="radial-gradient(100% 80% at 50% 40%,#3A322D,#151211)" data-lado="meio"></div></div>
-    <div class="lado-txt">
-      <span class="ed-numero rev">02 — A alfaiataria</span>
-      <h2 class="ed-titulo rev">Ombro marcado,<br /><em>caimento solto</em></h2>
-      <p class="ed-apoio rev">Sarja de algodão, forro de viscose e botão de corozo. A jaqueta oversized vai do escritório ao jantar sem trocar de roupa.</p>
-      <div class="rev"><a class="ed-link" href="#novidades">Ver alfaiataria <i data-ico="arrow-right" data-tam="14"></i></a></div>
-    </div>
-  </section>
-
-  <!-- Compre o look (gramática Gucci): pontos sobre a foto e a lista do lado, com o total.
-       "Adicionar o look" põe as peças na sacola, cada uma no tamanho escolhido. -->
-  <section class="ed-sec" id="look">
-    <div class="ed-look">
-      <div class="cena-look rev">
-        <div class="ed-grao" style="position:absolute;inset:0;background:linear-gradient(160deg,#E2D3BF,#C2A684)"></div>
-        <!-- Flat lay: as três peças do look sobre a mesa, cada ponto em cima da sua peça. -->
-        <div class="quadro solto" data-peca="body" data-cor="#1F1D1C" style="position:absolute;left:4%;top:2%;width:50%;transform:rotate(-6deg)"></div>
-        <div class="quadro solto" data-peca="calca" data-cor="#E8E1D6" style="position:absolute;left:42%;top:12%;width:56%;transform:rotate(5deg)"></div>
-        <div class="quadro solto" data-peca="sandalia" data-cor="#A8672F" style="position:absolute;left:6%;top:56%;width:42%;transform:rotate(-12deg)"></div>
-        <button class="ponto" type="button" style="left:29%;top:26%" aria-label="Body Canelado"><i data-ico="plus" data-tam="14"></i>
-          <span class="dica"><span class="quadro" data-peca="body" data-cor="#1F1D1C"></span><span><b>Body Canelado Alça</b><small>R$ 89,90</small></span></span></button>
-        <button class="ponto" type="button" style="left:72%;top:46%" aria-label="Calça Wide Leg"><i data-ico="plus" data-tam="14"></i>
-          <span class="dica"><span class="quadro" data-peca="calca" data-cor="#E8E1D6"></span><span><b>Calça Wide Leg</b><small>R$ 239,90</small></span></span></button>
-        <button class="ponto" type="button" style="left:27%;top:76%" aria-label="Sandália"><i data-ico="plus" data-tam="14"></i>
-          <span class="dica"><span class="quadro" data-peca="sandalia" data-cor="#A8672F"></span><span><b>Sandália Rasteira</b><small>R$ 129,90</small></span></span></button>
-      </div>
-      <div class="rev d1">
-        <span class="ed-rotulo" style="color:var(--lj-apoio)">Compre o look</span>
-        <h2 class="ed-titulo" style="margin:1rem 0 2rem">Sábado <em>na Savassi</em></h2>
-        <div class="itens">
-          <div class="item"><div class="quadro" data-peca="body" data-cor="#1F1D1C"></div><div><p class="card-nome">Body Canelado Alça</p><p class="card-preco">Preto · M</p></div><span class="preco">R$ 89,90</span></div>
-          <div class="item"><div class="quadro" data-peca="calca" data-cor="#E8E1D6"></div><div><p class="card-nome">Calça Wide Leg Alfaiataria</p><p class="card-preco">Off-white · 38</p></div><span class="preco">R$ 239,90</span></div>
-          <div class="item"><div class="quadro" data-peca="sandalia" data-cor="#A8672F"></div><div><p class="card-nome">Sandália Rasteira Couro</p><p class="card-preco">Caramelo · 36</p></div><span class="preco">R$ 129,90</span></div>
-        </div>
-        <div class="total"><span>O look completo</span><span class="preco">R$ 459,70</span></div>
-        <button class="ed-btn" type="button" data-add-look>Adicionar o look à sacola</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="ed-sec" id="servicos" style="padding-top:0">
-    <div class="ed-sec-cab rev"><div><span class="ed-rotulo">Serviços Lume</span><h2 class="ed-titulo">Comprar com <em>calma</em></h2></div></div>
-    <!-- Os quatro serviços são funções do Arara, não promessas de marketing: condicional, saldo único com a loja,
-         embalagem como item de venda e a vendedora com IA no WhatsApp. -->
-    <div class="ed-servicos">
-      <div class="ed-servico rev"><i data-ico="hanger" data-tam="26"></i><h3>Provar em casa</h3><p>Leve até 3 peças para experimentar com calma. Fica com o que amar, devolve o resto em até 2 dias. Paga só o que ficar.</p><a class="ed-link" href="vitrine-produto.html">Como funciona</a></div>
-      <div class="ed-servico rev d1"><i data-ico="store" data-tam="26"></i><h3>Retire em 2 horas</h3><p>O estoque da loja e do site é o mesmo. Se tem na Savassi, separamos e você busca hoje, sem frete.</p><a class="ed-link" href="vitrine-produto.html">Ver o que tem na loja</a></div>
-      <div class="ed-servico rev d2"><i data-ico="gift" data-tam="26"></i><h3>Embalagem de presente</h3><p>Caixa de papel reciclado, laço de algodão e cartão escrito à mão pela equipe. Sem preço dentro.</p><a class="ed-link" href="#">Presentear</a></div>
-      <div class="ed-servico rev d3"><i data-ico="message-circle" data-tam="26"></i><h3>Vendedora no WhatsApp</h3><p>Peça fotos com luz natural, medidas da peça no corpo e opinião sincera sobre o tamanho.</p><a class="ed-link" href="#atendimento">Conversar</a></div>
-    </div>
-  </section>
-
-  <!-- Atendimento: a "client advisor" das casas de luxo, que no Arara é a vendedora de verdade
-       (com a IA respondendo fora do horário, ver atendimento.html). -->
-  <section class="ed-sec ed-atende" id="atendimento">
-    <div class="coluna rev" style="display:flex;flex-direction:column;gap:1.75rem">
-      <span class="ed-rotulo" style="color:#B9B1A8">Atendimento personalizado</span>
-      <h2 class="ed-titulo">Uma vendedora<br /><em>só para você</em></h2>
-      <p class="ed-apoio">Do provador para o seu WhatsApp. A Bianca conhece cada peça da loja, sabe o que tem no seu tamanho e separa para você provar em casa ou retirar hoje.</p>
-      <div class="ed-vend"><span class="av">B</span><div>Bianca Lopes<small><span class="on"></span>Na loja agora · responde em minutos</small></div></div>
-      <div><a class="ed-btn claro" href="#"><i data-ico="message-circle" data-tam="16"></i> Conversar no WhatsApp</a></div>
-    </div>
-    <div class="ed-chat rev d1">
-      <span class="hora">Hoje · 15:42</span>
-      <div class="b cli">Oi! O vestido midi de linho em areia, vocês têm no M? Tenho 1,65 e uso 38.</div>
-      <div class="b ela">Oi, Carol! Tenho 1 no M, é a última na Savassi. Com 1,65 ele bate no meio da canela. Olha ele com luz do dia:
-        <div class="foto-msg"><div class="quadro" data-peca="vestido" data-cor="#D9C7A7"></div><div class="quadro" data-peca="vestido" data-cor="#D9C7A7" data-vista="detalhe"></div></div></div>
-      <div class="b cli">Amei. Separa pra eu provar em casa?</div>
-      <div class="b ela">Separado no seu nome ✓ Sai hoje às 17h com o motoboy. Quer que eu mande a sandália caramelo junto para você ver o look?</div>
-    </div>
-  </section>
-
-  <section class="ed-sec ed-news">
-    <span class="ed-rotulo" style="color:var(--lj-apoio)">Lista Lume</span>
-    <h2 class="ed-titulo">Primeiro a saber<br /><em>das peças que acabam</em></h2>
-    <p class="ed-apoio">Lotes pequenos acabam rápido. Quem está na lista vê a coleção um dia antes.</p>
-    <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;padding:.875rem 0&quot;>Pronto. Você vê a próxima coleção antes de todo mundo.</p>'"><input type="email" placeholder="Seu e-mail ou WhatsApp" aria-label="E-mail ou WhatsApp" /><button class="ed-link" type="submit">Entrar</button></form>
+  <section class="ed-news">
+    <div><span class="cx">Lista Lume</span><p class="apoio" style="margin-top:.5rem">A coleção nova um dia antes, para quem está na lista.</p></div>
+    <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;padding:.75rem 0&quot;>Pronto. Você vê a próxima coleção antes.</p>'"><input type="email" placeholder="E-mail ou WhatsApp" aria-label="E-mail ou WhatsApp" /><button class="cx" type="submit">Entrar</button></form>
   </section>
 </main>
 
 <footer class="ed-rodape">
-  <div><a class="ed-marca" href="vitrine.html" style="align-items:flex-start"><b style="font-size:1.5rem">LUME</b><small>Ateliê · Belo Horizonte</small></a>
-    <p class="ed-apoio" style="font-size:.8125rem;margin-top:1.25rem">Rua Pernambuco, 1.022 · Savassi<br />Seg. a sáb., 10h às 19h</p></div>
-  <div><h4>Comprar</h4><a href="#">Novidades</a><a href="#">Vestidos</a><a href="#">Alfaiataria</a><a href="#">Calçados</a></div>
-  <div><h4>Ajuda</h4><a href="#">Trocas e devoluções</a><a href="#">Guia de medidas</a><a href="#">Provar em casa</a><a href="#">Meus pedidos</a></div>
-  <div><h4>Siga</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
-  <div class="fim"><span>© 2026 Lume Ateliê Ltda. · CNPJ 41.208.337/0001-12</span><span>Pix · Cartão em até 6x · Boleto</span></div>
+  <div class="cols">
+    <div><h4 class="cx">Loja Savassi</h4><p>Rua Pernambuco, 1.022</p><p>Seg. a sáb., 10h às 19h</p></div>
+    <div><h4 class="cx">Comprar</h4><a href="#">Novidades</a><a href="#">Vestidos</a><a href="#">Alfaiataria</a><a href="#">Calçados</a></div>
+    <div><h4 class="cx">Ajuda</h4><a href="#">Trocas</a><a href="#">Guia de medidas</a><a href="#">Provar em casa</a><a href="#">Meus pedidos</a></div>
+    <div><h4 class="cx">Siga</h4><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div>
+  </div>
+  <div class="xl" aria-hidden="true">LUME</div>
+  <div class="fim cx-s"><span>© 2026 Lume Ateliê Ltda. · CNPJ 41.208.337/0001-12</span><span>Pix · Cartão em até 6x · Boleto</span></div>
 </footer>
 
 <div class="ed-veu"></div>
 <aside class="ed-gaveta" id="gaveta-sacola" aria-label="Sacola">
-  <div class="cab"><span class="ed-rotulo" data-titulo-sacola>Sacola</span><button type="button" data-fecha aria-label="Fechar"><i data-ico="x" data-tam="18"></i></button></div>
+  <div class="cab cx"><span data-titulo-sacola>Sacola</span><button type="button" data-fecha aria-label="Fechar"><i data-ico="x" data-tam="16"></i></button></div>
   <div class="corpo"></div>
   <div class="pe">
     <div style="display:flex;justify-content:space-between"><span>Subtotal</span><span class="preco" data-total></span></div>
-    <span class="ed-aviso">Frete e cupom no próximo passo · 5% off no Pix</span>
+    <span class="apoio">Frete e cupom no próximo passo · 5% off no Pix</span>
     <a class="ed-btn" href="sacola.html">Finalizar compra</a>
     <button class="ed-btn contorno" type="button" data-fecha>Continuar comprando</button>
   </div>
@@ -217,32 +173,26 @@
 <div data-sem-embed>
   <section class="mk-notas">
     <h2>No celular</h2>
-    <p>As duas telas abaixo são esta mesma página e a do produto, rodando de verdade dentro de um celular de 390 px. Dá para rolar e tocar.</p>
+    <p>Esta página e a do produto rodando dentro de um celular de 390 px. Dá para rolar e tocar.</p>
     <div class="mk-celulares">
-      <figure><div class="mk-cel-ed"><iframe src="vitrine.html?embed" title="Vitrine no celular" loading="lazy"></iframe></div><figcaption>Home · 390 × 844</figcaption></figure>
-      <figure><div class="mk-cel-ed"><iframe src="vitrine-produto.html?embed" title="Produto no celular" loading="lazy"></iframe></div><figcaption>Produto · barra de compra fixa embaixo</figcaption></figure>
+      <figure><div class="mk-cel-ed"><iframe src="vitrine.html?embed" title="Vitrine no celular" loading="lazy"></iframe></div><figcaption>Home</figcaption></figure>
+      <figure><div class="mk-cel-ed"><iframe src="vitrine-produto.html?embed" title="Produto no celular" loading="lazy"></iframe></div><figcaption>Produto · compra fixa embaixo</figcaption></figure>
     </div>
 
     <h2>Referências de linguagem (só a gramática, nada das marcas)</h2>
     <div class="refs">
-      <div><b>Louis Vuitton</b>Marca centralizada, cabeçalho que some na foto, produto em fundo neutro com muito respiro, links sublinhados no lugar de botão, serviços como parte da marca.</div>
-      <div><b>Gucci</b>Tipografia enorme em itálico sobre editorial em tela cheia, "compre o look" com pontos na foto, trilhos horizontais de produto.</div>
-      <div><b>Dolce&amp;Gabbana</b>Contraste preto e marfim, maiúsculas com espaçamento largo, blocos escuros de alfaiataria alternando com os claros.</div>
+      <div><b>Saint Laurent · Celine</b>A marca enorme atravessando a primeira tela, sans neutra em maiúsculas pequenas, quase nenhum texto.</div>
+      <div><b>Louis Vuitton · Gucci</b>Díptico de campanha de ponta a ponta, compre o look com pontos na foto, serviços como parte da marca.</div>
+      <div><b>Bottega · Jacquemus</b>Grade de produto colada, sem margem nem cartão, com nome e preço pequenos embaixo; a foto troca no hover.</div>
     </div>
-
-    <h2>O que é diferente das vitrines de grife</h2>
-    <ul>
-      <li>Cada serviço da vitrine é uma função do Arara funcionando por trás: <b>Provar em casa</b> é a condicional, <b>Retire em 2 horas</b> é o saldo único loja + site, <b>Vendedora no WhatsApp</b> é o atendimento com IA.</li>
-      <li>A loja de bairro ganha a vitrine de uma grife sem contratar agência: escolhe o tema, sobe as fotos e a marca.</li>
-    </ul>
 
     <h2>Assumido enquanto não houver resposta</h2>
     <div class="assumido"><ul>
-      <li><b>As peças são desenhos em SVG</b> no lugar das fotos. A busca automática de fotos foi bloqueada nesta sessão. Para ver com foto real, basta pôr <code>data-foto="../assets/fotos/x.jpg"</code> em qualquer <code>.quadro</code>.</li>
-      <li>"Editorial" é um tema escolhido pela lojista, ao lado do tema padrão (<a href="loja.html">loja.html</a>). Ela troca o nome, as duas fontes (título e texto), as cores <code>--lj-*</code> e as fotos. O layout não muda.</li>
-      <li>O hero aceita foto ou vídeo curto (até 15 s, sem som) por slide, de 1 a 4 slides.</li>
-      <li>"Adicionar o look" usa o tamanho que a cliente já escolheu nas compras anteriores. Sem histórico, abre a escolha de tamanho de cada peça.</li>
-      <li>A vendedora mostrada no atendimento é a de plantão no momento (escala das vendedoras). Fora do horário, aparece "a IA da Lume responde agora, a Bianca continua amanhã".</li>
+      <li>Fotos do Unsplash (licença Unsplash), carregadas do <code>images.unsplash.com</code> só para o mockup. A loja de verdade sobe as dela; as peças e os nomes aqui são de exemplo.</li>
+      <li>"Editorial" é um tema escolhido pela lojista, ao lado do padrão (<a href="loja.html">loja.html</a>). Ela troca o nome, a fonte, duas cores e as fotos; o layout fica.</li>
+      <li>A primeira tela aceita de 1 a 4 campanhas, cada uma com duas fotos verticais (ou um vídeo de até 15 s, sem som).</li>
+      <li>"Adicionar o look" usa o tamanho que a cliente costuma comprar; sem histórico, pede o tamanho de cada peça.</li>
+      <li>A vendedora do atendimento é a de plantão (escala). Fora do horário, a IA responde e a vendedora continua no dia seguinte.</li>
     </ul></div>
   </section>
 </div>

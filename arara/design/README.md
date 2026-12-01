@@ -19,7 +19,7 @@ assets/pdv.css       terminal do PDV (cópia do Deliverus)
 assets/moda.css      peças de moda usadas em 2+ telas: .foto 3:4, .grade (tamanho × cor), .tam, .cor-bt, .variante, .mk-assumido
 assets/loja.css      loja online (apps/loja): topo, cartão de produto, botões da loja
 assets/vitrine.css   tema Editorial da loja (vitrine de grife). Não carrega tokens.css: as variáveis --lj-* são o tema da lojista
-assets/vitrine.js    peças em SVG enquanto não há foto (data-foto="url" troca pela foto), trilhos e interações do tema Editorial.
+assets/vitrine.js    fotos (Unsplash, só no mockup: <img data-f="nome">), catálogo de exemplo e interações do tema Editorial.
                      ?embed esconde as notas (usado na prévia do celular), ?estatico mostra tudo sem animação (captura de tela)
 assets/shell.js      lateral + barra escura por área (vendas | estoque | financeiro), com links herdados
 assets/pdv-shell.js  barra do PDV: Venda, Troca, Condicional, Separar online, Caixa
